@@ -15,7 +15,7 @@ from typing import Any, Dict, List, Optional
 from app.core.provenance import normalize_source, summarize_sources
 from app.datasets.catalog import sha256_json
 from app.datasets.manifest import CONDITIONS, manifest_sha256
-from app.datasets.partitions import verify_no_leakage
+from app.datasets.partitions import SPLITS, verify_no_leakage
 
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -33,6 +33,8 @@ def bank_metrics(
 
     by_family: Dict[str, Dict[str, Any]] = {}
     condition_counts: Counter = Counter()
+    noise_counts: Counter = Counter()
+    by_family_noise: Dict[str, Counter] = defaultdict(Counter)
     provenance_counts: Counter = Counter()
     license_counts: Counter = Counter()
     asset_conditions: Dict[str, set] = defaultdict(set)
@@ -41,7 +43,13 @@ def bank_metrics(
     for entry in entries:
         family = str(entry.get("machine_family") or "unknown")
         condition = str(entry.get("condition") or "unknown")
+        noise_value = entry.get("noise_condition_db")
+        noise_key = (
+            "unknown" if noise_value is None else f"{float(noise_value):g} dB"
+        )
         condition_counts[condition] += 1
+        noise_counts[noise_key] += 1
+        by_family_noise[family][noise_key] += 1
         provenance_counts[normalize_source(entry.get("provenance"))] += 1
         license_counts[str(entry.get("license") or "unknown")] += 1
         family_data = by_family.setdefault(
@@ -125,8 +133,14 @@ def bank_metrics(
         "coverage": {
             "by_family": dict(sorted(by_family.items())),
             "by_condition": dict(sorted(condition_counts.items())),
+            "by_noise_condition": dict(sorted(noise_counts.items())),
+            "by_family_noise": {
+                family: dict(sorted(counts.items()))
+                for family, counts in sorted(by_family_noise.items())
+            },
             "families": sorted(by_family),
             "conditions": sorted(condition_counts),
+            "noise_conditions": sorted(noise_counts),
             "gaps": gaps,
         },
         "integrity": {
@@ -154,11 +168,44 @@ def bank_metrics(
         "reproducibility": reproducibility,
     }
     if partitions is not None:
+        assignments = partitions.get("assignments", {})
+        split_coverage = {
+            split: {
+                "entries": 0,
+                "families": Counter(),
+                "conditions": Counter(),
+                "noise_conditions": Counter(),
+            }
+            for split in SPLITS
+        }
+        for entry in entries:
+            split = assignments.get(entry.get("signal_id"))
+            if split not in split_coverage:
+                continue
+            bucket = split_coverage[split]
+            bucket["entries"] += 1
+            bucket["families"][str(entry.get("machine_family") or "unknown")] += 1
+            bucket["conditions"][str(entry.get("condition") or "unknown")] += 1
+            noise_value = entry.get("noise_condition_db")
+            bucket["noise_conditions"][
+                "unknown" if noise_value is None else f"{float(noise_value):g} dB"
+            ] += 1
         result["partitions"] = {
             "counts": partitions.get("counts"),
             "group_counts": partitions.get("group_counts"),
             "seed": partitions.get("seed"),
             "fractions": partitions.get("fractions"),
+            "coverage": {
+                split: {
+                    "entries": data["entries"],
+                    "families": dict(sorted(data["families"].items())),
+                    "conditions": dict(sorted(data["conditions"].items())),
+                    "noise_conditions": dict(
+                        sorted(data["noise_conditions"].items())
+                    ),
+                }
+                for split, data in split_coverage.items()
+            },
             "leakage": verify_no_leakage(manifest, partitions),
         }
     return result

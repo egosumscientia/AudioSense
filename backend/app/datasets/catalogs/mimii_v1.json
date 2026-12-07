@@ -31,11 +31,11 @@
       },
       "provenance": "real",
       "sample_rate_hz": 16000,
-      "channels": 1,
+      "channels": 8,
       "duration_s": 10.0,
       "machine_families": ["fan", "pump", "slider", "valve"],
       "conditions": ["normal", "abnormal"],
-      "notes": "Grabaciones industriales reales de maquinas en funcionamiento normal y con fallo inyectado. Cada archivo ZIP corresponde a una familia y una condicion de ruido de fondo.",
+      "notes": "Grabaciones industriales reales de maquinas en funcionamiento normal y con fallo inyectado, capturadas con arreglo de 8 canales a 16 kHz. Cada archivo ZIP corresponde a una familia y una condicion de ruido de fondo. Para AudioSense Core se usa un unico canal explicito (canal 0 por defecto) y se declara esa politica.",
       "resources": [
         {
           "resource_id": "mimii-fan-minus6db",

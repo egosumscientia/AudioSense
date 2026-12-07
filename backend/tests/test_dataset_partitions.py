@@ -5,6 +5,7 @@ import hashlib
 import pytest
 
 from app.datasets.partitions import (
+    SPLITS,
     PartitionError,
     assign_partitions,
     verify_no_leakage,
@@ -81,6 +82,43 @@ def test_pocos_grupos_no_rompe_reproducibilidad():
     assert sum(partitions["counts"].values()) == len(manifest["entries"])
     assert partitions["warnings"]
     assert sum(1 for count in partitions["counts"].values() if count > 0) == 2
+    assert verify_no_leakage(manifest, partitions)["valid"]
+
+
+def test_estratificacion_por_familia_cubre_cada_particion():
+    entries = []
+    families = ("fan", "pump", "slider", "valve")
+    for family in families:
+        for index in range(4):
+            asset_id = f"{family}/id_{index:02d}"
+            for condition in ("normal", "abnormal"):
+                signal_id = f"mimii/{asset_id}/{condition}/{index:04d}"
+                entries.append(
+                    {
+                        "signal_id": signal_id,
+                        "dataset_id": "mimii",
+                        "machine_family": family,
+                        "asset_id": asset_id,
+                        "condition": condition,
+                        "sha256": hashlib.sha256(signal_id.encode()).hexdigest(),
+                    }
+                )
+    manifest = {"entries": entries}
+    partitions = assign_partitions(
+        manifest, seed=5, stratify_by="machine_family"
+    )
+    for split in SPLITS:
+        covered = {
+            entry["machine_family"]
+            for entry in entries
+            if partitions["assignments"][entry["signal_id"]] == split
+        }
+        assert covered == set(families)
+    assert partitions["group_counts"] == {
+        "train": 8,
+        "validation": 4,
+        "evaluation": 4,
+    }
     assert verify_no_leakage(manifest, partitions)["valid"]
 
 

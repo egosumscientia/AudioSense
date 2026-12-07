@@ -18,14 +18,14 @@ from app.datasets.source import ManifestSignalBank, SignalBankError
 BACKEND = Path(__file__).resolve().parents[1]
 
 
-def dataset_fixture():
+def dataset_fixture(*, channels=1):
     return {
         "dataset_id": "mimii",
         "source": {"record_url": "https://zenodo.org/records/3384388"},
         "license": {"id": "CC-BY-SA-4.0"},
         "provenance": "real",
         "sample_rate_hz": 16000,
-        "channels": 1,
+        "channels": channels,
         "duration_s": 1.0,
         "machine_families": ["fan"],
         "conditions": ["normal", "abnormal"],
@@ -67,6 +67,34 @@ def test_adaptador_satisface_puerto_y_alimenta_el_nucleo(tmp_path):
     assert analysis["result_type"] == "heuristic_estimate"
     assert analysis["data_source"] == "dataset:mimii/real"
     assert analysis["dominant_freq_hz"] in {1000, 1500}
+
+
+def test_adaptador_exige_y_selecciona_canal_en_audio_multicanal(tmp_path):
+    root = tmp_path / "multi"
+    path = root / "fan/id_00/normal/00000000.wav"
+    path.parent.mkdir(parents=True)
+    t = np.arange(16000, dtype=float) / 16000
+    frequencies = [300.0 + 100.0 * index for index in range(8)]
+    data = np.column_stack(
+        [0.1 * np.sin(2 * np.pi * freq * t) for freq in frequencies]
+    )
+    sf.write(str(path), data, 16000)
+    result = build_manifest(
+        root,
+        dataset_fixture(channels=8),
+        resource={"resource_id": "mimii-fan-0db", "machine_family": "fan", "noise_condition_db": 0},
+    )
+    manifest = result.manifest
+    bank = ManifestSignalBank(root, manifest)
+    signal_id = manifest["entries"][0]["signal_id"]
+    with pytest.raises(SignalBankError):
+        bank.load_signal(signal_id)
+    y, sr = bank.load_signal(signal_id, channel=3)
+    assert sr == 16000
+    assert y.ndim == 1 and y.size == 16000
+    analysis = bank.analyze(signal_id, channel=3, machine_type="fan")
+    assert analysis["channel_index"] == 3
+    assert analysis["dominant_freq_hz"] == pytest.approx(frequencies[3], abs=5)
 
 
 def test_adaptador_detecta_archivo_alterado(tmp_path):

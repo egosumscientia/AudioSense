@@ -69,7 +69,11 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _parse_layout(relative_path: str, dataset: Dict[str, Any]) -> Dict[str, str]:
+def _parse_layout(
+    relative_path: str,
+    dataset: Dict[str, Any],
+    resource_id: Optional[str] = None,
+) -> Dict[str, str]:
     parts = Path(relative_path).parts
     if len(parts) < 4:
         raise ManifestError(
@@ -85,10 +89,12 @@ def _parse_layout(relative_path: str, dataset: Dict[str, Any]) -> Dict[str, str]
     if Path(filename).suffix.lower() not in AUDIO_SUFFIXES:
         raise ManifestError(f"extension no admitida: {filename}")
     dataset_id = dataset["dataset_id"]
+    id_parts = [dataset_id]
+    if resource_id:
+        id_parts.append(resource_id)
+    id_parts.extend([family, asset, condition, Path(filename).stem])
     return {
-        "signal_id": "/".join(
-            [dataset_id, family, asset, condition, Path(filename).stem]
-        ),
+        "signal_id": "/".join(id_parts),
         "machine_family": family,
         "asset_id": f"{family}/{asset}",
         "condition": condition,
@@ -167,7 +173,7 @@ def build_manifest(
             resolved = path.resolve()
             if not resolved.is_relative_to(root.resolve()):
                 raise ManifestError("ruta fuera de la raiz de importacion")
-            layout = _parse_layout(relative, dataset)
+            layout = _parse_layout(relative, dataset, resource_id)
             info = _read_info(path)
             sample_rate = int(info.samplerate)
             channels = int(info.channels)
@@ -255,6 +261,85 @@ def write_manifest(manifest: Dict[str, Any], path: Path) -> Path:
     )
     os.replace(temp, path)
     return path
+
+
+def merge_manifests(
+    manifests: List[Dict[str, Any]],
+    *,
+    dataset: Dict[str, Any],
+    prefix_resource_paths: bool = False,
+) -> Dict[str, Any]:
+    """Combina manifiestos de recursos distintos sin perder metadatos.
+
+    Exige identidad de dataset, licencia, procedencia, frecuencia y canales.
+    Rechaza identificadores o contenidos duplicados entre recursos.
+    """
+    if not manifests:
+        raise ManifestError("no hay manifiestos para combinar")
+    first = manifests[0]
+    for index, manifest in enumerate(manifests):
+        report = validate_manifest(manifest)
+        if not report["valid"]:
+            raise ManifestError(
+                f"manifiesto {index} invalido: {'; '.join(report['errors'])}"
+            )
+        for field in (
+            "dataset_id",
+            "license",
+            "provenance",
+            "sample_rate_hz",
+            "channels",
+        ):
+            if manifest.get(field) != first.get(field):
+                raise ManifestError(f"manifiesto {index} difiere en {field}")
+    if first.get("dataset_id") != dataset.get("dataset_id"):
+        raise ManifestError("los manifiestos no corresponden al dataset indicado")
+
+    entries: List[Dict[str, Any]] = []
+    seen_ids = set()
+    seen_hashes: Dict[str, str] = {}
+    resources = set()
+    for manifest in manifests:
+        for entry in manifest["entries"]:
+            signal_id = entry["signal_id"]
+            digest = entry["sha256"]
+            if signal_id in seen_ids:
+                raise ManifestError(f"signal_id duplicado entre manifiestos: {signal_id}")
+            if digest in seen_hashes:
+                raise ManifestError(
+                    f"contenido duplicado entre manifiestos: {signal_id}"
+                )
+            seen_ids.add(signal_id)
+            seen_hashes[digest] = signal_id
+            merged_entry = dict(entry)
+            if prefix_resource_paths and entry.get("resource_id"):
+                prefix = f"{entry['resource_id']}/"
+                if not merged_entry["relative_path"].startswith(prefix):
+                    merged_entry["relative_path"] = prefix + merged_entry["relative_path"]
+            entries.append(merged_entry)
+            if entry.get("resource_id"):
+                resources.add(entry["resource_id"])
+
+    entries.sort(key=lambda entry: entry["signal_id"])
+    merged = {
+        "manifest_version": MANIFEST_VERSION,
+        "catalog_version": first.get("catalog_version", ""),
+        "catalog_sha256": first.get("catalog_sha256", ""),
+        "dataset_id": dataset["dataset_id"],
+        "source": dataset["source"]["record_url"],
+        "license": dataset["license"]["id"],
+        "provenance": dataset["provenance"],
+        "sample_rate_hz": first["sample_rate_hz"],
+        "channels": first["channels"],
+        "resource": None,
+        "resources": sorted(resources),
+        "noise_condition_db": None,
+        "entries": entries,
+    }
+    report = validate_manifest(merged)
+    if not report["valid"]:
+        raise ManifestError("manifiesto combinado invalido: " + "; ".join(report["errors"]))
+    return merged
 
 
 def load_manifest(path: Path) -> Dict[str, Any]:

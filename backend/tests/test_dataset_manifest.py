@@ -13,6 +13,7 @@ from app.datasets.manifest import (
     build_manifest,
     load_manifest,
     manifest_sha256,
+    merge_manifests,
     validate_manifest,
     write_manifest,
 )
@@ -161,6 +162,31 @@ def _root_with_one_file(tmp_path: Path) -> Path:
     root = tmp_path / "simple"
     write_wav(root / "fan/id_00/normal/00000000.wav")
     return root
+
+
+def test_combina_recursos_conservando_etiquetas(tmp_path):
+    first_root = _root_with_one_file(tmp_path / "a")
+    second_root = tmp_path / "b" / "simple"
+    write_wav(second_root / "fan/id_02/abnormal/00000002.wav", freq=880)
+    first = build_manifest(
+        first_root, dataset_fixture(), resource=RESOURCE
+    ).manifest
+    second = build_manifest(
+        second_root,
+        dataset_fixture(),
+        resource={"resource_id": "mimii-fan-6db", "machine_family": "fan", "noise_condition_db": 6},
+    ).manifest
+    merged = merge_manifests(
+        [first, second], dataset=dataset_fixture(), prefix_resource_paths=True
+    )
+    assert len(merged["entries"]) == 2
+    assert merged["resources"] == ["mimii-fan-0db", "mimii-fan-6db"]
+    assert {entry["noise_condition_db"] for entry in merged["entries"]} == {0, 6}
+    assert {entry["condition"] for entry in merged["entries"]} == {"normal", "abnormal"}
+    assert all(
+        entry["relative_path"].startswith(entry["resource_id"] + "/")
+        for entry in merged["entries"]
+    )
 
 
 def test_raiz_inexistente_es_error(tmp_path):

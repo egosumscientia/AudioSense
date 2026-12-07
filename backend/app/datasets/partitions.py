@@ -105,8 +105,13 @@ def assign_partitions(
     seed: int = 42,
     fractions: Optional[Mapping[str, float]] = None,
     group_fields: Sequence[str] = GROUP_FIELDS,
+    stratify_by: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Asigna cada senal a train/validation/evaluation de forma determinista."""
+    """Asigna cada senal a train/validation/evaluation de forma determinista.
+
+    ``stratify_by`` reparte los grupos dentro de cada estrato (por ejemplo,
+    ``machine_family``) para que cada particion cubra todos los dominios.
+    """
     entries = manifest.get("entries")
     if not isinstance(entries, list) or not entries:
         raise PartitionError("el manifiesto no contiene senales")
@@ -118,21 +123,39 @@ def assign_partitions(
         raise PartitionError("group_fields no puede estar vacio")
 
     groups: Dict[str, List[str]] = {}
+    group_stratum: Dict[str, str] = {}
     for entry in entries:
         signal_id = entry.get("signal_id")
         if not signal_id:
             raise PartitionError("entrada sin signal_id")
         key = _group_key(entry, fields)
         groups.setdefault(key, []).append(signal_id)
+        if stratify_by:
+            stratum = str(entry.get(stratify_by) or "unknown")
+            previous = group_stratum.setdefault(key, stratum)
+            if previous != stratum:
+                raise PartitionError(
+                    f"el grupo {key} cruza estratos {previous!r} y {stratum!r}"
+                )
 
-    counts, warnings = _allocate(len(groups), normalized)
-    ordered_groups = _stable_order(groups, int(seed))
+    strata: Dict[str, List[str]] = {}
+    for key in groups:
+        strata.setdefault(group_stratum.get(key, "__all__"), []).append(key)
+
     group_assignment: Dict[str, str] = {}
-    cursor = 0
-    for split in SPLITS:
-        for group in ordered_groups[cursor : cursor + counts[split]]:
-            group_assignment[group] = split
-        cursor += counts[split]
+    warnings: List[str] = []
+    for stratum in sorted(strata):
+        ordered_groups = _stable_order(strata[stratum], int(seed))
+        counts, stratum_warnings = _allocate(len(ordered_groups), normalized)
+        warnings.extend(
+            (f"{stratum}: {message}" if stratify_by else message)
+            for message in stratum_warnings
+        )
+        cursor = 0
+        for split in SPLITS:
+            for group in ordered_groups[cursor : cursor + counts[split]]:
+                group_assignment[group] = split
+            cursor += counts[split]
 
     assignments: Dict[str, str] = {}
     for group, signal_ids in groups.items():
@@ -143,16 +166,20 @@ def assign_partitions(
     entry_counts = {split: 0 for split in SPLITS}
     for split in assignments.values():
         entry_counts[split] += 1
+    group_counts = {split: 0 for split in SPLITS}
+    for split in group_assignment.values():
+        group_counts[split] += 1
     payload = {
         "partition_version": PARTITION_VERSION,
         "seed": int(seed),
         "fractions": normalized,
         "group_fields": list(fields),
+        "stratify_by": stratify_by,
         "manifest_sha256": manifest_sha256(manifest),
         "assignments": assignments,
         "groups": dict(sorted(group_assignment.items())),
         "counts": entry_counts,
-        "group_counts": counts,
+        "group_counts": group_counts,
     }
     result = {
         **payload,

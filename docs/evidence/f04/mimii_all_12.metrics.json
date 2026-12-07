@@ -1,0 +1,205 @@
+{
+  "coverage": {
+    "by_condition": {
+      "abnormal": 96,
+      "normal": 96
+    },
+    "by_family": {
+      "fan": {
+        "conditions": {
+          "abnormal": 24,
+          "normal": 24
+        },
+        "total": 48
+      },
+      "pump": {
+        "conditions": {
+          "abnormal": 24,
+          "normal": 24
+        },
+        "total": 48
+      },
+      "slider": {
+        "conditions": {
+          "abnormal": 24,
+          "normal": 24
+        },
+        "total": 48
+      },
+      "valve": {
+        "conditions": {
+          "abnormal": 24,
+          "normal": 24
+        },
+        "total": 48
+      }
+    },
+    "by_family_noise": {
+      "fan": {
+        "-6 dB": 16,
+        "0 dB": 16,
+        "6 dB": 16
+      },
+      "pump": {
+        "-6 dB": 16,
+        "0 dB": 16,
+        "6 dB": 16
+      },
+      "slider": {
+        "-6 dB": 16,
+        "0 dB": 16,
+        "6 dB": 16
+      },
+      "valve": {
+        "-6 dB": 16,
+        "0 dB": 16,
+        "6 dB": 16
+      }
+    },
+    "by_noise_condition": {
+      "-6 dB": 64,
+      "0 dB": 64,
+      "6 dB": 64
+    },
+    "conditions": [
+      "abnormal",
+      "normal"
+    ],
+    "families": [
+      "fan",
+      "pump",
+      "slider",
+      "valve"
+    ],
+    "gaps": [],
+    "noise_conditions": [
+      "-6 dB",
+      "0 dB",
+      "6 dB"
+    ]
+  },
+  "duration_s": 1920.0,
+  "integrity": {
+    "duplicate_sha256": [],
+    "duplicate_signal_ids": [],
+    "invalid_metadata": 0,
+    "invalid_sha256": 0,
+    "ratio": 1.0,
+    "signals": 192,
+    "valid_signals": 192
+  },
+  "label_quality": {
+    "allowed_condition": 192,
+    "assets": 16,
+    "assets_with_both_conditions": 16,
+    "labels_consistent": 192,
+    "ratio": 1.0,
+    "signals": 192
+  },
+  "partitions": {
+    "counts": {
+      "evaluation": 48,
+      "train": 96,
+      "validation": 48
+    },
+    "coverage": {
+      "evaluation": {
+        "conditions": {
+          "abnormal": 24,
+          "normal": 24
+        },
+        "entries": 48,
+        "families": {
+          "fan": 12,
+          "pump": 12,
+          "slider": 12,
+          "valve": 12
+        },
+        "noise_conditions": {
+          "-6 dB": 16,
+          "0 dB": 16,
+          "6 dB": 16
+        }
+      },
+      "train": {
+        "conditions": {
+          "abnormal": 48,
+          "normal": 48
+        },
+        "entries": 96,
+        "families": {
+          "fan": 24,
+          "pump": 24,
+          "slider": 24,
+          "valve": 24
+        },
+        "noise_conditions": {
+          "-6 dB": 32,
+          "0 dB": 32,
+          "6 dB": 32
+        }
+      },
+      "validation": {
+        "conditions": {
+          "abnormal": 24,
+          "normal": 24
+        },
+        "entries": 48,
+        "families": {
+          "fan": 12,
+          "pump": 12,
+          "slider": 12,
+          "valve": 12
+        },
+        "noise_conditions": {
+          "-6 dB": 16,
+          "0 dB": 16,
+          "6 dB": 16
+        }
+      }
+    },
+    "fractions": {
+      "evaluation": 0.15,
+      "train": 0.7,
+      "validation": 0.15
+    },
+    "group_counts": {
+      "evaluation": 4,
+      "train": 8,
+      "validation": 4
+    },
+    "leakage": {
+      "checks": {
+        "entries": 192,
+        "groups": 16,
+        "leaking_groups": [],
+        "leaking_hashes": [],
+        "unique_content": 192
+      },
+      "errors": [],
+      "valid": true
+    },
+    "seed": 42
+  },
+  "provenance": {
+    "counts": {
+      "real": 192
+    },
+    "licenses": {
+      "CC-BY-SA-4.0": 192
+    },
+    "provenance": "real"
+  },
+  "reproducibility": {
+    "combined_sha256": "3bb5214d0a8de2b6bc306e22e7f88a1be6d22c9e785f139c68a442d2defda032",
+    "fractions": {
+      "evaluation": 0.15,
+      "train": 0.7,
+      "validation": 0.15
+    },
+    "manifest_sha256": "e9ee8f83693058829b50987ebcb9ccbf9efe1d9d28b6e04e843b5f1de5dc7b4e",
+    "partition_sha256": "0f6d653b4d6281d8952f739b3e69c2d7479892a8e2f64b9059a40d66e41598f2",
+    "seed": 42
+  },
+  "signals": 192
+}

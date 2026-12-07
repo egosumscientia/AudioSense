@@ -1,0 +1,3869 @@
+{
+  "catalog_sha256": "3f14a3eb48a197b043d4a08c26350065e98070072ac8d0e8d72c5ae7e22d5561",
+  "catalog_version": "1.0.0",
+  "channels": 8,
+  "dataset_id": "mimii",
+  "entries": [
+    {
+      "asset_id": "fan/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-fan-0db/fan/id_00/abnormal/00000000.wav",
+      "resource_id": "mimii-fan-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "272b6938ea0779f05b1cae772b6018349ed2ef73954578d03e45d3a0b3836658",
+      "signal_id": "mimii/mimii-fan-0db/fan/id_00/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-fan-0db/fan/id_00/abnormal/00000001.wav",
+      "resource_id": "mimii-fan-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "86d6cdaf95995599b012936918b47977799d23c72e6ce84150a732941c111624",
+      "signal_id": "mimii/mimii-fan-0db/fan/id_00/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-fan-0db/fan/id_00/normal/00000000.wav",
+      "resource_id": "mimii-fan-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "30af72ca51b30f367a893da17c69692b4b4ad996f11c3fc51e2f23b3d16fa21b",
+      "signal_id": "mimii/mimii-fan-0db/fan/id_00/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-fan-0db/fan/id_00/normal/00000001.wav",
+      "resource_id": "mimii-fan-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "e0f3e67b5a8571618823a4271a60e665920337620cafb624c2f0d2fc24edec23",
+      "signal_id": "mimii/mimii-fan-0db/fan/id_00/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-fan-0db/fan/id_02/abnormal/00000000.wav",
+      "resource_id": "mimii-fan-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "e80ff710caa0ead0b4e8264182fb24f19151f35be2526b528d52f3555bd1420d",
+      "signal_id": "mimii/mimii-fan-0db/fan/id_02/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-fan-0db/fan/id_02/abnormal/00000001.wav",
+      "resource_id": "mimii-fan-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "3fa6992bc5d29ddf7b8b1d6f6e9c64cd795481950463d958d0f10868f2eeea69",
+      "signal_id": "mimii/mimii-fan-0db/fan/id_02/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-fan-0db/fan/id_02/normal/00000000.wav",
+      "resource_id": "mimii-fan-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "e63c13dc12a0d7711f2f51e52bccd9ed1458e245f343d412646b4966d33d09f1",
+      "signal_id": "mimii/mimii-fan-0db/fan/id_02/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-fan-0db/fan/id_02/normal/00000001.wav",
+      "resource_id": "mimii-fan-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "869d441a4162f30eec1bbf253fc140afd08edf121e93f7ea093d714fdf424033",
+      "signal_id": "mimii/mimii-fan-0db/fan/id_02/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-fan-0db/fan/id_04/abnormal/00000000.wav",
+      "resource_id": "mimii-fan-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "064f7c7dd19343e5282466c828c1bdcf7af39872f3c3b3125d39e5d55b0d5d1c",
+      "signal_id": "mimii/mimii-fan-0db/fan/id_04/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-fan-0db/fan/id_04/abnormal/00000001.wav",
+      "resource_id": "mimii-fan-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "851d6447015ca1a6c6302d632a26743d72917cce1dbc1acdd002b8032f09e4d8",
+      "signal_id": "mimii/mimii-fan-0db/fan/id_04/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-fan-0db/fan/id_04/normal/00000000.wav",
+      "resource_id": "mimii-fan-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "c0f556acfca702d325353c995431d9a550b13d0d38c49605147dc97aa014acc2",
+      "signal_id": "mimii/mimii-fan-0db/fan/id_04/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-fan-0db/fan/id_04/normal/00000001.wav",
+      "resource_id": "mimii-fan-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "46b2de678b414df4c9fbe5ef4023c9f2829684a6b275417bd7d8d7f40b06be7d",
+      "signal_id": "mimii/mimii-fan-0db/fan/id_04/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-fan-0db/fan/id_06/abnormal/00000000.wav",
+      "resource_id": "mimii-fan-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "1ef735775d53db5c79329140561dd3d733479b2d966b4797dd84fb31a8c0fedd",
+      "signal_id": "mimii/mimii-fan-0db/fan/id_06/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-fan-0db/fan/id_06/abnormal/00000001.wav",
+      "resource_id": "mimii-fan-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "6828f3298f775ab2101f8781ad456ce6d988f9d6ecc07bf676cdbd1d76604fae",
+      "signal_id": "mimii/mimii-fan-0db/fan/id_06/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-fan-0db/fan/id_06/normal/00000000.wav",
+      "resource_id": "mimii-fan-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "16307fe06000adbd88602169b028ed28f67376de286e93cdd54fa10ee93cfd4c",
+      "signal_id": "mimii/mimii-fan-0db/fan/id_06/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-fan-0db/fan/id_06/normal/00000001.wav",
+      "resource_id": "mimii-fan-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "b366701b87ccd138bd14a06ff3163df86fd349eae93cf39fb7457091a1f9741c",
+      "signal_id": "mimii/mimii-fan-0db/fan/id_06/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-6db/fan/id_00/abnormal/00000000.wav",
+      "resource_id": "mimii-fan-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "2fe2066fdac8ec39671d2dc1a08f573d9cfd04ab18c078acc9b0814cbc8be1e1",
+      "signal_id": "mimii/mimii-fan-6db/fan/id_00/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-6db/fan/id_00/abnormal/00000001.wav",
+      "resource_id": "mimii-fan-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "a2627d82a2dee22b7244722d5f76dc9ca9a8e8746ea0af7237aba598979b971c",
+      "signal_id": "mimii/mimii-fan-6db/fan/id_00/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-6db/fan/id_00/normal/00000000.wav",
+      "resource_id": "mimii-fan-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "258c1bf4632d93140695869cea6e6053392ca38d51ff01b2ae99d14722b080c1",
+      "signal_id": "mimii/mimii-fan-6db/fan/id_00/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-6db/fan/id_00/normal/00000001.wav",
+      "resource_id": "mimii-fan-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "e294b4d4031b71a79f04bff92201039c10ce3ca0a8e1bf837839d29d8db83071",
+      "signal_id": "mimii/mimii-fan-6db/fan/id_00/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-6db/fan/id_02/abnormal/00000000.wav",
+      "resource_id": "mimii-fan-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "d8925b3a639f7dddad387be416d51a0d93a8222c4c992c170509119822e617ff",
+      "signal_id": "mimii/mimii-fan-6db/fan/id_02/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-6db/fan/id_02/abnormal/00000001.wav",
+      "resource_id": "mimii-fan-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "42132ace39037d9e1fcdd9f2916d567be367ef4b4260ff0208974994cc2df89a",
+      "signal_id": "mimii/mimii-fan-6db/fan/id_02/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-6db/fan/id_02/normal/00000000.wav",
+      "resource_id": "mimii-fan-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "7eedc74d53b6234dbe0ebe4dd096c5e4d4b88ecb0afd2f27e3030b9705083d93",
+      "signal_id": "mimii/mimii-fan-6db/fan/id_02/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-6db/fan/id_02/normal/00000001.wav",
+      "resource_id": "mimii-fan-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "40504f2ed3d5c75c31a923c9d103e3bf36e308bfecb5a791d9d13ea1be13ef2f",
+      "signal_id": "mimii/mimii-fan-6db/fan/id_02/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-6db/fan/id_04/abnormal/00000000.wav",
+      "resource_id": "mimii-fan-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "e09e3ae9a2d443d04140f52aba3d01b578233af947734dcb2d44f3806f5ef671",
+      "signal_id": "mimii/mimii-fan-6db/fan/id_04/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-6db/fan/id_04/abnormal/00000001.wav",
+      "resource_id": "mimii-fan-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "de04cfd3c6b1c77f39241eeba80fffd5a58eea1ddad266be64c829e3edec4bd3",
+      "signal_id": "mimii/mimii-fan-6db/fan/id_04/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-6db/fan/id_04/normal/00000000.wav",
+      "resource_id": "mimii-fan-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "12d589d1863f91ab420b6dbf054688bfcf8d0484a1fd2dbf89893ebe06af1a60",
+      "signal_id": "mimii/mimii-fan-6db/fan/id_04/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-6db/fan/id_04/normal/00000001.wav",
+      "resource_id": "mimii-fan-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "aa5f77537dacd9a6cce92cd3fa4bbec7384e8c2944580f9a8942600092ae2ef0",
+      "signal_id": "mimii/mimii-fan-6db/fan/id_04/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-6db/fan/id_06/abnormal/00000000.wav",
+      "resource_id": "mimii-fan-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "0b081c9307eaf43547fb687e9c782cb593fd845338aa9415f8447442a8f6dd44",
+      "signal_id": "mimii/mimii-fan-6db/fan/id_06/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-6db/fan/id_06/abnormal/00000001.wav",
+      "resource_id": "mimii-fan-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "e701bcba6acd3e6f83031a4ec59480036de45c832e93e5a5d55e2452f8509129",
+      "signal_id": "mimii/mimii-fan-6db/fan/id_06/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-6db/fan/id_06/normal/00000000.wav",
+      "resource_id": "mimii-fan-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "6a58b0dd95938d0e4770f17b75d2af5b305f6ef5bcbeca29bb7986cc0a21af0a",
+      "signal_id": "mimii/mimii-fan-6db/fan/id_06/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-6db/fan/id_06/normal/00000001.wav",
+      "resource_id": "mimii-fan-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "ff42b0d7e92473f4ba4f3df33c1165bcf2e93529979b9bbe945ccfbd2a53f408",
+      "signal_id": "mimii/mimii-fan-6db/fan/id_06/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-minus6db/fan/id_00/abnormal/00000000.wav",
+      "resource_id": "mimii-fan-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "5f0d39f51f349f21be8a8ca3a79ebe94d0e2d34f3a4b330a34ecee41844ad55d",
+      "signal_id": "mimii/mimii-fan-minus6db/fan/id_00/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-minus6db/fan/id_00/abnormal/00000001.wav",
+      "resource_id": "mimii-fan-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "4ab8bfd5f8bc78fbcc0d5b1f9d473846c95713b397a330ab29e399bbfaac0b0a",
+      "signal_id": "mimii/mimii-fan-minus6db/fan/id_00/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-minus6db/fan/id_00/normal/00000000.wav",
+      "resource_id": "mimii-fan-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "c86f00eaf9b98a9b26f73d014b973dfbdecdc0c411fdc4e041a8385d0988d274",
+      "signal_id": "mimii/mimii-fan-minus6db/fan/id_00/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-minus6db/fan/id_00/normal/00000001.wav",
+      "resource_id": "mimii-fan-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "7225cab2c8b24adcf4d2aca07f0a2743945ed9d38884aab0a4674ac908f702c5",
+      "signal_id": "mimii/mimii-fan-minus6db/fan/id_00/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-minus6db/fan/id_02/abnormal/00000000.wav",
+      "resource_id": "mimii-fan-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "c38efae48198b95c66b61e832197d1f622256988d9bfa3172a04df0c6017b5f4",
+      "signal_id": "mimii/mimii-fan-minus6db/fan/id_02/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-minus6db/fan/id_02/abnormal/00000001.wav",
+      "resource_id": "mimii-fan-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "8147405ce0dac5f1fb4bb60566bd6337ecf3885110deb893d7cec9d04ff06d3e",
+      "signal_id": "mimii/mimii-fan-minus6db/fan/id_02/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-minus6db/fan/id_02/normal/00000000.wav",
+      "resource_id": "mimii-fan-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "45e7591ea4a6fd4cd05f086a1d8cd9ea3ae64ddf76b1f6ce3637d527fc3e0ff5",
+      "signal_id": "mimii/mimii-fan-minus6db/fan/id_02/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-minus6db/fan/id_02/normal/00000001.wav",
+      "resource_id": "mimii-fan-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "a28b9698c173a2efa82a34953c06c5d553883aa298354dc0c44d5f548b3e858a",
+      "signal_id": "mimii/mimii-fan-minus6db/fan/id_02/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-minus6db/fan/id_04/abnormal/00000000.wav",
+      "resource_id": "mimii-fan-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "5e238acf5231c2bcbeed9b02b4704ae1aeaf74481594547ae99e699286a06a92",
+      "signal_id": "mimii/mimii-fan-minus6db/fan/id_04/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-minus6db/fan/id_04/abnormal/00000001.wav",
+      "resource_id": "mimii-fan-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "6bf4d3a79b83b6f61026b206fbe82246fa4fa12ff59a4e2babd75378afd20047",
+      "signal_id": "mimii/mimii-fan-minus6db/fan/id_04/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-minus6db/fan/id_04/normal/00000000.wav",
+      "resource_id": "mimii-fan-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "06d1c942405e8da68d08f0f8c7306bdb8a29f53bbf54aac5789f964a6ffee82c",
+      "signal_id": "mimii/mimii-fan-minus6db/fan/id_04/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-minus6db/fan/id_04/normal/00000001.wav",
+      "resource_id": "mimii-fan-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "ba5762b5fd2058e318384cdd1591c123b3989891d37718da7179955c9602c2b3",
+      "signal_id": "mimii/mimii-fan-minus6db/fan/id_04/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-minus6db/fan/id_06/abnormal/00000000.wav",
+      "resource_id": "mimii-fan-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "3d3b7318649a2c80061c06da22a93efc740a1785d513a1baa8085e82dac8eb33",
+      "signal_id": "mimii/mimii-fan-minus6db/fan/id_06/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-minus6db/fan/id_06/abnormal/00000001.wav",
+      "resource_id": "mimii-fan-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "012076f18e56a2f61d1393272f3aab475e221c09740493e830baeb8c993b40a2",
+      "signal_id": "mimii/mimii-fan-minus6db/fan/id_06/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-minus6db/fan/id_06/normal/00000000.wav",
+      "resource_id": "mimii-fan-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "6caa9a0c8f6f290becf4d4a76d81235a4ffb166dd345a15ed1bb4deecf23586f",
+      "signal_id": "mimii/mimii-fan-minus6db/fan/id_06/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "fan/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "fan",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-fan-minus6db/fan/id_06/normal/00000001.wav",
+      "resource_id": "mimii-fan-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "0d513a9c88e062ebc3d1fcd4147475070ff22073c651d3ef1581c25b220ed356",
+      "signal_id": "mimii/mimii-fan-minus6db/fan/id_06/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-pump-0db/pump/id_00/abnormal/00000000.wav",
+      "resource_id": "mimii-pump-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "99642d414c06a33b8f3ef0795496d4e763e5070c76f829e98f37e6955e6be71f",
+      "signal_id": "mimii/mimii-pump-0db/pump/id_00/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-pump-0db/pump/id_00/abnormal/00000001.wav",
+      "resource_id": "mimii-pump-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "98738531ab79dd6ca00ad4ff5826aefbddf4e0a060abe5101544cd94413794cb",
+      "signal_id": "mimii/mimii-pump-0db/pump/id_00/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-pump-0db/pump/id_00/normal/00000000.wav",
+      "resource_id": "mimii-pump-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "f1b3210ed76c00021148332ae2f1e66fb32b53eb8943e9ecf2a766f1411e1b49",
+      "signal_id": "mimii/mimii-pump-0db/pump/id_00/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-pump-0db/pump/id_00/normal/00000001.wav",
+      "resource_id": "mimii-pump-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "ca7bee343b0e58900d95e213fa88e4880c17a4f7fc3ebc71ab47e45842bd3cd5",
+      "signal_id": "mimii/mimii-pump-0db/pump/id_00/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-pump-0db/pump/id_02/abnormal/00000000.wav",
+      "resource_id": "mimii-pump-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "b6de904be2d9beb74814f39e3123c06324b7cfbfa27c028df39cc3965e12da3e",
+      "signal_id": "mimii/mimii-pump-0db/pump/id_02/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-pump-0db/pump/id_02/abnormal/00000001.wav",
+      "resource_id": "mimii-pump-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "5ca99029f0045ca078085b2695d918c4cce93707c5c8f19fbe9cc4d12f663e50",
+      "signal_id": "mimii/mimii-pump-0db/pump/id_02/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-pump-0db/pump/id_02/normal/00000000.wav",
+      "resource_id": "mimii-pump-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "67d02cca40f831108ab58c8de731e3a0aa5fbaed6019aa7788f9dd4e46940933",
+      "signal_id": "mimii/mimii-pump-0db/pump/id_02/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-pump-0db/pump/id_02/normal/00000001.wav",
+      "resource_id": "mimii-pump-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "8b116fea8424e1388cc623f2e7e3e4b4dca13829321453afcf9d6bdcb64f666c",
+      "signal_id": "mimii/mimii-pump-0db/pump/id_02/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-pump-0db/pump/id_04/abnormal/00000000.wav",
+      "resource_id": "mimii-pump-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "9ff73681d22449b242fb8242358c78c80d9a9ba5178119c8c2395ce13bd1f9b8",
+      "signal_id": "mimii/mimii-pump-0db/pump/id_04/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-pump-0db/pump/id_04/abnormal/00000001.wav",
+      "resource_id": "mimii-pump-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "a95e18dd24392f68144c039ed02a84886fb9bc5d33fde607457ed8b43dcbff43",
+      "signal_id": "mimii/mimii-pump-0db/pump/id_04/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-pump-0db/pump/id_04/normal/00000000.wav",
+      "resource_id": "mimii-pump-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "31ff7d4023d9bf302703c9dcadb97797a803bb13963b514bddbebe11c5e4e150",
+      "signal_id": "mimii/mimii-pump-0db/pump/id_04/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-pump-0db/pump/id_04/normal/00000001.wav",
+      "resource_id": "mimii-pump-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "aae7824bb06c13a21c22ccca7905c903aad806b0d7e2fdf77de6a1b5c9f9c478",
+      "signal_id": "mimii/mimii-pump-0db/pump/id_04/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-pump-0db/pump/id_06/abnormal/00000000.wav",
+      "resource_id": "mimii-pump-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "58da008c949d13071709310f0382f309a78e321d89fb21d7ac1aa5d4cb6c1192",
+      "signal_id": "mimii/mimii-pump-0db/pump/id_06/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-pump-0db/pump/id_06/abnormal/00000001.wav",
+      "resource_id": "mimii-pump-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "216e0100f2837596cb7a6f99ec8d4f05a9a24fe916eb559d3ec5c1d53b859d25",
+      "signal_id": "mimii/mimii-pump-0db/pump/id_06/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-pump-0db/pump/id_06/normal/00000000.wav",
+      "resource_id": "mimii-pump-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "064bf7f5c75937f8614e3c14fc523cfc5cb3aa1d44b941526cbb0cd91bb7a684",
+      "signal_id": "mimii/mimii-pump-0db/pump/id_06/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-pump-0db/pump/id_06/normal/00000001.wav",
+      "resource_id": "mimii-pump-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "69a852549cb306e071c41ea0d8978fe10185248cb6864a583b5d19d1ed4205b3",
+      "signal_id": "mimii/mimii-pump-0db/pump/id_06/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-6db/pump/id_00/abnormal/00000000.wav",
+      "resource_id": "mimii-pump-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "d22332cd52b6282ccdf14b7c57cdd0cfff9c019f2e77d11e1d347f5af961af8f",
+      "signal_id": "mimii/mimii-pump-6db/pump/id_00/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-6db/pump/id_00/abnormal/00000001.wav",
+      "resource_id": "mimii-pump-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "8752d57eed3af4d48cc6dc00372a55778eb309e46c4be42215e9e16564f3e9e1",
+      "signal_id": "mimii/mimii-pump-6db/pump/id_00/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-6db/pump/id_00/normal/00000000.wav",
+      "resource_id": "mimii-pump-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "54e69ddc3bef37c9fd669aa1f1f16a80db93e8903468c7ceb369d04ef6344804",
+      "signal_id": "mimii/mimii-pump-6db/pump/id_00/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-6db/pump/id_00/normal/00000001.wav",
+      "resource_id": "mimii-pump-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "3069ba8c36a7d6b03de4ff9209c2a0c632574591c285030a37ba0657b39f9ca3",
+      "signal_id": "mimii/mimii-pump-6db/pump/id_00/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-6db/pump/id_02/abnormal/00000000.wav",
+      "resource_id": "mimii-pump-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "bfe655592fe1a124f3ef603fb56e2084b66c90ce6248092024d2ce3c612138a6",
+      "signal_id": "mimii/mimii-pump-6db/pump/id_02/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-6db/pump/id_02/abnormal/00000001.wav",
+      "resource_id": "mimii-pump-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "f09379e73664f847e0aa9fddf0bf2af5220694ff2c55ae1b18d191a277116ce0",
+      "signal_id": "mimii/mimii-pump-6db/pump/id_02/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-6db/pump/id_02/normal/00000000.wav",
+      "resource_id": "mimii-pump-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "fc64a2a381ed871f81af44dd21d58ace3d7bf89e0290be8fb107252a3a1950dd",
+      "signal_id": "mimii/mimii-pump-6db/pump/id_02/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-6db/pump/id_02/normal/00000001.wav",
+      "resource_id": "mimii-pump-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "955269ff89b01b675b10584f5ccb8af86d074f9430f0c3a757d94091e5368f4f",
+      "signal_id": "mimii/mimii-pump-6db/pump/id_02/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-6db/pump/id_04/abnormal/00000000.wav",
+      "resource_id": "mimii-pump-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "e8f6999418e05b894b6ceba26e41d9b076f83ca9e5e368dfc530e87bf99842ad",
+      "signal_id": "mimii/mimii-pump-6db/pump/id_04/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-6db/pump/id_04/abnormal/00000001.wav",
+      "resource_id": "mimii-pump-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "d256cc873f0da83abc8a84ebc9b4823270df6c01cc28401888b29e7dcbfc4e1d",
+      "signal_id": "mimii/mimii-pump-6db/pump/id_04/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-6db/pump/id_04/normal/00000000.wav",
+      "resource_id": "mimii-pump-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "64716d2821bbbefb3a0eb7cb77448736cf310ba5cdb3298590dcb33fa97f3378",
+      "signal_id": "mimii/mimii-pump-6db/pump/id_04/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-6db/pump/id_04/normal/00000001.wav",
+      "resource_id": "mimii-pump-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "acf5c02d69a67e1520a31a1e812cc046fb727308a7ef51281e7dc0db9f21ce34",
+      "signal_id": "mimii/mimii-pump-6db/pump/id_04/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-6db/pump/id_06/abnormal/00000000.wav",
+      "resource_id": "mimii-pump-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "de74e2b3dfb0f12626130e85c0dff09b28aeaa1e660a68b903adfc40408c057f",
+      "signal_id": "mimii/mimii-pump-6db/pump/id_06/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-6db/pump/id_06/abnormal/00000001.wav",
+      "resource_id": "mimii-pump-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "18be80b60809e0e734a70c595e835dd2043bafbcbc79f6ad56b331180286f52b",
+      "signal_id": "mimii/mimii-pump-6db/pump/id_06/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-6db/pump/id_06/normal/00000000.wav",
+      "resource_id": "mimii-pump-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "3d478d837f6d8056b6dbd8e1551ff6a4cefd53509b4330e4f4ac08436deb5a13",
+      "signal_id": "mimii/mimii-pump-6db/pump/id_06/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-6db/pump/id_06/normal/00000001.wav",
+      "resource_id": "mimii-pump-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "993b7bba8ed3abc8cc7c279347947ae585cf17be98b05502c7b59ccee011c382",
+      "signal_id": "mimii/mimii-pump-6db/pump/id_06/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-minus6db/pump/id_00/abnormal/00000000.wav",
+      "resource_id": "mimii-pump-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "1f0343bf7af2f2f1fe1b44a2801dc57c96e664022a028989b0934dd7b4bc754f",
+      "signal_id": "mimii/mimii-pump-minus6db/pump/id_00/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-minus6db/pump/id_00/abnormal/00000001.wav",
+      "resource_id": "mimii-pump-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "caff22d9ee8c2522d839058a5ea5d3a10ad9f3e4c820a27375b0ea7cd9345863",
+      "signal_id": "mimii/mimii-pump-minus6db/pump/id_00/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-minus6db/pump/id_00/normal/00000000.wav",
+      "resource_id": "mimii-pump-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "35eefc959c1b7701b996d947224653c26019371a75882c9c53368757a6c0dd0b",
+      "signal_id": "mimii/mimii-pump-minus6db/pump/id_00/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-minus6db/pump/id_00/normal/00000001.wav",
+      "resource_id": "mimii-pump-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "6c0a88b74482e67f2f5ab9e3b2fcf16dd8bdcdee7485d91ce0dc1eb59501b571",
+      "signal_id": "mimii/mimii-pump-minus6db/pump/id_00/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-minus6db/pump/id_02/abnormal/00000000.wav",
+      "resource_id": "mimii-pump-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "1be03b55c9916fb5c7ec6e1f4483384c262ee44fa3c8772564180e738dbfbf2c",
+      "signal_id": "mimii/mimii-pump-minus6db/pump/id_02/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-minus6db/pump/id_02/abnormal/00000001.wav",
+      "resource_id": "mimii-pump-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "ec71e2d2f757e4adb0d8de6e935b3e55d497d089be0ee776f5f6fa344e8b72d5",
+      "signal_id": "mimii/mimii-pump-minus6db/pump/id_02/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-minus6db/pump/id_02/normal/00000000.wav",
+      "resource_id": "mimii-pump-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "eead30f1a2cd490c9779d9879a99e70002149aeb39dfe7df14196a4784dd1a84",
+      "signal_id": "mimii/mimii-pump-minus6db/pump/id_02/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-minus6db/pump/id_02/normal/00000001.wav",
+      "resource_id": "mimii-pump-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "00ebe1fc87eb85c7e07b104abbfe82ffaeebbf600a5ac97c46088b7be3ee3a17",
+      "signal_id": "mimii/mimii-pump-minus6db/pump/id_02/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-minus6db/pump/id_04/abnormal/00000000.wav",
+      "resource_id": "mimii-pump-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "2f20b5f54ef903ac181a8fb8be2106909e4104cc4bfc018521ddfdf74a7b879b",
+      "signal_id": "mimii/mimii-pump-minus6db/pump/id_04/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-minus6db/pump/id_04/abnormal/00000001.wav",
+      "resource_id": "mimii-pump-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "a37110091d81212b286da3f57f711091287996ad3f524ddca86a2f5797100650",
+      "signal_id": "mimii/mimii-pump-minus6db/pump/id_04/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-minus6db/pump/id_04/normal/00000000.wav",
+      "resource_id": "mimii-pump-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "eb77579ba8444e61737255f3daf2ac06bde7aea37748ab5f8c531ecd146d1f33",
+      "signal_id": "mimii/mimii-pump-minus6db/pump/id_04/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-minus6db/pump/id_04/normal/00000001.wav",
+      "resource_id": "mimii-pump-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "c7fa9ea09dbef03a4ef0e3d3f27544322cd3cb1376c5cc7abd77afd080c1b6ea",
+      "signal_id": "mimii/mimii-pump-minus6db/pump/id_04/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-minus6db/pump/id_06/abnormal/00000000.wav",
+      "resource_id": "mimii-pump-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "e6d6f86ab308807bf3757409d7e5e0b825f60120eb6932dbda340121f18111cc",
+      "signal_id": "mimii/mimii-pump-minus6db/pump/id_06/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-minus6db/pump/id_06/abnormal/00000001.wav",
+      "resource_id": "mimii-pump-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "ee90f8c1472a66ddb55080e4df7843a49e1b00b305a9ffeff872083e4bb6d1bd",
+      "signal_id": "mimii/mimii-pump-minus6db/pump/id_06/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-minus6db/pump/id_06/normal/00000000.wav",
+      "resource_id": "mimii-pump-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "9f0fa273a7cf08f684d8cadbd737e07bfebe8fe6c1b6f05642f286df924a3611",
+      "signal_id": "mimii/mimii-pump-minus6db/pump/id_06/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "pump/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "pump",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-pump-minus6db/pump/id_06/normal/00000001.wav",
+      "resource_id": "mimii-pump-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "9d9b4527cdfbde375976859d2cdb0e5f96d94ffb33eabee2b9c52768318d558c",
+      "signal_id": "mimii/mimii-pump-minus6db/pump/id_06/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-slider-0db/slider/id_00/abnormal/00000000.wav",
+      "resource_id": "mimii-slider-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "ae64bcdfd85b90de94ec3d1f19ff33fd8cda737eaeafa5d1bfb09359fb46ca9e",
+      "signal_id": "mimii/mimii-slider-0db/slider/id_00/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-slider-0db/slider/id_00/abnormal/00000001.wav",
+      "resource_id": "mimii-slider-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "f6360cb31f9dad7d03bce23d70464ae5789084b000c9eac89751672ab5c0a610",
+      "signal_id": "mimii/mimii-slider-0db/slider/id_00/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-slider-0db/slider/id_00/normal/00000000.wav",
+      "resource_id": "mimii-slider-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "b443ffcc36b605ec631c42e2dc77c7f5b7848b751be3982fa2ca53620f5658a4",
+      "signal_id": "mimii/mimii-slider-0db/slider/id_00/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-slider-0db/slider/id_00/normal/00000001.wav",
+      "resource_id": "mimii-slider-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "bd93b5f1ef8c6183bfba657294cc4e1cf42aaf30dffbe92f12d513adf2177d5f",
+      "signal_id": "mimii/mimii-slider-0db/slider/id_00/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-slider-0db/slider/id_02/abnormal/00000000.wav",
+      "resource_id": "mimii-slider-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "c5e13e1f569c3d9dd516a6ac79f1a9638c6ab9dafa3c7cdf0f671473dc294213",
+      "signal_id": "mimii/mimii-slider-0db/slider/id_02/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-slider-0db/slider/id_02/abnormal/00000001.wav",
+      "resource_id": "mimii-slider-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "278fac30d6aa3fce5834b206d4de930d5dd54187b66c3c42b73ba3725015a6ac",
+      "signal_id": "mimii/mimii-slider-0db/slider/id_02/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-slider-0db/slider/id_02/normal/00000000.wav",
+      "resource_id": "mimii-slider-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "3d505bb8234374b940bab0ac8830e9a7b0e2cee84cf11ae1a16c312e3d769f73",
+      "signal_id": "mimii/mimii-slider-0db/slider/id_02/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-slider-0db/slider/id_02/normal/00000001.wav",
+      "resource_id": "mimii-slider-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "83249a8ee462af5d07ceaa3a393b2a63d28447dc6b4d35864a3bb3708087397c",
+      "signal_id": "mimii/mimii-slider-0db/slider/id_02/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-slider-0db/slider/id_04/abnormal/00000000.wav",
+      "resource_id": "mimii-slider-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "4aad67785d539ec5e33b2697f3c4a44f52d92e4fd8d4f2da618e45ff3cc302a8",
+      "signal_id": "mimii/mimii-slider-0db/slider/id_04/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-slider-0db/slider/id_04/abnormal/00000001.wav",
+      "resource_id": "mimii-slider-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "39be789075c75ee8235fda61f8f596dd53b2bd71f92a756e153b943017515bc5",
+      "signal_id": "mimii/mimii-slider-0db/slider/id_04/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-slider-0db/slider/id_04/normal/00000000.wav",
+      "resource_id": "mimii-slider-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "5891d585650b216f216204d740a347beb39115100f277d9867c1776d50808535",
+      "signal_id": "mimii/mimii-slider-0db/slider/id_04/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-slider-0db/slider/id_04/normal/00000001.wav",
+      "resource_id": "mimii-slider-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "a7994291403e75ff95205df73f7f9a9164a9bff00fb9d149deb934f62f419cfe",
+      "signal_id": "mimii/mimii-slider-0db/slider/id_04/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-slider-0db/slider/id_06/abnormal/00000000.wav",
+      "resource_id": "mimii-slider-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "aa47dfc1887004ee6d457d6a5aa232ef862264fba1cb80ceb3c35ac51d288481",
+      "signal_id": "mimii/mimii-slider-0db/slider/id_06/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-slider-0db/slider/id_06/abnormal/00000001.wav",
+      "resource_id": "mimii-slider-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "6215b66b563c82640042eae0d5148aad1c5f618fe6e24a8d310c40f31028806f",
+      "signal_id": "mimii/mimii-slider-0db/slider/id_06/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-slider-0db/slider/id_06/normal/00000000.wav",
+      "resource_id": "mimii-slider-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "d31249c72c8d9324d215ce943c9449cd4cb4563223f5f35cd5982e6812d529c7",
+      "signal_id": "mimii/mimii-slider-0db/slider/id_06/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-slider-0db/slider/id_06/normal/00000001.wav",
+      "resource_id": "mimii-slider-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "d59e2b2790e640141e5b33366042c73785a80fc179114961e061acf1f8bf4548",
+      "signal_id": "mimii/mimii-slider-0db/slider/id_06/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-6db/slider/id_00/abnormal/00000000.wav",
+      "resource_id": "mimii-slider-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "9ca86ba61ca2ca0a373ff68a5bcdb58c0c29b32ef4b654bec53d92ab8a25d450",
+      "signal_id": "mimii/mimii-slider-6db/slider/id_00/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-6db/slider/id_00/abnormal/00000001.wav",
+      "resource_id": "mimii-slider-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "4e4adcbe79024c7eb8eee2169caca1b8b615135a6d3b8b49415024eca52cebf7",
+      "signal_id": "mimii/mimii-slider-6db/slider/id_00/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-6db/slider/id_00/normal/00000000.wav",
+      "resource_id": "mimii-slider-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "0419946bcc61061deea1feea3fa2743aec3b8e33a45561ef1af0fb8ee5af7798",
+      "signal_id": "mimii/mimii-slider-6db/slider/id_00/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-6db/slider/id_00/normal/00000001.wav",
+      "resource_id": "mimii-slider-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "2427dba1eaf5cd8bc9c8f47e4a706fff7d4148b2ae36236eeb5ba1602f9291c3",
+      "signal_id": "mimii/mimii-slider-6db/slider/id_00/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-6db/slider/id_02/abnormal/00000000.wav",
+      "resource_id": "mimii-slider-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "537ffd4aa5a3184d9c4bce3921c7bfadcd4c479ec1fce3b21976930476d9602b",
+      "signal_id": "mimii/mimii-slider-6db/slider/id_02/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-6db/slider/id_02/abnormal/00000001.wav",
+      "resource_id": "mimii-slider-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "cff288fc0f05ac34801a69ce1722ae23e078586a8696009f613d1e33dcec5c72",
+      "signal_id": "mimii/mimii-slider-6db/slider/id_02/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-6db/slider/id_02/normal/00000000.wav",
+      "resource_id": "mimii-slider-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "70f0407ccdb9f701e457733f1f351d2d05a32418adfa4608f45dcc75d0f15f72",
+      "signal_id": "mimii/mimii-slider-6db/slider/id_02/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-6db/slider/id_02/normal/00000001.wav",
+      "resource_id": "mimii-slider-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "5290f70371838254d9bcc3d06269f5885fe205f86f0cc42c931c404a325d00df",
+      "signal_id": "mimii/mimii-slider-6db/slider/id_02/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-6db/slider/id_04/abnormal/00000000.wav",
+      "resource_id": "mimii-slider-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "7d53a33392e3a66414c98790ab06f71577877ae85934b830e45d21278b297fe5",
+      "signal_id": "mimii/mimii-slider-6db/slider/id_04/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-6db/slider/id_04/abnormal/00000001.wav",
+      "resource_id": "mimii-slider-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "a003251ea74831443fddf1eb9a38ca350313b7b098190def84830bee0c624796",
+      "signal_id": "mimii/mimii-slider-6db/slider/id_04/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-6db/slider/id_04/normal/00000000.wav",
+      "resource_id": "mimii-slider-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "843e9fa27e8242ab849e4f1b5b83997d9f636baa978d5b1adc418e141e8fb55d",
+      "signal_id": "mimii/mimii-slider-6db/slider/id_04/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-6db/slider/id_04/normal/00000001.wav",
+      "resource_id": "mimii-slider-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "bc8b159bb70e00f0ba3a497d1df274bc04d295e365a271f14895ea1995f033bc",
+      "signal_id": "mimii/mimii-slider-6db/slider/id_04/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-6db/slider/id_06/abnormal/00000000.wav",
+      "resource_id": "mimii-slider-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "8c81c23c5fee984f2936ca6d14e5f6fc1edb2172517096e07b5b2dc5b8a0a796",
+      "signal_id": "mimii/mimii-slider-6db/slider/id_06/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-6db/slider/id_06/abnormal/00000001.wav",
+      "resource_id": "mimii-slider-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "cdf6a9633e14b2fd8ddaa1c09ca8b7be830f7d02c618d5eb4c77ccd3cb4487dd",
+      "signal_id": "mimii/mimii-slider-6db/slider/id_06/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-6db/slider/id_06/normal/00000000.wav",
+      "resource_id": "mimii-slider-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "2862711a2be484908ffa908a6a8690594e607a34e2470a9882b4b56bf4e76559",
+      "signal_id": "mimii/mimii-slider-6db/slider/id_06/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-6db/slider/id_06/normal/00000001.wav",
+      "resource_id": "mimii-slider-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "f766c86e401ff04653d6ac70bf4d216d2e10a76d781b6f52aa3196093f2c0e5a",
+      "signal_id": "mimii/mimii-slider-6db/slider/id_06/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-minus6db/slider/id_00/abnormal/00000000.wav",
+      "resource_id": "mimii-slider-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "c184e757dfe3022e333f2abffd8802689ab9b165fc3bcb7665302123c2e30e96",
+      "signal_id": "mimii/mimii-slider-minus6db/slider/id_00/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-minus6db/slider/id_00/abnormal/00000001.wav",
+      "resource_id": "mimii-slider-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "36ea7a9a24e7d64b629beec71e0aa8c24f0d4ed6371ccbfc7dc8200bc63edd96",
+      "signal_id": "mimii/mimii-slider-minus6db/slider/id_00/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-minus6db/slider/id_00/normal/00000000.wav",
+      "resource_id": "mimii-slider-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "e6bb012961d7f941cb98337d728514cd6b89fabf49e52e31c8dc071d25ba6bbe",
+      "signal_id": "mimii/mimii-slider-minus6db/slider/id_00/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-minus6db/slider/id_00/normal/00000001.wav",
+      "resource_id": "mimii-slider-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "2c9bb546836d1e4a8d034c678182c9df7d11de7045af96dc5b8e68ec61348a6c",
+      "signal_id": "mimii/mimii-slider-minus6db/slider/id_00/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-minus6db/slider/id_02/abnormal/00000000.wav",
+      "resource_id": "mimii-slider-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "ee64746fab815a3ac8dd5bf988f5bd503e9dd75ec8a36fa581e0b18730c2712a",
+      "signal_id": "mimii/mimii-slider-minus6db/slider/id_02/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-minus6db/slider/id_02/abnormal/00000001.wav",
+      "resource_id": "mimii-slider-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "0b2963af14f2d32dce609a3dda3d0299c0181d16a6c0ea5719eb76ba1a1b1765",
+      "signal_id": "mimii/mimii-slider-minus6db/slider/id_02/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-minus6db/slider/id_02/normal/00000000.wav",
+      "resource_id": "mimii-slider-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "cf3721d923520a35b72aa0ebfd516e7fb6e887c30b91a933ce01309e0d423e86",
+      "signal_id": "mimii/mimii-slider-minus6db/slider/id_02/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-minus6db/slider/id_02/normal/00000001.wav",
+      "resource_id": "mimii-slider-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "5615ece0b4babcf25599fdbc443013bad225289b1ac508ac5e179544e61c877c",
+      "signal_id": "mimii/mimii-slider-minus6db/slider/id_02/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-minus6db/slider/id_04/abnormal/00000000.wav",
+      "resource_id": "mimii-slider-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "56a912e756c24e0cb81c1db32fea44d8506bf33fc58eb937429fc4b14d0689db",
+      "signal_id": "mimii/mimii-slider-minus6db/slider/id_04/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-minus6db/slider/id_04/abnormal/00000001.wav",
+      "resource_id": "mimii-slider-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "2a10f834e7cce7bdbf6bedf860512a3a8130062134a53d774151a88c303408fb",
+      "signal_id": "mimii/mimii-slider-minus6db/slider/id_04/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-minus6db/slider/id_04/normal/00000000.wav",
+      "resource_id": "mimii-slider-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "274e37eac45ce242b16c9891c0a7883357c40cb8bbecd120d5dc27ed767c8026",
+      "signal_id": "mimii/mimii-slider-minus6db/slider/id_04/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-minus6db/slider/id_04/normal/00000001.wav",
+      "resource_id": "mimii-slider-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "f3113d3a2a5a4a8033044ed5106daf783cdee407cc7f4608248a45148c27ffa2",
+      "signal_id": "mimii/mimii-slider-minus6db/slider/id_04/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-minus6db/slider/id_06/abnormal/00000000.wav",
+      "resource_id": "mimii-slider-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "eb059d45d845d59af7659d051fb9dfdbf6bcb47717fc2d702f2a6407cd85059b",
+      "signal_id": "mimii/mimii-slider-minus6db/slider/id_06/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-minus6db/slider/id_06/abnormal/00000001.wav",
+      "resource_id": "mimii-slider-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "05803417d4f7704d641196d3099da86f2d557f525e78d3ec09a0ab49adba7183",
+      "signal_id": "mimii/mimii-slider-minus6db/slider/id_06/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-minus6db/slider/id_06/normal/00000000.wav",
+      "resource_id": "mimii-slider-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "291aa2c2ed551aa0457f75a5c7778666ca8a30f71c510831b5bb32f14a49cc23",
+      "signal_id": "mimii/mimii-slider-minus6db/slider/id_06/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "slider/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "slider",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-slider-minus6db/slider/id_06/normal/00000001.wav",
+      "resource_id": "mimii-slider-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "9de14efc37a373d02db642871e306640e4c7c890f1540d6be9641f58219c930e",
+      "signal_id": "mimii/mimii-slider-minus6db/slider/id_06/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-valve-0db/valve/id_00/abnormal/00000000.wav",
+      "resource_id": "mimii-valve-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "2174829cb2b5f6b9b6e0053047407bfcd6944a4da14d98d4e14f89a444266d49",
+      "signal_id": "mimii/mimii-valve-0db/valve/id_00/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-valve-0db/valve/id_00/abnormal/00000001.wav",
+      "resource_id": "mimii-valve-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "3f770f797b0f321f5dbff58a0dc74bc27028d6e164f68eaae67dbca6c7e9bd7b",
+      "signal_id": "mimii/mimii-valve-0db/valve/id_00/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-valve-0db/valve/id_00/normal/00000000.wav",
+      "resource_id": "mimii-valve-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "a44066ab89f0f0ab5da7835c909cbb85aeff01437f98e87be2fb4f2a060fb22c",
+      "signal_id": "mimii/mimii-valve-0db/valve/id_00/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-valve-0db/valve/id_00/normal/00000001.wav",
+      "resource_id": "mimii-valve-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "80b6aa477dbe78ddd2b7406d11bf78b1fb83783b8d91067fa233a8a395f4add8",
+      "signal_id": "mimii/mimii-valve-0db/valve/id_00/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-valve-0db/valve/id_02/abnormal/00000000.wav",
+      "resource_id": "mimii-valve-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "ee9af373dbd899e7297f5b5d03016e3db0fec06305ba14c84c16287b1c4f41b7",
+      "signal_id": "mimii/mimii-valve-0db/valve/id_02/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-valve-0db/valve/id_02/abnormal/00000001.wav",
+      "resource_id": "mimii-valve-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "0f67d740644581360b2e4a9a6def7f92e9bc98475b5e7bea4a47dae1c487152d",
+      "signal_id": "mimii/mimii-valve-0db/valve/id_02/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-valve-0db/valve/id_02/normal/00000000.wav",
+      "resource_id": "mimii-valve-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "01a8e3820ee106a3cf91929a916e2b2cc08954b4b066531961af2997e6f94f3a",
+      "signal_id": "mimii/mimii-valve-0db/valve/id_02/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-valve-0db/valve/id_02/normal/00000001.wav",
+      "resource_id": "mimii-valve-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "3807e0f5b12ef8e6e671cc843e8a2748d559b8ecce2ef2e14f4f5675335e28a2",
+      "signal_id": "mimii/mimii-valve-0db/valve/id_02/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-valve-0db/valve/id_04/abnormal/00000000.wav",
+      "resource_id": "mimii-valve-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "43738f0fe5e4395b916ea010ea2adc6644e068662b96b84b73fe40f10c6ae9a5",
+      "signal_id": "mimii/mimii-valve-0db/valve/id_04/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-valve-0db/valve/id_04/abnormal/00000001.wav",
+      "resource_id": "mimii-valve-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "ef2638f29411018bf5d74c8915ee18d70540b1bd67b104a6771144652e128dc5",
+      "signal_id": "mimii/mimii-valve-0db/valve/id_04/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-valve-0db/valve/id_04/normal/00000000.wav",
+      "resource_id": "mimii-valve-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "19885159eba10a70f777ceccde8bc7d92ff1ae0b3955306eb0dccf3b06918e1f",
+      "signal_id": "mimii/mimii-valve-0db/valve/id_04/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-valve-0db/valve/id_04/normal/00000001.wav",
+      "resource_id": "mimii-valve-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "b323f4429135cec5a69b2d73d138fa3131fd8828ce0721858a74f2f51c98abe3",
+      "signal_id": "mimii/mimii-valve-0db/valve/id_04/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-valve-0db/valve/id_06/abnormal/00000000.wav",
+      "resource_id": "mimii-valve-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "4b199fb45c05e6a1d49a73ce387ccdd2fe57da99c9158865b2c80d18273213ee",
+      "signal_id": "mimii/mimii-valve-0db/valve/id_06/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-valve-0db/valve/id_06/abnormal/00000001.wav",
+      "resource_id": "mimii-valve-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "daaa1ce72b23685ec5b90d90f218af38c2b76cf7e7d9838e3e5e1fc3612c5a8a",
+      "signal_id": "mimii/mimii-valve-0db/valve/id_06/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-valve-0db/valve/id_06/normal/00000000.wav",
+      "resource_id": "mimii-valve-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "4f7f88f177e0ddbe9139dcfc0db9ffad6199598a229c826e28132719b12c9ff9",
+      "signal_id": "mimii/mimii-valve-0db/valve/id_06/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 0,
+      "provenance": "real",
+      "relative_path": "mimii-valve-0db/valve/id_06/normal/00000001.wav",
+      "resource_id": "mimii-valve-0db",
+      "sample_rate_hz": 16000,
+      "sha256": "169a9b9afb9e91f7e574ad690617d982b51b97f088d492f9f394511e198a0a5b",
+      "signal_id": "mimii/mimii-valve-0db/valve/id_06/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-6db/valve/id_00/abnormal/00000000.wav",
+      "resource_id": "mimii-valve-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "ebdd09826fde199f9f2a12d10184720db260997d6b2fc6d8c18d8770109799a9",
+      "signal_id": "mimii/mimii-valve-6db/valve/id_00/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-6db/valve/id_00/abnormal/00000001.wav",
+      "resource_id": "mimii-valve-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "efe20143608495b97261a3ed7e69b4018fd9f2939267c1f955e559db9f6f31a6",
+      "signal_id": "mimii/mimii-valve-6db/valve/id_00/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-6db/valve/id_00/normal/00000000.wav",
+      "resource_id": "mimii-valve-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "16ba2d22017d3ef66ec453300d0ee1698cd2081962bd49a274f2493d7e6f3420",
+      "signal_id": "mimii/mimii-valve-6db/valve/id_00/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-6db/valve/id_00/normal/00000001.wav",
+      "resource_id": "mimii-valve-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "39bd5fcaeaabb02765307c8835518c4c22945acdef7dae33aea18e5d7a534b09",
+      "signal_id": "mimii/mimii-valve-6db/valve/id_00/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-6db/valve/id_02/abnormal/00000000.wav",
+      "resource_id": "mimii-valve-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "8d304644e18437d9cfed357c7ad787482c36497d87355f5a9309841b77028d70",
+      "signal_id": "mimii/mimii-valve-6db/valve/id_02/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-6db/valve/id_02/abnormal/00000001.wav",
+      "resource_id": "mimii-valve-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "61073c6d88ee5ff3a714558983812d2e4c0f27ec3178e9a202fc08e5e132ea96",
+      "signal_id": "mimii/mimii-valve-6db/valve/id_02/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-6db/valve/id_02/normal/00000000.wav",
+      "resource_id": "mimii-valve-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "fe3d203876182d895be057e71c8253107d890bcd01dbb707b161cd23bbb05741",
+      "signal_id": "mimii/mimii-valve-6db/valve/id_02/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-6db/valve/id_02/normal/00000001.wav",
+      "resource_id": "mimii-valve-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "61ec07c467ad1e6c3a82e108e2c78cf9cc4f1c60e2007a34d9518c9c38eb1a71",
+      "signal_id": "mimii/mimii-valve-6db/valve/id_02/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-6db/valve/id_04/abnormal/00000000.wav",
+      "resource_id": "mimii-valve-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "9189f0abe6146f9c27bcd2514df7a545a250bf0f4a4309aebdf648e84136b5d1",
+      "signal_id": "mimii/mimii-valve-6db/valve/id_04/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-6db/valve/id_04/abnormal/00000001.wav",
+      "resource_id": "mimii-valve-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "a1af5cccf9d26ef7d951766fe24de22fd7448ffd6eefca47bdeabb0f33a2dc99",
+      "signal_id": "mimii/mimii-valve-6db/valve/id_04/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-6db/valve/id_04/normal/00000000.wav",
+      "resource_id": "mimii-valve-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "723c335c390262159c31ae9dde08f92d8a0b71067cd7024bee415d5ceb4bf010",
+      "signal_id": "mimii/mimii-valve-6db/valve/id_04/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-6db/valve/id_04/normal/00000001.wav",
+      "resource_id": "mimii-valve-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "328219929c30f72c87ceb16ace67d475808afd570d4dccbc216b833e79491f65",
+      "signal_id": "mimii/mimii-valve-6db/valve/id_04/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-6db/valve/id_06/abnormal/00000000.wav",
+      "resource_id": "mimii-valve-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "f58ca2c00a2635f72883e56720b9d14b6947608ccdf90bd4cd511ef05eec406d",
+      "signal_id": "mimii/mimii-valve-6db/valve/id_06/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-6db/valve/id_06/abnormal/00000001.wav",
+      "resource_id": "mimii-valve-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "2093a66622258a739fc350e27058256620a13fdc2871eca2ad09edc8427b96c2",
+      "signal_id": "mimii/mimii-valve-6db/valve/id_06/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-6db/valve/id_06/normal/00000000.wav",
+      "resource_id": "mimii-valve-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "971a02e3476542b6b2dbd3585dcd5cbba9c37976a75ce743ee2d887da335e5bf",
+      "signal_id": "mimii/mimii-valve-6db/valve/id_06/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": 6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-6db/valve/id_06/normal/00000001.wav",
+      "resource_id": "mimii-valve-6db",
+      "sample_rate_hz": 16000,
+      "sha256": "ae1081290fb0eb77cdfd28ab39488dc72a1c4ba5374c5f06b71f4deee61f9e08",
+      "signal_id": "mimii/mimii-valve-6db/valve/id_06/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-minus6db/valve/id_00/abnormal/00000000.wav",
+      "resource_id": "mimii-valve-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "b066d63acfe5b43625015bf2e1df1b60d9736e468ff278ba1d29993436a16c5d",
+      "signal_id": "mimii/mimii-valve-minus6db/valve/id_00/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_00",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-minus6db/valve/id_00/abnormal/00000001.wav",
+      "resource_id": "mimii-valve-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "4fbd0bf45a1cf2a62738c366832f33aa15f73b74399134b564218315fa7b81c9",
+      "signal_id": "mimii/mimii-valve-minus6db/valve/id_00/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-minus6db/valve/id_00/normal/00000000.wav",
+      "resource_id": "mimii-valve-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "fedd8bb7e63504e4f17a8adc4957f004a0ce52af3a9a5eb6605e1ddd84d41a9a",
+      "signal_id": "mimii/mimii-valve-minus6db/valve/id_00/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_00",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-minus6db/valve/id_00/normal/00000001.wav",
+      "resource_id": "mimii-valve-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "9790025b22dc0b1c45627f2895da8bd8a1e5bdce7db207df42a8efe2de361866",
+      "signal_id": "mimii/mimii-valve-minus6db/valve/id_00/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-minus6db/valve/id_02/abnormal/00000000.wav",
+      "resource_id": "mimii-valve-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "2c89980919fe7ba195b1e562f5ed1a074e26bb1f2c6b2d3ddb030a489f7a2334",
+      "signal_id": "mimii/mimii-valve-minus6db/valve/id_02/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_02",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-minus6db/valve/id_02/abnormal/00000001.wav",
+      "resource_id": "mimii-valve-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "23f67d0eeb3ec04b8b33f4828a2f8bf45beb58aa5ceed9a46db36043a8068a17",
+      "signal_id": "mimii/mimii-valve-minus6db/valve/id_02/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-minus6db/valve/id_02/normal/00000000.wav",
+      "resource_id": "mimii-valve-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "7d426e934cc5c7b2b17b0973b6650a7d6ec45c1e5cefd55913ed0d5e24fcddd1",
+      "signal_id": "mimii/mimii-valve-minus6db/valve/id_02/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_02",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-minus6db/valve/id_02/normal/00000001.wav",
+      "resource_id": "mimii-valve-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "6b1243726baf864ca4bf6b3a8069969d26c1d458f2263bf15142944a0d7588be",
+      "signal_id": "mimii/mimii-valve-minus6db/valve/id_02/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-minus6db/valve/id_04/abnormal/00000000.wav",
+      "resource_id": "mimii-valve-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "5cbd68687b97e37193d6a5e885f4d41b694d54575314e750eec01a894f232fb3",
+      "signal_id": "mimii/mimii-valve-minus6db/valve/id_04/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_04",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-minus6db/valve/id_04/abnormal/00000001.wav",
+      "resource_id": "mimii-valve-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "8cccf6a1e2cdddb9d8be81e237cf2f8a9ec918974ffe4c10c1ade0b92ced34c4",
+      "signal_id": "mimii/mimii-valve-minus6db/valve/id_04/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-minus6db/valve/id_04/normal/00000000.wav",
+      "resource_id": "mimii-valve-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "de3d68ff794362c52a43b42f2eba22c285ea4c3d4389491d215156331462bb72",
+      "signal_id": "mimii/mimii-valve-minus6db/valve/id_04/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_04",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-minus6db/valve/id_04/normal/00000001.wav",
+      "resource_id": "mimii-valve-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "66641aa95a09f6eb598a0233bddf4a215934606a91c0f63b0bc757651ba4d44f",
+      "signal_id": "mimii/mimii-valve-minus6db/valve/id_04/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-minus6db/valve/id_06/abnormal/00000000.wav",
+      "resource_id": "mimii-valve-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "f57d6b7418e82c09d91aaaf7bfe7c31ea0e0f02db7965741da9df09e75e63eb4",
+      "signal_id": "mimii/mimii-valve-minus6db/valve/id_06/abnormal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_06",
+      "channels": 8,
+      "condition": "abnormal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "abnormal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-minus6db/valve/id_06/abnormal/00000001.wav",
+      "resource_id": "mimii-valve-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "4923483411b2bb4a86bfe5202fa472f1a77bae305a011cc84a81011a52317817",
+      "signal_id": "mimii/mimii-valve-minus6db/valve/id_06/abnormal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-minus6db/valve/id_06/normal/00000000.wav",
+      "resource_id": "mimii-valve-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "a1075cc8da1418aa8c3abf5de1e29f774446328ac6b320721d6c85efa0d4f421",
+      "signal_id": "mimii/mimii-valve-minus6db/valve/id_06/normal/00000000",
+      "source": "https://zenodo.org/records/3384388"
+    },
+    {
+      "asset_id": "valve/id_06",
+      "channels": 8,
+      "condition": "normal",
+      "dataset_id": "mimii",
+      "duration_s": 10.0,
+      "labels": [
+        "normal"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "machine_family": "valve",
+      "noise_condition_db": -6,
+      "provenance": "real",
+      "relative_path": "mimii-valve-minus6db/valve/id_06/normal/00000001.wav",
+      "resource_id": "mimii-valve-minus6db",
+      "sample_rate_hz": 16000,
+      "sha256": "dd7e7377e880410bc43bdbf049bb6e58b00b34cb0bf9ef3661ad9e406129a3d0",
+      "signal_id": "mimii/mimii-valve-minus6db/valve/id_06/normal/00000001",
+      "source": "https://zenodo.org/records/3384388"
+    }
+  ],
+  "license": "CC-BY-SA-4.0",
+  "manifest_version": "1.0.0",
+  "noise_condition_db": null,
+  "provenance": "real",
+  "resource": null,
+  "resources": [
+    "mimii-fan-0db",
+    "mimii-fan-6db",
+    "mimii-fan-minus6db",
+    "mimii-pump-0db",
+    "mimii-pump-6db",
+    "mimii-pump-minus6db",
+    "mimii-slider-0db",
+    "mimii-slider-6db",
+    "mimii-slider-minus6db",
+    "mimii-valve-0db",
+    "mimii-valve-6db",
+    "mimii-valve-minus6db"
+  ],
+  "sample_rate_hz": 16000.0,
+  "source": "https://zenodo.org/records/3384388"
+}

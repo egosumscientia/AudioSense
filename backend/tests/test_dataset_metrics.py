@@ -29,6 +29,7 @@ def make_manifest():
                 "sample_rate_hz": 16000,
                 "channels": 1,
                 "duration_s": 10.0,
+                "noise_condition_db": 0,
                 "relative_path": f"{family}/{asset}/{condition}/{index:04d}.wav",
                 "sha256": hashlib.sha256(signal_id.encode()).hexdigest(),
             }
@@ -54,6 +55,8 @@ def test_cobertura_por_familia_y_condicion():
         "normal": 2,
     }
     assert metrics["coverage"]["by_family"]["pump"]["conditions"] == {"normal": 1}
+    assert metrics["coverage"]["by_noise_condition"] == {"0 dB": 4}
+    assert metrics["coverage"]["by_family_noise"]["fan"] == {"0 dB": 3}
     assert {"machine_family": "pump", "missing_condition": "abnormal"} in metrics["coverage"]["gaps"]
 
 
@@ -86,6 +89,9 @@ def test_reproducibilidad_incluye_particiones():
     assert metrics["reproducibility"]["seed"] == 9
     assert metrics["partitions"]["leakage"]["valid"]
     assert sum(metrics["partitions"]["counts"].values()) == 4
+    assert sum(
+        split["entries"] for split in metrics["partitions"]["coverage"].values()
+    ) == 4
 
 
 def test_manifiesto_vacio_no_falla():

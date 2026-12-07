@@ -8,7 +8,7 @@ lectura de audio del banco.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 import soundfile as sf
@@ -68,8 +68,15 @@ class ManifestSignalBank:
             raise SignalBankError(f"archivo inexistente para {signal_id}: {relative}")
         return path
 
-    def load_signal(self, signal_id: str) -> Tuple[np.ndarray, int]:
-        """Decodifica una senal mono y comprueba integridad y metadatos."""
+    def load_signal(
+        self, signal_id: str, *, channel: Optional[int] = None
+    ) -> Tuple[np.ndarray, int]:
+        """Decodifica una senal y selecciona un canal explicito.
+
+        Los archivos mono no requieren ``channel``. Los archivos multicanal
+        (MIMII: 8 canales) exigen elegir un canal para no mezclar canales de
+        forma silenciosa.
+        """
         entry = self.get_signal(signal_id)
         path = self.signal_path(signal_id)
         if self.verify_hash:
@@ -77,37 +84,57 @@ class ManifestSignalBank:
             if digest != entry.get("sha256"):
                 raise SignalBankError(f"SHA-256 no coincide para {signal_id}")
         try:
-            y, sr = sf.read(str(path), dtype="float32", always_2d=False)
+            data, sr = sf.read(str(path), dtype="float32", always_2d=True)
         except Exception as exc:
             raise SignalBankError(f"audio ilegible para {signal_id}: {exc}") from exc
-        y = np.asarray(y, dtype=float)
-        if y.ndim != 1:
+        data = np.asarray(data, dtype=float)
+        if data.ndim != 2 or data.shape[0] == 0:
+            raise SignalBankError(f"audio vacio o mal formado: {signal_id}")
+        recorded_channels = int(entry.get("channels", 0))
+        if data.shape[1] != recorded_channels:
             raise SignalBankError(
-                f"se esperaba audio mono; {signal_id} tiene {y.ndim} dimensiones"
+                f"canales reales {data.shape[1]} distintos del manifiesto "
+                f"{recorded_channels} para {signal_id}"
             )
-        if y.size == 0 or not np.all(np.isfinite(y)):
-            raise SignalBankError(f"audio vacio o no finito: {signal_id}")
+        if channel is None:
+            if data.shape[1] != 1:
+                raise SignalBankError(
+                    f"{signal_id} tiene {data.shape[1]} canales; indique channel"
+                )
+            channel = 0
+        if not 0 <= int(channel) < data.shape[1]:
+            raise SignalBankError(
+                f"canal {channel} fuera de rango para {signal_id}"
+            )
+        y = data[:, int(channel)]
+        if not np.all(np.isfinite(y)):
+            raise SignalBankError(f"audio no finito: {signal_id}")
         if int(sr) != int(entry.get("sample_rate_hz", 0)):
             raise SignalBankError(
                 f"frecuencia {sr} Hz distinta del manifiesto para {signal_id}"
             )
-        if int(entry.get("channels", 0)) != 1:
-            raise SignalBankError(f"canales no mono en {signal_id}")
         return y, int(sr)
 
     def analyze(
-        self, signal_id: str, *, machine_type: str = "generic"
+        self,
+        signal_id: str,
+        *,
+        machine_type: str = "generic",
+        channel: int = 0,
     ) -> Dict[str, Any]:
         """Delega en el nucleo DSP; no duplica logica acustica."""
-        y, sr = self.load_signal(signal_id)
+        y, sr = self.load_signal(signal_id, channel=channel)
         entry = self.get_signal(signal_id)
-        return core_audio.analyze_signal(
+        result = core_audio.analyze_signal(
             y,
             sr,
             machine_type=machine_type,
             filename=Path(str(entry["relative_path"])).name,
             data_source=f"dataset:{entry.get('dataset_id')}/{entry.get('provenance')}",
         )
+        result["channel_index"] = int(channel)
+        result["channel_policy"] = "explicit_single_channel"
+        return result
 
 
 __all__ = ["ManifestSignalBank", "SignalBankError", "ManifestError"]

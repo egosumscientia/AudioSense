@@ -308,7 +308,7 @@ Estas extensiones no forman parte de F04–F15 y no deben introducir dependencia
 | C01 | Completado | Aceptado | Saneamiento científico y pruebas sintéticas (`docs/ACEPTACION_C01_C03.md`) |
 | C02 | Completado | Aceptado | Núcleo independiente y adaptadores (`docs/ACEPTACION_C01_C03.md`) |
 | C03 | Completado | Aceptado | Laboratorio aislado y procedencia (`docs/ACEPTACION_C01_C03.md`) |
-| F04 | Completado | Pendiente | Banco de señales, manifiestos, particiones y métricas (`docs/F04_BANCO_SENALES.md`) |
+| F04 | Completado | Pendiente | Banco de señales y validación experimental MIMII 12/12 (`docs/F04_BANCO_SENALES.md`) |
 | F05–F15 | Planificado | No iniciada | Sujetas a la aceptación de F04 y a las dependencias de la sección 3 |
 
 La aceptación formal de C01–C03 es la puerta de entrada a F04. Ninguna fase posterior puede declararse iniciada por conveniencia de calendario; solo por cumplimiento de dependencias y criterios verificables.
