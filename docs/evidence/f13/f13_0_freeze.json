@@ -1,0 +1,47 @@
+{
+  "stage": "F13.0",
+  "date": "2026-12-07",
+  "baseline_head": "9ca5471be649de49c4091450d8147406c344b7cd",
+  "plan_version": "0.8.0",
+  "status": "protocol_frozen_no_experiments",
+  "protocol": "docs/F13_PROTOCOLO.md",
+  "matrix": "docs/F13_MATRIZ.csv",
+  "plan": "docs/F13_PLAN.md",
+  "files_sha256": {
+    "docs/F13_PROTOCOLO.md": "9d47288637ab514fb376c22777ae736eee9af6b760bb11e4259ef1ea21484a53",
+    "docs/F13_MATRIZ.csv": "7b0dee21462e731e9c18b57e6bfdf6a1e14f66a67aebe9c4c0346068f2aa11d4",
+    "docs/F13_PLAN.md": "5ba95e007917f54184f43274f6212d6c4e9fa545d75f13725f554a2d631a3981",
+    "docs/evidence/f13/retained_selection_summary.json": "b6175c01f72d0d629b95d74a3aef786404342a2584126abefeda5bfef9915486",
+    "docs/evidence/f13/dataset_integrity.json": "23f6b34b5c3f01a3f8843d9147643e142bfd290d4759372ac007d8b0e866e0c2",
+    "docs/evidence/f13/README.md": "37bb3ee4d1b33b4f6809e52112fbddee5f452f0af519697678a303f239afafb9",
+    "/Volumes/ADATA-1TB/audiosense/f13/retained_selection.json": "780727c097f055c0208f300e6c3c5be2e88dc7c3af7035d505e78480e16b2927"
+  },
+  "retained": {
+    "signals": 960,
+    "groups": 96,
+    "n_per_group": 10,
+    "manifest_sha256": "99b2fb76b787356d96b6ad121d136d841eea30eab299c3e00cd7921747cc8e53",
+    "manifest_path": "/Volumes/ADATA-1TB/audiosense/f13/retained_selection.json",
+    "by_family": {
+      "fan": 240,
+      "pump": 240,
+      "slider": 240,
+      "valve": 240
+    },
+    "by_condition": {
+      "abnormal": 480,
+      "normal": 480
+    },
+    "total_bytes": 2457676800,
+    "used_overlap": 0
+  },
+  "exclusions": [
+    "F04/F06 MIMII original 3.840 clips",
+    "MIMII DG F06.3/F06.4",
+    "MIMII DUE non-commercial"
+  ],
+  "experiments_executed": 0,
+  "audio_decoded": 0,
+  "algorithm_changes": 0,
+  "next_subphase": "F13.1 not started"
+}

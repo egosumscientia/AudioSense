@@ -1,0 +1,114 @@
+{
+  "archives": 12,
+  "all_present_and_match": true,
+  "rows": [
+    {
+      "resource_id": "mimii-fan-0db",
+      "file": "0_dB_fan.zip",
+      "present": true,
+      "size_ok": true,
+      "sidecar_present": true,
+      "sidecar_matches_recorded": true,
+      "recorded_sha256": "445384bc17713188d0a212ef4f71d4975a63110e2b28686987d6230f046a6936"
+    },
+    {
+      "resource_id": "mimii-fan-6db",
+      "file": "6_dB_fan.zip",
+      "present": true,
+      "size_ok": true,
+      "sidecar_present": true,
+      "sidecar_matches_recorded": true,
+      "recorded_sha256": "7d274e8e1615b4ec9a8c8417d663a42d179ac38494d368af4d278a70de8ecbe4"
+    },
+    {
+      "resource_id": "mimii-fan-minus6db",
+      "file": "-6_dB_fan.zip",
+      "present": true,
+      "size_ok": true,
+      "sidecar_present": true,
+      "sidecar_matches_recorded": true,
+      "recorded_sha256": "301b021d7cf3d3d7cb31da53214efd84ff9f9b317eb8fec559b6029a72efe17b"
+    },
+    {
+      "resource_id": "mimii-pump-0db",
+      "file": "0_dB_pump.zip",
+      "present": true,
+      "size_ok": true,
+      "sidecar_present": true,
+      "sidecar_matches_recorded": true,
+      "recorded_sha256": "1a2d416d2ad9d72f9ed3613ba78c623e170141d563c40db28322bcb9e56f8d91"
+    },
+    {
+      "resource_id": "mimii-pump-6db",
+      "file": "6_dB_pump.zip",
+      "present": true,
+      "size_ok": true,
+      "sidecar_present": true,
+      "sidecar_matches_recorded": true,
+      "recorded_sha256": "2e17955bca7c7f9054da09d99ab9f24d18a4dd252d6d863878b525285a3f2a4e"
+    },
+    {
+      "resource_id": "mimii-pump-minus6db",
+      "file": "-6_dB_pump.zip",
+      "present": true,
+      "size_ok": true,
+      "sidecar_present": true,
+      "sidecar_matches_recorded": true,
+      "recorded_sha256": "b118241a24075e3b7817bef5556d5f5315dfd828e23c8ca9056a6a9e8c98d9c8"
+    },
+    {
+      "resource_id": "mimii-slider-0db",
+      "file": "0_dB_slider.zip",
+      "present": true,
+      "size_ok": true,
+      "sidecar_present": true,
+      "sidecar_matches_recorded": true,
+      "recorded_sha256": "cf89a2f07bd95191a7a00494ea8ecb103966062a5ecda2b2252a6bffe6a03e4e"
+    },
+    {
+      "resource_id": "mimii-slider-6db",
+      "file": "6_dB_slider.zip",
+      "present": true,
+      "size_ok": true,
+      "sidecar_present": true,
+      "sidecar_matches_recorded": true,
+      "recorded_sha256": "756533390591aeb7749cd730902dc1b1155a9a3aa436f2a1b4a8e881460232e1"
+    },
+    {
+      "resource_id": "mimii-slider-minus6db",
+      "file": "-6_dB_slider.zip",
+      "present": true,
+      "size_ok": true,
+      "sidecar_present": true,
+      "sidecar_matches_recorded": true,
+      "recorded_sha256": "a43ae374683f2b0016776fe278005e316e776e55beca99d8fd746457f045c040"
+    },
+    {
+      "resource_id": "mimii-valve-0db",
+      "file": "0_dB_valve.zip",
+      "present": true,
+      "size_ok": true,
+      "sidecar_present": true,
+      "sidecar_matches_recorded": true,
+      "recorded_sha256": "7ced99c4df1135dd1d33526f58d7d9a489d1ab6c35bf567400f6b89312c41216"
+    },
+    {
+      "resource_id": "mimii-valve-6db",
+      "file": "6_dB_valve.zip",
+      "present": true,
+      "size_ok": true,
+      "sidecar_present": true,
+      "sidecar_matches_recorded": true,
+      "recorded_sha256": "075bad1aa7bacb51a58e2e36ee16d3180b43365317188a90340028bcb8a56f6d"
+    },
+    {
+      "resource_id": "mimii-valve-minus6db",
+      "file": "-6_dB_valve.zip",
+      "present": true,
+      "size_ok": true,
+      "sidecar_present": true,
+      "sidecar_matches_recorded": true,
+      "recorded_sha256": "d1126961c95101e7947184b1a93aabd6fafda2e67143534de846265475be8e6c"
+    }
+  ]
+}

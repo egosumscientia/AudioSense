@@ -1,0 +1,49 @@
+{
+  "selection_version": "f13.0",
+  "rule": "N=10 por (resource,asset,condition); orden sha256(member); excluir F04/F06",
+  "n_per_group": 10,
+  "signals": 960,
+  "unique_signal_ids": 960,
+  "manifest_sha256": "99b2fb76b787356d96b6ad121d136d841eea30eab299c3e00cd7921747cc8e53",
+  "manifest_path": "/Volumes/ADATA-1TB/audiosense/f13/retained_selection.json",
+  "by_family": {
+    "fan": 240,
+    "pump": 240,
+    "slider": 240,
+    "valve": 240
+  },
+  "by_resource": {
+    "mimii-fan-0db": 80,
+    "mimii-fan-6db": 80,
+    "mimii-fan-minus6db": 80,
+    "mimii-pump-0db": 80,
+    "mimii-pump-6db": 80,
+    "mimii-pump-minus6db": 80,
+    "mimii-slider-0db": 80,
+    "mimii-slider-6db": 80,
+    "mimii-slider-minus6db": 80,
+    "mimii-valve-0db": 80,
+    "mimii-valve-6db": 80,
+    "mimii-valve-minus6db": 80
+  },
+  "by_condition": {
+    "abnormal": 480,
+    "normal": 480
+  },
+  "by_asset": {
+    "id_00": 240,
+    "id_02": 240,
+    "id_04": 240,
+    "id_06": 240
+  },
+  "total_bytes": 2457676800,
+  "groups": 96,
+  "min_remaining_after_selection": 39,
+  "used_overlap": 0,
+  "source_dataset": "MIMII original (Zenodo 3384388), CC BY-SA 4.0",
+  "excluded": [
+    "MIMII DUE (CC BY-NC-SA 4.0, no comercial)",
+    "MIMII DG (agotado por F06.3/F06.4)",
+    "MIMII original usado por F04/F06 (3.840 clips)"
+  ]
+}
