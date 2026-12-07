@@ -1,0 +1,68 @@
+{
+  "phase": "F09.5",
+  "title": "Automatizacion industrial Modbus y OPC UA de solo lectura",
+  "date": "2026-12-07",
+  "line_base": "a1321f7865e50303bf7bd629c3bd240bd32f3270",
+  "dependencies": [
+    {
+      "name": "asyncua",
+      "version": "2.2.0",
+      "license": "LGPL-3.0-or-later",
+      "use": "cliente OPC UA; no se copia codigo"
+    },
+    {
+      "name": "pyserial",
+      "version": "3.5",
+      "license": "BSD-3-Clause",
+      "use": "transporte RTU"
+    }
+  ],
+  "tests": {
+    "industrial": "7/7",
+    "suite_f09": "52/52"
+  },
+  "checks": {
+    "modbus_tcp_read": "uint16, int16, uint32 y float32 correctos",
+    "modbus_rtu_read": "42.0 con CRC16 0xCDC5",
+    "modbus_write_functions": "rechazadas; 0 peticiones de escritura",
+    "opcua_read": "Speed=1500.0, Current=12.5",
+    "opcua_auth": "credenciales incorrectas rechazadas",
+    "opcua_write": "metodo bloqueado con PermissionError",
+    "fieldbus_routes": "PROFINET, EtherNet/IP, EtherCAT, CANopen e IO-Link documentados como pendientes"
+  },
+  "artifacts": {
+    "backend/app/acquisition/adapters/modbus.py": {
+      "sha256": "37cf14ea7322aa0e50e19d13e4c795a84bb337f673a5c353c1348e7d75da8e24",
+      "bytes": 18673
+    },
+    "backend/app/acquisition/adapters/modbus_sim.py": {
+      "sha256": "b625cf8ef7a79430b986a26d7a69b5057decb9f670a6621416384345aaac637f",
+      "bytes": 5977
+    },
+    "backend/app/acquisition/adapters/opcua.py": {
+      "sha256": "cf4f9de8b3d7726b8bb71a14c91d4dc0eb827b0fb8c771c1c11a0da123b677de",
+      "bytes": 7489
+    },
+    "backend/app/acquisition/adapters/opcua_sim.py": {
+      "sha256": "415a30806dfe1e05b64899b8ee5b5524005a462596c45439f9f2dc8a96679bcd",
+      "bytes": 2418
+    },
+    "backend/tests/test_f09x_industrial.py": {
+      "sha256": "5be09901caffec82abf45c96b9560573e32eff24f352d5938bf4c01665069a68",
+      "bytes": 5356
+    },
+    "docs/industrial/FIELDBUS_ROUTES.md": {
+      "sha256": "28b0574475d80540396e7e3cb92a1159463510da8f5b5e1c1067c6893788606a",
+      "bytes": 1770
+    }
+  },
+  "limitations": [
+    "Servidores Modbus y OPC UA simulados; no se probaron PLC, variadores ni instrumentacion real.",
+    "Los mapas de registros y NodeIds de fabricante no estan implementados.",
+    "Modbus RTU se valido sobre socket simulado, no sobre RS-485 real.",
+    "OPC UA se valido con NoSecurity y usuario/contrasena; no se probo Basic256Sha256 con certificados.",
+    "PROFINET, EtherNet/IP, EtherCAT, CANopen e IO-Link no estan implementados.",
+    "No se declara C4/C5."
+  ],
+  "accepted_scope": "F09.5 adaptadores Modbus TCP/RTU y OPC UA de solo lectura, validados con servidores simulados; no se acepta aun F09 ampliada."
+}

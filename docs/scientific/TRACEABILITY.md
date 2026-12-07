@@ -156,3 +156,12 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 | [rfc8446] | TLS 1.2+ con verificación de certificado | `acquisition/adapters/mqtt.py`, `tcp.py` | `test_f09x_transports.py` | TLS TCP y MQTT con CA local; autenticación rechaza credenciales inválidas |
 | [rfc9293] | Transporte fiable y reconexión | `acquisition/adapters/tcp.py` | `test_f09x_transports.py` | Reconexión conserva secuencia; límite de marco rechazado |
 | [oasis_mqtt_311], [rfc9110] | Contrapresión y no confirmación de QoS 1 | `acquisition/adapters/mqtt.py` | `test_f09x_transports.py` | Cola acotada; ACK solo tras aceptación |
+
+### F09.5 — automatización industrial de solo lectura
+
+| Fuente | Ecuación / sección | Implementación | Prueba / evidencia | Resultado |
+|---|---|---|---|---|
+| [modbus_v1_1b3] | FC3/FC4, PDU, excepciones y 125 registros | `adapters/modbus.py` | `test_f09x_industrial.py` | TCP 4 variables, tipos uint16/int16/uint32/float32 correctos |
+| [modbus_serial_v1_02] | Trama RTU y CRC16 | `adapters/modbus.py`, `modbus_sim.py` | `test_f09x_industrial.py` | CRC `0xCDC5`; lectura RTU 42; escritura rechazada |
+| [iec_62541] | Nodos, sesión y lectura | `adapters/opcua.py`, `opcua_sim.py` | `test_f09x_industrial.py` | Speed 1500, Current 12.5; credenciales inválidas rechazadas |
+| [iec_61131_9] | Ruta IO-Link | `docs/industrial/FIELDBUS_ROUTES.md` | Revisión documental | No implementado; ruta por gateway declarada |

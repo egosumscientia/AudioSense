@@ -1211,6 +1211,86 @@
       "used_for": [
         "transporte fiable y reconexion TCP en F09.4"
       ]
+    },
+    {
+      "id": "modbus_v1_1b3",
+      "authors": [
+        "Modbus Organization"
+      ],
+      "title": "Modbus Application Protocol Specification V1.1b3",
+      "year": 2012,
+      "type": "institutional_standard",
+      "venue": "Modbus Organization",
+      "url": "https://modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf",
+      "doi": null,
+      "license": "Modbus Organization; especificacion publica",
+      "redistribution": "reference_only",
+      "local_document": null,
+      "sha256": null,
+      "provenance": "Modbus Organization official specification",
+      "used_for": [
+        "FC3/FC4, MBAP, excepciones y limites de registros F09.5"
+      ]
+    },
+    {
+      "id": "modbus_serial_v1_02",
+      "authors": [
+        "Modbus Organization"
+      ],
+      "title": "Modbus over Serial Line Specification and Implementation Guide V1.02",
+      "year": 2006,
+      "type": "institutional_standard",
+      "venue": "Modbus Organization",
+      "url": "https://modbus.org/docs/Modbus_over_serial_line_V1_02.pdf",
+      "doi": null,
+      "license": "Modbus Organization; especificacion publica",
+      "redistribution": "reference_only",
+      "local_document": null,
+      "sha256": null,
+      "provenance": "Modbus Organization official specification",
+      "used_for": [
+        "RTU, direccionamiento y CRC16 F09.5"
+      ]
+    },
+    {
+      "id": "iec_62541",
+      "authors": [
+        "IEC"
+      ],
+      "title": "OPC Unified Architecture (IEC 62541)",
+      "year": 2020,
+      "type": "institutional_standard",
+      "venue": "IEC 62541",
+      "url": "https://reference.opcfoundation.org/",
+      "doi": null,
+      "license": "IEC/OPC Foundation; referencia",
+      "redistribution": "reference_only",
+      "local_document": null,
+      "sha256": null,
+      "provenance": "OPC Foundation reference",
+      "used_for": [
+        "lectura de nodos OPC UA y autenticacion F09.5"
+      ]
+    },
+    {
+      "id": "iec_61131_9",
+      "authors": [
+        "IEC"
+      ],
+      "title": "Industrial-process measurement and control - Programmable controllers - Part 9: Single-drop digital communication interface (IO-Link)",
+      "year": 2022,
+      "type": "institutional_standard",
+      "venue": "IEC 61131-9",
+      "url": "https://webstore.iec.ch/searchform&q=61131-9",
+      "doi": null,
+      "license": "IEC copyright; referencia",
+      "redistribution": "reference_only",
+      "local_document": null,
+      "sha256": null,
+      "provenance": "IEC catalogue metadata",
+      "used_for": [
+        "ruta pendiente IO-Link, no implementada"
+      ]
     }
   ],
   "updated": "2026-12-07"

@@ -7,6 +7,8 @@ from app.acquisition.adapters.simulated import (
 )
 from app.acquisition.adapters.tcp import TcpFrameAdapter
 from app.acquisition.adapters.mqtt import MqttAdapter, MqttPublisher
+from app.acquisition.adapters.modbus import ModbusRtuAdapter, ModbusTcpAdapter
+from app.acquisition.adapters.opcua import OpcUaAdapter
 
 __all__ = [
     "AcquisitionAdapter",
@@ -16,4 +18,7 @@ __all__ = [
     "TcpFrameAdapter",
     "MqttAdapter",
     "MqttPublisher",
+    "ModbusTcpAdapter",
+    "ModbusRtuAdapter",
+    "OpcUaAdapter",
 ]
