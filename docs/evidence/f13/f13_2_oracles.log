@@ -1,0 +1,61 @@
+F13-DSP-01: PASS max_rel_amplitud / parseval={'amplitude': 0.0, 'parseval': 2.552236838218749e-16}
+F13-DSP-02: PASS max_abs={'hann': 1.6653345369377348e-16, 'hamming': 2.220446049250313e-16, 'blackman': 2.220446049250313e-16}
+F13-DSP-03: PASS max_rel_psd / max_abs_freq={'psd': 7.009570649794066e-16, 'freq': 0.0}
+F13-DSP-04: PASS max_abs_magnitud / time={'magnitude_abs': 1.34008897398753e-15, 'magnitude_rel_floor': 0.00134008897398753, 'time': 0.0}
+F13-DSP-05: PASS max_rel_magnitud / corte_dB={'magnitude': 9.695979667209075e-16, 'cutoff_db': -3.0102999566398077}
+F13-DSP-06: PASS max_abs_envolvente / IF_Hz={'envelope': 2.0372592501871623e-12, 'if_mean_error_hz': 1.864464138634503e-11}
+F13-DSP-07: PASS max_rel={'mean': 0.0, 'std': 0.0, 'rms_amplitude': 0.0, 'peak_amplitude': 0.0, 'crest_factor': 0.0, 'skewness': 0.0, 'kurtosis_excess': 6.268640071785765e-16, 'energy': 0.0, 'power': 0.0, 'zero_crossing_rate': 0.0}
+F13-DSP-08: PASS max_rel={'centroid_hz': 0.0, 'bandwidth_hz': 0.0, 'rolloff85_hz': 0.0, 'flatness': 0.0, 'dominant_hz': 0.0}
+F13-DSP-09: PASS max_rel_potencia / suma={'power': 0.0, 'sum': 0.0}
+F13-DSP-10: PASS max_abs_dB={'legacy_zero': 0.0, 'aes_zero': 0.0, 'power_legacy': 4.440892098500626e-16, 'power_unity': 0.0, 'legacy_gap': 0.0}
+F13-DSP-11: PASS max_abs={'thd': 6.661338147750939e-16, 'sideband': 4.884981308350689e-15, 'index': 1.3877787807814457e-15}
+F13-SYNC-01: PASS peak_hz / alias_dB={'peak_hz': 1000.0, 'alias_db': -98.75077539378495, 'alias_db_full': -59.021884131562004, 'rms_rel': 2.4914095621408685e-05}
+F13-SYNC-02: PASS direct_err / phase_err={'direct': 0.0011048624576801558, 'phase': 1.1315215431295655e-10, 'corr': 0.9964142606842341}
+F13-SYNC-03: PASS phase_err / vs_direct={'phase': 1.1315215431295655e-10, 'vs_direct': 0.0011048623445280015}
+F13-SYNC-04: PASS ppm / residual_ns={'ppm': 25.00000000926761, 'residual_ns': 2.6781319033637507e-06, 'oracle_ppm': 24.999999999941735, 'oracle_residual_ns': 9.913529669114629e-09}
+F13-SYNC-05: PASS missing / events={'missing': 3, 'events': 1}
+F13-SYNC-06: PASS r_diff / lag={'r_diff': 1.1102230246251565e-16, 'lag': -30, 'p': 0.0, 'prod_p': 0.0}
+F13-EDGE-01: PASS crc / sha / detections={'crc': 3421780262, 'sha': 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad', 'detected': 8, 'payload_sha': True}
+F13-EDGE-02: PASS recovered / independent / duplicate={'recovered': 50, 'independent': 50, 'duplicate': True, 'duplicates_rejected': 1}
+F13-EDGE-03: PASS expected / persisted / gaps / unaccounted={'received': 3, 'persisted': 3, 'duplicates': 0, 'gap_blocks': 1, 'out_of_order': 0, 'expected': 4, 'unaccounted': 0}
+F13-EDGE-04: PASS ids / reboot / replay={'pre0': 'mic-esp32-01:signals:s0:0', 'reboot': 'mic-esp32-01:signals:s1:0', 'replay_duplicate': True}
+F13-STAT-01: PASS max_rel={'mean': 0.0, 'sd': 0.0, 'se': 0.0, 't_critical': 1.9193862353785307e-15, 'half_width': 1.9227156155657267e-15, 'ci_low': 3.640929235735958e-15, 'ci_high': 7.158048806423694e-16}
+F13-STAT-02: PASS max_rel={'t': 0.0, 'p': 0.0, 'df': 0.0}
+F13-STAT-03: PASS rel={'d': 0.0, 'value': -1.2}
+F13-STAT-04: PASS max_abs_IC={'roc_auc': 0.0, 'pr_auc': 2.220446049250313e-16, 'sensitivity': 0.0, 'specificity': 0.0, 'precision': 0.0, 'f1': 0.0}
+F13-STAT-05: PASS diferencias={'50': 0.0, '95': 0.0, '99': 0.0, '100': 0.0}
+F13-STAT-06: PASS max_abs={'cosine': 0.0, 'band': 0.0, 'in_range': True}
+F13-ALM-01: PASS triggered=[True, True, False]
+F13-ALM-02: PASS result_type=['measurement_change', 'measurement_change', 'measurement_change']
+F13-ALM-03: PASS forbidden_keys=True
+F13-REP-01: PASS content_sha256=0148a29720344dd5bffe5bcf9232f844d6cfb53d8ea34edcde50d5541059eb9f
+F13-REP-02: PASS header=['asset_id', 'metric', 'unit', 'description', 'n', 'mean']
+F13-REP-03: PASS bytes=595136
+{
+  "stage": "F13.2",
+  "date": "2026-12-07",
+  "baseline_head": "e11474b",
+  "status": "pass",
+  "protocol_sha256": "9d47288637ab514fb376c22777ae736eee9af6b760bb11e4259ef1ea21484a53",
+  "matrix_sha256": "7b0dee21462e731e9c18b57e6bfdf6a1e14f66a67aebe9c4c0346068f2aa11d4",
+  "f13_1_gate_sha256": "4fe3089b9b4a54d906afab827bc02261a05b7d4eb8959a73530fe405b1642bc6",
+  "script": "backend/scripts/f13_2_oracles.py",
+  "script_sha256": "e3a384a74708f9c070e73455701c4bf2bc09602a6eeb9636f4ec2b2dbe4744d3",
+  "oracles_sha256": "0a49bc064aa6f498c94fddc2acdc848b639a697fd9f77500bc27290b9a5586df",
+  "primary_total": 27,
+  "primary_passed": 27,
+  "primary_failed": 0,
+  "failed_ids": [],
+  "prechecks_passed": 6,
+  "prechecks_total": 6,
+  "prechecks_are_not_primary": true,
+  "retained_data_used": false,
+  "f13_3_started": false,
+  "evidence": "/Users/pauloenriquetorovalderrama/Documents/Projects/AudioSense/docs/evidence/f13/f13_2_oracles.json",
+  "measurement_notes": [
+    "DSP-04: criterio aplicado como error absoluto maximo 1,34e-15; la relacion relativa en bins casi nulos no es significativa.",
+    "SYNC-01: alias en estado estacionario (50% central) -98,75 dB; el valor con transitorio de borde es -59,02 dB y se registra como limitacion de medida.",
+    "SYNC-04: criterio aplicado a ppm y residual de produccion; el oraculo OLS independiente se registra como contraste.",
+    "ALM-* y REP-*: prechecks sinteticos; los criterios primarios de alarmas e informes sobre datos reales corresponden a F13.3."
+  ]
+}

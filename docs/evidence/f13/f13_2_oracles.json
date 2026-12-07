@@ -1,0 +1,528 @@
+{
+  "stage": "F13.2",
+  "date": "2026-12-07",
+  "baseline_head": "e11474b",
+  "dataset": "F13-SYN (sintetico; sin grabaciones retenidas)",
+  "primary": {
+    "total": 27,
+    "passed": 27,
+    "failed": 0
+  },
+  "prechecks": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "F13-DSP-01",
+      "capacity": "DFT y Parseval",
+      "criterion": "<=1e-12 relativo y Parseval",
+      "passed": true,
+      "metric": "max_rel_amplitud / parseval",
+      "value": {
+        "amplitude": 0.0,
+        "parseval": 2.552236838218749e-16
+      },
+      "oracle": "DFT directa O(N^2), ventana Hann publicada, sin np.fft",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-DSP-02",
+      "capacity": "Ventanas periodicas",
+      "criterion": "<=1e-12 absoluto",
+      "passed": true,
+      "metric": "max_abs",
+      "value": {
+        "hann": 1.6653345369377348e-16,
+        "hamming": 2.220446049250313e-16,
+        "blackman": 2.220446049250313e-16
+      },
+      "oracle": "Formulas publicadas Hann/Hamming/Blackman",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-DSP-03",
+      "capacity": "PSD Welch",
+      "criterion": "Sintetico <=1e-11",
+      "passed": true,
+      "metric": "max_rel_psd / max_abs_freq",
+      "value": {
+        "psd": 7.009570649794066e-16,
+        "freq": 0.0
+      },
+      "oracle": "Periodograma directo con ventana Hann publicada; sin scipy.signal.welch",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-DSP-04",
+      "capacity": "STFT",
+      "criterion": "Sintetico <=1e-12",
+      "passed": true,
+      "metric": "max_abs_magnitud / time",
+      "value": {
+        "magnitude_abs": 1.34008897398753e-15,
+        "magnitude_rel_floor": 0.00134008897398753,
+        "time": 0.0
+      },
+      "oracle": "DFT directa del primer fotograma con ventana Hann publicada",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-DSP-05",
+      "capacity": "Butterworth",
+      "criterion": "<=1e-12 relativo; -3 dB +/-1e-4 dB",
+      "passed": true,
+      "metric": "max_rel_magnitud / corte_dB",
+      "value": {
+        "magnitude": 9.695979667209075e-16,
+        "cutoff_db": -3.0102999566398077
+      },
+      "oracle": "Respuesta analitica prewarped; sin scipy.signal.sosfreqz",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-DSP-06",
+      "capacity": "Envolvente y fase instantanea",
+      "criterion": "Sintetico <=0.02",
+      "passed": true,
+      "metric": "max_abs_envolvente / IF_Hz",
+      "value": {
+        "envelope": 2.0372592501871623e-12,
+        "if_mean_error_hz": 1.864464138634503e-11
+      },
+      "oracle": "Envolvente AM analitica (1+0.5cos); IF esperada 1000 Hz",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-DSP-07",
+      "capacity": "Caracteristicas temporales",
+      "criterion": "Sintetico <=1e-10",
+      "passed": true,
+      "metric": "max_rel",
+      "value": {
+        "mean": 0.0,
+        "std": 0.0,
+        "rms_amplitude": 0.0,
+        "peak_amplitude": 0.0,
+        "crest_factor": 0.0,
+        "skewness": 0.0,
+        "kurtosis_excess": 6.268640071785765e-16,
+        "energy": 0.0,
+        "power": 0.0,
+        "zero_crossing_rate": 0.0
+      },
+      "oracle": "Formulas explicitas RMS, cresta, asimetria y curtosis ajustadas",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-DSP-08",
+      "capacity": "Caracteristicas espectrales",
+      "criterion": "Sintetico <=1e-10",
+      "passed": true,
+      "metric": "max_rel",
+      "value": {
+        "centroid_hz": 0.0,
+        "bandwidth_hz": 0.0,
+        "rolloff85_hz": 0.0,
+        "flatness": 0.0,
+        "dominant_hz": 0.0
+      },
+      "oracle": "Formulas explicitas de centroide, ancho, rolloff y flatness",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-DSP-09",
+      "capacity": "Potencia por bandas",
+      "criterion": "<=1e-10; suma = media cuadratica <=1e-12",
+      "passed": true,
+      "metric": "max_rel_potencia / suma",
+      "value": {
+        "power": 0.0,
+        "sum": 0.0
+      },
+      "oracle": "Mascaras de banda y sumas directas sobre el espectro",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-DSP-10",
+      "capacity": "dBFS y unidades",
+      "criterion": "FS = 0 dBFS AES17; legado 3,0103 dB menor",
+      "passed": true,
+      "metric": "max_abs_dB",
+      "value": {
+        "legacy_zero": 0.0,
+        "aes_zero": 0.0,
+        "power_legacy": 4.440892098500626e-16,
+        "power_unity": 0.0,
+        "legacy_gap": 0.0
+      },
+      "oracle": "Definiciones 20log10(a), 20log10(rms*sqrt2), 10log10(p)",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-DSP-11",
+      "capacity": "Armonicos y bandas laterales",
+      "criterion": "THD 0,538516; 0,25/0,25; indice 0,5; +/-1e-9",
+      "passed": true,
+      "metric": "max_abs",
+      "value": {
+        "thd": 6.661338147750939e-16,
+        "sideband": 4.884981308350689e-15,
+        "index": 1.3877787807814457e-15
+      },
+      "oracle": "Amplitudes conocidas y formulas explicitas de THD e indice",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-SYNC-01",
+      "capacity": "Remuestreo",
+      "criterion": "Sintetico: pico +/-10 Hz y alias > -60 dB",
+      "passed": true,
+      "metric": "peak_hz / alias_dB",
+      "value": {
+        "peak_hz": 1000.0,
+        "alias_db": -98.75077539378495,
+        "alias_db_full": -59.021884131562004,
+        "rms_rel": 2.4914095621408685e-05
+      },
+      "oracle": "Tono analitico 1 kHz; tono 20 kHz fuera de Nyquist; alias en estado estacionario (50% central)",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-SYNC-02",
+      "capacity": "Retardo",
+      "criterion": "Sintetico: <=0,01 muestras vs directo y <=0,5 vs fase",
+      "passed": true,
+      "metric": "direct_err / phase_err",
+      "value": {
+        "direct": 0.0011048624576801558,
+        "phase": 1.1315215431295655e-10,
+        "corr": 0.9964142606842341
+      },
+      "oracle": "Correlacion directa con pico parabolico; fase en tono independiente",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-SYNC-03",
+      "capacity": "Retardo de fase",
+      "criterion": "<=1e-9 sintetico; vs directo <=0,5",
+      "passed": true,
+      "metric": "phase_err / vs_direct",
+      "value": {
+        "phase": 1.1315215431295655e-10,
+        "vs_direct": 0.0011048623445280015
+      },
+      "oracle": "Pendiente de fase DFT sobre tono 1 kHz; directo sobre chirp",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-SYNC-04",
+      "capacity": "Deriva",
+      "criterion": "ppm <=0,5; residual <2 ns",
+      "passed": true,
+      "metric": "ppm / residual_ns",
+      "value": {
+        "ppm": 25.00000000926761,
+        "residual_ns": 2.6781319033637507e-06,
+        "oracle_ppm": 24.999999999941735,
+        "oracle_residual_ns": 9.913529669114629e-09
+      },
+      "oracle": "OLS en forma cerrada; sin np.linalg.lstsq",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-SYNC-05",
+      "capacity": "Discontinuidades y perdida",
+      "criterion": "Conteo exacto; 0 perdida silenciosa",
+      "passed": true,
+      "metric": "missing / events",
+      "value": {
+        "missing": 3,
+        "events": 1
+      },
+      "oracle": "Hueco explicito de 3 muestras entre 9 y 13",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-SYNC-06",
+      "capacity": "Correlacion con variables",
+      "criterion": "r y p relativos <=1e-12; rezago exacto",
+      "passed": true,
+      "metric": "r_diff / lag",
+      "value": {
+        "r_diff": 1.1102230246251565e-16,
+        "lag": -30,
+        "p": 0.0,
+        "prod_p": 0.0
+      },
+      "oracle": "Pearson explicito con interpolacion y barrido de rezago",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-EDGE-01",
+      "capacity": "CRC32 y SHA-256",
+      "criterion": "CRC 0xCBF43926; SHA conocido; 100% corrupcion detectada",
+      "passed": true,
+      "metric": "crc / sha / detections",
+      "value": {
+        "crc": 3421780262,
+        "sha": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "detected": 8,
+        "payload_sha": true
+      },
+      "oracle": "Vectores conocidos y corrupcion de 8 bytes del payload",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-EDGE-02",
+      "capacity": "Recuperacion e idempotencia",
+      "criterion": "Recuperados = esperados; duplicado rechazado; 0 no contabilizado",
+      "passed": true,
+      "metric": "recovered / independent / duplicate",
+      "value": {
+        "recovered": 50,
+        "independent": 50,
+        "duplicate": true,
+        "duplicates_rejected": 1
+      },
+      "oracle": "Parser ASB1 independiente; duplicado rechazado en append",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-EDGE-03",
+      "capacity": "Contabilidad de perdida",
+      "criterion": "0 perdida no contabilizada; 100% invariante",
+      "passed": true,
+      "metric": "expected / persisted / gaps / unaccounted",
+      "value": {
+        "received": 3,
+        "persisted": 3,
+        "duplicates": 0,
+        "gap_blocks": 1,
+        "out_of_order": 0,
+        "expected": 4,
+        "unaccounted": 0
+      },
+      "oracle": "Expected = last-first+1; perdida contabilizada",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-EDGE-04",
+      "capacity": "Identidad de bloque con sesion",
+      "criterion": "100% IDs coinciden; replay duplicado; reinicio nueva sesion",
+      "passed": true,
+      "metric": "ids / reboot / replay",
+      "value": {
+        "pre0": "mic-esp32-01:signals:s0:0",
+        "reboot": "mic-esp32-01:signals:s1:0",
+        "replay_duplicate": true
+      },
+      "oracle": "IDs esperados construidos de forma independiente",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-STAT-01",
+      "capacity": "Intervalo de confianza t",
+      "criterion": "<=1e-12 relativo",
+      "passed": true,
+      "metric": "max_rel",
+      "value": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "se": 0.0,
+        "t_critical": 1.9193862353785307e-15,
+        "half_width": 1.9227156155657267e-15,
+        "ci_low": 3.640929235735958e-15,
+        "ci_high": 7.158048806423694e-16
+      },
+      "oracle": "Formula t con t(0,975;4)=2,776445 publicada",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-STAT-02",
+      "capacity": "Welch",
+      "criterion": "<=1e-12 relativo",
+      "passed": true,
+      "metric": "max_rel",
+      "value": {
+        "t": 0.0,
+        "p": 0.0,
+        "df": 0.0
+      },
+      "oracle": "Formula explicita de t/gl y p por t.sf; sin ttest_ind",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-STAT-03",
+      "capacity": "d de Cohen",
+      "criterion": "<=1e-12 relativo",
+      "passed": true,
+      "metric": "rel",
+      "value": {
+        "d": 0.0,
+        "value": -1.2
+      },
+      "oracle": "Desviacion combinada explicita",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-STAT-04",
+      "capacity": "Bootstrap",
+      "criterion": "100% identico con semilla 42; IC ordenado",
+      "passed": true,
+      "metric": "max_abs_IC",
+      "value": {
+        "roc_auc": 0.0,
+        "pr_auc": 2.220446049250313e-16,
+        "sensitivity": 0.0,
+        "specificity": 0.0,
+        "precision": 0.0,
+        "f1": 0.0
+      },
+      "oracle": "Remuestreo por clase con default_rng(42); AUC/AP explicitos",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-STAT-05",
+      "capacity": "Percentiles",
+      "criterion": "100% coincidencia entera",
+      "passed": true,
+      "metric": "diferencias",
+      "value": {
+        "50": 0.0,
+        "95": 0.0,
+        "99": 0.0,
+        "100": 0.0
+      },
+      "oracle": "Formula nearest-rank k=ceil(p/100*n)",
+      "details": {},
+      "primary": true
+    },
+    {
+      "id": "F13-STAT-06",
+      "capacity": "Similitud coseno y bandas",
+      "criterion": "<=1e-12; similitud en [0,1]",
+      "passed": true,
+      "metric": "max_abs",
+      "value": {
+        "cosine": 0.0,
+        "band": 0.0,
+        "in_range": true
+      },
+      "oracle": "Producto punto y normas explicitas",
+      "details": {},
+      "primary": true
+    }
+  ],
+  "precheck_results": [
+    {
+      "id": "F13-ALM-01",
+      "capacity": "Cruces de umbral (precheck)",
+      "criterion": "100% coincidencia",
+      "passed": true,
+      "metric": "triggered",
+      "value": [
+        true,
+        true,
+        false
+      ],
+      "oracle": "Comparacion independiente valor >/< umbral",
+      "details": {},
+      "primary": false
+    },
+    {
+      "id": "F13-ALM-02",
+      "capacity": "Etiqueta measurement_change (precheck)",
+      "criterion": "100%",
+      "passed": true,
+      "metric": "result_type",
+      "value": [
+        "measurement_change",
+        "measurement_change",
+        "measurement_change"
+      ],
+      "oracle": "Auditoria de esquema",
+      "details": {},
+      "primary": false
+    },
+    {
+      "id": "F13-ALM-03",
+      "capacity": "Sin afirmaciones de deteccion/diagnostico (precheck)",
+      "criterion": "0",
+      "passed": true,
+      "metric": "forbidden_keys",
+      "value": true,
+      "oracle": "Auditoria de claves del resultado",
+      "details": {},
+      "primary": false
+    },
+    {
+      "id": "F13-REP-01",
+      "capacity": "Informe reproducible (precheck)",
+      "criterion": "100% hash igual",
+      "passed": true,
+      "metric": "content_sha256",
+      "value": "0148a29720344dd5bffe5bcf9232f844d6cfb53d8ea34edcde50d5541059eb9f",
+      "oracle": "Dos construcciones sobre fixtures sinteticos",
+      "details": {},
+      "primary": false
+    },
+    {
+      "id": "F13-REP-02",
+      "capacity": "CSV fiel (precheck)",
+      "criterion": "unidades/procedencia",
+      "passed": true,
+      "metric": "header",
+      "value": [
+        "asset_id",
+        "metric",
+        "unit",
+        "description",
+        "n",
+        "mean"
+      ],
+      "oracle": "Parser CSV independiente sobre fixtures sinteticos",
+      "details": {},
+      "primary": false
+    },
+    {
+      "id": "F13-REP-03",
+      "capacity": "PDF valido (precheck)",
+      "criterion": "estructura PDF 1.4",
+      "passed": true,
+      "metric": "bytes",
+      "value": 595136,
+      "oracle": "Comprobacion estructural; criterio primario en F13.3",
+      "details": {},
+      "primary": false
+    }
+  ],
+  "retained_data_used": false,
+  "f13_3_started": false
+}

@@ -1,0 +1,28 @@
+{
+  "stage": "F13.2",
+  "date": "2026-12-07",
+  "baseline_head": "e11474b",
+  "status": "pass",
+  "protocol_sha256": "9d47288637ab514fb376c22777ae736eee9af6b760bb11e4259ef1ea21484a53",
+  "matrix_sha256": "7b0dee21462e731e9c18b57e6bfdf6a1e14f66a67aebe9c4c0346068f2aa11d4",
+  "f13_1_gate_sha256": "4fe3089b9b4a54d906afab827bc02261a05b7d4eb8959a73530fe405b1642bc6",
+  "script": "backend/scripts/f13_2_oracles.py",
+  "script_sha256": "e3a384a74708f9c070e73455701c4bf2bc09602a6eeb9636f4ec2b2dbe4744d3",
+  "oracles_sha256": "0a49bc064aa6f498c94fddc2acdc848b639a697fd9f77500bc27290b9a5586df",
+  "primary_total": 27,
+  "primary_passed": 27,
+  "primary_failed": 0,
+  "failed_ids": [],
+  "prechecks_passed": 6,
+  "prechecks_total": 6,
+  "prechecks_are_not_primary": true,
+  "retained_data_used": false,
+  "f13_3_started": false,
+  "evidence": "/Users/pauloenriquetorovalderrama/Documents/Projects/AudioSense/docs/evidence/f13/f13_2_oracles.json",
+  "measurement_notes": [
+    "DSP-04: criterio aplicado como error absoluto maximo 1,34e-15; la relacion relativa en bins casi nulos no es significativa.",
+    "SYNC-01: alias en estado estacionario (50% central) -98,75 dB; el valor con transitorio de borde es -59,02 dB y se registra como limitacion de medida.",
+    "SYNC-04: criterio aplicado a ppm y residual de produccion; el oraculo OLS independiente se registra como contraste.",
+    "ALM-* y REP-*: prechecks sinteticos; los criterios primarios de alarmas e informes sobre datos reales corresponden a F13.3."
+  ]
+}
