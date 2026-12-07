@@ -14,6 +14,7 @@ SCHEMA_VERSION = "f10.1"
 DATA_VERSION = "f10-fixtures-1"
 
 PROVENANCES = ("real", "synthetic", "unknown")
+DATA_CLASSES = ("synthetic", "reference_recording", "field_measurement", "unknown")
 HEALTH_STATES = ("unknown", "online", "degraded", "offline", "reconnecting")
 
 INDICATOR_SPECS: Dict[str, Dict[str, str]] = {

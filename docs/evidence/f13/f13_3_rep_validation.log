@@ -1,0 +1,20 @@
+{
+  "stage": "F13.3-REP-correction",
+  "status": "pass",
+  "checks": {
+    "REP-01_reproducible": true,
+    "REP-01_sha256_format": true,
+    "REP-01_real_provenance": true,
+    "REP-01_reference_statement": true,
+    "REP-01_no_diagnosis": true,
+    "REP-01_signal_hashes": true,
+    "REP-01_sources": true,
+    "REP-02_csv": true,
+    "REP-03_pdf": true,
+    "SYNTH_COMPAT": true,
+    "MIXED_PROVENANCE": true
+  },
+  "failed": [],
+  "evidence": "/Users/pauloenriquetorovalderrama/Documents/Projects/AudioSense/docs/evidence/f13/f13_3_rep_correction.json",
+  "f13_4_started": false
+}

@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
 import math
+import os
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import numpy as np
@@ -147,6 +150,32 @@ def _downsample(values: np.ndarray, max_points: int) -> np.ndarray:
     return values[::step]
 
 
+def _resolve_signal_path(value: str) -> Path:
+    """Restringe rutas reales a AUDIOSENSE_SIGNAL_ROOT cuando esta definido."""
+    path = Path(value)
+    root = os.getenv("AUDIOSENSE_SIGNAL_ROOT")
+    if root:
+        root_path = Path(root).resolve()
+        candidate = path if path.is_absolute() else root_path / path
+        resolved = candidate.resolve()
+        if not resolved.is_relative_to(root_path):
+            raise ValueError("signal_path fuera de AUDIOSENSE_SIGNAL_ROOT")
+        return resolved
+    return path.resolve()
+
+
+def _data_class(reading: Dict[str, Any]) -> str:
+    value = (reading.get("metadata") or {}).get("data_class")
+    if value in {"synthetic", "reference_recording", "field_measurement", "unknown"}:
+        return value
+    provenance = reading.get("provenance")
+    if provenance == "synthetic":
+        return "synthetic"
+    if provenance == "real":
+        return "reference_recording"
+    return "unknown"
+
+
 def build_signal(
     repo: PlatformRepository,
     *,
@@ -173,16 +202,41 @@ def build_signal(
             raise LookupError("no hay lecturas para el activo y sensor")
         reading = rows[0]
 
-    scenario = fixtures.build_scenario(
-        reading["asset_id"],
-        reading["sensor_id"],
-        reading["condition"],
-        int(reading["signal_seed"]),
-    )
-    if scenario.sha256 != reading["signal_sha256"]:
-        raise RuntimeError("la senal reconstruida no coincide con el SHA-256 registrado")
-    signal = np.asarray(scenario.data, dtype=float)[:, 0]
-    sample_rate = float(scenario.sample_rate_hz)
+    metadata = reading.get("metadata") or {}
+    data_class = _data_class(reading)
+    signal_path = metadata.get("signal_path")
+    if signal_path:
+        path = _resolve_signal_path(str(signal_path))
+        if not path.is_file():
+            raise LookupError(f"senal real no encontrada: {path}")
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != reading["signal_sha256"]:
+            raise RuntimeError("el SHA-256 del archivo real no coincide con el registrado")
+        import soundfile as sf
+
+        data, sample_rate = sf.read(str(path), dtype="float64", always_2d=True)
+        if data.ndim != 2 or data.shape[0] < 1 or data.shape[1] < 1:
+            raise ValueError("senal real invalida")
+        signal = np.asarray(data[:, 0], dtype=float)
+        sample_rate = float(sample_rate)
+        expected_rate = metadata.get("sample_rate_hz")
+        if expected_rate is not None and abs(float(expected_rate) - sample_rate) > 1e-9:
+            raise RuntimeError("frecuencia de muestreo real no coincide con el registro")
+        signal_sha256 = digest
+        reconstructed = False
+    else:
+        scenario = fixtures.build_scenario(
+            reading["asset_id"],
+            reading["sensor_id"],
+            reading["condition"],
+            int(reading["signal_seed"]),
+        )
+        if scenario.sha256 != reading["signal_sha256"]:
+            raise RuntimeError("la senal reconstruida no coincide con el SHA-256 registrado")
+        signal = np.asarray(scenario.data, dtype=float)[:, 0]
+        sample_rate = float(scenario.sample_rate_hz)
+        signal_sha256 = scenario.sha256
+        reconstructed = True
     waveform = _downsample(signal, max_waveform_points)
     waveform_indices = np.arange(0, signal.size, max(1, int(math.ceil(signal.size / max_waveform_points))))
     spectrum = spectral.fft_spectrum(signal, sample_rate, window="hann")
@@ -194,10 +248,25 @@ def build_signal(
         freqs = freqs[::stride]
         amplitude = amplitude[::stride]
     peak_index = int(np.argmax(amplitude[1:]) + 1) if amplitude.size > 1 else 0
+    if data_class == "synthetic":
+        units_policy = "dBFS no es SPL; calibracion fisica pendiente"
+    elif data_class == "reference_recording":
+        units_policy = "Grabacion real de referencia; dBFS no es SPL; calibracion metrologica no disponible"
+    elif data_class == "field_measurement":
+        units_policy = "Medicion fisica de campo; unidades y calibracion segun registro"
+    else:
+        units_policy = "Procedencia desconocida; dBFS no es SPL"
+    calibration_default = (
+        "uncalibrated_simulation"
+        if data_class == "synthetic"
+        else "uncalibrated_reference"
+    )
+    not_spl = bool(metadata.get("not_spl", True))
     return {
         "reading": reading,
-        "signal_sha256": scenario.sha256,
-        "reconstructed": True,
+        "signal_sha256": signal_sha256,
+        "reconstructed": reconstructed,
+        "data_class": data_class,
         "sample_rate_hz": sample_rate,
         "samples": int(signal.size),
         "duration_s": float(signal.size / sample_rate),
@@ -218,10 +287,10 @@ def build_signal(
             "bins": int(freqs.size),
         },
         "provenance": reading["provenance"],
-        "calibration_status": reading["metadata"].get(
-            "calibration_status", "uncalibrated_simulation"
+        "calibration_status": metadata.get(
+            "calibration_status", calibration_default
         ),
-        "units_policy": "dBFS no es SPL; calibracion fisica pendiente",
-        "not_spl": True,
+        "units_policy": units_policy,
+        "not_spl": not_spl,
         "not_a_diagnosis": True,
     }

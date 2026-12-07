@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections import Counter
 from datetime import datetime, timezone
 from typing import Any, Dict, Iterable, List, Optional
 
@@ -16,6 +17,7 @@ from app.industrial.alarms import evaluate_reading, rules_as_dicts
 from app.industrial.compare import compare_metric
 from app.industrial.dashboard import build_signal
 from app.industrial.domain import (
+    DATA_CLASSES,
     DATA_VERSION,
     INDICATOR_SPECS,
     PLATFORM_VERSION,
@@ -47,6 +49,107 @@ LIMITATIONS = [
     "Las comparaciones y alarmas indican cambios medibles, no diagnosticos.",
     "Sin ensayos instrumentales ni validacion industrial.",
 ]
+
+_REFERENCE_LIMITATIONS = [
+    "Grabaciones reales de referencia; no son mediciones fisicas de campo.",
+    "Sensores de referencia sin calibracion metrologica.",
+    "Niveles en dBFS; no son SPL.",
+    "Las comparaciones y alarmas indican cambios medibles, no diagnosticos.",
+    "Sin ensayos instrumentales ni validacion industrial.",
+    "Audio MIMII de referencia; no se redistribuye.",
+]
+
+_FIELD_LIMITATIONS = [
+    "Mediciones fisicas de campo; calibracion metrologica segun el registro de la medicion.",
+    "Niveles dBFS o SPL segun calibracion declarada.",
+    "Las comparaciones y alarmas indican cambios medibles, no diagnosticos.",
+    "Sin validacion industrial completa declarada.",
+]
+
+_MIXED_LIMITATIONS = [
+    "Mezcla de datos sinteticos, grabaciones reales de referencia y/o mediciones de campo; ver conteos.",
+    "Sensores simulados o de referencia sin calibracion metrologica cuando corresponda.",
+    "Niveles en dBFS; no son SPL salvo calibracion declarada.",
+    "Las comparaciones y alarmas indican cambios medibles, no diagnosticos.",
+    "Sin ensayos instrumentales ni validacion industrial.",
+]
+
+_UNKNOWN_LIMITATIONS = [
+    "Procedencia desconocida; no se presenta como medicion fisica.",
+    "Sensores sin calibracion metrologica declarada.",
+    "Niveles en dBFS; no son SPL.",
+    "Las comparaciones y alarmas indican cambios medibles, no diagnosticos.",
+    "Sin ensayos instrumentales ni validacion industrial.",
+]
+
+_REFERENCE_SOURCES = SCIENTIFIC_SOURCES + ["mimii2019", "mimii_dataset"]
+_FIELD_SOURCES = SCIENTIFIC_SOURCES + ["iso16063_1", "nist_sp811e2008"]
+_MIXED_SOURCES = SCIENTIFIC_SOURCES + ["mimii2019", "mimii_dataset", "iso16063_1"]
+
+
+def _data_class(reading: Dict[str, Any]) -> str:
+    metadata = reading.get("metadata") or {}
+    value = metadata.get("data_class")
+    if value in DATA_CLASSES:
+        return value
+    provenance = reading.get("provenance")
+    if provenance == "synthetic":
+        return "synthetic"
+    if provenance == "real":
+        return "reference_recording"
+    return "unknown"
+
+
+def _provenance_block(
+    readings: Iterable[Dict[str, Any]], counts: Dict[str, int]
+) -> tuple:
+    classes = Counter(_data_class(reading) for reading in readings)
+    keys = set(classes)
+    if keys == {"synthetic"}:
+        return (
+            {"counts": counts, "statement": "Datos sinteticos; no son mediciones de campo."},
+            list(LIMITATIONS),
+            list(SCIENTIFIC_SOURCES),
+        )
+    if keys == {"reference_recording"}:
+        return (
+            {
+                "counts": counts,
+                "statement": "Grabaciones reales de referencia; no son mediciones fisicas de campo.",
+                "data_classes": dict(sorted(classes.items())),
+            },
+            list(_REFERENCE_LIMITATIONS),
+            list(_REFERENCE_SOURCES),
+        )
+    if keys == {"field_measurement"}:
+        return (
+            {
+                "counts": counts,
+                "statement": "Mediciones fisicas de campo; calibracion metrologica segun registro.",
+                "data_classes": dict(sorted(classes.items())),
+            },
+            list(_FIELD_LIMITATIONS),
+            list(_FIELD_SOURCES),
+        )
+    if keys == {"unknown"}:
+        return (
+            {
+                "counts": counts,
+                "statement": "Procedencia desconocida; no se presenta como medicion fisica.",
+                "data_classes": dict(sorted(classes.items())),
+            },
+            list(_UNKNOWN_LIMITATIONS),
+            list(SCIENTIFIC_SOURCES),
+        )
+    return (
+        {
+            "counts": counts,
+            "statement": "Mezcla de datos sinteticos, grabaciones reales de referencia y/o mediciones de campo; ver conteos.",
+            "data_classes": dict(sorted(classes.items())),
+        },
+        list(_MIXED_LIMITATIONS),
+        list(_MIXED_SOURCES),
+    )
 
 
 def _canonical(value: Any) -> bytes:
@@ -228,7 +331,7 @@ def build_report(
                     "peak_hz": signal["spectrum"]["peak_hz"],
                     "window": signal["spectrum"]["window"],
                 },
-                "not_spl": True,
+                "not_spl": bool(signal.get("not_spl", True)),
             }
         )
     provenance_counts: Dict[str, int] = {}
@@ -236,6 +339,9 @@ def build_report(
         provenance_counts[reading["provenance"]] = (
             provenance_counts.get(reading["provenance"], 0) + 1
         )
+    provenance_block, limitations_block, sources_block = _provenance_block(
+        readings, provenance_counts
+    )
 
     content = {
         "schema_version": SCHEMA_VERSION,
@@ -254,10 +360,7 @@ def build_report(
             "readings": len(readings),
             "sensors": sorted({r["sensor_id"] for r in readings}),
         },
-        "provenance": {
-            "counts": provenance_counts,
-            "statement": "Datos sinteticos; no son mediciones de campo.",
-        },
+        "provenance": provenance_block,
         "units": {
             metric: dict(INDICATOR_SPECS[metric]) for metric in selected_metrics
         },
@@ -274,8 +377,8 @@ def build_report(
             "signal_hashes": sorted({r["signal_sha256"] for r in readings}),
         },
         "signals": signals_block,
-        "limitations": LIMITATIONS,
-        "scientific_sources": SCIENTIFIC_SOURCES,
+        "limitations": limitations_block,
+        "scientific_sources": sources_block,
         "model_version": "not_applicable_no_inference_model",
         "result_type": "heuristic_estimate",
         "not_a_diagnosis": True,

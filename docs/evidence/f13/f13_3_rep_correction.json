@@ -1,0 +1,103 @@
+{
+  "stage": "F13.3-REP-correction",
+  "date": "2026-12-07",
+  "baseline_head": "85e71a4",
+  "scope": "REP-01..03 y compatibilidad sintetica",
+  "clips_used": [
+    "mimii/mimii-fan-0db/fan/id_00/abnormal/00000052",
+    "mimii/mimii-pump-0db/pump/id_00/abnormal/00000047",
+    "mimii/mimii-slider-0db/slider/id_00/abnormal/00000071",
+    "mimii/mimii-valve-0db/valve/id_00/abnormal/00000045"
+  ],
+  "clips_repeated_960": false,
+  "checks": {
+    "REP-01_reproducible": true,
+    "REP-01_sha256_format": true,
+    "REP-01_real_provenance": true,
+    "REP-01_reference_statement": true,
+    "REP-01_no_diagnosis": true,
+    "REP-01_signal_hashes": true,
+    "REP-01_sources": true,
+    "REP-02_csv": true,
+    "REP-03_pdf": true,
+    "SYNTH_COMPAT": true,
+    "MIXED_PROVENANCE": true
+  },
+  "real_report": {
+    "content_sha256": "91ee2efa4441b2583e28b1a6d3f7d797f6f602c0c714c15fa9ac5cd75fcfef67",
+    "statement": "Grabaciones reales de referencia; no son mediciones fisicas de campo.",
+    "data_classes": {
+      "reference_recording": 4
+    },
+    "limitations": [
+      "Grabaciones reales de referencia; no son mediciones fisicas de campo.",
+      "Sensores de referencia sin calibracion metrologica.",
+      "Niveles en dBFS; no son SPL.",
+      "Las comparaciones y alarmas indican cambios medibles, no diagnosticos.",
+      "Sin ensayos instrumentales ni validacion industrial.",
+      "Audio MIMII de referencia; no se redistribuye."
+    ],
+    "scientific_sources": [
+      "nist_handbook151",
+      "nist_sematech_percentiles",
+      "student1908",
+      "welch1947",
+      "cohen1988",
+      "mimii2019",
+      "mimii_dataset"
+    ],
+    "signals": [
+      {
+        "asset_id": "f13-fan",
+        "signal_sha256": "92edd328e41008d7d05fc8ee2dbb5ce34a100e96ff1ab916400cf45e652ef9d9",
+        "not_spl": true
+      },
+      {
+        "asset_id": "f13-pump",
+        "signal_sha256": "c7aca3246fe89f42f53ad6e6ef444a2811455851cbf3cadfcd9c95a1de53b06e",
+        "not_spl": true
+      },
+      {
+        "asset_id": "f13-slider",
+        "signal_sha256": "43c3771cba9a806aa459ff9f14e184b67488681b7ee31128acdb7ee73f0c821d",
+        "not_spl": true
+      },
+      {
+        "asset_id": "f13-valve",
+        "signal_sha256": "0cbcaafc001fa2f998a496dd7bbcb419c102fed900651545f55aab02c99c5428",
+        "not_spl": true
+      }
+    ],
+    "csv_sha256": "35fec08973140455dca9252011dfc7dfabaa076c6bd1909acc82f7739f79218f",
+    "pdf_sha256": "b6fce22e930d92d61995aec1ed3c5fecf9f7a8fc24298b191ecc67bbba0855ce"
+  },
+  "mixed_report": {
+    "content_sha256": "37cedb2271568c252a260253383a07cb604dd06c5848668ab3b79e5a80072522",
+    "statement": "Mezcla de datos sinteticos, grabaciones reales de referencia y/o mediciones de campo; ver conteos.",
+    "data_classes": {
+      "reference_recording": 4,
+      "synthetic": 36
+    }
+  },
+  "synthetic_compatibility": {
+    "content_sha256": "c422539096a92f74e656059b4d90b2c573efdec4e085b59753a5258fd3fd12a9",
+    "expected": "c422539096a92f74e656059b4d90b2c573efdec4e085b59753a5258fd3fd12a9"
+  },
+  "references": {
+    "nist_fips180_4": "§6.2, FIPS PUB 180-4 (2015), DOI 10.6028/NIST.FIPS.180-4: SHA-256 para integridad/reproducibilidad; la serializacion canonica JSON es contrato interno, no requisito FIPS.",
+    "nist_handbook151": "DOI 10.18434/M32189: IC y suficiencia muestral; sin cambio de criterio.",
+    "student1908": "Biometrika 6(1):1-25, DOI 10.2307/2331554: distribucion t del IC.",
+    "welch1947": "Biometrika 34(1/2):28-35, DOI 10.2307/2332510: comparacion de medias.",
+    "cohen1988": "2.a ed., DOI 10.4324/9780203771587: tamano del efecto.",
+    "nist_sematech_percentiles": "§1.3.5.6, DOI 10.18434/M32189: percentil nearest-rank.",
+    "rep_contract": "REP-03: contrato interno de informes/exportaciones; sin norma externa de PDF.",
+    "provenance": "F13.1 retained_files/manifests; no inferencia bibliografica."
+  },
+  "f13_4_started": false,
+  "tests": {
+    "focused": "43 passed",
+    "postgresql": "1 passed",
+    "log": "docs/evidence/f13/f13_3_rep_tests.log",
+    "log_sha256": "1fd8659cb0ae3bccb45e1c52b8dde70f657b6a2c5b5ee18f32275662a29b79be"
+  }
+}

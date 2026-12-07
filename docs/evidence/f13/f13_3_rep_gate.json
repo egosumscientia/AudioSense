@@ -1,0 +1,32 @@
+{
+  "stage": "F13.3-REP-correction",
+  "status": "pass",
+  "checks": {
+    "REP-01_reproducible": true,
+    "REP-01_sha256_format": true,
+    "REP-01_real_provenance": true,
+    "REP-01_reference_statement": true,
+    "REP-01_no_diagnosis": true,
+    "REP-01_signal_hashes": true,
+    "REP-01_sources": true,
+    "REP-02_csv": true,
+    "REP-03_pdf": true,
+    "SYNTH_COMPAT": true,
+    "MIXED_PROVENANCE": true
+  },
+  "failed": [],
+  "evidence": "/Users/pauloenriquetorovalderrama/Documents/Projects/AudioSense/docs/evidence/f13/f13_3_rep_correction.json",
+  "f13_4_started": false,
+  "script_sha256": "6d4b34cdbfd9de45806b21184160ce53ab4a59ef2f74ed5051c1a67866034751",
+  "test_sha256": "a112b1794c9ce39fe6e3d3ccfa56e59805750f12403f5c59f4a6b3d5484972dc",
+  "correction_doc_sha256": "4c021ab6dd241c4751602031b74b258a61ec6765390bd11c7f6ab14c018da403",
+  "evidence_sha256": "dd6e95b270b861a701ef64a204b1209f97067601591340bb55e9e866a1e86d3a",
+  "original_f13_3_gate_sha256": "f96e5b747212ae5e0f8d82cd81c1808f2ed19cad93f50b142ffb46a24add1850",
+  "synthetic_compat_hash": "c422539096a92f74e656059b4d90b2c573efdec4e085b59753a5258fd3fd12a9",
+  "tests": {
+    "focused": "43 passed",
+    "postgresql": "1 passed",
+    "log": "docs/evidence/f13/f13_3_rep_tests.log",
+    "log_sha256": "1fd8659cb0ae3bccb45e1c52b8dde70f657b6a2c5b5ee18f32275662a29b79be"
+  }
+}
