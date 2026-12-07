@@ -1,0 +1,193 @@
+{
+  "f10": "validation",
+  "baseline": "9d87e29",
+  "checks": {
+    "all_wave_evidence_passes": true,
+    "six_waves_present": true,
+    "wave_plan_tests_33": true,
+    "dashboard_4_assets": true,
+    "history_144": true,
+    "signal_sha_matches": true,
+    "comparison_sufficient": true,
+    "report_reproducible": true,
+    "report_not_diagnosis": true,
+    "csv_has_content_sha": true,
+    "pdf_valid": true,
+    "plan_4_assets": true,
+    "industrial_isolation": true,
+    "no_cad_dependency": true
+  },
+  "all_checks_pass": true,
+  "subphases": {
+    "F10.1": true,
+    "F10.2": true,
+    "F10.3": true,
+    "F10.4": true,
+    "F10.5": true,
+    "F10.6": true
+  },
+  "metrics": {
+    "assets": 4,
+    "sensors": 8,
+    "readings": 144,
+    "active_alarms": 11,
+    "reports": 1,
+    "tests": 36
+  },
+  "integrated_flow": {
+    "dashboard": {
+      "assets_total": 4,
+      "assets_online": 2,
+      "assets_degraded": 1,
+      "assets_offline": 1,
+      "readings_total": 144,
+      "active_alarms": 11,
+      "last_update": "2026-12-02T10:00:00+00:00",
+      "measurements_by_source": {
+        "synthetic": 144,
+        "real": 0,
+        "unknown": 0
+      },
+      "units": "niveles en dBFS; no son SPL calibrado",
+      "not_spl": true
+    },
+    "history_result_sha256": "090822ff9f29cd2a5bc455dcae7b1a1e4e24f1567e7b203cae326282c278cf00",
+    "signal_sha256": "87d2df7f7e528b7000c983b13836af7058266a4d5a98093617c65e491a58fb6c",
+    "comparison": {
+      "metric": "rms_dbfs",
+      "p_value": 0.1883504868765752,
+      "cohen_d": 0.8786113786443959,
+      "conclusion": "sin diferencia concluyente en esta muestra"
+    },
+    "report": {
+      "report_id": "RPT-d144c5b43146",
+      "content_sha256": "d144c5b43146b2d4a4334a9302f37c7609874fa17d49f1bb1e5c3567626fdffb",
+      "scope_readings": 24,
+      "evidence_digest": "28d2581b0ef2b0c42a2eac386223fa994a465250aa2f64b9d74c40b8019ecb72"
+    },
+    "exports": {
+      "csv_bytes": 1892,
+      "csv_sha256": "4a1451d13d5007ba0ee3919bf94afe96ec4237fbc9df1674aeff91e8f30d32bd",
+      "pdf_bytes": 2740,
+      "pdf_sha256": "9bde0abb7ab61728e0bc7ae27cb63a11441a9a324e550a28b35660cf81be41a7"
+    },
+    "plan": {
+      "assets": 4,
+      "zones": 2,
+      "keyboard": [
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown",
+        "Enter",
+        "Escape"
+      ]
+    }
+  },
+  "timings": {
+    "dashboard": {
+      "repeats": 20,
+      "p50_ms": 0.345,
+      "p95_ms": 0.364,
+      "max_ms": 0.398
+    },
+    "history": {
+      "repeats": 20,
+      "p50_ms": 6.374,
+      "p95_ms": 6.784,
+      "max_ms": 15.167
+    },
+    "report": {
+      "repeats": 20,
+      "p50_ms": 2.156,
+      "p95_ms": 2.212,
+      "max_ms": 2.442
+    },
+    "csv": {
+      "repeats": 20,
+      "p50_ms": 0.032,
+      "p95_ms": 0.037,
+      "max_ms": 0.05
+    },
+    "pdf": {
+      "repeats": 20,
+      "p50_ms": 0.175,
+      "p95_ms": 0.2,
+      "max_ms": 0.226
+    },
+    "plan": {
+      "repeats": 20,
+      "p50_ms": 0.355,
+      "p95_ms": 0.371,
+      "max_ms": 0.422
+    }
+  },
+  "scientific_sources": [
+    "student1908",
+    "welch1947",
+    "cohen1988",
+    "nist_handbook151",
+    "nist_sematech_percentiles",
+    "nist_sp811e2008",
+    "smith2007dft",
+    "smith2011sasp",
+    "harris1978",
+    "rfc3550",
+    "rfc5905",
+    "rfc9110",
+    "mohan1992aries",
+    "peterson1961crc",
+    "nist_fips180_4"
+  ],
+  "limitations": [
+    "Datos sinteticos; no son mediciones de campo.",
+    "Sensores simulados sin calibracion metrologica.",
+    "Sin validacion instrumental ni de campo.",
+    "Las alarmas indican cambios medibles, no diagnosticos.",
+    "Sin compilador TypeScript ni auditor de accesibilidad automatizado.",
+    "Sin Docker, hardware ni dependencias entre repositorios."
+  ],
+  "manifest": {
+    "baseline": "9d87e29",
+    "evidence_files": {
+      "f10_1_dashboard.json": {
+        "sha256": "9f5527f945f25cc1d1f5eb046efac826cbe0767ee5006d509c079b1e27aa3ae4",
+        "all_checks_pass": true
+      },
+      "f10_2_histories.json": {
+        "sha256": "8653a3ddb085c4d9d0b5beb4a768b16ff4e6865fc85fb6e20d186464496a01a7",
+        "all_checks_pass": true
+      },
+      "f10_3_analysis.json": {
+        "sha256": "adab0a00e8776fd1adc4b6f990789f37a6b09183dad4e4b7a42c853cbef32676",
+        "all_checks_pass": true
+      },
+      "f10_4_reports.json": {
+        "sha256": "42b18a9c29c6fe44d082ab94324fe0cad431023268b6a2af06da66ab90759a08",
+        "all_checks_pass": true
+      },
+      "f10_5_export.json": {
+        "sha256": "188d10792a4b8eb8406f82abca5fda6df18c11696318280a82e144b091e53069",
+        "all_checks_pass": true
+      },
+      "f10_6_plan.json": {
+        "sha256": "7940de750c96d047546e0da3c125d293115fd8447836353afe95f0ad39e86000",
+        "all_checks_pass": true
+      }
+    },
+    "storage_root": "/Volumes/ADATA-1TB/audiosense/f10",
+    "tests": {
+      "command": "pytest tests/test_f10_platform.py -q",
+      "focused": 36,
+      "passed": true
+    },
+    "commits": [
+      "f9ced49",
+      "e309299",
+      "e1a2b86",
+      "ce4384e",
+      "75877b5",
+      "9d87e29"
+    ]
+  }
+}

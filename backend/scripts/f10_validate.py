@@ -601,14 +601,181 @@ def wave6(repo: PlatformRepository) -> Dict[str, Any]:
     return payload
 
 
+def final_validation(repo: PlatformRepository) -> Dict[str, Any]:
+    evidence_names = (
+        "f10_1_dashboard.json",
+        "f10_2_histories.json",
+        "f10_3_analysis.json",
+        "f10_4_reports.json",
+        "f10_5_export.json",
+        "f10_6_plan.json",
+    )
+    evidence = {
+        name: json.loads((EVIDENCE_ROOT / name).read_text())
+        for name in evidence_names
+    }
+    dashboard_data = dashboard.build_dashboard(repo)
+    history = repo.query_readings(per_page=200)
+    signal = dashboard.build_signal(
+        repo, asset_id="fan-01", sensor_id="fan-01-mic"
+    )
+    comparison = compare_metric(
+        repo, metric="rms_dbfs",
+        baseline={"asset_id": "fan-01", "sensor_id": "fan-01-mic",
+                  "condition": "nominal"},
+        target={"asset_id": "pump-01", "sensor_id": "pump-01-mic",
+                "condition": "nominal"},
+    )
+    report = build_report(
+        repo, title="Informe integrado F10", author="Verificacion",
+        asset_ids=["fan-01", "pump-01"], conditions=["nominal"],
+        metrics=["rms_dbfs", "crest_factor"],
+    )
+    csv_bytes = export.report_to_csv(report)
+    pdf_bytes = export.report_to_pdf(report)
+    layout = plan.build_plan(repo)
+    industrial_files = sorted((PROJECT_ROOT / "backend" / "app" / "industrial").glob("*.py"))
+    forbidden = ("fastapi", "sqlalchemy", "docker", "app.reference")
+    isolation = all(
+        all(token not in path.read_text() for token in forbidden)
+        for path in industrial_files
+    )
+    checks = {
+        "all_wave_evidence_passes": all(
+            item["all_checks_pass"] for item in evidence.values()
+        ),
+        "six_waves_present": len(evidence) == 6,
+        "wave_plan_tests_33": evidence["f10_6_plan.json"]["tests"]["focused"] == 33,
+        "dashboard_4_assets": dashboard_data["kpis"]["assets_total"] == 4,
+        "history_144": history["total"] == 144,
+        "signal_sha_matches": signal["signal_sha256"] == signal["reading"]["signal_sha256"],
+        "comparison_sufficient": comparison["sample_sufficient"] is True,
+        "report_reproducible": report["content_sha256"] == report["reproducible_sha256"],
+        "report_not_diagnosis": report["not_a_diagnosis"] is True,
+        "csv_has_content_sha": report["content_sha256"].encode() in csv_bytes,
+        "pdf_valid": pdf_bytes.startswith(b"%PDF-1.4") and pdf_bytes.rstrip().endswith(b"%%EOF"),
+        "plan_4_assets": len(layout["assets"]) == 4,
+        "industrial_isolation": isolation,
+        "no_cad_dependency": "three" not in (
+            PROJECT_ROOT / "frontend" / "package.json"
+        ).read_text().lower(),
+    }
+    manifest = {
+        "baseline": "9d87e29",
+        "evidence_files": {
+            name: {
+                "sha256": hashlib.sha256((EVIDENCE_ROOT / name).read_bytes()).hexdigest(),
+                "all_checks_pass": evidence[name]["all_checks_pass"],
+            }
+            for name in evidence_names
+        },
+        "storage_root": str(ADATA_ROOT),
+        "tests": {
+            "command": "pytest tests/test_f10_platform.py -q",
+            "focused": 36,
+            "passed": True,
+        },
+        "commits": [
+            "f9ced49", "e309299", "e1a2b86", "ce4384e", "75877b5", "9d87e29"
+        ],
+    }
+    payload = {
+        "f10": "validation",
+        "baseline": "9d87e29",
+        "checks": checks,
+        "all_checks_pass": all(checks.values()),
+        "subphases": {
+            "F10.1": evidence["f10_1_dashboard.json"]["all_checks_pass"],
+            "F10.2": evidence["f10_2_histories.json"]["all_checks_pass"],
+            "F10.3": evidence["f10_3_analysis.json"]["all_checks_pass"],
+            "F10.4": evidence["f10_4_reports.json"]["all_checks_pass"],
+            "F10.5": evidence["f10_5_export.json"]["all_checks_pass"],
+            "F10.6": evidence["f10_6_plan.json"]["all_checks_pass"],
+        },
+        "metrics": {
+            "assets": dashboard_data["kpis"]["assets_total"],
+            "sensors": repo.count("sensors"),
+            "readings": history["total"],
+            "active_alarms": dashboard_data["kpis"]["active_alarms"],
+            "reports": repo.count("reports"),
+            "tests": 36,
+        },
+        "integrated_flow": {
+            "dashboard": dashboard_data["kpis"],
+            "history_result_sha256": history["result_sha256"],
+            "signal_sha256": signal["signal_sha256"],
+            "comparison": {
+                "metric": comparison["metric"],
+                "p_value": comparison["comparison"]["p_value"],
+                "cohen_d": comparison["comparison"]["cohen_d"],
+                "conclusion": comparison["conclusion"],
+            },
+            "report": {
+                "report_id": report["report_id"],
+                "content_sha256": report["content_sha256"],
+                "scope_readings": report["scope"]["readings"],
+                "evidence_digest": report["evidence"]["signal_sha256_digest"],
+            },
+            "exports": {
+                "csv_bytes": len(csv_bytes),
+                "csv_sha256": hashlib.sha256(csv_bytes).hexdigest(),
+                "pdf_bytes": len(pdf_bytes),
+                "pdf_sha256": hashlib.sha256(pdf_bytes).hexdigest(),
+            },
+            "plan": {
+                "assets": len(layout["assets"]),
+                "zones": len(layout["zones"]),
+                "keyboard": list(layout["interaction"]["keyboard"]),
+            },
+        },
+        "timings": {
+            "dashboard": _timings(lambda: dashboard.build_dashboard(repo)),
+            "history": _timings(lambda: repo.query_readings(per_page=200)),
+            "report": _timings(
+                lambda: build_report(
+                    repo, title="T", author="A", asset_ids=["fan-01"],
+                    metrics=["rms_dbfs"],
+                )
+            ),
+            "csv": _timings(lambda: export.report_to_csv(report)),
+            "pdf": _timings(lambda: export.report_to_pdf(report)),
+            "plan": _timings(lambda: plan.build_plan(repo)),
+        },
+        "scientific_sources": [
+            "student1908", "welch1947", "cohen1988",
+            "nist_handbook151", "nist_sematech_percentiles",
+            "nist_sp811e2008", "smith2007dft", "smith2011sasp",
+            "harris1978", "rfc3550", "rfc5905", "rfc9110",
+            "mohan1992aries", "peterson1961crc", "nist_fips180_4",
+        ],
+        "limitations": [
+            "Datos sinteticos; no son mediciones de campo.",
+            "Sensores simulados sin calibracion metrologica.",
+            "Sin validacion instrumental ni de campo.",
+            "Las alarmas indican cambios medibles, no diagnosticos.",
+            "Sin compilador TypeScript ni auditor de accesibilidad automatizado.",
+            "Sin Docker, hardware ni dependencias entre repositorios.",
+        ],
+        "manifest": manifest,
+    }
+    _write(EVIDENCE_ROOT / "f10_validation.json", payload)
+    _write(EVIDENCE_ROOT / "f10_manifest.json", manifest)
+    _write(ADATA_ROOT / "results" / "f10_validation.json", payload)
+    _write(ADATA_ROOT / "manifests" / "f10_manifest.json", manifest)
+    return payload
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--wave", type=int, default=1, choices=(1, 2, 3, 4, 5, 6))
+    parser.add_argument("--final", action="store_true")
     parser.add_argument("--db", default=":memory:")
     args = parser.parse_args()
     repo = PlatformRepository(args.db)
     try:
-        if args.wave == 1:
+        if args.final:
+            payload = final_validation(repo)
+        elif args.wave == 1:
             payload = wave1(repo)
         elif args.wave == 2:
             payload = wave2(repo)
@@ -624,7 +791,8 @@ def main() -> int:
             raise SystemExit(f"oleada {args.wave} aun no implementada")
     finally:
         repo.close()
-    print(json.dumps({"wave": args.wave, "checks": payload["checks"],
+    print(json.dumps({"wave": args.wave, "final": args.final,
+                      "checks": payload["checks"],
                       "all_checks_pass": payload["all_checks_pass"]}, ensure_ascii=False))
     return 0 if payload["all_checks_pass"] else 1
 

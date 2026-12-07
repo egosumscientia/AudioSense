@@ -672,3 +672,121 @@ def test_interfaz_plano_accesible_y_sin_cad():
     assert "Alternativa textual" in plan_panel
     assert "aria-live" in plan_panel
     assert "<svg" in plan_panel
+
+
+# --- Aceptacion integral F10 ---------------------------------------------
+
+
+def test_flujo_integrado_dashboard_historial_analisis_informe_exportacion_plano(repo):
+    client = api_client(repo)
+    dashboard_response = client.get("/v3/platform/dashboard")
+    assert dashboard_response.status_code == 200
+    dashboard_body = dashboard_response.json()
+    asset = next(item for item in dashboard_body["assets"] if item["asset_id"] == "fan-01")
+    assert asset["sensors"][0]["latest_reading_id"]
+
+    history = client.get(
+        "/v3/platform/history",
+        params={
+            "asset_id": "fan-01",
+            "sensor_id": asset["sensors"][0]["sensor_id"],
+            "condition": "nominal",
+            "per_page": 50,
+        },
+    )
+    assert history.status_code == 200
+    reading_id = history.json()["items"][-1]["reading_id"]
+    assert reading_id in {item["reading_id"] for item in history.json()["items"]}
+
+    signal = client.get(
+        "/v3/platform/signals",
+        params={"asset_id": "fan-01", "reading_id": reading_id},
+    )
+    assert signal.status_code == 200
+    signal_body = signal.json()
+    assert signal_body["signal_sha256"] == signal_body["reading"]["signal_sha256"]
+
+    comparison = client.get(
+        "/v3/platform/compare",
+        params={
+            "metric": "rms_dbfs",
+            "baseline_asset": "fan-01",
+            "target_asset": "pump-01",
+            "baseline_sensor_id": "fan-01-mic",
+            "target_sensor_id": "pump-01-mic",
+            "baseline_condition": "nominal",
+            "target_condition": "nominal",
+        },
+    )
+    assert comparison.status_code == 200
+    assert comparison.json()["result_type"] == "heuristic_estimate"
+
+    report_response = client.post(
+        "/v3/platform/reports",
+        json={
+            "title": "Informe integrado F10",
+            "author": "Verificacion",
+            "asset_ids": ["fan-01", "pump-01"],
+            "conditions": ["nominal"],
+            "metrics": ["rms_dbfs", "crest_factor"],
+        },
+    )
+    assert report_response.status_code == 200
+    report = report_response.json()
+    assert reading_id in report["evidence"]["reading_ids"]
+    assert report["not_a_diagnosis"] is True
+    csv_response = client.get(f"/v3/platform/reports/{report['report_id']}/csv")
+    pdf_response = client.get(f"/v3/platform/reports/{report['report_id']}/pdf")
+    assert csv_response.status_code == pdf_response.status_code == 200
+    assert report["content_sha256"].encode() in csv_response.content
+
+    plan_response = client.get("/v3/platform/plan")
+    assert plan_response.status_code == 200
+    moved = client.patch(
+        "/v3/platform/plan/assets/fan-01", json={"x": 160, "y": 120}
+    )
+    assert moved.status_code == 200
+    fan = next(item for item in moved.json()["assets"] if item["asset_id"] == "fan-01")
+    assert (fan["x"], fan["y"]) == (160.0, 120.0)
+    after = client.get(
+        "/v3/platform/history", params={"asset_id": "fan-01", "per_page": 1}
+    )
+    assert after.status_code == 200 and after.json()["total"] == 36
+
+
+def test_evidencias_de_todas_las_oleadas_estan_completas():
+    expected = {
+        "f10_1_dashboard.json": 7,
+        "f10_2_histories.json": 12,
+        "f10_3_analysis.json": 20,
+        "f10_4_reports.json": 25,
+        "f10_5_export.json": 29,
+        "f10_6_plan.json": 33,
+    }
+    for filename, focused in expected.items():
+        payload = json.loads(
+            (ROOT / "docs" / "evidence" / "f10" / filename).read_text()
+        )
+        assert payload["all_checks_pass"] is True, filename
+        assert payload["tests"]["focused"] == focused, filename
+        assert payload["tests"]["passed"] is True, filename
+    assert (ROOT / "docs" / "ACEPTACION_F09.md").exists()
+    for index in range(1, 7):
+        assert (ROOT / "docs" / f"ACEPTACION_F10.{index}.md").exists()
+
+
+def test_aislamiento_de_la_plataforma_y_sin_dependencias_externas():
+    industrial_root = ROOT / "backend" / "app" / "industrial"
+    forbidden = ("fastapi", "sqlalchemy", "docker", "app.lab.safety", "app.reference")
+    for path in industrial_root.glob("*.py"):
+        text = path.read_text()
+        assert all(name not in text for name in forbidden), path.name
+    package = json.loads((ROOT / "frontend" / "package.json").read_text())
+    dependencies = set(package["dependencies"]) | set(package["devDependencies"])
+    assert {"next", "react", "react-dom", "recharts"} <= dependencies
+    assert not ({"three", "konva", "fabric", "cesium", "openlayers"} & dependencies)
+    shell = (
+        ROOT / "frontend" / "app" / "components" / "industrial" / "IndustrialApp.tsx"
+    ).read_text()
+    for panel in ("DashboardPanel", "HistoryPanel", "ComparisonPanel", "ReportsPanel", "PlanPanel"):
+        assert panel in shell

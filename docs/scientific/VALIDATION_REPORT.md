@@ -160,6 +160,15 @@ No se encontraron errores dimensionales en RMS, potencia media, integral PSD, Pa
 - **Pruebas:** 29 focalizadas acumuladas; 13/13 comprobaciones numéricas, 15/15 de informe y 13/13 de exportación.
 - **Limitación:** datos sintéticos, independencia de ventanas no garantizada, sin corrección por comparaciones múltiples y sin validación instrumental. No es diagnóstico.
 
-## 15. Conclusión
+## 15. F10 — aceptación integral
 
-Las capacidades DSP de F05 están numéricamente verificadas contra soluciones analíticas e implementaciones independientes. F06 tiene implementación y protocolo reproducibles, pero **no cumple los criterios pre-registrados de detección en MIMII**; el autoencoder oficial DCASE 2022 tampoco los cumple ni supera a F06.3. F08 fue aceptada en alcance software y F09 demuestra adquisición, pérdida explícita y recuperación con fuentes simuladas. F10.3 valida comparaciones con incertidumbre y suficiencia muestral, sin diagnóstico. No existe validación física ni autorización para afirmar detección, diagnóstico, pronóstico o generalización industrial.
+- **Subfases:** F10.1–F10.6 aceptadas con 7, 12, 20, 25, 29 y 33 pruebas acumuladas; integral con 36.
+- **Flujo completo:** dashboard → histórico → señal → comparación → informe → CSV/PDF → plano verificado extremo a extremo.
+- **Contratos:** procedencia sintética, unidades dBFS no SPL, alarmas `measurement_change`, consultas deterministas, informes reproducibles y exportación fiel.
+- **Aislamiento:** `app/industrial` no importa FastAPI, SQLAlchemy, Docker ni `app.reference`; sin CAD, hardware ni dependencias entre repositorios.
+- **Métricas:** 4 activos, 8 sensores, 144 lecturas, 11 alarmas; dashboard p95 0,385 ms; histórico p95 6,972 ms; informe p95 2,315 ms.
+- **Limitación:** datos sintéticos, sin calibración instrumental; comparaciones descriptivas, no diagnóstico.
+
+## 16. Conclusión
+
+Las capacidades DSP de F05 están numéricamente verificadas contra soluciones analíticas e implementaciones independientes. F06 tiene implementación y protocolo reproducibles, pero **no cumple los criterios pre-registrados de detección en MIMII**; el autoencoder oficial DCASE 2022 tampoco los cumple ni supera a F06.3. F08 fue aceptada en alcance software y F09 demuestra adquisición, pérdida explícita y recuperación con fuentes simuladas. F10 valida la plataforma web completa con 36 pruebas, comparaciones con incertidumbre, informes reproducibles, exportación determinista y plano accesible, sin diagnóstico. No existe validación física ni autorización para afirmar detección, diagnóstico, pronóstico o generalización industrial.

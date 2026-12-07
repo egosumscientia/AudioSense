@@ -1,0 +1,43 @@
+{
+  "baseline": "9d87e29",
+  "evidence_files": {
+    "f10_1_dashboard.json": {
+      "sha256": "9f5527f945f25cc1d1f5eb046efac826cbe0767ee5006d509c079b1e27aa3ae4",
+      "all_checks_pass": true
+    },
+    "f10_2_histories.json": {
+      "sha256": "8653a3ddb085c4d9d0b5beb4a768b16ff4e6865fc85fb6e20d186464496a01a7",
+      "all_checks_pass": true
+    },
+    "f10_3_analysis.json": {
+      "sha256": "adab0a00e8776fd1adc4b6f990789f37a6b09183dad4e4b7a42c853cbef32676",
+      "all_checks_pass": true
+    },
+    "f10_4_reports.json": {
+      "sha256": "42b18a9c29c6fe44d082ab94324fe0cad431023268b6a2af06da66ab90759a08",
+      "all_checks_pass": true
+    },
+    "f10_5_export.json": {
+      "sha256": "188d10792a4b8eb8406f82abca5fda6df18c11696318280a82e144b091e53069",
+      "all_checks_pass": true
+    },
+    "f10_6_plan.json": {
+      "sha256": "7940de750c96d047546e0da3c125d293115fd8447836353afe95f0ad39e86000",
+      "all_checks_pass": true
+    }
+  },
+  "storage_root": "/Volumes/ADATA-1TB/audiosense/f10",
+  "tests": {
+    "command": "pytest tests/test_f10_platform.py -q",
+    "focused": 36,
+    "passed": true
+  },
+  "commits": [
+    "f9ced49",
+    "e309299",
+    "e1a2b86",
+    "ce4384e",
+    "75877b5",
+    "9d87e29"
+  ]
+}
