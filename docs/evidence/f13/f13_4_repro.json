@@ -109,21 +109,22 @@
     "F13-REPRO-04_no_algorithm_changes": "certified_freeze_hashes_match",
     "seed_declaration_bootstrap": "certified_seed_42_n_200_exact_STAT-04",
     "hash_and_canonical_contract": "certified_for_deterministic_subset_and_within_run_report",
-    "full_f13_4_reproducibility": "partial"
+    "full_f13_4_reproducibility": "partial_blocked",
+    "rep_documentary_canonical_content": "certified_canonical_and_exports",
+    "rep_independent_constructor_replay": "not_certified_missing_reading_snapshot"
   },
   "blockers": [
-    "No existe evidencia de una segunda ejecucion independiente del constructor de informes corregido sobre el mismo alcance de 960 readings/16 senales; solo igualdad de dos construcciones en el mismo proceso."
+    "No estan persistidas las 960 lecturas/indicadores; solo el payload del informe y sus agregados. La comprobacion independiente del constructor no puede ejecutarse sin un snapshot por lectura o sin reprocesar clips."
   ],
   "minimum_pending_check": {
-    "description": "Persistir las entradas REP (960 readings/indicadores y 16 referencias de senal) y ejecutar el constructor corregido en un segundo proceso independiente sobre el mismo alcance; comparar content_sha256 a6f8262e..., CSV 5fdb9170... y PDF e81f102c... con la primera ejecucion. No reprocesar los 960 clips.",
+    "description": "Persistir un snapshot por lectura (960 indicadores + 16 referencias de senal) del mismo alcance y ejecutar build_report en un segundo proceso independiente; comparar content_sha256 a6f8262e..., CSV 5fdb9170... y PDF e81f102c.... No reprocesar los 960 clips.",
     "authorization_required": true,
     "executed": false
   },
   "references": {
-    "nist_fips180_4": "§6.2, FIPS PUB 180-4 (2015), DOI 10.6028/NIST.FIPS.180-4: SHA-256 de evidencias y subconjunto canonico; la canonicalizacion JSON es contrato interno, no requisito FIPS.",
-    "efron1979": "Ann. Statist.; DOI 10.1214/aos/1176344552: bootstrap con semilla 42 y n=200; STAT-04 exacto."
+    "nist_fips180_4": "§6.2, FIPS PUB 180-4 (2015), DOI 10.6028/NIST.FIPS.180-4: SHA-256 de contenido canonico y exportaciones; la canonicalizacion JSON es contrato interno, no requisito FIPS."
   },
-  "conclusion": "F13.4 acreditable documentalmente para 20 criterios deterministas y para la ausencia de cambios de codigo; no acreditable para la reproducibilidad independiente del componente REP corregido. Se solicita autorizacion para la comprobacion minima pendiente; no se ejecuta.",
+  "conclusion": "F13.4 queda parcial y bloqueada: 20/20 criterios deterministas exactos y contenido REP/documental canonico verificado; la ejecucion independiente del constructor REP no puede acreditarse sin el snapshot de las 960 lecturas. Se solicita autorizacion; no se ejecuta. F13.5 no iniciada.",
   "f13_5_started": false,
   "canonicalization": {
     "contract": "JSON canonico interno: sort_keys=True, separators=(\",\", \":\"), ensure_ascii=False",
@@ -145,5 +146,44 @@
     "protocol": true,
     "historical_evidence": true,
     "f13_5_started": false
-  }
+  },
+  "authorized_substitution": {
+    "document": "docs/F13.4_CIERRE_ADENDA.md",
+    "scope": "Sustituir la repeticion integral por evidencia documental y una comprobacion independiente del constructor de informes.",
+    "protocol_preserved": true,
+    "criteria_changed": false
+  },
+  "documentary_report_check": {
+    "canonical_content_sha256_matches_field": true,
+    "canonical_content_sha256": "a6f8262ea8bdd0a9fb57e563c250c78720996a0dc24eaca53f598d1855496837",
+    "excluded_variable_metadata": [
+      "content_sha256",
+      "created_at",
+      "created_now",
+      "report_id",
+      "reproducibility",
+      "reproducible_sha256"
+    ],
+    "report_json_sha256": "a21aa96cb3f39ea11622743ac20245f4ea2e2f45b3ef8119bef4fd93ca71812f",
+    "report_json_matches_gate": true,
+    "csv_sha256": "5fdb917080751b4351ab37da3214b6a9f2ce00dd60c80678b97097874f147d63",
+    "csv_matches_gate": true,
+    "pdf_sha256": "e81f102c3220d535267d9646eced415aecf0a325ab7a07bb4115f17a76304b45",
+    "pdf_matches_gate": true,
+    "provenance_reference_960": true,
+    "units_present": true,
+    "signals_16": true,
+    "not_diagnosis": true
+  },
+  "independent_constructor_replay": {
+    "executed": false,
+    "reason": "Las 960 lecturas/indicadores se calcularon en memoria y no se persistieron; el report payload solo conserva agregados y 16 senales. Reconstruirlas exigiria reprocesar los 960 clips o fabricar valores, ambos prohibidos.",
+    "required_input": "Snapshot por lectura: 960 indicadores y 16 referencias de senal del mismo alcance."
+  },
+  "resources": {
+    "mode": "documentary_only",
+    "clips_reprocessed": 0
+  },
+  "prior_reference_note": "efron1979 se uso en el registro F13.4 anterior; no se reconsulto en este cierre.",
+  "closure_addendum": "docs/F13.4_CIERRE_ADENDA.md"
 }
