@@ -1,0 +1,79 @@
+{
+  "phase": "F09.2",
+  "title": "Arquitectura e ingesta multisensor",
+  "date": "2026-12-07",
+  "line_base": "502bd7073d771c24a6c75aeb2f2b9d35e57a4730",
+  "artifacts": {
+    "backend/app/acquisition/__init__.py": {
+      "sha256": "43c639f727263b51089eeaaac0ae930b6deed99239ff635466df6fbe8e6b7339",
+      "bytes": 1286
+    },
+    "backend/app/acquisition/adapters/__init__.py": {
+      "sha256": "49c894440412ff0c8d0bbbd51efd27d2f8fd6f2c4dcec960db6d5f2879d6d640",
+      "bytes": 367
+    },
+    "backend/app/acquisition/adapters/base.py": {
+      "sha256": "2467e5a4015891770613d5b0d0a919c6655ddf7b2e8b39ec09f191aaec91ed46",
+      "bytes": 1461
+    },
+    "backend/app/acquisition/adapters/simulated.py": {
+      "sha256": "43b5c8582237d50dc28ef0abc086c1d0bbef727b39243161d63fa111857341c2",
+      "bytes": 8223
+    },
+    "backend/app/acquisition/contracts.py": {
+      "sha256": "7645e4ddf7bed3469a3addf28f8267fadb825e2dc9d3480e3ff71ce234f84c1e",
+      "bytes": 22863
+    },
+    "backend/app/acquisition/fixtures.py": {
+      "sha256": "6eaf1501523e59b5e9e1349162f5a2803ed2c1f7b8634a7b58dc9c6a4375a3a4",
+      "bytes": 7094
+    },
+    "backend/app/acquisition/ingestion.py": {
+      "sha256": "2414f076fc8c9ab6dbdae9936b9fecfc4e397db0af29ddeb134f64407ef9f321",
+      "bytes": 22363
+    },
+    "backend/app/acquisition/registry.py": {
+      "sha256": "c549f1fb4a0f472fdc5a8ecd2e18a14996d6a4b9e297b78fc86fae54552c8287",
+      "bytes": 9311
+    },
+    "backend/app/acquisition/stores.py": {
+      "sha256": "0ded6c74957d4c4d0ed6026a788286bcb9a5f35592c31d058a29c00d01ca2c63",
+      "bytes": 7834
+    }
+  },
+  "tests": {
+    "f09x_acquisition": "11/11",
+    "f09x_inventory": "6/6",
+    "f09_edge_regression": "15/15"
+  },
+  "capabilities": [
+    "Contratos diferenciados de señal muestreada, variable operativa y evento",
+    "Registro versionado de dispositivos y canales",
+    "Registro extensible de adaptadores independiente de fabricante",
+    "Descubrimiento cuando el adaptador lo declara; registro explícito",
+    "Ingesta sobre BlockEnvelope, SegmentStore, buffer acotado y SequenceTracker",
+    "Sidecar de calidad y calibración por bloque",
+    "Variables y eventos append-only idempotentes con SHA-256 de línea",
+    "Recuperación con detección de sidecars huérfanos o faltantes",
+    "Invariante de pérdida: esperados = persistidos + huecos contabilizados",
+    "Integración con AcquisitionSource y buffer; ingestión concurrente por flujos"
+  ],
+  "checks": {
+    "loss_invariant_tests": true,
+    "recovery_quality_mismatch": 0,
+    "concurrent_streams": 4,
+    "concurrent_blocks": 100,
+    "unaccounted_loss": 0,
+    "heterogeneous_units_rejected": true,
+    "unknown_channel_rejected": true,
+    "core_isolation": "sin fastapi, sqlalchemy ni app.lab.safety"
+  },
+  "limitations": [
+    "Todos los dispositivos y señales son simulados; no hay hardware.",
+    "El descubrimiento simulado es de un dispositivo por adaptador.",
+    "Las variables operativas no se validan contra un mapa de registros real.",
+    "No se implementan todavía MQTT, TCP, Modbus, OPC UA ni USB Audio.",
+    "La persistencia usa sistema de archivos local; sin transacciones entre segmentos y sidecar."
+  ],
+  "accepted_scope": "F09.2 arquitectura, registro, descubrimiento e ingesta; no se acepta aún F09 ampliada."
+}
