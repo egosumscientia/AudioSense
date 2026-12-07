@@ -365,10 +365,41 @@ def test_adaptador_simulado_extremo_a_extremo(tmp_path):
 
 
 def test_nucleo_de_adquisicion_aislado():
+    import subprocess
     import sys
+    from pathlib import Path
 
-    import app.acquisition  # noqa: F401
+    backend = Path(__file__).resolve().parents[1]
+    code = (
+        "import sys, app.acquisition; "
+        "print(int('fastapi' in sys.modules), int('sqlalchemy' in sys.modules), "
+        "int('app.lab.safety' in sys.modules))"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", code], cwd=backend, capture_output=True, text=True, timeout=30
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "0 0 0"
 
-    assert "fastapi" not in sys.modules
-    assert "sqlalchemy" not in sys.modules
-    assert "app.lab.safety" not in sys.modules
+
+def test_stream_id_no_se_reutiliza_entre_dispositivos(tmp_path):
+    service = IngestionService(demo_registry(), tmp_path)
+    service.open()
+    assert service.ingest_signal(signal(sequence=0, start=0)).written
+    from app.acquisition import ChannelQuality, SampledSignal
+    other = SampledSignal(
+        device_id="daq-usb-01",
+        stream_id="signals",
+        sequence=0,
+        start_sample=0,
+        sample_rate_hz=48000.0,
+        channel_ids=("left", "right"),
+        acquired_monotonic_ns=0,
+        device_time_ns=0,
+        payload=np.zeros((32, 2)),
+        units=(UNIT, UNIT),
+        quality=(ChannelQuality("left"), ChannelQuality("right")),
+    )
+    with pytest.raises(ValueError):
+        service.ingest_signal(other)
+    service.close()

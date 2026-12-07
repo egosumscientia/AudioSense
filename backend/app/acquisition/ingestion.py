@@ -79,6 +79,7 @@ class IngestionService:
         self._lock = threading.RLock()
         self._trackers: Dict[str, SequenceTracker] = {}
         self._streams: Dict[str, _StreamState] = {}
+        self._stream_devices: Dict[str, str] = {}
         self._opened = False
         self._recovery: Dict[str, Any] = {}
 
@@ -88,6 +89,7 @@ class IngestionService:
                 return self._recovery
             self._recovery = self.stores.open()
             for block in self.stores.sampled.recovery.recovered_blocks:
+                self._claim_stream(block.device_id, block.stream_id)
                 tracker = self._tracker(block.stream_id)
                 observed = tracker.observe(
                     block.sequence, block.start_sample, block.n_samples
@@ -127,7 +129,18 @@ class IngestionService:
         if state.last_sequence is None or sequence > state.last_sequence:
             state.last_sequence = sequence
 
+    def _claim_stream(self, device_id: str, stream_id: str) -> None:
+        owner = self._stream_devices.get(stream_id)
+        if owner is None:
+            self._stream_devices[stream_id] = device_id
+        elif owner != device_id:
+            raise ValueError(
+                f"stream_id {stream_id!r} ya pertenece a {owner!r}; "
+                "use un stream_id unico por dispositivo"
+            )
+
     def _validate_signal(self, signal: SampledSignal) -> None:
+        self._claim_stream(signal.device_id, signal.stream_id)
         device = self.registry.get(signal.device_id)
         available = {channel.channel_id: channel for channel in device.channels}
         for index, channel_id in enumerate(signal.channel_ids):

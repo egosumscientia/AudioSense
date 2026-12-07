@@ -1,0 +1,3 @@
+# Informe final — F09 ampliada
+
+F09 ampliada aceptada en alcance software. Ocho oleadas (F09.0–F09.8) con actas y commits independientes. Inventario: 196 elementos (84 sensores, 17 MCU, 10 embebidos, 22 PLC, 12 variadores, 16 DAQ, 17 interfaces, 18 protocolos); C0=2, C1=182, C2=1, C3=11, C4/C5=0. Adaptadores: ESP32 ASF1, MQTT 3.1.1, TCP/TLS, Modbus TCP/RTU, OPC UA, USB Audio/UAC y DAQ virtual. Pruebas: 78/78; 6 flujos concurrentes, 45 bloques y 25 variables, pérdida 0, recuperación íntegra, p95 26 ms. Integración F10: dispositivos, canales, configuración, señal y variables. Límites: sin hardware, metrología, PLC/DAQ reales ni TLS en firmware; PROFINET, EtherNet/IP, EtherCAT, CANopen e IO-Link pendientes. R01 es la siguiente puerta antes de F13. Sin bloqueos de software.

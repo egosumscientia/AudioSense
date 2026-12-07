@@ -5,7 +5,7 @@ from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.db import init_db
-from app.routers import analysis, developer, anomaly, industrial
+from app.routers import analysis, developer, anomaly, industrial, f09x
 
 
 @asynccontextmanager
@@ -30,6 +30,7 @@ app.include_router(analysis.router)
 app.include_router(developer.router)
 app.include_router(anomaly.router)
 app.include_router(industrial.router)
+app.include_router(f09x.router)
 
 @app.get("/")
 def health():

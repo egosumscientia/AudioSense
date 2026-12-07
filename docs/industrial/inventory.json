@@ -41,8 +41,9 @@
     },
     "by_level": {
       "C0": 2,
-      "C1": 193,
-      "C3": 1
+      "C1": 182,
+      "C2": 1,
+      "C3": 11
     },
     "by_family": {
       "sensors": {
@@ -2930,10 +2931,13 @@
           }
         ],
         "adapter_required": "esp32_firmware",
-        "level": "C1",
-        "evidence": "Ficha de catálogo oficial con interfaz/protocolo declarados; pendiente de adaptador y validación.",
-        "limitations": "Sin hardware real ni ensayo metrológico; nivel software.",
-        "notes": ""
+        "level": "C3",
+        "evidence": "Validacion profile.esp32_asf1 (C3): Firmware ESP32-S3 compilado para I2S/ADC y protocolo ASF1 validado con simulador host; no hay hardware. Evidencia: docs/evidence/f09_expanded/f09_3_firmware.json; docs/evidence/f09_expanded/f09_8_validation.json",
+        "limitations": "Sin hardware real ni ensayo metrológico; nivel software. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial.",
+        "notes": "",
+        "validation_profiles": [
+          "profile.esp32_asf1"
+        ]
       },
       {
         "id": "mcu.espressif.esp32c6",
@@ -5385,7 +5389,7 @@
         "electrical": "3.3 V CMOS típico; BCLK, LRCLK, SD",
         "bandwidth": "hasta varios MHz",
         "adapter": "i2s_microphone / esp32_firmware",
-        "level": "C1",
+        "level": "C3",
         "documentation": [
           {
             "title": "Philips I²S bus specification",
@@ -5393,7 +5397,12 @@
             "retrieved": null
           }
         ],
-        "notes": "Sincronía por reloj; longitud de muestras y justificación a verificar."
+        "notes": "Sincronía por reloj; longitud de muestras y justificación a verificar.",
+        "evidence": "Validacion profile.i2s (C3): Ruta I2S del firmware compilada y protocolo simulado; no se validaron relojes ni niveles eléctricos. Evidencia: docs/evidence/f09_expanded/f09_3_firmware.json; docs/evidence/f09_expanded/f09_8_validation.json",
+        "limitations": "Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial.",
+        "validation_profiles": [
+          "profile.i2s"
+        ]
       },
       {
         "id": "if.pdm",
@@ -5511,7 +5520,7 @@
         "electrical": "0–3.3 V/0–5 V/±10 V según acondicionamiento",
         "bandwidth": "hasta MHz",
         "adapter": "analog_daq / mcu_gpio_bus",
-        "level": "C1",
+        "level": "C2",
         "documentation": [
           {
             "title": "IEEE Std 1241 ADC terminology",
@@ -5519,7 +5528,12 @@
             "retrieved": null
           }
         ],
-        "notes": "Resolución, referencia, ruido y alias."
+        "notes": "Resolución, referencia, ruido y alias.",
+        "evidence": "Validacion profile.adc (C2): Firmware ADC compilado y arquitectura de adquisición; sin validación de señal ADC real. Evidencia: docs/evidence/f09_expanded/f09_3_firmware.json",
+        "limitations": "Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial.",
+        "validation_profiles": [
+          "profile.adc"
+        ]
       },
       {
         "id": "if.iepe",
@@ -5619,7 +5633,7 @@
         "electrical": "diferencial, hasta 1200 m",
         "bandwidth": "hasta 10 Mbps",
         "adapter": "serial_modbus_rtu",
-        "level": "C1",
+        "level": "C3",
         "documentation": [
           {
             "title": "TIA-485-A",
@@ -5627,7 +5641,12 @@
             "retrieved": null
           }
         ],
-        "notes": "Terminación, polarización y topología."
+        "notes": "Terminación, polarización y topología.",
+        "evidence": "Validacion profile.rs485 (C3): Modbus RTU sobre socket simulado; no RS-485 físico ni aislamiento. Evidencia: docs/evidence/f09_expanded/f09_5_industrial.json",
+        "limitations": "Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial.",
+        "validation_profiles": [
+          "profile.rs485"
+        ]
       },
       {
         "id": "if.can",
@@ -5655,7 +5674,7 @@
         "electrical": "100BASE-TX/1000BASE-T",
         "bandwidth": "100 Mbps–1 Gbps",
         "adapter": "tcp_ip / mqtt / modbus_tcp / opcua",
-        "level": "C1",
+        "level": "C3",
         "documentation": [
           {
             "title": "IEEE 802.3",
@@ -5663,7 +5682,12 @@
             "retrieved": null
           }
         ],
-        "notes": "Aislamiento, segmentación y seguridad."
+        "notes": "Aislamiento, segmentación y seguridad.",
+        "evidence": "Validacion profile.ethernet (C3): TCP, MQTT, Modbus TCP y OPC UA sobre sockets locales; no red industrial. Evidencia: docs/evidence/f09_expanded/f09_4_transports.json; docs/evidence/f09_expanded/f09_5_industrial.json; docs/evidence/f09_expanded/f09_8_validation.json",
+        "limitations": "Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial.",
+        "validation_profiles": [
+          "profile.ethernet"
+        ]
       },
       {
         "id": "if.usb",
@@ -5673,7 +5697,7 @@
         "electrical": "USB 2.0/3.x; 5 V VBUS",
         "bandwidth": "12 Mbps–5 Gbps",
         "adapter": "usb_audio / usb_daq",
-        "level": "C1",
+        "level": "C3",
         "documentation": [
           {
             "title": "USB 2.0 specification",
@@ -5681,7 +5705,12 @@
             "retrieved": null
           }
         ],
-        "notes": "Clase de audio USB y límites de energía."
+        "notes": "Clase de audio USB y límites de energía.",
+        "evidence": "Validacion profile.usb (C3): USB Audio virtual, parser UAC y backend opcional; no dispositivo USB físico. Evidencia: docs/evidence/f09_expanded/f09_6_audio_daq.json",
+        "limitations": "Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial.",
+        "validation_profiles": [
+          "profile.usb"
+        ]
       }
     ],
     "protocols": [
@@ -5692,7 +5721,7 @@
         "port": 1883,
         "security": "usuario/contraseña, TLS, QoS 1",
         "adapter": "mqtt",
-        "level": "C1",
+        "level": "C3",
         "read_only": true,
         "documentation": [
           {
@@ -5701,7 +5730,12 @@
             "retrieved": null
           }
         ],
-        "notes": "Implementación mínima 3.1.1; QoS 0/1; sin retención de sesión distribuida."
+        "notes": "Implementación mínima 3.1.1; QoS 0/1; sin retención de sesión distribuida.",
+        "evidence": "Validacion profile.mqtt (C3): MQTT 3.1.1 QoS 1 con Mosquitto local, TLS y autenticación; no broker industrial. Evidencia: docs/evidence/f09_expanded/f09_4_transports.json",
+        "limitations": "Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial.",
+        "validation_profiles": [
+          "profile.mqtt"
+        ]
       },
       {
         "id": "proto.tcp",
@@ -5710,7 +5744,7 @@
         "port": null,
         "security": "TLS opcional, token de sesión",
         "adapter": "tcp_ip",
-        "level": "C1",
+        "level": "C3",
         "read_only": true,
         "documentation": [
           {
@@ -5719,7 +5753,12 @@
             "retrieved": null
           }
         ],
-        "notes": "Marco binario ASX1 propio; no es un estándar industrial."
+        "notes": "Marco binario ASX1 propio; no es un estándar industrial.",
+        "evidence": "Validacion profile.tcp (C3): TCP/ASF1 con servidor local, TLS, reconexión e idempotencia; no red industrial. Evidencia: docs/evidence/f09_expanded/f09_4_transports.json",
+        "limitations": "Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial.",
+        "validation_profiles": [
+          "profile.tcp"
+        ]
       },
       {
         "id": "proto.udp",
@@ -5782,7 +5821,7 @@
         "port": 502,
         "security": "sin autenticación nativa; segmentación/VPN",
         "adapter": "modbus_tcp",
-        "level": "C1",
+        "level": "C3",
         "read_only": true,
         "documentation": [
           {
@@ -5791,7 +5830,12 @@
             "retrieved": null
           }
         ],
-        "notes": "Solo FC3/FC4; escrituras prohibidas."
+        "notes": "Solo FC3/FC4; escrituras prohibidas.",
+        "evidence": "Validacion profile.modbus_tcp (C3): FC3/FC4 con servidor Modbus TCP simulado; mapa de registros de fabricante pendiente. Evidencia: docs/evidence/f09_expanded/f09_5_industrial.json",
+        "limitations": "Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial.",
+        "validation_profiles": [
+          "profile.modbus_tcp"
+        ]
       },
       {
         "id": "proto.modbus_rtu",
@@ -5800,7 +5844,7 @@
         "port": null,
         "security": "sin autenticación nativa",
         "adapter": "serial_modbus_rtu",
-        "level": "C1",
+        "level": "C3",
         "read_only": true,
         "documentation": [
           {
@@ -5809,7 +5853,12 @@
             "retrieved": null
           }
         ],
-        "notes": "Solo FC3/FC4; transporte serial abstraído."
+        "notes": "Solo FC3/FC4; transporte serial abstraído.",
+        "evidence": "Validacion profile.modbus_rtu (C3): FC3/FC4 y CRC16 sobre socket simulado; no RS-485 ni equipo real. Evidencia: docs/evidence/f09_expanded/f09_5_industrial.json",
+        "limitations": "Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial.",
+        "validation_profiles": [
+          "profile.modbus_rtu"
+        ]
       },
       {
         "id": "proto.opcua",
@@ -5818,7 +5867,7 @@
         "port": 4840,
         "security": "usuario/contraseña, políticas de seguridad",
         "adapter": "opcua",
-        "level": "C1",
+        "level": "C3",
         "read_only": true,
         "documentation": [
           {
@@ -5827,7 +5876,12 @@
             "retrieved": null
           }
         ],
-        "notes": "Solo lectura de nodos; no se exponen métodos ni escrituras."
+        "notes": "Solo lectura de nodos; no se exponen métodos ni escrituras.",
+        "evidence": "Validacion profile.opcua (C3): Lectura de nodos y autenticación con servidor OPC UA local; NoSecurity; certificados no probados. Evidencia: docs/evidence/f09_expanded/f09_5_industrial.json",
+        "limitations": "Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial.",
+        "validation_profiles": [
+          "profile.opcua"
+        ]
       },
       {
         "id": "proto.profinet",
@@ -5989,7 +6043,12 @@
             "retrieved": null
           }
         ],
-        "notes": "Offset/retardo validados en F09.0 con reloj virtual."
+        "notes": "Offset/retardo validados en F09.0 con reloj virtual.",
+        "evidence": "Validacion profile.ntp (C3): Offset, retardo y percentiles validados con reloj virtual F09.0; no NTP fisico. Evidencia: docs/evidence/f09/f09_validation.json",
+        "limitations": "Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial. Nivel C3/C2 de software: no demuestra compatibilidad electrica, metrologica ni industrial.",
+        "validation_profiles": [
+          "profile.ntp"
+        ]
       },
       {
         "id": "proto.ptp",
@@ -6010,5 +6069,129 @@
         "notes": "No implementado; ruta de sincronización futura."
       }
     ]
-  }
+  },
+  "validation_profiles": [
+    {
+      "id": "profile.esp32_asf1",
+      "item_ids": [
+        "mcu.espressif.esp32s3"
+      ],
+      "level": "C3",
+      "scope": "Firmware ESP32-S3 compilado para I2S/ADC y protocolo ASF1 validado con simulador host; no hay hardware.",
+      "evidence": "docs/evidence/f09_expanded/f09_3_firmware.json; docs/evidence/f09_expanded/f09_8_validation.json",
+      "demonstrated": "2026-12-07"
+    },
+    {
+      "id": "profile.i2s",
+      "item_ids": [
+        "if.i2s"
+      ],
+      "level": "C3",
+      "scope": "Ruta I2S del firmware compilada y protocolo simulado; no se validaron relojes ni niveles eléctricos.",
+      "evidence": "docs/evidence/f09_expanded/f09_3_firmware.json; docs/evidence/f09_expanded/f09_8_validation.json",
+      "demonstrated": "2026-12-07"
+    },
+    {
+      "id": "profile.ethernet",
+      "item_ids": [
+        "if.ethernet"
+      ],
+      "level": "C3",
+      "scope": "TCP, MQTT, Modbus TCP y OPC UA sobre sockets locales; no red industrial.",
+      "evidence": "docs/evidence/f09_expanded/f09_4_transports.json; docs/evidence/f09_expanded/f09_5_industrial.json; docs/evidence/f09_expanded/f09_8_validation.json",
+      "demonstrated": "2026-12-07"
+    },
+    {
+      "id": "profile.rs485",
+      "item_ids": [
+        "if.rs485"
+      ],
+      "level": "C3",
+      "scope": "Modbus RTU sobre socket simulado; no RS-485 físico ni aislamiento.",
+      "evidence": "docs/evidence/f09_expanded/f09_5_industrial.json",
+      "demonstrated": "2026-12-07"
+    },
+    {
+      "id": "profile.usb",
+      "item_ids": [
+        "if.usb"
+      ],
+      "level": "C3",
+      "scope": "USB Audio virtual, parser UAC y backend opcional; no dispositivo USB físico.",
+      "evidence": "docs/evidence/f09_expanded/f09_6_audio_daq.json",
+      "demonstrated": "2026-12-07"
+    },
+    {
+      "id": "profile.mqtt",
+      "item_ids": [
+        "proto.mqtt"
+      ],
+      "level": "C3",
+      "scope": "MQTT 3.1.1 QoS 1 con Mosquitto local, TLS y autenticación; no broker industrial.",
+      "evidence": "docs/evidence/f09_expanded/f09_4_transports.json",
+      "demonstrated": "2026-12-07"
+    },
+    {
+      "id": "profile.tcp",
+      "item_ids": [
+        "proto.tcp"
+      ],
+      "level": "C3",
+      "scope": "TCP/ASF1 con servidor local, TLS, reconexión e idempotencia; no red industrial.",
+      "evidence": "docs/evidence/f09_expanded/f09_4_transports.json",
+      "demonstrated": "2026-12-07"
+    },
+    {
+      "id": "profile.modbus_tcp",
+      "item_ids": [
+        "proto.modbus_tcp"
+      ],
+      "level": "C3",
+      "scope": "FC3/FC4 con servidor Modbus TCP simulado; mapa de registros de fabricante pendiente.",
+      "evidence": "docs/evidence/f09_expanded/f09_5_industrial.json",
+      "demonstrated": "2026-12-07"
+    },
+    {
+      "id": "profile.modbus_rtu",
+      "item_ids": [
+        "proto.modbus_rtu"
+      ],
+      "level": "C3",
+      "scope": "FC3/FC4 y CRC16 sobre socket simulado; no RS-485 ni equipo real.",
+      "evidence": "docs/evidence/f09_expanded/f09_5_industrial.json",
+      "demonstrated": "2026-12-07"
+    },
+    {
+      "id": "profile.opcua",
+      "item_ids": [
+        "proto.opcua"
+      ],
+      "level": "C3",
+      "scope": "Lectura de nodos y autenticación con servidor OPC UA local; NoSecurity; certificados no probados.",
+      "evidence": "docs/evidence/f09_expanded/f09_5_industrial.json",
+      "demonstrated": "2026-12-07"
+    },
+    {
+      "id": "profile.ntp",
+      "item_ids": [
+        "proto.ntp"
+      ],
+      "level": "C3",
+      "scope": "Offset, retardo y percentiles validados con reloj virtual F09.0; no NTP fisico.",
+      "evidence": "docs/evidence/f09/f09_validation.json",
+      "demonstrated": "2026-12-07"
+    },
+    {
+      "id": "profile.adc",
+      "item_ids": [
+        "if.adc"
+      ],
+      "level": "C2",
+      "scope": "Firmware ADC compilado y arquitectura de adquisición; sin validación de señal ADC real.",
+      "evidence": "docs/evidence/f09_expanded/f09_3_firmware.json",
+      "demonstrated": "2026-12-07"
+    }
+  ],
+  "compatibility_note": "C2/C3 actualizados solo por f09x_compat.py desde evidencia demostrada. C4/C5 no se atribuyen sin hardware y ensayo industrial. Un C3 de protocolo no implica compatibilidad de un modelo concreto.",
+  "compatibility_updated": "2026-12-07"
 }

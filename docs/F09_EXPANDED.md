@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Reabierta; ejecución por oleadas F09.1–F09.8 |
+| Estado | **Aceptada en alcance software**; F09.1–F09.8 aceptadas; R01 pendiente |
 | Fecha | 2026-12-07 |
-| Línea base | `2cc3858` (`main`) |
-| Plan rector | `docs/PLAN_MAESTRO_AUDIOSENSE.md` v0.7.0, secciones 3.5, 5.7 y 5.8 |
+| Línea base | `09351e9` (`main`) |
+| Plan rector | `docs/PLAN_MAESTRO_AUDIOSENSE.md` v0.8.0, secciones 3.5, 5.7 y 5.8 |
 | Línea base preservada | F09.0 (`docs/ACEPTACION_F09.0.md`) |
 | Calidad | Seis pilares (`docs/PILARES_CALIDAD.md`); R01 obligatoria antes de F13 |
 | Datos voluminosos | `/Volumes/ADATA-1TB/audiosense/f09_expanded/` |

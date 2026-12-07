@@ -184,3 +184,20 @@ No se encontraron errores dimensionales en RMS, potencia media, integral PSD, Pa
 ## 17. Conclusión
 
 Las capacidades DSP de F05 están numéricamente verificadas contra soluciones analíticas e implementaciones independientes. F06 tiene implementación y protocolo reproducibles, pero **no cumple los criterios pre-registrados de detección en MIMII**; el autoencoder oficial DCASE 2022 tampoco los cumple ni supera a F06.3. F08 fue aceptada en alcance software y F09 demuestra adquisición, pérdida explícita y recuperación con fuentes simuladas. F10 valida la plataforma web completa con 38 pruebas, comparaciones con incertidumbre, informes reproducibles, exportación determinista y plano accesible, sin diagnóstico. F11 valida la aplicación Android nativa con 16 pruebas y seis flujos en emulador, sin nuevos estimadores. F12 no se acepta por ausencia de Xcode/iOS SDK y no se declara paridad. No existe validación física ni autorización para afirmar detección, diagnóstico, pronóstico o generalización industrial.
+
+## F09 ampliada — validación integral software
+
+| Elemento | Resultado | Evidencia |
+|---|---|---|
+| Suite focalizada F09.0–F09.8 | 78/78 | `backend/tests/test_f09*.py` |
+| Flujos concurrentes | 6 (TCP, MQTT, USB Audio, DAQ, Modbus, OPC UA) | `docs/evidence/f09_expanded/f09_8_validation.json` |
+| Bloques / variables | 45 / 25 persistidos | Igual |
+| Pérdida no contabilizada | 0 | Igual |
+| Recuperación | 45 bloques y 25 variables; 0 sidecars faltantes u huérfanos | Igual |
+| Latencia de ingesta p95 | 26,2 ms | Igual |
+| Memoria pico | 675 KB | Igual |
+| Compatibilidad | C0=2, C1=182, C2=1, C3=11, C4=0, C5=0 | `docs/industrial/COMPATIBILITY.md` |
+| F10 | 3 dispositivos, señal de 32 puntos, 30 variables | `docs/evidence/f09_expanded/f09_8_validation.json` |
+| Sincronización | Error de retardo 0,0019 muestras; fase 1,1e-10 | `docs/evidence/f09_expanded/f09_7_sync.json` |
+
+Sin hardware, banco de ensayo ni validación metrológica. C4/C5 no atribuidos. R01 es la siguiente etapa obligatoria antes de F13.

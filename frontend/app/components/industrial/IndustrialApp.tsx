@@ -2,16 +2,18 @@
 
 import { useEffect, useState } from "react";
 import ComparisonPanel from "./ComparisonPanel";
+import DevicesPanel from "./DevicesPanel";
 import DashboardPanel from "./DashboardPanel";
 import HistoryPanel from "./HistoryPanel";
 import PlanPanel from "./PlanPanel";
 import ReportsPanel from "./ReportsPanel";
 import { apiBase, getJson } from "./api";
 
-type TabId = "panel" | "history" | "compare" | "reports" | "plan";
+type TabId = "panel" | "devices" | "history" | "compare" | "reports" | "plan";
 
 const TABS: { id: TabId; label: string }[] = [
   { id: "panel", label: "Panel" },
+  { id: "devices", label: "Dispositivos" },
   { id: "history", label: "Históricos" },
   { id: "compare", label: "Comparación" },
   { id: "reports", label: "Informes" },
@@ -120,6 +122,7 @@ export default function IndustrialApp() {
           className="focus:outline-none"
         >
           {tab === "panel" && <DashboardPanel onSelectAsset={openHistory} />}
+          {tab === "devices" && <DevicesPanel />}
           {tab === "history" && <HistoryPanel initialAsset={selectedAsset} />}
           {tab === "compare" && <ComparisonPanel />}
           {tab === "reports" && <ReportsPanel />}

@@ -1141,7 +1141,8 @@ def render_markdown(data: dict) -> str:
     lines = [
         "# Inventario industrial F09.1",
         "",
-        "Generado por `backend/scripts/f09x_inventory.py`. La fuente de verdad es "
+        "Generado por `backend/scripts/f09x_inventory.py` y actualizado por "
+        "`backend/scripts/f09x_compat.py` desde evidencia demostrada. La fuente de verdad es "
         "`inventory.json`; este resumen es derivado.",
         "",
         "## Universo y exclusiones",

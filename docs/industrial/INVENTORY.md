@@ -1,6 +1,6 @@
 # Inventario industrial F09.1
 
-Generado por `backend/scripts/f09x_inventory.py`. La fuente de verdad es `inventory.json`; este resumen es derivado.
+Generado por `backend/scripts/f09x_inventory.py` y actualizado por `backend/scripts/f09x_compat.py` desde evidencia demostrada. La fuente de verdad es `inventory.json`; este resumen es derivado.
 
 ## Universo y exclusiones
 
@@ -27,8 +27,9 @@ Familias tecnológicas y modelos representativos de adquisición industrial disp
 | Nivel | Elementos |
 |---|---:|
 | C0 | 2 |
-| C1 | 193 |
-| C3 | 1 |
+| C1 | 182 |
+| C2 | 1 |
+| C3 | 11 |
 
 ## Familias representadas
 

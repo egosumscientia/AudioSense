@@ -7,6 +7,9 @@ Este directorio contiene el inventario de familias tecnológicas y modelos repre
 | `inventory.json` | Fuente de verdad legible por software |
 | `inventory.schema.json` | Esquema JSON 2020-12 de validación |
 | `INVENTORY.md` | Resumen derivado y conteos |
+| `COMPATIBILITY.md` | Matriz C0–C5 actualizada solo con evidencia demostrada |
+| `F09.8_CRITERIA.md` | Criterios cuantitativos pre-registrados |
+| `FIELDBUS_ROUTES.md` / `DAQ_ROUTES.md` | Rutas de integración no implementadas |
 
 ## Generación y validación
 

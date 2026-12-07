@@ -1,0 +1,120 @@
+{
+  "phase": "F09.8",
+  "title": "Validacion integral F09 ampliada",
+  "date": "2026-12-07",
+  "run_dir": "/Volumes/ADATA-1TB/audiosense/f09_expanded/integration/f09x_run_d2hagkb8",
+  "tests": {
+    "suite_f09": "78/78",
+    "f09x_api": "6/6",
+    "transports": "7/7",
+    "industrial": "7/7",
+    "audio_daq": "8/8",
+    "sync": "8/8"
+  },
+  "criteria_document": "docs/industrial/F09.8_CRITERIA.md",
+  "criteria": {
+    "concurrent_streams_ge_6": true,
+    "no_errors": true,
+    "sampled_persisted_ge_40": true,
+    "variables_persisted_ge_20": true,
+    "unaccounted_loss_zero": true,
+    "expected_eq_persisted_plus_gaps": true,
+    "duplicate_rejected": true,
+    "recovery_samples_match": true,
+    "recovery_sidecar_mismatch_zero": true,
+    "p95_ingest_lt_100ms": true,
+    "peak_memory_lt_256mb": true,
+    "cpu_lt_60s": true,
+    "bytes_written_lt_50mb": true,
+    "f10_devices_ge_3": true,
+    "f10_signal_units_and_no_diagnosis": true,
+    "f10_variables_read_only": true
+  },
+  "all_criteria_met": true,
+  "metrics": {
+    "streams": 6,
+    "sampled_expected": 45,
+    "sampled_persisted": 45,
+    "sampled_gap_blocks": 0,
+    "unaccounted_loss": 0,
+    "variables_persisted": 25,
+    "events_persisted": 0,
+    "ingest_latency_ns": {
+      "p50": 553208.0,
+      "p95": 26221709.0,
+      "p99": 39801875.0,
+      "max": 39801875
+    },
+    "wall_s": 0.24529133299802197,
+    "cpu_s": 0.07988400000000007,
+    "peak_tracemalloc_bytes": 675311,
+    "bytes_written": 106841,
+    "recovery_after": {
+      "sampled": {
+        "recovered_blocks": 45,
+        "duplicates_removed": 0,
+        "corrupt_records": 0,
+        "truncated_bytes": 0,
+        "segments": [
+          "segment-000000.asb",
+          "segment-000001.asb"
+        ],
+        "ordering_anomalies": 0,
+        "streams": [
+          "daq-virtual/signals",
+          "esp32-tcp/signals",
+          "mqtt-edge/signals",
+          "usb-audio/signals"
+        ],
+        "sequence_gaps": 0
+      },
+      "quality": {
+        "records": 45,
+        "duplicates_removed": 0,
+        "corrupt_lines": 0,
+        "truncated_bytes": 0,
+        "keys": 45
+      },
+      "variables": {
+        "records": 25,
+        "duplicates_removed": 0,
+        "corrupt_lines": 0,
+        "truncated_bytes": 0,
+        "keys": 25
+      },
+      "events": {
+        "records": 0,
+        "duplicates_removed": 0,
+        "corrupt_lines": 0,
+        "truncated_bytes": 0,
+        "keys": 0
+      },
+      "sampled_without_quality_sidecar": 0,
+      "quality_sidecar_without_block": 0
+    },
+    "samples_before": 45,
+    "samples_after": 45,
+    "duplicates_rejected": 1,
+    "f10_api": {
+      "devices": 3,
+      "signal_points": 32,
+      "variables": 30
+    }
+  },
+  "errors": [],
+  "security": {
+    "tcp_tls_requires_ca": "configuracion rechaza TLS sin cafile",
+    "mqtt_tls_requires_ca": "configuracion rechaza TLS sin cafile",
+    "read_only_guards": "write/command/set_value elevan PermissionError",
+    "modbus_write_functions": "no implementadas",
+    "opcua_write": "no implementado",
+    "auth_tls_evidence": "docs/evidence/f09_expanded/f09_4_transports.json"
+  },
+  "limitations": [
+    "Servicios locales y datos sinteticos; no hay hardware, PLC, variador, DAQ ni red industrial.",
+    "La latencia es de ingesta en proceso, no de red.",
+    "La recuperacion es local; no hay replicacion ni transacciones entre segmento y sidecar.",
+    "No se valida autenticacion mutua, rotacion de secretos ni despliegue.",
+    "No se atribuye C4/C5."
+  ]
+}
