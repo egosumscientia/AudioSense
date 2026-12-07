@@ -27,6 +27,7 @@ import app.core.dsp
 import app.core.features
 import app.core.heuristics
 import app.core.ports
+import app.core.provenance
 import app.core.training
 
 # Nota: sklearn/numpy/scipy/librosa son dependencias del DSP, no del

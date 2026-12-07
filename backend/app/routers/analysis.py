@@ -37,7 +37,8 @@ def read_measurements(
                 value,
                 frequency,
                 frequency AS dominant_freq_hz,
-                status
+                status,
+                source
             FROM measurements
             {where_clause}
             ORDER BY timestamp DESC
@@ -90,10 +91,14 @@ def read_measurements(
             row["model_score"] = scored["anomaly_score"]
             row["model_margin"] = scored["margin"]
             row["model_threshold"] = scored["threshold"]
+            row["model_result_type"] = scored["result_type"]
+            row["model_training_provenance"] = scored["model_training_provenance"]
         else:
             row["model_score"] = None
             row["model_margin"] = None
             row["model_threshold"] = threshold if have_model else None
+            row["model_result_type"] = None
+            row["model_training_provenance"] = None
 
     return rows
 
@@ -110,7 +115,8 @@ def stream_logs(limit: int = Query(200, ge=1, le=1000), db: Session = Depends(ge
                 timestamp,
                 value,
                 frequency,
-                status
+                status,
+                source
             FROM measurements
             ORDER BY timestamp DESC
             LIMIT :limit
@@ -179,6 +185,15 @@ def kpis(db: Session = Depends(get_db)):
             span_minutes = elapsed
     ingest_rate = count_window / span_minutes if span_minutes else 0.0
 
+    # Procedencia explicita de los datos almacenados.
+    source_rows = db.execute(
+        text(
+            "SELECT COALESCE(source, 'unknown') AS source, COUNT(*) AS n "
+            "FROM measurements GROUP BY 1"
+        )
+    ).all()
+    by_source = {str(row[0]): int(row[1]) for row in source_rows}
+
     return {
         "last_timestamp": last_row.get("timestamp") if last_row else None,
         "last_value": last_row.get("value") if last_row else None,
@@ -190,6 +205,10 @@ def kpis(db: Session = Depends(get_db)):
         "window_minutes": window_minutes,
         "window_span_minutes": round(span_minutes, 2),
         "last_anomaly_ts": last_anomaly,
+        "measurements_by_source": by_source,
+        "synthetic_measurements": by_source.get("synthetic", 0),
+        "real_measurements": by_source.get("real", 0),
+        "unknown_measurements": by_source.get("unknown", 0),
     }
 
 
@@ -220,7 +239,7 @@ def recent_anomalies(
         db.execute(
             text(
                 f"""
-                SELECT timestamp, value, frequency, status
+                SELECT timestamp, value, frequency, status, source
                 FROM measurements
                 {where_clause}
                 ORDER BY timestamp DESC
@@ -249,7 +268,7 @@ def recent_anomalies(
             db.execute(
                 text(
                     """
-                    SELECT value, frequency, status
+                    SELECT value, frequency, status, source
                     FROM measurements
                     WHERE timestamp <= :ts
                     ORDER BY timestamp DESC
@@ -274,6 +293,7 @@ def recent_anomalies(
                 "value": r.get("value"),
                 "frequency": r.get("frequency"),
                 "status": r.get("status"),
+                "source": r.get("source"),
                 "score": scored["anomaly_score"] if scored else None,
                 "threshold": scored["threshold"] if scored else None,
                 "margin": scored["margin"] if scored else None,

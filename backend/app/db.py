@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 from dotenv import load_dotenv
 import os
@@ -29,10 +29,29 @@ def get_db():
 from app import models
 
 
+def _ensure_measurement_source_column() -> None:
+    """Migracion no destructiva: agrega ``source`` a BDs existentes.
+
+    Las filas previas quedan como 'unknown' (no se puede inferir su origen).
+    """
+    inspector = inspect(engine)
+    if not inspector.has_table("measurements"):
+        return
+    columns = {c["name"] for c in inspector.get_columns("measurements")}
+    if "source" in columns:
+        return
+    with engine.begin() as conn:
+        conn.execute(text("ALTER TABLE measurements ADD COLUMN source VARCHAR(16)"))
+        conn.execute(
+            text("UPDATE measurements SET source = 'unknown' WHERE source IS NULL")
+        )
+
+
 def init_db() -> None:
-    """Crea tablas de forma explicita (llamado desde el startup de FastAPI).
+    """Crea/migra el esquema de forma explicita (startup de FastAPI).
 
     No se ejecuta al importar el modulo para que el nucleo y los routers
     puedan importarse sin una base de datos disponible.
     """
     models.Base.metadata.create_all(bind=engine)
+    _ensure_measurement_source_column()

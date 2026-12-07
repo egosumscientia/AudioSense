@@ -23,6 +23,9 @@ class Measurement(Base):
     value = Column(Float, nullable=False)
     frequency = Column(Float)
     status = Column(String)
+    # Procedencia explicita: real | synthetic | unknown (filas legadas).
+    # Los flujos de laboratorio solo pueden borrar/modificar 'synthetic'.
+    source = Column(String, default="real")
 
 class Model(Base):
     __tablename__ = "models"

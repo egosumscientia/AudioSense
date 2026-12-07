@@ -1,9 +1,8 @@
-"""
-Simulador sencillo de ingestión en tiempo (casi) real.
+"""Simulador SINTETICO de laboratorio (no es ingesta industrial).
 
-Genera una medición cada INTERVAL_SECONDS (por defecto 5s) con valores
-coherentes con una máquina industrial, guarda en measurements y resetea
-la tabla cuando llega a 10 000 filas.
+Genera una medicion sintetica cada INTERVAL_SECONDS y la marca con
+``source = 'synthetic'``. Al alcanzar ``MAX_ROWS`` solo elimina filas
+sinteticas: los datos reales nunca se borran ni modifican.
 """
 
 import os
@@ -15,14 +14,13 @@ from typing import Tuple
 from sqlalchemy import text
 
 from app.db import SessionLocal
+from app.lab.safety import SYNTHETIC_SOURCE
+from app.lab.synthetic import NORMAL_RANGES, ANOMALY_RANGES
 
 MAX_ROWS = 10_000
 INTERVAL_SECONDS = float(os.getenv("SIM_INTERVAL_SECONDS", "5"))
-ANOMALY_RATE = float(os.getenv("SIM_ANOMALY_RATE", "0.05"))  # 5% anomalías
+ANOMALY_RATE = float(os.getenv("SIM_ANOMALY_RATE", "0.05"))  # 5% anomalias
 LOG_EVERY = int(os.getenv("SIM_LOG_EVERY", "1"))  # imprime cada N filas
-
-
-from app.utils.data_generator import NORMAL_RANGES, ANOMALY_RANGES
 
 def _sample_measurement() -> Tuple[float, float, str]:
     """Devuelve (value, frequency, status) simulados.
@@ -49,10 +47,20 @@ def _sample_measurement() -> Tuple[float, float, str]:
 
 
 def _ensure_space(db):
-    """Si alcanzamos MAX_ROWS, limpiamos measurements para empezar de nuevo."""
-    current = db.execute(text("SELECT COUNT(*) FROM measurements")).scalar()
+    """Si las filas SINTETICAS alcanzan MAX_ROWS, las limpia.
+
+    Solo cuenta y elimina ``source = 'synthetic'``; las filas reales o de
+    origen desconocido quedan intactas.
+    """
+    current = db.execute(
+        text("SELECT COUNT(*) FROM measurements WHERE source = :source"),
+        {"source": SYNTHETIC_SOURCE},
+    ).scalar()
     if current and current >= MAX_ROWS:
-        db.execute(text("DELETE FROM measurements"))
+        db.execute(
+            text("DELETE FROM measurements WHERE source = :source"),
+            {"source": SYNTHETIC_SOURCE},
+        )
         db.commit()
         return True
     return False
@@ -70,13 +78,14 @@ def run_forever():
             with SessionLocal() as db:
                 reset = _ensure_space(db)
                 if reset:
-                    print("[sim] Tabla measurements alcanzó el límite; limpiada y reiniciada.")
+                    print("[sim] Filas sinteticas alcanzaron el limite; solo se limpiaron datos sinteticos.")
                 value, freq, status = _sample_measurement()
                 db.execute(
                     text(
                         """
-                        INSERT INTO measurements (timestamp, value, frequency, status)
-                        VALUES (:ts, :value, :freq, :status)
+                        INSERT INTO measurements
+                            (timestamp, value, frequency, status, source)
+                        VALUES (:ts, :value, :freq, :status, :source)
                         """
                     ),
                     {
@@ -84,6 +93,7 @@ def run_forever():
                         "value": value,
                         "freq": freq,
                         "status": status,
+                        "source": SYNTHETIC_SOURCE,
                     },
                 )
                 db.commit()

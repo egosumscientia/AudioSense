@@ -117,7 +117,11 @@ def _machine_profile(y: np.ndarray, sr: float, machine_type: str) -> Dict[str, A
 
 
 def analyze_signal(
-    y, sr, machine_type: str = "generic", filename: Optional[str] = None
+    y,
+    sr,
+    machine_type: str = "generic",
+    filename: Optional[str] = None,
+    data_source: str = "provided_signal",
 ) -> Dict[str, Any]:
     """Analiza una senal ya decodificada (nucleo puro respecto de framework)."""
     y = dsp.as_signal(y)
@@ -172,6 +176,9 @@ def analyze_signal(
         "is_anomaly": anomaly,
         "mensaje": "; ".join(reasons) if anomaly else "Sin indicios heuristicos de anomalia",
         "analysis_method": "heuristic_v1",
+        # Resultado heuristico sobre audio, no dato de produccion ni modelo.
+        "result_type": "heuristic_estimate",
+        "data_source": data_source,
         "heuristic_thresholds": dict(HEURISTIC_THRESHOLDS),
         # Metadatos de unidades y procedencia de cada cifra.
         "analysis_units": {
@@ -206,6 +213,12 @@ def analyze_audio_bytes(
 
     try:
         y, sr = _load_audio(tmp_path)
-        return analyze_signal(y, sr, machine_type=machine_type, filename=filename)
+        return analyze_signal(
+            y,
+            sr,
+            machine_type=machine_type,
+            filename=filename,
+            data_source="upload_bytes",
+        )
     finally:
         os.remove(tmp_path)

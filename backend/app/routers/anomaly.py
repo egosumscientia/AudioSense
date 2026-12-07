@@ -41,6 +41,8 @@ def train_model(window_size: int = None, threshold_pct: float | None = None):
             "score_std": bundle.get("score_std"),
             "train_windows": bundle.get("train_windows"),
             "train_samples": bundle.get("train_samples"),
+            "training_provenance": bundle.get("training_provenance", "unknown"),
+            "data_sources": bundle.get("data_sources", {}),
             "note": bundle.get("note", ""),
         }
     except Exception as e:

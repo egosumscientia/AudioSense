@@ -45,4 +45,7 @@ def score_window(
         "window_size": bundle.get("window_size"),
         "method": "IsolationForest.score_samples",
         "score_direction": "lower_is_more_anomalous",
+        # Resultado de modelo, no una medicion ni un diagnostico.
+        "result_type": "model_estimate",
+        "model_training_provenance": bundle.get("training_provenance", "unknown"),
     }

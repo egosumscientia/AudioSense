@@ -1,8 +1,16 @@
+"""Generacion de datos SINTETICOS para el laboratorio.
+
+Este modulo no forma parte del flujo industrial. Toda fila creada en
+``measurements`` se marca con ``source = 'synthetic'`` para que las
+operaciones de limpieza nunca toquen datos reales.
+"""
+
 import random
 import json
 from datetime import datetime
 from sqlalchemy.orm import Session
 from app.models import Analysis, Measurement
+from app.lab.safety import SYNTHETIC_SOURCE
 
 # ``amplitude`` es una amplitud lineal relativa con escala completa = 1.0.
 # No se supera 1.0 porque en audio digital implicaria recorte (clipping).
@@ -42,7 +50,7 @@ def populate_fake_data(db: Session, n: int = 100):
 
 
 def populate_measurements(db: Session, n: int = 10_000):
-    """Inserta n mediciones simuladas usando rangos físicos consistentes."""
+    """Inserta n mediciones SINTETICAS usando rangos fisicos consistentes."""
     rows = []
     for _ in range(n):
         is_normal = random.random() > 0.05  # 5% de anomalías por defecto
@@ -63,6 +71,7 @@ def populate_measurements(db: Session, n: int = 10_000):
                 "value": round(value, 4),
                 "frequency": round(freq, 1),
                 "status": "OK" if is_normal else "Anomalo",
+                "source": SYNTHETIC_SOURCE,
             }
         )
     db.bulk_insert_mappings(Measurement, rows)

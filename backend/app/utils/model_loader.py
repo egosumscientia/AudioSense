@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 from app.adapters.measurements import SqlMeasurementSource
 from app.core.anomaly import score_window
 from app.core.features import DEFAULT_WINDOW_SIZE, compute_window_features
+from app.core.provenance import summarize_sources
 from app.db import SessionLocal
 
 MODEL_PATH = Path(__file__).resolve().parent.parent / "models_store" / "model_if.pkl"
@@ -70,4 +71,6 @@ def score_recent_window(session: Optional[Session] = None) -> Dict:
     if result is None:
         return _insufficient(window_size)
     result["detail"] = None
+    # Procedencia de los datos que alimentaron esta estimacion.
+    result.update(summarize_sources(records))
     return result

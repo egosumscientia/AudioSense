@@ -18,7 +18,7 @@ class SqlMeasurementSource:
         rows = (
             self.session.execute(
                 text(
-                    "SELECT timestamp, value, frequency, status "
+                    "SELECT timestamp, value, frequency, status, source "
                     "FROM measurements ORDER BY timestamp"
                 )
             )
@@ -33,7 +33,7 @@ class SqlMeasurementSource:
         rows = (
             self.session.execute(
                 text(
-                    "SELECT timestamp, value, frequency, status "
+                    "SELECT timestamp, value, frequency, status, source "
                     "FROM measurements ORDER BY timestamp DESC LIMIT :n"
                 ),
                 {"n": limit},

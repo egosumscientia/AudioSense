@@ -18,6 +18,10 @@ type AnomalyResponse = {
   score_std?: number;
   window_size?: number;
   detail?: string | null;
+  result_type?: string;
+  provenance?: string;
+  model_training_provenance?: string;
+  source_counts?: Record<string, number>;
 };
 
 export default function ModelStatus({ api, refreshSignal, onThreshold }: ModelStatusProps) {
@@ -80,7 +84,14 @@ export default function ModelStatus({ api, refreshSignal, onThreshold }: ModelSt
             {" · "}Umbral: {data?.threshold?.toFixed(4) ?? "N/D"}
             {typeof margin === "number" ? ` · Margen: ${margin.toFixed(4)}` : ""}
             {typeof data?.z_score === "number" ? ` · Sigma: ${data.z_score.toFixed(2)}` : ""}
+            {data?.provenance ? ` · Datos: ${data.provenance}` : ""}
+            {data?.model_training_provenance
+              ? ` · Modelo entrenado con: ${data.model_training_provenance}`
+              : ""}
             {lastUpdated ? ` · Última consulta: ${lastUpdated}` : ""}
+          </p>
+          <p className="text-[11px] text-slate-500">
+            Resultado de modelo (estimación estadística), no un diagnóstico.
           </p>
         </div>
         <div className="flex items-center gap-2">

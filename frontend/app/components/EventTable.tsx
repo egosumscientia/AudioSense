@@ -6,6 +6,7 @@ type Event = {
   value?: number;
   frequency?: number;
   status?: string;
+  source?: string;
   score?: number | null;
   margin?: number | null;
   threshold?: number | null;
@@ -127,6 +128,7 @@ export default function EventTable({ api }: Props) {
             <tr>
               <th className="py-2 text-left">Timestamp</th>
               <th className="py-2 text-left">Status</th>
+              <th className="py-2 text-left">Origen</th>
               <th className="py-2 text-right">Value</th>
               <th className="py-2 text-right">Freq (Hz)</th>
               <th className="py-2 text-right">Score</th>
@@ -136,7 +138,7 @@ export default function EventTable({ api }: Props) {
           <tbody>
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={6} className="py-6 text-center text-slate-500">
+                <td colSpan={7} className="py-6 text-center text-slate-500">
                   {loading ? "Cargando..." : "Sin anomalías registradas."}
                 </td>
               </tr>
@@ -154,6 +156,9 @@ export default function EventTable({ api }: Props) {
                         <span className={`h-2 w-2 rounded-full ${badgeDot}`} />
                         {row.status ?? "Anomalía"}
                       </span>
+                    </td>
+                    <td className="py-2">
+                      <span className="text-xs text-slate-400">{row.source ?? "unknown"}</span>
                     </td>
                     <td className="py-2 text-right">{row.value?.toFixed?.(4) ?? "-"}</td>
                     <td className="py-2 text-right">{row.frequency ?? "-"}</td>

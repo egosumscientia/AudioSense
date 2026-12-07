@@ -6,6 +6,14 @@ type LogEntry = {
   value?: number;
   frequency?: number;
   status?: string;
+  source?: string;
+};
+
+const sourceTone = (source?: string) => {
+  const s = (source || "unknown").toLowerCase();
+  if (s === "synthetic") return "text-amber-300 border-amber-500/40";
+  if (s === "real") return "text-emerald-300 border-emerald-500/40";
+  return "text-slate-400 border-slate-600";
 };
 
 type Props = {
@@ -60,7 +68,7 @@ export default function LogView({ api, pollMs = 5000 }: Props) {
       <div className="flex items-center justify-between mb-3">
         <div>
           <h2 className="text-lg font-semibold text-cyan-300">Log en vivo</h2>
-          <p className="text-xs text-slate-400">ùltimas inserciones en measurements (auto-refresh)</p>
+          <p className="text-xs text-slate-400">Últimas inserciones en measurements (auto-refresh) · origen: real / synthetic / unknown</p>
         </div>
         <button
           onClick={fetchLogs}
@@ -92,6 +100,9 @@ export default function LogView({ api, pollMs = 5000 }: Props) {
                   <span className={tone}>{status || "?"}</span>
                   <span className="text-slate-400 ml-2">value={entry.value?.toFixed?.(4) ?? entry.value ?? "-"}</span>
                   <span className="text-slate-400 ml-2">freq={entry.frequency ?? "-"} Hz</span>
+                  <span className={`ml-2 px-1.5 py-0.5 rounded border ${sourceTone(entry.source)}`}>
+                    {entry.source ?? "unknown"}
+                  </span>
                 </span>
               </div>
             );

@@ -29,6 +29,7 @@ def normal_records(n=200, seed=0):
             "value": float(abs(rng.normal(0.3, 0.02))),
             "frequency": float(abs(rng.normal(1000.0, 30.0))),
             "status": "OK",
+            "source": "synthetic",
         }
         for i in range(n)
     ]
@@ -59,6 +60,8 @@ def test_entrena_desde_fuente_sin_base_de_datos():
     assert "anom_rate" not in bundle["feature_names"]
     assert bundle["train_windows"] >= 1
     assert bundle["train_samples"] == 200
+    assert bundle["training_provenance"] == "synthetic"
+    assert bundle["data_sources"] == {"synthetic": 200}
 
 
 def test_score_window_detecta_ventana_extrema_mas_anomala():

@@ -18,6 +18,8 @@ def test_analyze_signal_sin_archivos_ni_framework():
     assert result["rms_db"] == pytest.approx(-9.0309, abs=0.1)
     assert result["is_anomaly"] is False
     assert result["analysis_method"] == "heuristic_v1"
+    assert result["result_type"] == "heuristic_estimate"
+    assert result["data_source"] == "provided_signal"
 
 
 def test_analyze_audio_bytes_usa_el_mismo_contrato(tmp_path):
@@ -32,6 +34,7 @@ def test_analyze_audio_bytes_usa_el_mismo_contrato(tmp_path):
     result = audio.analyze_audio_bytes(path.read_bytes(), "tone.wav")
 
     assert result["filename"] == "tone.wav"
+    assert result["data_source"] == "upload_bytes"
     assert result["dominant_freq_hz"] == pytest.approx(500, abs=2)
     assert result["rms_db"] == pytest.approx(20.0 * np.log10(0.25 / np.sqrt(2)), abs=0.1)
 

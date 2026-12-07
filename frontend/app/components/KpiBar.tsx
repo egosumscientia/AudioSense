@@ -11,6 +11,9 @@ type Kpis = {
   ingest_rate_per_min?: number;
   window_minutes?: number;
   last_anomaly_ts?: string;
+  synthetic_measurements?: number;
+  real_measurements?: number;
+  unknown_measurements?: number;
 };
 
 type Props = {
@@ -78,9 +81,14 @@ export default function KpiBar({ api }: Props) {
         data?.total_measurements != null
           ? data.total_measurements.toLocaleString()
           : "N/D",
-      subtitle: "",
-      foot: "En la base de datos",
-      tooltip: "Cantidad total de filas en measurements.",
+      subtitle:
+        data?.synthetic_measurements != null
+          ? `Sintéticas: ${data.synthetic_measurements.toLocaleString()} · Reales: ${(data.real_measurements ?? 0).toLocaleString()}${
+              data.unknown_measurements ? ` · Sin origen: ${data.unknown_measurements.toLocaleString()}` : ""
+            }`
+          : "",
+      foot: "En la base de datos, por procedencia",
+      tooltip: "Cantidad total de filas en measurements, separando datos reales de sintéticos.",
     },
     {
       title: "Tasa de ingesta",

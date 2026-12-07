@@ -14,6 +14,7 @@ from sklearn.preprocessing import StandardScaler
 
 from app.core.features import build_feature_matrix
 from app.core.ports import MeasurementSource
+from app.core.provenance import summarize_sources
 
 
 def train_model(
@@ -74,6 +75,7 @@ def train_model(
     # score_samples: valores mas pequenos = mas anomalos.
     scores = model.score_samples(X)
     threshold = float(np.percentile(scores, threshold_pct))
+    provenance = summarize_sources(records)
 
     return {
         "model": model,
@@ -87,6 +89,9 @@ def train_model(
         "train_windows": len(clean_rows),
         "train_samples": len(records),
         "note": note,
+        # Procedencia explicita del conjunto de entrenamiento.
+        "training_provenance": provenance["provenance"],
+        "data_sources": provenance["source_counts"],
     }
 
 

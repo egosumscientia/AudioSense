@@ -28,7 +28,11 @@ export default function HomePage() {
 
   const handlePopulate = async () => {
     const res = await fetch(`${api}/v2/generate`, { method: "POST" });
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      showToast(data?.detail || data?.error || `HTTP ${res.status}`, "error");
+      return;
+    }
     showToast(data.message || "OK", "info");
     dashboardRef.current?.refetch();
   };
@@ -43,10 +47,10 @@ export default function HomePage() {
     } catch (_) {
       // cuerpo no JSON
     }
-    const success = data?.success !== false;
+    const success = res.ok && data?.success !== false;
     const msg = success
       ? `Modelo entrenado y guardado`
-      : data?.error || "Error al entrenar";
+      : data?.detail || data?.error || `Error al entrenar (HTTP ${res.status})`;
     showToast(msg, success ? "info" : "error");
     if (success) {
       setModelRefresh((v) => v + 1);
@@ -55,7 +59,11 @@ export default function HomePage() {
 
   const handleClear = async () => {
     const res = await fetch(`${api}/v2/clear`, { method: "POST" });
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      showToast(data?.detail || data?.error || `HTTP ${res.status}`, "error");
+      return;
+    }
     showToast(data.message || "OK", "info");
     dashboardRef.current?.refetch();
   };
@@ -112,6 +120,11 @@ export default function HomePage() {
           </div>
           <button onClick={handleTrain} className="bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-lg text-white">Entrenar</button>
           <button onClick={handleClear} className="bg-rose-600 hover:bg-rose-700 px-4 py-2 rounded-lg text-white">Borrar</button>
+          <p className="w-full text-center text-xs text-amber-300/90">
+            Laboratorio: requiere ALLOW_LAB_OPERATIONS=1 en el backend y solo
+            afecta datos sintéticos. No borra datos reales ni el modelo salvo
+            indicación explícita.
+          </p>
         </div>
       )}
 
