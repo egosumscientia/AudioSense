@@ -1,4 +1,5 @@
 import logging
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, UploadFile, File, HTTPException
@@ -17,10 +18,18 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(title="AudioSense API", lifespan=lifespan)
 
-origins = ["http://localhost:3000", "http://127.0.0.1:3000"]
+_DEFAULT_ORIGINS = (
+    "http://localhost:3000,http://127.0.0.1:3000,"
+    "http://localhost:3001,http://127.0.0.1:3001"
+)
+origins = [
+    item.strip()
+    for item in os.getenv("AUDIOSENSE_CORS_ORIGINS", _DEFAULT_ORIGINS).split(",")
+    if item.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=".*",
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

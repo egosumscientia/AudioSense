@@ -37,6 +37,24 @@ export default function ReportsPanel() {
   const [recent, setRecent] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [downloading, setDownloading] = useState<"csv" | "pdf" | null>(null);
+
+  const handleDownload = async (kind: "csv" | "pdf") => {
+    if (!report) return;
+    setError(null);
+    setDownloading(kind);
+    try {
+      const path =
+        kind === "csv"
+          ? `/v3/platform/reports/${report.report_id}/csv`
+          : `/v3/platform/reports/${report.report_id}/pdf`;
+      await downloadFile(path, `${report.report_id}.${kind}`);
+    } catch (err: any) {
+      setError(err?.message || "No se pudo descargar el informe");
+    } finally {
+      setDownloading(null);
+    }
+  };
 
   const loadRecent = () => {
     getJson("/v3/platform/reports")
@@ -241,17 +259,19 @@ export default function ReportsPanel() {
               <div className="flex gap-2">
                 <button
                   type="button"
-                  onClick={() => downloadFile(`/v3/platform/reports/${report.report_id}/csv`, `${report.report_id}.csv`)}
-                  className="rounded-md border border-slate-600 px-3 py-2 text-xs text-slate-200 hover:border-cyan-500/60"
+                  onClick={() => handleDownload("csv")}
+                  disabled={downloading !== null}
+                  className="rounded-md border border-slate-600 px-3 py-2 text-xs text-slate-200 hover:border-cyan-500/60 disabled:opacity-60"
                 >
-                  Descargar CSV
+                  {downloading === "csv" ? "Descargando…" : "Descargar CSV"}
                 </button>
                 <button
                   type="button"
-                  onClick={() => downloadFile(`/v3/platform/reports/${report.report_id}/pdf`, `${report.report_id}.pdf`)}
-                  className="rounded-md border border-slate-600 px-3 py-2 text-xs text-slate-200 hover:border-cyan-500/60"
+                  onClick={() => handleDownload("pdf")}
+                  disabled={downloading !== null}
+                  className="rounded-md border border-slate-600 px-3 py-2 text-xs text-slate-200 hover:border-cyan-500/60 disabled:opacity-60"
                 >
-                  Descargar PDF
+                  {downloading === "pdf" ? "Descargando…" : "Descargar PDF"}
                 </button>
               </div>
             </div>

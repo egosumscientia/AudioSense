@@ -7,6 +7,7 @@
 | Año | 1930 |
 | Medio | Experimental Wireless and the Wireless Engineer, 7, 536–541 |
 | DOI | No verificado / no disponible |
+| Localizador | Sin DOI/URL estable verificado; referencia histórica con ficha |
 | Procedencia | Referencia bibliográfica histórica |
 | Licencia | Estado de derechos no verificado |
 | Redistribución | No se incluye el documento |

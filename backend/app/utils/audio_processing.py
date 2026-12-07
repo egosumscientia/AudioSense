@@ -19,10 +19,16 @@ from app.core.audio import (  # noqa: F401  (compatibilidad)
     analyze_audio_bytes,
 )
 
+MAX_UPLOAD_BYTES = 64 * 1024 * 1024
+
 
 async def analyze_audio(file, machine_type: str = "generic") -> Dict[str, Any]:
     """Extrae bytes de un ``UploadFile`` y delega en el nucleo."""
-    payload = await file.read()
+    payload = await file.read(MAX_UPLOAD_BYTES + 1)
+    if len(payload) > MAX_UPLOAD_BYTES:
+        raise ValueError(
+            f"archivo de audio excede el limite de {MAX_UPLOAD_BYTES} bytes"
+        )
     return analyze_audio_bytes(
         payload,
         filename=getattr(file, "filename", None),

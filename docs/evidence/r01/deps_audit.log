@@ -1,0 +1,5 @@
+== pip-audit (Python, requirements.txt) ==
+No known vulnerabilities found
+
+== npm audit --omit=dev (frontend) ==
+found 0 vulnerabilities

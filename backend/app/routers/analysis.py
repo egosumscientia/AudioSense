@@ -214,7 +214,7 @@ def kpis(db: Session = Depends(get_db)):
 
 @router.get("/events")
 def recent_anomalies(
-    limit: int | None = Query(None, ge=1),
+    limit: int | None = Query(None, ge=1, le=1000),
     minutes: int = Query(1440, ge=1),
     page: int = Query(1, ge=1),
     per_page: int = Query(15, ge=1, le=100),

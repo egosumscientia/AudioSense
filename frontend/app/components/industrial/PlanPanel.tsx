@@ -198,7 +198,7 @@ export default function PlanPanel({ onOpenHistory }: Props) {
           <svg
             ref={svgRef}
             viewBox={`0 0 ${layout.bounds.width} ${layout.bounds.height}`}
-            role="img"
+            role="group"
             aria-labelledby="plan-title plan-desc"
             className="h-auto w-full min-w-[560px] touch-none select-none"
             onPointerMove={onPointerMove}
@@ -240,7 +240,7 @@ export default function PlanPanel({ onOpenHistory }: Props) {
                   onPointerDown={(event) => onPointerDown(event, asset)}
                   onKeyDown={(event) => onKeyDown(event, asset)}
                   onClick={() => setSelected(asset.asset_id)}
-                  className="cursor-move focus:outline-none"
+                  className="cursor-move focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
                   style={{ opacity: isDragging ? 0.85 : 1 }}
                 >
                   <rect

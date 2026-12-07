@@ -7,6 +7,7 @@
 | Año | 1936 |
 | Medio | Proceedings of the National Institute of Sciences of India, 2(1), 49–55 |
 | DOI | Sin DOI original; reimpresión Sankhya A 2018: 10.1007/s13171-019-00164-5 |
+| URL | https://doi.org/10.1007/s13171-019-00164-5 (reimpresión) |
 | Licencia | Estado del original no verificado |
 | Redistribución | Solo ficha y enlace |
 

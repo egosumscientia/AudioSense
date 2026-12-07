@@ -17,3 +17,7 @@ Evidencia de que cambios operativos/ambientales producen desplazamiento de domin
 ## No aporta
 
 No se usa MIMII DUE ni se descarga; no valida F06. Su licencia y acceso no autorizan nuevas descargas en esta fase.
+
+## Preprint asociado
+
+F06.2 cita también `https://arxiv.org/abs/2105.02702` como preprint del mismo trabajo. Se registra aquí para evitar una referencia externa no vinculada a la biblioteca; no se usa como autoridad independiente adicional.

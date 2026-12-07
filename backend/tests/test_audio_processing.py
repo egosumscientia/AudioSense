@@ -15,8 +15,10 @@ class FakeUpload:
         self._data = data
         self.filename = filename
 
-    async def read(self) -> bytes:
-        return self._data
+    async def read(self, size: int = -1) -> bytes:
+        if size is None or size < 0:
+            return self._data
+        return self._data[:size]
 
 
 def make_wav(path, freq=1000.0, amp=0.5, sr=48000, seconds=1.0):

@@ -908,7 +908,7 @@ INTERFACES = [
     {"id": "if.adc", "name": "ADC", "family": "analog", "direction": "entrada",
      "electrical": "0–3.3 V/0–5 V/±10 V según acondicionamiento", "bandwidth": "hasta MHz",
      "adapter": "analog_daq / mcu_gpio_bus", "level": "C1",
-     "documentation": [doc("IEEE Std 1241 ADC terminology", "https://doi.org/10.1109/IEEESTD.2010.5700900")],
+     "documentation": [doc("IEEE Std 1241 - terminologia de ADC (DOI no verificado)", "https://standards.ieee.org/")],
      "notes": "Resolución, referencia, ruido y alias."},
     {"id": "if.iepe", "name": "IEPE", "family": "analog", "direction": "entrada",
      "electrical": "2–20 mA constante, 18–30 V; AC acoplado", "bandwidth": "0.1 Hz–100 kHz típico",

@@ -21,7 +21,7 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 | Política de canales F05 | 1D explícito, §12 | `core/dsp.py: as_signal`; `features_advanced: channel_matrix, analyze_channels` | `test_dsp_basico_rechaza_matriz_sin_canal_explicito`, `test_analyze_channels...` | Matriz 2D rechazada; canales procesados por separado |
 | Sin fuente externa | Umbrales heurísticos | `core/heuristics.py: heuristic_reasons` | Pruebas de contrato existentes | **No validado**; solo tamizaje |
 | Sin fuente externa | SNR por piso espectral | `core/dsp.py: estimate_snr_db` | Pruebas de contrato existentes | **No validado**; supuestos no calibrados |
-| MIMII F04 + AudioSense Core | Validación real | `features_advanced`, `filters`, `spectral`, `envelope` | `docs/evidence/f05/mimii_dsp_validation.json` | 24 archivos, 192 análisis de canal, todo finito; partición train, 0 usos de evaluation |
+| MIMII F04 + AudioSense Core | Validación real | `features_advanced`, `filters`, `spectral`, `envelope` | `docs/evidence/f05/f05_dsp_validation.json` | 24 archivos, 192 análisis de canal, todo finito; partición train, 0 usos de evaluation |
 | Benchmark local | Rendimiento indicativo | FFT/Welch/STFT/filtro/envelope/8 canales | `scripts/f05_benchmark.py`; `docs/evidence/f05/benchmark.json` | FFT 2,6 ms; Welch 4,6 ms; STFT 1,4 ms; filtro 3,2 ms; 8 canales 86,9 ms (10 s, 16 kHz; mejor de 3) |
 
 ### F06 — detección de anomalías
@@ -73,8 +73,8 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 
 | Fuente | Ecuación / sección | Implementación | Prueba / evidencia | Resultado |
 |---|---|---|---|---|
-| [dcase2022_baseline_ae], [dcase2022_task2] | Arquitectura 640→4×128→8→4×128→640, log-mel 128×5, gamma 0,90 | `app/reference/dcase_ae.py`, `scripts/f06_4_ae.py` | `test_reference_dcase_ae.py` | Arquitectura/forma/umbral verificados |
-| [smith2011sasp] | STFT/mel y ventanas | `app/reference/dcase_ae.py` | Test de features | Vectores 640 finitos |
+| [dcase2022_baseline_ae], [dcase2022_task2] | Arquitectura 640→4×128→8→4×128→640, log-mel 128×5, gamma 0,90 | `app/reference/dcase_ae.py`, `scripts/f06_4_ae.py` | `test_reference_dcase_ae.py` | Arquitectura/forma/umbral verificados; sin contraste numérico independiente del AE — **No validado como estimador** |
+| [smith2011sasp] | STFT/mel y ventanas | `app/reference/dcase_ae.py` | Test de features | Vectores 640 finitos; log-mel sin contraste numérico independiente en R01 — limitación declarada |
 | [saito2015], [fawcett2006], [efron1979] | ROC/PR/bootstrap | `core/evaluation.py` | `ae_metrics.json` | 0/4 familias cumplen criterios |
 | MIMII original F04 | Misma partición de test que F06.3 | `scripts/f06_4_ae.py` | `docs/evidence/f06_4/` | AE 326,1 s; sin superar a F06.3 |
 
@@ -106,7 +106,7 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 | Fuente | Ecuación / sección | Implementación | Prueba / evidencia | Resultado |
 |---|---|---|---|---|
 | [student1908], [nist_handbook151] | IC95 de la media con t | `app/industrial/statistics.py: confidence_interval` | `test_intervalo_de_confianza_analitico` | Media 3; s=√2,5; t=2,776445; semiancho 1,963243 |
-| [welch1947] | Diferencia de medias con varianzas desiguales | `statistics.py: welch_test` | `test_welch_contrastado_con_formula_y_referencia` | t=-0,774597; p=0,496055; gl=5,882353 |
+| [welch1947] | Diferencia de medias con varianzas desiguales | `statistics.py: welch_test` | `test_welch_contrastado_con_formula_y_referencia` | t=-1,897367; p=0,107531; gl=5,882353; contraste SciPy |
 | [cohen1988] | d de Cohen con desviación combinada | `statistics.py: cohen_d` | Test de Welch | d=-1,2; etiqueta descriptiva |
 | [nist_handbook151] | Suficiencia por semiancho del IC | `compare_metric` | `test_suficiencia_muestral_se_declara` | n=2 insuficiente; sin conclusión |
 | [nist_sematech_percentiles] | Comparación de bandas y espectros | `app/industrial/compare.py` | `test_comparacion_de_senales_bandas_y_espectros` | 5 bandas; similitud coseno en [0,1] |
@@ -186,3 +186,24 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 | [nist_handbook151] | Regresión lineal y deriva | `sync.py: estimate_drift` | `test_f09x_sync.py` | 25,000 ppm; residual 3,6e-6 ns |
 | [rfc5905] | Discontinuidad de reloj y tiempo | `sync.py: detect_discontinuities` | `test_f09x_sync.py` | Hueco de 4 ms detectado; 3 muestras perdidas |
 | [nist_handbook151], [student1908], [cohen1988] | Correlación de Pearson y valor p | `sync.py: correlate_variable` | `test_f09x_sync.py` | r=0,9988; retardo 0,2 s; p≈0 |
+
+### Cobertura R01 de funciones públicas del núcleo
+
+Esta tabla cierra la cobertura exigida por R01: cada símbolo público de `backend/app/core/` queda vinculado a una fuente externa, a una composición de métodos ya fundamentados, a un contrato interno o a una declaración explícita de no validación. No se añaden fuentes nuevas ni se alteran resultados.
+
+| Fuente | Ecuación / sección | Implementación | Prueba / evidencia | Resultado |
+|---|---|---|---|---|
+| [aes17_2020], [nist_sp811e2008] | Nivel RMS, pico, potencia y factor de cresta | `dsp.py: rms_amplitude, peak_amplitude, power_to_dbfs, crest_factor` | `test_dsp_basic*`, `test_units.py` | Definiciones y referencias FS verificadas |
+| [smith2007dft] | Pico espectral y potencia por banda | `dsp.py: dominant_frequency, band_power_levels_dbfs` | `test_core_audio.py`, `test_dsp_spectral.py` | Tono 1000 Hz; banda 500–1500 Hz 0,125 |
+| [smith2007dft], [smith2011sasp] | Señal analítica, fase/frecuencia instantánea y espectro de envolvente | `envelope.py: analytic_signal, instantaneous_phase, instantaneous_frequency, envelope_spectrum` | `test_dsp_envelope.py` | Envolvente AM y frecuencia instantánea contrastadas |
+| [butterworth1930], [smith2007filters] | Respuesta en frecuencia puntual | `filters.py: response_at` | `test_butterworth_contra_analitico_prewarped` | Relación 1e-12 |
+| [smith2007filters] | Filtro de banda del adaptador de audio | `audio.py: apply_band_filter` | `test_audio_processing.py` | Bandas en dBFS; sin invención de nivel |
+| [tzanetakis2002], [smith2007dft], [nist_handbook151] | Composición de características y firmas | `features.py: compute_window_features, build_feature_matrix`; `signatures.py: extract_signature, feature_vector, feature_matrix, summarize_signatures` | `test_features.py`, `test_signatures.py` | Composición de métodos ya fundamentados; sin estimador nuevo |
+| [liu2008], [ledoit2004], [niculescu2005] | Entrenamiento, puntuación y calibración de detectores | `training.py: train_model, train_from_source`; `detection.py: Detector, fit_detector, validation_scores`; `anomaly.py: score_window` | `test_detection.py`, `test_core_training.py`, F06 | Reproducible; detección MIMII no aceptada (0/4) |
+| [nist_sematech_percentiles] | Umbral por percentil configurable | `detection.py: calibrate_threshold` | `test_detection.py` | Umbral monótono; no es probabilidad de fallo |
+| Sin fuente externa | Estandarización robusta mediana/IQR | `detection.py: RobustStandardizer` | Pruebas de contrato F06 | **No validado**; heurística interna de preprocesado |
+| [smith2007dft] | STFT y agregación logarítmica por bandas | `timefreq.py: log_band_spectrogram` | `test_timefreq.py` | STFT fundamentado; agregación por bandas interna, sin fuente externa específica |
+| Fuentes del núcleo (composición) | Orquestación del análisis acústico | `audio.py: analyze_window, analyze_signal, analyze_audio_bytes`; `features.py: ensure_feature_vector` | `test_core_audio.py`, `test_audio_processing.py` | No introduce estimador nuevo |
+| Contrato / política interna | Validación de señal y procedencia | `dsp.py: as_signal, validate_sample_rate`; `ports.py: MeasurementSource, SignalSource`; `provenance.py: normalize_source, summarize_sources`; `spectral.py: Spectrum, Spectrogram`; `filters.py: FilterResult`; `envelope.py: DemodulationResult` | Pruebas de contrato | No es ecuación científica; interfaz o tipo de datos |
+| Herramientas de prueba | Generadores sintéticos | `synthetic.py: tone, harmonics, impulse_train, am_modulated, damped_resonance, white_noise, dc_signal, silence, multichannel` | Pruebas sintéticas | No son estimadores ni capacidades del producto |
+| Limitación declarada | Flatness con bins de potencia cero | `features_advanced.spectral_features` excluye bins nulos; `dsp.spectral_flatness` usa piso épsilon | `test_flatness_distingue_tono_de_ruido` | Política no unificada; se conserva para no alterar evidencias F06. Riesgo residual R01. |

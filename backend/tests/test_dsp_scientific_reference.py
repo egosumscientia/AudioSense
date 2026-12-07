@@ -70,7 +70,9 @@ def test_butterworth_contra_analitico_prewarped():
 
 
 def _direct_welch(y, sr, nperseg, noverlap, window="hann"):
-    w = spectral.get_window_values(window, nperseg)
+    # Formula Hann publicada, independiente de spectral.get_window_values.
+    assert window == "hann"
+    w = 0.5 - 0.5 * np.cos(2.0 * np.pi * np.arange(nperseg) / nperseg)
     step = nperseg - noverlap
     freqs = np.fft.rfftfreq(nperseg, d=1.0 / sr)
     total = np.zeros(freqs.size)
@@ -101,7 +103,8 @@ def test_welch_contra_implementacion_directa():
 def test_stft_primer_frame_contra_dft_directa():
     y = synthetic.tone(1000.0, 0.5, 1.0, SR)
     result = spectral.stft_spectrogram(y, SR, nperseg=256, noverlap=128)
-    w = spectral.get_window_values("hann", 256)
+    # Formula Hann publicada, independiente de spectral.get_window_values.
+    w = 0.5 - 0.5 * np.cos(2.0 * np.pi * np.arange(256) / 256)
     segment = y[:256] - np.mean(y[:256])
     expected = np.fft.rfft(segment * w) / np.sum(w)
     assert result.magnitude[:, 0] == pytest.approx(np.abs(expected), rel=1e-12)

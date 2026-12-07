@@ -1,7 +1,8 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.db import get_db
+from app.lab.safety import LabOperationDisabled, require_lab_enabled
 from app.utils import model_loader
 from app.utils.train_if import train_and_save
 from app.core.features import DEFAULT_WINDOW_SIZE
@@ -23,7 +24,14 @@ def analyze_stream(db: Session = Depends(get_db)):
 def train_model(window_size: int = None, threshold_pct: float | None = None):
     """
     Entrena y guarda el modelo IsolationForest con las muestras actuales.
+
+    Es una operacion de laboratorio: requiere ``ALLOW_LAB_OPERATIONS=1`` y no
+    debe poder reemplazar el modelo desde una peticion anonima.
     """
+    try:
+        require_lab_enabled()
+    except LabOperationDisabled as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
     try:
         bundle = train_and_save(
             window_size=window_size or DEFAULT_WINDOW_SIZE,
@@ -45,5 +53,7 @@ def train_model(window_size: int = None, threshold_pct: float | None = None):
             "data_sources": bundle.get("data_sources", {}),
             "note": bundle.get("note", ""),
         }
-    except Exception as e:
-        return {"success": False, "error": str(e)}
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500, detail="Error interno al entrenar el modelo"
+        ) from exc

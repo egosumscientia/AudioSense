@@ -33,7 +33,7 @@ MAGIC = b"ASB1"
 _HEADER_STRUCT = struct.Struct("<4sII")
 _CRC_STRUCT = struct.Struct("<I")
 _MAX_HEADER_BYTES = 1 << 20
-_MAX_PAYLOAD_BYTES = 1 << 30
+_MAX_PAYLOAD_BYTES = 1 << 26  # 64 MiB: cota de bloque, no de archivo completo
 
 
 class _CorruptRecord(Exception):

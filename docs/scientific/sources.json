@@ -200,7 +200,8 @@
       ],
       "venue": "Experimental Wireless and the Wireless Engineer",
       "volume": "7",
-      "year": 1930
+      "year": 1930,
+      "locator_status": "Sin DOI/URL estable verificado; referencia historica con ficha"
     },
     {
       "authors": [
@@ -238,15 +239,20 @@
       "local_document": null,
       "provenance": "NIST Information Technology Laboratory",
       "redistribution": "reference_only",
-      "section": "1.3.5.11 Measures of Skewness and Kurtosis",
+      "section": "Handbook. Secciones usadas: 1.3.5.11 (asimetria/curtosis), ANOVA, regresion, correlacion y percentiles; ver TRACEABILITY.md",
       "sha256": null,
       "title": "NIST/SEMATECH e-Handbook of Statistical Methods (NIST Handbook 151)",
       "type": "institutional_handbook",
-      "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm",
+      "url": "https://www.itl.nist.gov/div898/handbook/",
       "used_for": [
+        "ANOVA",
         "asimetria",
+        "convencion de exceso",
+        "correlacion de Pearson",
         "curtosis",
-        "convencion de exceso"
+        "intervalos de confianza",
+        "percentiles",
+        "regresion lineal"
       ],
       "venue": "National Institute of Standards and Technology",
       "year": 2012
@@ -393,6 +399,33 @@
         "limitaciones de representatividad"
       ],
       "venue": "Proceedings of the DCASE 2019 Workshop",
+      "year": 2019
+    },
+    {
+      "authors": [
+        "Purohit, H.",
+        "Tanabe, R.",
+        "Ichige, K.",
+        "Endo, T.",
+        "Nikaido, Y.",
+        "Suefusa, K.",
+        "Kawaguchi, Y."
+      ],
+      "doi": "10.5281/zenodo.3384388",
+      "id": "mimii_dataset",
+      "license": "CC BY-SA 4.0",
+      "local_document": null,
+      "provenance": "Zenodo official record 3384388; metadatos y licencia segun F04",
+      "redistribution": "reference_only_no_audio_redistribution",
+      "sha256": null,
+      "title": "MIMII Dataset: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection",
+      "type": "dataset",
+      "url": "https://zenodo.org/records/3384388",
+      "used_for": [
+        "banco F04 de senales industriales reales",
+        "manifiestos y particiones"
+      ],
+      "version": "1.0",
       "year": 2019
     },
     {
@@ -577,7 +610,7 @@
       "authors": [
         "Mahalanobis, P. C."
       ],
-      "doi": null,
+      "doi": "10.1007/s13171-019-00164-5",
       "id": "mahalanobis1936",
       "issue": "1",
       "license": "Estado de derechos del original no verificado; no se redistribuye",
@@ -588,13 +621,14 @@
       "sha256": null,
       "title": "On the generalised distance in statistics",
       "type": "historical_journal_article",
-      "url": null,
+      "url": "https://doi.org/10.1007/s13171-019-00164-5",
       "used_for": [
         "distancia de Mahalanobis"
       ],
       "venue": "Proceedings of the National Institute of Sciences of India",
       "volume": "2",
-      "year": 1936
+      "year": 1936,
+      "locator_status": "DOI de reimpresion 2018 (Sankhya A); original sin DOI"
     },
     {
       "authors": [
@@ -686,7 +720,9 @@
         "referencias normales por activo"
       ],
       "venue": "IEEE Workshop on Applications of Signal Processing to Audio and Acoustics (WASPAA)",
-      "year": 2021
+      "year": 2021,
+      "preprint_url": "https://arxiv.org/abs/2105.02702",
+      "preprint_note": "Preprint asociado citado en F06.2"
     },
     {
       "authors": [
@@ -885,7 +921,8 @@
         "calibracion pendiente"
       ],
       "venue": "International Organization for Standardization",
-      "year": 1998
+      "year": 1998,
+      "locator_status": "Sin URL estable verificada; metadatos ISO/TC 108"
     },
     {
       "authors": [
@@ -1310,7 +1347,8 @@
       "provenance": "USB Implementers Forum official specification",
       "used_for": [
         "descriptores UAC 1.0/2.0, formato tipo I y streaming F09.6"
-      ]
+      ],
+      "url_status": "404 al 2026-12-07; enlace oficial pendiente de actualizar; edicion/anio no verificados"
     }
   ],
   "updated": "2026-12-07"

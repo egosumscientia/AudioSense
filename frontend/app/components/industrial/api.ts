@@ -1,7 +1,15 @@
 export const apiBase =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
+const REQUEST_TIMEOUT_MS = 10_000;
+
 export type Json = Record<string, any>;
+
+function requestSignal(): AbortSignal | undefined {
+  return typeof AbortSignal !== "undefined" && "timeout" in AbortSignal
+    ? AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+    : undefined;
+}
 
 export async function getJson(path: string, params?: Record<string, any>): Promise<any> {
   const query = params
@@ -12,7 +20,10 @@ export async function getJson(path: string, params?: Record<string, any>): Promi
           .map(([key, value]) => [key, String(value)])
       ).toString()
     : "";
-  const response = await fetch(`${apiBase}${path}${query}`, { cache: "no-store" });
+  const response = await fetch(`${apiBase}${path}${query}`, {
+    cache: "no-store",
+    signal: requestSignal(),
+  });
   if (!response.ok) {
     let detail = `HTTP ${response.status}`;
     try {
@@ -31,6 +42,7 @@ export async function postJson(path: string, body: Json): Promise<any> {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
+    signal: requestSignal(),
   });
   if (!response.ok) {
     let detail = `HTTP ${response.status}`;
@@ -50,6 +62,7 @@ export async function patchJson(path: string, body: Json): Promise<any> {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
+    signal: requestSignal(),
   });
   if (!response.ok) {
     let detail = `HTTP ${response.status}`;
@@ -65,7 +78,7 @@ export async function patchJson(path: string, body: Json): Promise<any> {
 }
 
 export async function downloadFile(path: string, filename: string): Promise<void> {
-  const response = await fetch(`${apiBase}${path}`);
+  const response = await fetch(`${apiBase}${path}`, { signal: requestSignal() });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const blob = await response.blob();
   const url = URL.createObjectURL(blob);
@@ -79,6 +92,7 @@ export async function downloadFile(path: string, filename: string): Promise<void
 }
 
 export function formatNumber(value: any, digits = 2): string {
+  if (value === null || value === undefined || value === "") return "—";
   const number = Number(value);
   if (!Number.isFinite(number)) return "—";
   return number.toLocaleString("es-ES", {

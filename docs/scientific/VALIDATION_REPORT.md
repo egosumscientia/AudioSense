@@ -39,7 +39,7 @@ Pruebas: **56 F05 aprobadas**; **93 focalizadas aprobadas** (F05 + unidades + n�
 - Todos los valores finitos; filtros de fase cero en 24/24.
 - STFT: forma `[257, 624]`, resolución 31,25 Hz, paso 16 ms.
 - Tiempo total 5.285,5 ms; media 220,2 ms por archivo; máximo 1.156,2 ms.
-- Evidencia: `docs/evidence/f05/mimii_dsp_validation.json`.
+- Evidencia: `docs/evidence/f05/f05_dsp_validation.json`.
 
 La validación demuestra procesamiento estable de grabaciones reales multicanal con canal explícito. **No** demuestra detección, diagnóstico ni correspondencia física calibrada.
 
@@ -151,7 +151,7 @@ No se encontraron errores dimensionales en RMS, potencia media, integral PSD, Pa
 ## 14. F10.3 — Comparación e incertidumbre
 
 - **Intervalo de confianza:** t de Student (Student 1908) con media 3, `s=√2,5`, `EE=0,7071`, `t(0,975;4)=2,776445` y semiancho 1,963243 sobre 1..5; contraste analítico exacto.
-- **Welch:** sobre [1..5] y [2,4,6,8,10] se obtiene `t=-0,774597`, `p=0,496055`, `gl=5,882353` y `d=-1,2`; coincide con la referencia independiente de SciPy.
+- **Welch:** sobre [1..5] y [2,4,6,8,10] se obtiene `t=-1,897367`, `p=0,107531`, `gl=5,882353` y `d=-1,2`; coincide con la referencia independiente de SciPy (`docs/evidence/f10/f10_3_analysis.json`).
 - **Suficiencia:** n=2 se declara insuficiente; la conclusión no se emite. El criterio es n≥3 y semiancho relativo ≤0,20.
 - **Comparación:** activos con n=6 y muestra suficiente; condición nominal vs carga alta con diferencia medible en nivel.
 - **Espectros y bandas:** cinco bandas relativas y similitud coseno en [0,1]; señales reconstruidas y verificadas por SHA-256.
@@ -162,7 +162,7 @@ No se encontraron errores dimensionales en RMS, potencia media, integral PSD, Pa
 
 ## 15. F10 — aceptación integral
 
-- **Subfases:** F10.1–F10.6 aceptadas con 7, 12, 20, 25, 29 y 33 pruebas acumuladas; integral con 37 (36 de plataforma + 1 de PostgreSQL).
+- **Subfases:** F10.1–F10.6 aceptadas con 7, 12, 20, 25, 29 y 33 pruebas acumuladas; integral con 38 (37 de plataforma + 1 de PostgreSQL).
 - **Flujo completo:** dashboard → histórico → señal → comparación → informe → CSV/PDF → plano verificado extremo a extremo.
 - **Contratos:** procedencia sintética, unidades dBFS no SPL, alarmas `measurement_change`, consultas deterministas, informes reproducibles y exportación fiel.
 - **Aislamiento:** el dominio e informes de `app/industrial` no importan FastAPI, SQLAlchemy, Docker ni `app.reference`; el adaptador `repository.py` usa SQLAlchemy y PostgreSQL. Sin CAD, hardware ni dependencias entre repositorios.
@@ -201,3 +201,12 @@ Las capacidades DSP de F05 están numéricamente verificadas contra soluciones a
 | Sincronización | Error de retardo 0,0019 muestras; fase 1,1e-10 | `docs/evidence/f09_expanded/f09_7_sync.json` |
 
 Sin hardware, banco de ensayo ni validación metrológica. C4/C5 no atribuidos. R01 es la siguiente etapa obligatoria antes de F13.
+
+## 16. Adenda R01 — correcciones de trazabilidad y fuentes
+
+- Se completó la cobertura de funciones públicas del núcleo en `TRACEABILITY.md`: 0 símbolos públicos sin fila o declaración de no validación.
+- Se corrigió la independencia numérica de las pruebas Welch/STFT: los valores esperados usan la fórmula Hann publicada, no `spectral.get_window_values`.
+- Se corrigieron valores obsoletos de Welch (t=-1,897367; p=0,107531) y la ruta de evidencia F05 (`f05_dsp_validation.json`).
+- Se actualizó el alcance de NIST Handbook 151, se añadieron fichas de IEEE 754, RIFF/WAVE e IEC 61131-9, se registró el dataset MIMII y se documentaron localizadores no verificados (Butterworth 1930, ISO 16063-1, USB UAC2).
+- Se corrigió el DOI roto de IEEE 1241 en el inventario industrial F09.1.
+- Limitaciones conservadas: política no unificada de bins nulos en flatness; log-mel y agregación log-banda sin contraste numérico independiente; enlace USB-IF 404; resultados F06–F06.4 sin cambios y no presentados como validación.

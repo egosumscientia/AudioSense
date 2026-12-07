@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import threading
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -18,13 +19,15 @@ from app.industrial.reports import build_report
 router = APIRouter(prefix="/v3/platform", tags=["Industrial platform"])
 
 _repository: Optional[PlatformRepository] = None
+_repository_lock = threading.Lock()
 
 
 def get_platform() -> PlatformRepository:
     global _repository
-    if _repository is None:
-        _repository = PlatformRepository(os.getenv("AUDIOSENSE_F10_DB") or None)
-    return _repository
+    with _repository_lock:
+        if _repository is None:
+            _repository = PlatformRepository(os.getenv("AUDIOSENSE_F10_DB") or None)
+        return _repository
 
 
 def reset_platform(path: str = ":memory:") -> PlatformRepository:
