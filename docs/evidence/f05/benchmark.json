@@ -1,0 +1,39 @@
+{
+  "environment": {
+    "numpy": "2.5.5",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.16"
+  },
+  "note": "Tiempos indicativos del equipo de desarrollo; no son umbrales de aceptacion.",
+  "operations": {
+    "butterworth_bandpass_order4": {
+      "mean_ms": 3.946,
+      "min_ms": 3.239
+    },
+    "features_8_channels": {
+      "mean_ms": 88.625,
+      "min_ms": 86.914
+    },
+    "fft_spectrum": {
+      "mean_ms": 3.378,
+      "min_ms": 2.606
+    },
+    "hilbert_envelope": {
+      "mean_ms": 3.106,
+      "min_ms": 2.703
+    },
+    "stft_nperseg1024": {
+      "mean_ms": 1.678,
+      "min_ms": 1.369
+    },
+    "welch_psd_nperseg1024": {
+      "mean_ms": 5.72,
+      "min_ms": 4.61
+    }
+  },
+  "signal": {
+    "channels": 8,
+    "sample_rate_hz": 16000,
+    "seconds": 10
+  }
+}

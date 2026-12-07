@@ -1,0 +1,15 @@
+NIST SP 811e2008
+Ambler Thompson and Barry N. Taylor, "Guide for the Use of the International
+System of Units (SI)", NIST Special Publication 811e2008, 2008.
+DOI: 10.6028/NIST.SP.811e2008
+Source: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf
+SHA-256: 788dd8f0bcb0ec06e40c300690266742532a7e760a93be57764b77ed0ef3482f
+
+Copyright status: This is a publication of the U.S. Government. NIST states
+that works in the NIST Technical Series written by NIST staff are not subject
+to copyright protection within the United States, and that NIST grants a
+non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint,
+including in derivative works, with attribution. Foreign rights reserved.
+
+Republished courtesy of the National Institute of Standards and Technology.
+The file is included unmodified for scientific traceability.

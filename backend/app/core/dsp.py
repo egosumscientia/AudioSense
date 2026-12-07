@@ -31,8 +31,18 @@ _MIN_SIGNAL_POWER_RATIO = 0.05
 
 
 def as_signal(y: Iterable[float], *, name: str = "senal") -> np.ndarray:
-    """Convierte a vector float y valida vacio / valores no finitos."""
-    arr = np.asarray(y, dtype=float).ravel()
+    """Convierte a vector 1D float; rechaza matrices multicanal.
+
+    No se aplana una matriz: mezclar canales de forma implicita alteraria
+    amplitudes y fases. Para audio multicanal debe seleccionarse un canal o
+    usarse el analisis explicito por canal.
+    """
+    arr = np.asarray(y, dtype=float)
+    if arr.ndim != 1:
+        raise ValueError(
+            f"{name} debe ser 1D; se recibio un arreglo de {arr.ndim} dimensiones. "
+            "Seleccione un canal explicitamente."
+        )
     if arr.size == 0:
         raise ValueError(f"{name} vacia: no hay muestras para analizar")
     if not np.all(np.isfinite(arr)):
@@ -60,16 +70,38 @@ def peak_amplitude(y: Iterable[float]) -> float:
     return float(np.max(np.abs(arr)))
 
 
+AES17_FULL_SCALE_SINE_RMS = 1.0 / math.sqrt(2.0)
+
+
 def amplitude_to_dbfs(amplitude: float) -> Optional[float]:
-    """Convierte una amplitud RMS lineal a dBFS. Silencio -> None."""
+    """dBFS legado relativo a amplitud de muestra a escala completa = 1.0.
+
+    Esta convencion no es la de AES17, que referencia una sinusoide a escala
+    completa (RMS ``1/sqrt(2)``). Por eso, para una sinusoide, este resultado
+    queda 3,0103 dB por debajo del dBFS AES17. Se conserva por compatibilidad;
+    use :func:`rms_to_dbfs_aes17` cuando se requiera la convencion AES17.
+    Silencio -> None.
+    """
     amplitude = float(amplitude)
     if not math.isfinite(amplitude) or amplitude <= 0.0:
         return None
     return 20.0 * math.log10(amplitude)
 
 
+def rms_to_dbfs_aes17(amplitude: float) -> Optional[float]:
+    """dBFS con referencia AES17: RMS de sinusoide a escala completa."""
+    amplitude = float(amplitude)
+    if not math.isfinite(amplitude) or amplitude <= 0.0:
+        return None
+    return 20.0 * math.log10(amplitude / AES17_FULL_SCALE_SINE_RMS)
+
+
 def power_to_dbfs(power: float) -> Optional[float]:
-    """Convierte potencia media (amplitud^2) a dBFS. Potencia nula -> None."""
+    """dBFS legado de potencia media (amplitud^2); silencio -> None.
+
+    Comparte la referencia de :func:`amplitude_to_dbfs`: potencia 1.0 = 0 dB,
+    no la potencia de una sinusoide a escala completa (AES17: 0,5 = 0 dBFS).
+    """
     power = float(power)
     if not math.isfinite(power) or power <= 0.0:
         return None
@@ -109,23 +141,25 @@ def dominant_frequency(y: Iterable[float], sr: float) -> float:
     return float(freqs[idx])
 
 
-def _one_sided_psd(y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """PSD de un lado tal que ``sum(psd) == mean((y-media)**2)`` (Parseval).
+def _one_sided_power(y: np.ndarray) -> np.ndarray:
+    """Potencia media por bin (unidades ``amplitud^2``), no densidad por Hz.
 
-    Se elimina la media para excluir la componente DC del analisis espectral.
+    Se elimina la media y se duplican los bins interiores de un solo lado, de
+    modo que ``sum(power) == mean((y-media)**2)`` (Parseval). No es una PSD
+    con unidades por Hz; para densidad espectral usar
+    :func:`app.core.spectral.welch_psd` o :func:`app.core.spectral.fft_spectrum`.
     """
     y = y - np.mean(y)
     n = y.size
     spectrum = np.fft.rfft(y)
-    psd = np.square(np.abs(spectrum)) / float(n * n)
+    power = np.square(np.abs(spectrum)) / float(n * n)
     if n % 2 == 0:
-        if psd.size > 2:
-            psd[1:-1] *= 2.0
+        if power.size > 2:
+            power[1:-1] *= 2.0
     else:
-        if psd.size > 1:
-            psd[1:] *= 2.0
-    freqs = np.fft.rfftfreq(n, d=1.0 / 1.0)  # normalizado; solo proporciones
-    return freqs, psd
+        if power.size > 1:
+            power[1:] *= 2.0
+    return power
 
 
 def spectral_flatness(y: Iterable[float]) -> float:
@@ -162,9 +196,9 @@ def estimate_snr_db(y: Iterable[float]) -> Optional[float]:
     arr = as_signal(y)
     if arr.size < _MIN_NOISE_BINS:
         return None
-    _, psd = _one_sided_psd(arr)
-    bins = psd[1:]  # excluir DC
-    total = float(np.sum(psd))
+    power = _one_sided_power(arr)
+    bins = power[1:]  # excluir DC
+    total = float(np.sum(power))
     if total <= 0.0:
         return None
     median_bin = float(np.median(bins))
@@ -202,8 +236,7 @@ def band_power_levels_dbfs(
         raise ValueError("los bordes de banda no pueden ser negativos")
 
     nyquist = sr / 2.0
-    freqs, psd = _one_sided_psd(arr)
-    # Reconstruir frecuencias reales (la PSD normalizada solo da proporciones).
+    power = _one_sided_power(arr)
     freqs = np.fft.rfftfreq(arr.size, d=1.0 / sr)
 
     levels: List[Optional[float]] = []
@@ -217,9 +250,9 @@ def band_power_levels_dbfs(
             continue
         last = hi_c >= nyquist
         mask = (freqs >= lo_c) & ((freqs <= hi_c) if last else (freqs < hi_c))
-        power = float(np.sum(psd[mask]))
-        if power <= _POWER_EPS:
+        band_power = float(np.sum(power[mask]))
+        if band_power <= _POWER_EPS:
             levels.append(None)
         else:
-            levels.append(power_to_dbfs(power))
+            levels.append(power_to_dbfs(band_power))
     return levels

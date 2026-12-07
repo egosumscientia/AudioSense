@@ -1,0 +1,32 @@
+# Matriz de trazabilidad científica
+
+Cada fila vincula una fuente externa con la ecuación implementada, el código, la prueba y el resultado verificable. Una coincidencia numérica no demuestra validez física ni diagnóstica.
+
+| Fuente | Ecuación / sección | Implementación | Prueba | Resultado |
+|---|---|---|---|---|
+| [smith2007dft], [welch1967] | DFT y Parseval, `FOUNDATIONS.md` §2 | `core/spectral.py: fft_spectrum, parseval_energy_error` | `test_dft_directa_contra_fft_spectrum`, `test_parseval_exacto_para_ventanas` | Amplitud 0,5000000000000001; error Parseval 0,0 |
+| [welch1967] | PSD e integral, §4–§5 | `core/spectral.py: psd_integral` | `test_integral_psd_coincide_con_potencia_media` | Relación 2,22e-16 |
+| [harris1978] | Ventanas periódicas, §3 | `core/spectral.py: get_window_values` | `test_ventanas_periodicas_contra_formula` | Error <= 1e-12 |
+| [welch1967] | Welch, segmentos y promedio, §5 | `core/spectral.py: welch_psd` | `test_welch_contra_implementacion_directa`, `test_welch_psd_tono_y_resolucion` | PSD vs Welch directo 1e-11; integral 6,66e-16 |
+| [smith2011sasp] | STFT y ejes, §6 | `core/spectral.py: stft_spectrogram` | `test_stft_primer_frame_contra_dft_directa`, `test_stft_ejes_y_tono` | Primer frame 1e-12; tiempo inicial 0,008 s |
+| [butterworth1930], [smith2007filters] | Butterworth y bilineal, §7 | `core/filters.py: design_sos, apply_filter, frequency_response` | `test_butterworth_contra_analitico_prewarped`, `test_respuesta_en_corte_es_menos_3_db` | Relación 1e-12; corte -3,0103 dB |
+| [smith2007dft] | Señal analítica y envolvente, §8 | `core/envelope.py: envelope, demodulate_amplitude` | `test_envolvente_am_coincide_con_teoria`, `test_frecuencia_instantanea_de_tono` | Error máximo interior 4,07e-12; frecuencia 1 Hz |
+| [nist_handbook151], [smith2007dft] | RMS, potencia, asimetría y curtosis, §9 | `core/features_advanced.py: time_features` | `test_caracteristicas_temporales_de_tono`, `test_asimetria_y_curtosis_contra_formulas_ajustadas` | RMS 0,353553; crest 1,414214; fórmulas 1e-12 |
+| [tzanetakis2002] | Centroide, rolloff y ZCR, §10 | `core/features_advanced.py: spectral_features, time_features` | `test_descriptores_espectrales_de_tono_y_ruido` | Tono: centroide 1000 Hz, rolloff 1000 Hz |
+| [johnston1988] | Flatness, §10 | `core/dsp.py: spectral_flatness`; `features_advanced.spectral_features` | `test_flatness_distingue_tono_de_ruido`, `test_descriptores...` | Tono < 0,01; ruido > 0,3 (simplificación de banda completa) |
+| [smith2007dft], [welch1967] | Potencia por banda, §10 | `core/features_advanced.py: band_features` | `test_potencia_por_bandas_y_parseval` | Banda 500–1500 Hz: 0,125; suma = media cuadrática |
+| [ieee519_2022] | THD conceptual, §11 | `core/features_advanced.py: harmonic_features` | `test_armonicos_y_thd` | Amplitudes 0,5/0,25/0,1; THD 0,538516 (no conformidad normativa) |
+| [smith2011sasp] | Bandas laterales AM, §11 | `core/features_advanced.py: sideband_features` | `test_bandas_laterales_am` | Laterales 0,25/0,25; índice 0,5 |
+| [aes17_2020], [nist_sp811e2008] | dBFS y unidades, §1 | `core/dsp.py: amplitude_to_dbfs, rms_to_dbfs_aes17` | `test_dbfs_de_referencias`, `test_dbfs_aes17...`, `test_dbfs_aes17_contra_definicion` | Sinusoide FS = 0 dBFS AES17; legado 3,0103 dB menor |
+| Política de canales F05 | 1D explícito, §12 | `core/dsp.py: as_signal`; `features_advanced: channel_matrix, analyze_channels` | `test_dsp_basico_rechaza_matriz_sin_canal_explicito`, `test_analyze_channels...` | Matriz 2D rechazada; canales procesados por separado |
+| Sin fuente externa | Umbrales heurísticos | `core/heuristics.py: heuristic_reasons` | Pruebas de contrato existentes | **No validado**; solo tamizaje |
+| Sin fuente externa | SNR por piso espectral | `core/dsp.py: estimate_snr_db` | Pruebas de contrato existentes | **No validado**; supuestos no calibrados |
+| MIMII F04 + AudioSense Core | Validación real | `features_advanced`, `filters`, `spectral`, `envelope` | `docs/evidence/f05/mimii_dsp_validation.json` | 24 archivos, 192 análisis de canal, todo finito; partición train, 0 usos de evaluation |
+| Benchmark local | Rendimiento indicativo | FFT/Welch/STFT/filtro/envelope/8 canales | `scripts/f05_benchmark.py`; `docs/evidence/f05/benchmark.json` | FFT 2,6 ms; Welch 4,6 ms; STFT 1,4 ms; filtro 3,2 ms; 8 canales 86,9 ms (10 s, 16 kHz; mejor de 3) |
+
+## Estado de validación
+
+- **Verificado numéricamente:** DFT/Parseval, normalizaciones, ventanas, Welch, STFT, Butterworth, envolvente Hilbert, métricas temporales, centroide/rolloff, flatness, bandas, armónicos y bandas laterales.
+- **Verificado con grabaciones reales:** procesamiento de 24 muestras MIMII (4 familias × 3 SNR × 2 condiciones), 8 canales por archivo; no se usó la partición de evaluación.
+- **No validado:** umbrales heurísticos, estimador de SNR, capacidad de detección/diagnóstico, calibración física, procesamiento de arreglo de micrófonos, dB SPL.
+- **No conformidad normativa:** THD no reproduce IEEE 519 completo; dBFS legado no es AES17.

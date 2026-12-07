@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.1.2 (v0.1.1 + aceptación C01–C03 y estado F04) |
+| Versión | 0.1.3 (v0.1.2 + F04 aceptada, F05 completada y requisito permanente de trazabilidad científica) |
 | Fecha | 2026-12-07 |
-| Línea base | `38d58ce` (rama `main`) |
+| Línea base | `1571b9b` (rama `main`) |
 | Estado | Documento rector vigente |
 | Alcance | AudioSense Industrial, todas las fases C01–C03 y F04–F15, exclusivamente software |
 | Autoridad | Este documento prevalece sobre planes parciales; los cambios requieren control de versiones |
@@ -130,7 +130,7 @@ Sensores (audio, vibración, otros)
 - **Planificado:** alcance definido, sin implementación iniciada.
 - **Aceptado:** evidencia revisada y acta de aceptación registrada.
 
-C01–C03 están **aceptados formalmente** (`docs/ACEPTACION_C01_C03.md`). F04 está **completado técnicamente y pendiente de aceptación formal**. F05–F15 están planificados.
+C01–C03 están **aceptados formalmente** (`docs/ACEPTACION_C01_C03.md`) y F04 está **aceptada** (`docs/ACEPTACION_F04.md`). F05 está **completado técnicamente y pendiente de aceptación formal**. F06–F15 están planificados.
 
 ### 3.2 Fases
 
@@ -219,6 +219,7 @@ Una fase se acepta solo si cumple simultáneamente:
 4. **Pruebas focalizadas:** cubren los riesgos propios de la fase, sin sustituir la validación científica.
 5. **Condiciones de cierre:** sin defectos críticos abiertos; riesgos residuales declarados; documentación operativa actualizada.
 6. **Trazabilidad:** cada resultado puede vincularse a datos, código, configuración y versión de modelo.
+7. **Fundamentación científica externa:** toda ecuación, estimador, característica, heurística o convención de unidades requiere fuente externa registrada y fila de trazabilidad en `docs/scientific/TRACEABILITY.md`; las capacidades sin evidencia se marcan como no validadas.
 
 Tipos de evidencia admitidos: commit y revisión, reporte de pruebas, manifiesto de dataset, informe de validación algorítmica o con grabaciones reales, análisis de seguridad o acta de aceptación. La evidencia física instrumental es bienvenida cuando exista, pero no es requisito de aceptación en la etapa actual.
 
@@ -232,7 +233,7 @@ Tipos de evidencia admitidos: commit y revisión, reporte de pruebas, manifiesto
 | C02 | Pruebas de independencia del núcleo y de contratos de API | Núcleo importable sin framework web ni base de datos; endpoints válidos conservados | Sin dependencias nuevas injustificadas; revisión aprobada |
 | C03 | Pruebas de aislamiento y seguridad de datos; trazas de procedencia | Cero afectación de datos reales por operaciones de laboratorio; procedencia completa | Operaciones sintéticas aisladas; contratos de interfaz preservados |
 | F04 | Manifiesto de dataset, procedencia, licencias/consentimientos, política de partición | Cobertura por familia y condición; reproducibilidad; calidad y etiquetado | Dataset versionado y reproducible; datos sensibles fuera del repositorio |
-| F05 | Señales de referencia, comparación con definiciones físicas, pruebas de rendimiento | Error de nivel/frecuencia/banda dentro de tolerancia; latencia; cobertura | Unidades y ventanas documentadas; sin features sin sustento |
+| F05 | Señales de referencia, comparación con soluciones analíticas e implementaciones independientes, pruebas de rendimiento, matriz de trazabilidad bibliográfica e informe de discrepancias | Error de nivel/frecuencia/banda dentro de tolerancia declarada; latencia; cobertura; discrepancias corregidas o declaradas | Unidades, ventanas y supuestos documentados; fuentes externas registradas; sin features sin sustento; capacidades no validadas marcadas |
 | F06 | Detección sobre conjunto retenido; línea base; calibración | ROC-AUC/PR-AUC, sensibilidad/especificidad, tasa de falsos positivos en punto operativo, calibración | Reproducible en datos no usados en ajuste; limitaciones declaradas |
 | F07 | Validación independiente por familia; revisión de expertos | Matriz de confusión, sensibilidad/especificidad por familia, cobertura | Diagnóstico solo para familias validadas; sin extrapolación |
 | F08 | Laboratorio virtual, modelos de sensor, pruebas de simulación e interfaces documentadas | Cobertura de escenarios simulados, repetibilidad, contratos de interfaz | Interfaces extensibles documentadas; sin certificados físicos requeridos |
@@ -273,6 +274,18 @@ Estas limitaciones se documentan en cada entrega y no bloquean la ejecución o a
 
 ---
 
+### 5.6 Requisito permanente de fundamentación científica externa
+
+Todas las fases posteriores deben cumplir:
+
+1. **Fuente externa:** cada ecuación, algoritmo, estimador, característica, heurística y convención de unidades se contrasta con literatura revisada por pares, normas técnicas, documentación institucional o libros académicos reconocidos.
+2. **Prioridad:** IEEE, NIST, AES, Stanford y organismos equivalentes; SciPy y otra documentación de software solo como contraste numérico complementario.
+3. **Biblioteca:** registro en `docs/scientific/sources.json`, bibliografía BibTeX, fichas por fuente y documentos completos solo cuando la redistribución esté autorizada, con SHA-256.
+4. **Trazabilidad:** matriz fuente → ecuación/sección → implementación → prueba → resultado, y informe de discrepancias.
+5. **Independencia numérica:** los valores esperados no pueden derivarse del mismo código evaluado; se usan soluciones analíticas, valores publicados o implementaciones independientes.
+6. **Honestidad:** no se inventan referencias, ecuaciones, resultados ni validaciones; la documentación generada por agentes no es autoridad científica independiente; las capacidades sin evidencia se marcan como no validadas.
+7. **Bloqueo:** una fase que introduzca métodos sin fundamentación externa o sin trazabilidad no puede aceptarse.
+
 ## 6. Extensibilidad futura
 
 Se reservan puntos de extensión, sin implementarlos en el alcance industrial inicial:
@@ -293,6 +306,7 @@ Estas extensiones no forman parte de F04–F15 y no deben introducir dependencia
 - **Versión del plan:** incremento documentado ante cambios de alcance, dependencias o criterios de aceptación.
 - **Aceptación formal:** acta por fase con evidencia enlazada y riesgos residuales.
 - **Trazabilidad:** datos, código, configuración, modelo y resultados vinculados por identificadores versionados.
+- **Trazabilidad científica:** toda capacidad del núcleo requiere fuente externa registrada, matriz de trazabilidad y declaración explícita de lo no validado, conforme a la sección 5.6.
 - **Datos:** separación obligatoria entre reales, sintéticos, mediciones físicas, inferencias y predicciones; sin mezcla silenciosa en entrenamiento o reportes.
 - **Seguridad y privacidad:** controles proporcionales al despliegue; datos industriales sensibles fuera del repositorio.
 - **Limitaciones de validación:** se registran de forma explícita y se actualizan solo con evidencia física verificable; no se convierten en bloqueos del desarrollo software.
@@ -308,9 +322,10 @@ Estas extensiones no forman parte de F04–F15 y no deben introducir dependencia
 | C01 | Completado | Aceptado | Saneamiento científico y pruebas sintéticas (`docs/ACEPTACION_C01_C03.md`) |
 | C02 | Completado | Aceptado | Núcleo independiente y adaptadores (`docs/ACEPTACION_C01_C03.md`) |
 | C03 | Completado | Aceptado | Laboratorio aislado y procedencia (`docs/ACEPTACION_C01_C03.md`) |
-| F04 | Completado | Pendiente | Banco de señales y validación experimental MIMII 12/12 (`docs/F04_BANCO_SENALES.md`) |
-| F05–F15 | Planificado | No iniciada | Sujetas a la aceptación de F04 y a las dependencias de la sección 3 |
+| F04 | Completado | Aceptado | Banco de señales y validación experimental MIMII 12/12 (`docs/ACEPTACION_F04.md`) |
+| F05 | Completado | Pendiente | DSP avanzado, auditoría científica y trazabilidad (`docs/F05_PROCESAMIENTO_DSP.md`, `docs/scientific/`) |
+| F06–F15 | Planificado | No iniciada | Sujetas a la aceptación de F05 y a las dependencias de la sección 3 |
 
-La aceptación formal de C01–C03 es la puerta de entrada a F04. Ninguna fase posterior puede declararse iniciada por conveniencia de calendario; solo por cumplimiento de dependencias y criterios verificables.
+La aceptación formal de C01–C03 habilitó F04, y la de F04 habilitó F05. Ninguna fase posterior puede declararse iniciada por conveniencia de calendario; solo por cumplimiento de dependencias y criterios verificables, incluida la trazabilidad científica de la sección 5.6.
 
-Todas las fases se ejecutan en modalidad **exclusivamente software**. Las limitaciones de validación física de la sección 5.5 se mantienen vigentes y no bloquean la ejecución ni la aceptación. La validación instrumental e industrial podrá incorporarse cuando existan sensores, banco de ensayo o dispositivos disponibles, sin alterar las dependencias ni los criterios de aceptación software aquí definidos.
+Todas las fases se ejecutan en modalidad **exclusivamente software**. Las limitaciones de validación física de la sección 5.5 se mantienen vigentes y no bloquean la ejecución ni la aceptación. La validación instrumental e industrial podrá incorporarse cuando existan sensores, banco de ensayo o dispositivos disponibles, sin alterar las dependencias ni los criterios de aceptación software aquí definidos. La fundamentación científica externa y la trazabilidad bibliográfica de la sección 5.6 son requisitos permanentes de aceptación.

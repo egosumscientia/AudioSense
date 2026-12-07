@@ -10,6 +10,7 @@ from app.core.dsp import (  # noqa: F401
     peak_amplitude,
     power_to_dbfs,
     rms_amplitude,
+    rms_to_dbfs_aes17,
     spectral_flatness,
     validate_sample_rate,
 )

@@ -2,11 +2,22 @@
 
 No son un diagnostico ni una probabilidad calibrada: aplican umbrales
 documentados sobre magnitudes/indicadores ya calculados.
+
+Estado cientifico: **no validado**. Los umbrales son valores de ingenieria
+sin calibracion contra un conjunto independiente ni respaldo de una norma;
+solo sirven como tamizaje y deben mantenerse rotulados como
+``heuristic_estimate``.
 """
 
 from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
+
+HEURISTIC_VALIDATION = {
+    "validated": False,
+    "basis": "umbrales de ingenieria sin calibracion publicada",
+    "use": "tamizaje; no diagnostico ni deteccion validada",
+}
 
 # Umbrales expresados en unidades conocidas.
 HEURISTIC_THRESHOLDS = {

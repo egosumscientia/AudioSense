@@ -24,10 +24,15 @@ import sys
 import app.core.audio
 import app.core.anomaly
 import app.core.dsp
+import app.core.envelope
 import app.core.features
+import app.core.features_advanced
+import app.core.filters
 import app.core.heuristics
 import app.core.ports
 import app.core.provenance
+import app.core.spectral
+import app.core.synthetic
 import app.core.training
 
 # Nota: sklearn/numpy/scipy/librosa son dependencias del DSP, no del
@@ -61,6 +66,8 @@ import app.core.audio
 assert "app.routers.analysis" not in sys.modules
 assert "app.utils.model_loader" not in sys.modules
 assert "app.adapters.measurements" not in sys.modules
+assert "app.datasets" not in sys.modules
+assert "app.lab" not in sys.modules
 """
     result = run_python(code)
     assert result.returncode == 0, result.stderr

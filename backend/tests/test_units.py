@@ -32,6 +32,13 @@ def test_dbfs_de_referencias():
     assert units.power_to_dbfs(0.0) is None
 
 
+def test_dbfs_aes17_referencia_sinusoide_escala_completa():
+    assert units.rms_to_dbfs_aes17(1.0 / math.sqrt(2)) == pytest.approx(0.0, abs=1e-9)
+    assert units.rms_to_dbfs_aes17(0.5 / math.sqrt(2)) == pytest.approx(-6.0206, abs=1e-4)
+    assert units.rms_to_dbfs_aes17(1.0) == pytest.approx(3.0103, abs=1e-4)
+    assert units.rms_to_dbfs_aes17(0.0) is None
+
+
 def test_frecuencia_dominante_de_tono():
     y = tone(freq=1000.0)
     assert units.dominant_frequency(y, SR) == pytest.approx(1000.0, abs=1.0)

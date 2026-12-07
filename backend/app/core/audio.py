@@ -176,13 +176,14 @@ def analyze_signal(
         "is_anomaly": anomaly,
         "mensaje": "; ".join(reasons) if anomaly else "Sin indicios heuristicos de anomalia",
         "analysis_method": "heuristic_v1",
+        "heuristic_validation": "unvalidated",
         # Resultado heuristico sobre audio, no dato de produccion ni modelo.
         "result_type": "heuristic_estimate",
         "data_source": data_source,
         "heuristic_thresholds": dict(HEURISTIC_THRESHOLDS),
         # Metadatos de unidades y procedencia de cada cifra.
         "analysis_units": {
-            "level": "dBFS (escala completa digital; no dB SPL calibrado)",
+            "level": "dBFS legado (muestra a escala completa; no AES17; no dB SPL calibrado)",
             "rms_amplitude": "lineal, escala completa = 1.0",
             "flatness": "indicador adimensional 0..1",
             "crest_factor": "indicador adimensional pico/RMS",
