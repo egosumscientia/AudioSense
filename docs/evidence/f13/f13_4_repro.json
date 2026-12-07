@@ -1,0 +1,149 @@
+{
+  "stage": "F13.4-documentary",
+  "date": "2026-12-07",
+  "baseline_head": "5e30ad9",
+  "mode": "documentary_only",
+  "clips_reprocessed": 0,
+  "declaration": "No se reprocesaron los 960 clips; la verificacion usa exclusivamente evidencias existentes.",
+  "evidence_inventory": {
+    "docs/evidence/f13/f13_3_results.json": {
+      "sha256": "06963c24d1db4275111b11b4bdc78e452432026eba536aa4b1f3af0b37a29842",
+      "bytes": 3916
+    },
+    "docs/evidence/f13/f13_3_rep_correction.json": {
+      "sha256": "dd6e95b270b861a701ef64a204b1209f97067601591340bb55e9e866a1e86d3a",
+      "bytes": 4122
+    },
+    "docs/evidence/f13/f13_3_revalidation_freeze.json": {
+      "sha256": "659c95a1d269747748aa04dc20d6ce0059b2ef888912bc28deea0ffe091f2f1b",
+      "bytes": 5884
+    },
+    "docs/evidence/f13/f13_3_revalidation_results.json": {
+      "sha256": "5098e7178e491d7e55f9c042cc423ca08b18de14906f32445b275ca3ffd7329e",
+      "bytes": 7997
+    },
+    "docs/evidence/f13/f13_3_revalidation_gate.json": {
+      "sha256": "fc755cf13b17f34ec7ab315374bc45b5cdca2ffc669efb1bdd7f1925f847c281",
+      "bytes": 1564
+    }
+  },
+  "freeze_verification": {
+    "freeze": "docs/evidence/f13/f13_3_revalidation_freeze.json",
+    "sha256": "659c95a1d269747748aa04dc20d6ce0059b2ef888912bc28deea0ffe091f2f1b",
+    "hashes_checked": 31,
+    "mismatches": [],
+    "verified": true
+  },
+  "component_classification": {
+    "modified_in_correction": [
+      "backend/app/industrial/dashboard.py",
+      "backend/app/industrial/domain.py",
+      "backend/app/industrial/reports.py"
+    ],
+    "unchanged": [
+      "backend/app/core/*",
+      "backend/app/acquisition/sync.py",
+      "backend/app/edge/*",
+      "backend/app/industrial/statistics.py",
+      "backend/app/industrial/compare.py",
+      "backend/app/industrial/alarms.py",
+      "backend/app/industrial/export.py",
+      "backend/app/industrial/repository.py"
+    ],
+    "note": "La correccion 8c516ce solo modifico dashboard.py, domain.py y reports.py; el resto de modulos de algoritmo no cambio."
+  },
+  "cross_execution_comparison": {
+    "executions": [
+      "F13.3 run 3 (f1e336e/85e71a4)",
+      "F13.3 revalidacion (8c516ce, commit 5e30ad9)"
+    ],
+    "deterministic_criteria": 20,
+    "exact_equal": 20,
+    "mismatches": [],
+    "canonical_subset_sha256_run3": "81829bab52c906b26a8a985fc6709a839166e68e49a44396b2cdbcb488d05d76",
+    "canonical_subset_sha256_revalidation": "81829bab52c906b26a8a985fc6709a839166e68e49a44396b2cdbcb488d05d76",
+    "canonical_equal": true,
+    "comparison": "igualdad exacta byte a byte del subconjunto canonico; no se usa similitud numerica"
+  },
+  "seeds": {
+    "bootstrap_seed": 42,
+    "bootstrap_n": 200,
+    "source": "backend/scripts/f13_3_revalidation.py",
+    "script_sha256": "7f8d470a19218bff420fa123389a4019c638e33ed199e9c83ccbc8ef5a2fc22a",
+    "stat04_run3": {
+      "passed": true,
+      "max_abs_ci": 1.1102230246251565e-16
+    },
+    "stat04_revalidation": {
+      "passed": true,
+      "max_abs_ci": 1.1102230246251565e-16
+    },
+    "stat04_equal": true
+  },
+  "rep_reproducibility": {
+    "original_f13_3": {
+      "passed": true,
+      "real_supported": false,
+      "status": "partial",
+      "reason": "F10 build_report fija procedencia sintetica; no admite WAV real sin cambio de produccion"
+    },
+    "revalidation": {
+      "passed": true,
+      "content_sha256": "a6f8262ea8bdd0a9fb57e563c250c78720996a0dc24eaca53f598d1855496837",
+      "data_classes": {
+        "reference_recording": 960
+      },
+      "signals": 16,
+      "synthetic_compat": true,
+      "synthetic_hash": "c422539096a92f74e656059b4d90b2c573efdec4e085b59753a5258fd3fd12a9"
+    },
+    "within_run_hash_equality": true,
+    "same_scope_independent_second_execution": false,
+    "reason": "La revalidacion construyo el informe dos veces en el mismo proceso y alcance; no existe una segunda ejecucion independiente del mismo alcance con hash registrado. La correccion uso 4 clips (alcance distinto) y F13.3 original no ejecuto REP real.",
+    "content_sha256": "a6f8262ea8bdd0a9fb57e563c250c78720996a0dc24eaca53f598d1855496837",
+    "synthetic_compat": true
+  },
+  "certification": {
+    "F13-REPRO-01_unchanged_deterministic_modules": "certified_exact",
+    "F13-REPRO-01_modified_rep_component": "not_certified_insufficient_evidence",
+    "F13-REPRO-04_no_algorithm_changes": "certified_freeze_hashes_match",
+    "seed_declaration_bootstrap": "certified_seed_42_n_200_exact_STAT-04",
+    "hash_and_canonical_contract": "certified_for_deterministic_subset_and_within_run_report",
+    "full_f13_4_reproducibility": "partial"
+  },
+  "blockers": [
+    "No existe evidencia de una segunda ejecucion independiente del constructor de informes corregido sobre el mismo alcance de 960 readings/16 senales; solo igualdad de dos construcciones en el mismo proceso."
+  ],
+  "minimum_pending_check": {
+    "description": "Persistir las entradas REP (960 readings/indicadores y 16 referencias de senal) y ejecutar el constructor corregido en un segundo proceso independiente sobre el mismo alcance; comparar content_sha256 a6f8262e..., CSV 5fdb9170... y PDF e81f102c... con la primera ejecucion. No reprocesar los 960 clips.",
+    "authorization_required": true,
+    "executed": false
+  },
+  "references": {
+    "nist_fips180_4": "§6.2, FIPS PUB 180-4 (2015), DOI 10.6028/NIST.FIPS.180-4: SHA-256 de evidencias y subconjunto canonico; la canonicalizacion JSON es contrato interno, no requisito FIPS.",
+    "efron1979": "Ann. Statist.; DOI 10.1214/aos/1176344552: bootstrap con semilla 42 y n=200; STAT-04 exacto."
+  },
+  "conclusion": "F13.4 acreditable documentalmente para 20 criterios deterministas y para la ausencia de cambios de codigo; no acreditable para la reproducibilidad independiente del componente REP corregido. Se solicita autorizacion para la comprobacion minima pendiente; no se ejecuta.",
+  "f13_5_started": false,
+  "canonicalization": {
+    "contract": "JSON canonico interno: sort_keys=True, separators=(\",\", \":\"), ensure_ascii=False",
+    "sha256_standard": "nist_fips180_4 §6.2",
+    "note": "La canonicalizacion es contrato interno; FIPS 180-4 solo define SHA-256 y no impone serializacion canonica."
+  },
+  "pillars": {
+    "I_correccion": "Igualdad exacta byte a byte del subconjunto canonico; no se usa similitud numerica.",
+    "II_eficiencia": "Verificacion exclusivamente documental: 0 clips reprocesados.",
+    "III_arquitectura": "Componentes modificados (dashboard, domain, reports) separados de los inalterados.",
+    "IV_ciencia": "Solo nist_fips180_4 §6.2 y efron1979; sin literatura nueva.",
+    "V_datos": "Hashes SHA-256, freeze de 31 archivos y manifiestos F13.1 verificados.",
+    "VI_seguridad": "Sin cambios de codigo/contratos/umbrales; sin red ni servicios externos."
+  },
+  "no_changes": {
+    "code": true,
+    "contracts": true,
+    "thresholds": true,
+    "protocol": true,
+    "historical_evidence": true,
+    "f13_5_started": false
+  }
+}
