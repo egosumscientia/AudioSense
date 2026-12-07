@@ -36,6 +36,7 @@ import app.core.provenance
 import app.core.signatures
 import app.core.spectral
 import app.core.synthetic
+import app.core.timefreq
 import app.core.training
 
 # Nota: sklearn/numpy/scipy/librosa son dependencias del DSP, no del

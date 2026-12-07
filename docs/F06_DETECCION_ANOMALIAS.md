@@ -8,6 +8,7 @@
 | Dependencia | F05 aceptada (`docs/ACEPTACION_F05.md`) |
 | Biblioteca científica | `docs/scientific/`, `DETECTION_FOUNDATIONS.md` |
 | Fuera de alcance | F07 (diagnóstico), pronóstico, validación física |
+| Investigación posterior | `docs/F06.1_INVESTIGACION.md`: causas y alternativa tiempo-frecuencia; no cambia la no aceptación |
 
 ## 1. Alcance
 
@@ -153,6 +154,8 @@ La caída entre validación y evaluación, y los AUC inferiores a 0,5 en varias 
 La ampliación a 3.840 clips permitió estimar intervalos bootstrap estrechos, pero no resolvió el desplazamiento de dominio: más clips del mismo activo no sustituyen activos de evaluación independientes. Esta es una limitación científica, no un defecto de ejecución.
 
 **Pruebas:** 21 pruebas F06 aprobadas; 24 focalizadas aprobadas (F06 + independencia del núcleo).
+
+F06.1 confirmó el desplazamiento entre activos y evaluó una alternativa tiempo-frecuencia con referencia normal del activo: 3/4 familias superan 0,75 de AUC intra-activo, pero la generalización entre activos sigue fallando y no hay activos no vistos para confirmación. La no aceptación se mantiene.
 
 ## 8. Limitaciones
 

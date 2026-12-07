@@ -38,10 +38,23 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 | MIMII F06 | Evaluación cross-asset retenida | `scripts/f06_train_eval.py`; `docs/evidence/f06/` | 4 familias × 3 SNR, 1.000 bootstrap | **0/4 familias cumplen detección; no se declara detección validada** |
 | Sintético F06 | Verdad conocida | Mismos detectores y métricas | `docs/evidence/f06/f06_synthetic_validation.json` | ROC-AUC 0,998; PR-AUC 0,998; pipeline correcto |
 
+### F06.1 — causas y alternativa tiempo-frecuencia
+
+| Fuente | Ecuación / sección | Implementación | Prueba / evidencia | Resultado |
+|---|---|---|---|---|
+| [mimii2019], [dcase2020_task2] | Referencia normal del activo, §11 | `scripts/f06_1_tf_experiment.py` | `docs/evidence/f06_1/f06_1_tf_experiment.json` | Intra-activo: AUC mediana 0,900/0,789/0,930/0,522; media 0,785 |
+| [dcase2021_task2], [mimiidue2021] | Desplazamiento de dominio, §11 | Diagnóstico de varianza y clasificador de dominio | `docs/evidence/f06_1/f06_1_diagnostics.json` | Varianza media por activo 0,394 vs condición 0,005; dominio AUC 0,825 |
+| [nist_handbook151] | Varianza entre grupos/ANOVA descriptiva | `scripts/f06_1_diagnose.py: shared_variance` | Evidencia de diagnóstico | Cuotas de varianza por activo/condición/SNR |
+| [hosmer2013] | Regresión logística | Clasificadores de dominio/SNR del diagnóstico | Evidencia de diagnóstico | Dominio AUC 0,825; SNR exactitud 0,783 |
+| [smith2011sasp] | STFT y bandas, `FOUNDATIONS.md` §6 | `core/timefreq.py: log_band_spectrogram` | `test_timefreq.py` | Forma/ejes/finitud; banda dominante cerca del tono |
+| [mahalanobis1936], [ledoit2004] | Mahalanobis sobre fotogramas T-F, §3 | `scripts/f06_1_tf_experiment.py` | Evidencia T-F | Entre activos: AUC media 0,539; alternativa no resuelve dominio |
+| Protocolo de F06.1 | Confirmación con activos no vistos | Documento F06.1 | Revisión de particiones | **Bloqueo:** no quedan activos no vistos; no se declara detección |
+
 ## Estado de validación
 
 - **Verificado numéricamente:** DFT/Parseval, normalizaciones, ventanas, Welch, STFT, Butterworth, envolvente Hilbert, métricas temporales, centroide/rolloff, flatness, bandas, armónicos y bandas laterales.
 - **Verificado con grabaciones reales:** procesamiento de 24 muestras MIMII (4 familias × 3 SNR × 2 condiciones), 8 canales por archivo; no se usó la partición de evaluación.
 - **No validado:** umbrales heurísticos, estimador de SNR, capacidad de detección/diagnóstico, calibración física, procesamiento de arreglo de micrófonos, dB SPL.
 - **F06 no validado:** los criterios pre-registrados de detección no se cumplen en MIMII para ninguna familia (0/4); la validación sintética solo demuestra el pipeline.
+- **F06.1:** causa demostrada de desplazamiento entre activos; la alternativa T-F intra-activo es prometedora (3/4 familias >0,75 AUC) pero la generalización entre activos falla y no hay activos no vistos para confirmación.
 - **No conformidad normativa:** THD no reproduce IEEE 519 completo; dBFS legado no es AES17.

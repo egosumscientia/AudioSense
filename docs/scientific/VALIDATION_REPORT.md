@@ -87,6 +87,17 @@ No se encontraron errores dimensionales en RMS, potencia media, integral PSD, Pa
 - **Rendimiento:** extracción de 3.840 firmas en 116 s; recálculo con caché 32,9 s; evaluación con 1.000 remuestras bootstrap por grupo.
 - **Pruebas:** 21 F06 aprobadas; 24 focalizadas (F06 + independencia del núcleo).
 
-## 8. Conclusión
+## 8. F06.1 — causas y alternativa tiempo-frecuencia
+
+- **Protocolo:** solo `train` + `validation`; `evaluation` de F06 no se reutiliza. Evidencias F06 originales preservadas.
+- **Causa principal:** varianza media explicada por activo 0,394 vs condición 0,005 y SNR 0,093; clasificador de dominio train vs validation AUC 0,825; clasificador de SNR exactitud 0,783.
+- **Separabilidad:** mejor discriminabilidad univariada fan 0,801, pump 0,713, slider 0,865, valve 0,715; AUC firmada baja para fan (0,199) y valve (0,285), indicando inversión entre activos.
+- **Agregación temporal:** submuestra 216 clips; mejor AUC clip 0,581 vs ventana 1 s 0,607; no se demuestra pérdida dominante.
+- **Canales:** discriminabilidad máxima 0,57–0,63; canal 1 0,627, canal 0 0,581; correlaciones 0,80–0,98; no es la causa principal.
+- **Alternativa T-F (64 bandas log, Mahalanobis por fotogramas):** intra-activo AUC mediana 0,900/0,789/0,930/0,522 (media 0,785); sensibilidad al 90 % de especificidad 0,467/0,633/0,033/0,033. Entre activos AUC media 0,539.
+- **Decisión:** F06 sigue no aceptada; no hay activos no vistos para confirmación. Bloqueo documentado; no se inicia F07.
+- **Pruebas:** 3 nuevas pruebas de representación T-F; 6 focalizadas con independencia.
+
+## 9. Conclusión
 
 Las capacidades DSP de F05 están numéricamente verificadas contra soluciones analíticas e implementaciones independientes. F06 tiene implementación y protocolo reproducibles, pero **no cumple los criterios pre-registrados de detección en MIMII**. No existe validación física ni autorización para afirmar detección, diagnóstico, pronóstico o generalización industrial.

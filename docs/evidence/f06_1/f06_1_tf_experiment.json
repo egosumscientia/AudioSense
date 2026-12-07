@@ -1,0 +1,1714 @@
+{
+  "aggregate": {
+    "cross_median_auc_mean": 0.538888888888889,
+    "intra_median_auc_mean": 0.7851851851851852
+  },
+  "cross_asset": {
+    "fan": {
+      "assets": [
+        {
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.52170935080405,
+                "upper": 0.7142857142857143,
+                "valid_resamples": 1000
+              },
+              "pr_auc": {
+                "lower": 0.6238681158860082,
+                "upper": 0.8498641394389698,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.44680851063829785,
+                "upper": 0.6046511627906976,
+                "valid_resamples": 1000
+              },
+              "roc_auc": {
+                "lower": 0.5044166666666667,
+                "upper": 0.803361111111111,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.6,
+                "upper": 0.9,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.13333333333333333,
+                "upper": 0.4666666666666667,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "source_calib": 9,
+            "source_fit": 12,
+            "target_abnormal": 30,
+            "target_normal": 30
+          },
+          "metrics": {
+            "balanced_accuracy": 0.5333333333333333,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.6216216216216216,
+            "false_negative_rate": 0.23333333333333328,
+            "false_positive_rate": 0.7,
+            "fn": 7,
+            "fp": 21,
+            "n": 60,
+            "negative_predictive_value": 0.5625,
+            "negatives": 30,
+            "positives": 30,
+            "pr_auc": 0.7422637312485802,
+            "precision": 0.5227272727272727,
+            "roc_auc": 0.658888888888889,
+            "sensitivity": 0.7666666666666667,
+            "specificity": 0.3,
+            "threshold": 8.056711557009736,
+            "tn": 9,
+            "tp": 23
+          },
+          "target_asset_id": "fan/id_00",
+          "threshold": 8.056711557009736
+        },
+        {
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.3902439024390244,
+                "upper": 0.7346938775510204,
+                "valid_resamples": 1000
+              },
+              "pr_auc": {
+                "lower": 0.6559320519752625,
+                "upper": 0.9018171826619048,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.6875,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              },
+              "roc_auc": {
+                "lower": 0.59,
+                "upper": 0.8678055555555555,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.26666666666666666,
+                "upper": 0.6,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.8333333333333334,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "source_calib": 9,
+            "source_fit": 12,
+            "target_abnormal": 30,
+            "target_normal": 30
+          },
+          "metrics": {
+            "balanced_accuracy": 0.6833333333333333,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.5777777777777778,
+            "false_negative_rate": 0.5666666666666667,
+            "false_positive_rate": 0.06666666666666665,
+            "fn": 17,
+            "fp": 2,
+            "n": 60,
+            "negative_predictive_value": 0.6222222222222222,
+            "negatives": 30,
+            "positives": 30,
+            "pr_auc": 0.7792552705682882,
+            "precision": 0.8666666666666667,
+            "roc_auc": 0.74,
+            "sensitivity": 0.43333333333333335,
+            "specificity": 0.9333333333333333,
+            "threshold": 8.268712228167898,
+            "tn": 28,
+            "tp": 13
+          },
+          "target_asset_id": "fan/id_04",
+          "threshold": 8.268712228167898
+        },
+        {
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.07992156862745102,
+                "upper": 0.3600327868852459,
+                "valid_resamples": 999
+              },
+              "pr_auc": {
+                "lower": 0.3502488458364733,
+                "upper": 0.5175854361643637,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.09523809523809523,
+                "upper": 0.39134316770186334,
+                "valid_resamples": 1000
+              },
+              "roc_auc": {
+                "lower": 0.1365833333333334,
+                "upper": 0.38783333333333325,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.06666666666666667,
+                "upper": 0.3333333333333333,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.23333333333333334,
+                "upper": 0.6,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "source_calib": 9,
+            "source_fit": 12,
+            "target_abnormal": 30,
+            "target_normal": 30
+          },
+          "metrics": {
+            "balanced_accuracy": 0.30000000000000004,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.22222222222222224,
+            "false_negative_rate": 0.8,
+            "false_positive_rate": 0.6,
+            "fn": 24,
+            "fp": 18,
+            "n": 60,
+            "negative_predictive_value": 0.3333333333333333,
+            "negatives": 30,
+            "positives": 30,
+            "pr_auc": 0.4101879148956376,
+            "precision": 0.25,
+            "roc_auc": 0.25666666666666665,
+            "sensitivity": 0.2,
+            "specificity": 0.4,
+            "threshold": 8.268712228167898,
+            "tn": 12,
+            "tp": 6
+          },
+          "target_asset_id": "fan/id_06",
+          "threshold": 8.268712228167898
+        }
+      ],
+      "median_auc": 0.658888888888889,
+      "median_sensitivity": 0.43333333333333335,
+      "median_specificity": 0.4
+    },
+    "pump": {
+      "assets": [
+        {
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.05714285714285715,
+                "upper": 0.18181818181818182,
+                "valid_resamples": 599
+              },
+              "pr_auc": {
+                "lower": 0.41901556528231154,
+                "upper": 0.6364144873843786,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.0,
+                "upper": 1.0,
+                "valid_resamples": 958
+              },
+              "roc_auc": {
+                "lower": 0.33555555555555555,
+                "upper": 0.6278055555555555,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.0,
+                "upper": 0.1,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.8333333333333334,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "source_calib": 9,
+            "source_fit": 12,
+            "target_abnormal": 30,
+            "target_normal": 30
+          },
+          "metrics": {
+            "balanced_accuracy": 0.48333333333333334,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.0606060606060606,
+            "false_negative_rate": 0.9666666666666667,
+            "false_positive_rate": 0.06666666666666665,
+            "fn": 29,
+            "fp": 2,
+            "n": 60,
+            "negative_predictive_value": 0.49122807017543857,
+            "negatives": 30,
+            "positives": 30,
+            "pr_auc": 0.4897240710246546,
+            "precision": 0.3333333333333333,
+            "roc_auc": 0.4866666666666667,
+            "sensitivity": 0.03333333333333333,
+            "specificity": 0.9333333333333333,
+            "threshold": 8.714764884058058,
+            "tn": 28,
+            "tp": 1
+          },
+          "target_asset_id": "pump/id_00",
+          "threshold": 8.714764884058058
+        },
+        {
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.5632957746478874,
+                "upper": 0.7536231884057971,
+                "valid_resamples": 1000
+              },
+              "pr_auc": {
+                "lower": 0.6630620517982294,
+                "upper": 0.8750500418211897,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.4855714285714287,
+                "upper": 0.6585504434589801,
+                "valid_resamples": 1000
+              },
+              "roc_auc": {
+                "lower": 0.5422222222222223,
+                "upper": 0.8233333333333334,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.6333333333333333,
+                "upper": 0.9333333333333333,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.2,
+                "upper": 0.5666666666666667,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "source_calib": 9,
+            "source_fit": 12,
+            "target_abnormal": 30,
+            "target_normal": 30
+          },
+          "metrics": {
+            "balanced_accuracy": 0.6000000000000001,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.6666666666666666,
+            "false_negative_rate": 0.19999999999999996,
+            "false_positive_rate": 0.6,
+            "fn": 6,
+            "fp": 18,
+            "n": 60,
+            "negative_predictive_value": 0.6666666666666666,
+            "negatives": 30,
+            "positives": 30,
+            "pr_auc": 0.7776566020340836,
+            "precision": 0.5714285714285714,
+            "roc_auc": 0.6977777777777778,
+            "sensitivity": 0.8,
+            "specificity": 0.4,
+            "threshold": 7.122365864834687,
+            "tn": 12,
+            "tp": 24
+          },
+          "target_asset_id": "pump/id_02",
+          "threshold": 7.122365864834687
+        },
+        {
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.49315068493150693,
+                "upper": 0.6829268292682926,
+                "valid_resamples": 1000
+              },
+              "pr_auc": {
+                "lower": 0.3707953184350085,
+                "upper": 0.5261863264255278,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.41459437963944856,
+                "upper": 0.5555555555555556,
+                "valid_resamples": 1000
+              },
+              "roc_auc": {
+                "lower": 0.2187500000000001,
+                "upper": 0.5055833333333333,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.6,
+                "upper": 0.9,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.06666666666666667,
+                "upper": 0.3333333333333333,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "source_calib": 9,
+            "source_fit": 12,
+            "target_abnormal": 30,
+            "target_normal": 30
+          },
+          "metrics": {
+            "balanced_accuracy": 0.4833333333333334,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.5974025974025974,
+            "false_negative_rate": 0.23333333333333328,
+            "false_positive_rate": 0.8,
+            "fn": 7,
+            "fp": 24,
+            "n": 60,
+            "negative_predictive_value": 0.46153846153846156,
+            "negatives": 30,
+            "positives": 30,
+            "pr_auc": 0.4159786641916133,
+            "precision": 0.48936170212765956,
+            "roc_auc": 0.3611111111111111,
+            "sensitivity": 0.7666666666666667,
+            "specificity": 0.2,
+            "threshold": 7.122365864834687,
+            "tn": 6,
+            "tp": 23
+          },
+          "target_asset_id": "pump/id_06",
+          "threshold": 7.122365864834687
+        }
+      ],
+      "median_auc": 0.4866666666666667,
+      "median_sensitivity": 0.7666666666666667,
+      "median_specificity": 0.4
+    },
+    "slider": {
+      "assets": [
+        {
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.4081632653061224,
+                "upper": 0.7347475832438238,
+                "valid_resamples": 1000
+              },
+              "pr_auc": {
+                "lower": 0.6857001544811805,
+                "upper": 0.9152453344128303,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.6,
+                "upper": 0.9473684210526315,
+                "valid_resamples": 1000
+              },
+              "roc_auc": {
+                "lower": 0.7044166666666666,
+                "upper": 0.92,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.3,
+                "upper": 0.6333333333333333,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.7333333333333333,
+                "upper": 0.9666666666666667,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "source_calib": 9,
+            "source_fit": 12,
+            "target_abnormal": 30,
+            "target_normal": 30
+          },
+          "metrics": {
+            "balanced_accuracy": 0.6666666666666667,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.5833333333333334,
+            "false_negative_rate": 0.5333333333333333,
+            "false_positive_rate": 0.1333333333333333,
+            "fn": 16,
+            "fp": 4,
+            "n": 60,
+            "negative_predictive_value": 0.6190476190476191,
+            "negatives": 30,
+            "positives": 30,
+            "pr_auc": 0.8041833760145747,
+            "precision": 0.7777777777777778,
+            "roc_auc": 0.8200000000000001,
+            "sensitivity": 0.4666666666666667,
+            "specificity": 0.8666666666666667,
+            "threshold": 8.975496576928618,
+            "tn": 26,
+            "tp": 14
+          },
+          "target_asset_id": "slider/id_00",
+          "threshold": 8.975496576928618
+        },
+        {
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "pr_auc": {
+                "lower": 0.443724821921894,
+                "upper": 0.655501174805828,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.0,
+                "upper": 0.0,
+                "valid_resamples": 858
+              },
+              "roc_auc": {
+                "lower": 0.41000000000000003,
+                "upper": 0.7045,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.0,
+                "upper": 0.0,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.8333333333333334,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "source_calib": 9,
+            "source_fit": 12,
+            "target_abnormal": 30,
+            "target_normal": 30
+          },
+          "metrics": {
+            "balanced_accuracy": 0.4666666666666667,
+            "brier_score": null,
+            "calibration": null,
+            "f1": null,
+            "false_negative_rate": 1.0,
+            "false_positive_rate": 0.06666666666666665,
+            "fn": 30,
+            "fp": 2,
+            "n": 60,
+            "negative_predictive_value": 0.4827586206896552,
+            "negatives": 30,
+            "positives": 30,
+            "pr_auc": 0.5178092830420133,
+            "precision": 0.0,
+            "roc_auc": 0.5644444444444444,
+            "sensitivity": 0.0,
+            "specificity": 0.9333333333333333,
+            "threshold": 9.590509595151508,
+            "tn": 28,
+            "tp": 0
+          },
+          "target_asset_id": "slider/id_02",
+          "threshold": 9.590509595151508
+        },
+        {
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.05405405405405406,
+                "upper": 0.36363636363636365,
+                "valid_resamples": 980
+              },
+              "pr_auc": {
+                "lower": 0.4598586145681738,
+                "upper": 0.7011407064633018,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.1111111111111111,
+                "upper": 0.75,
+                "valid_resamples": 1000
+              },
+              "roc_auc": {
+                "lower": 0.42775,
+                "upper": 0.72225,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.03333333333333333,
+                "upper": 0.26666666666666666,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.6666666666666666,
+                "upper": 0.9333333333333333,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "source_calib": 9,
+            "source_fit": 12,
+            "target_abnormal": 30,
+            "target_normal": 30
+          },
+          "metrics": {
+            "balanced_accuracy": 0.48333333333333334,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.20512820512820512,
+            "false_negative_rate": 0.8666666666666667,
+            "false_positive_rate": 0.16666666666666663,
+            "fn": 26,
+            "fp": 5,
+            "n": 60,
+            "negative_predictive_value": 0.49019607843137253,
+            "negatives": 30,
+            "positives": 30,
+            "pr_auc": 0.5462995632492835,
+            "precision": 0.4444444444444444,
+            "roc_auc": 0.5755555555555556,
+            "sensitivity": 0.13333333333333333,
+            "specificity": 0.8333333333333334,
+            "threshold": 9.590509595151508,
+            "tn": 25,
+            "tp": 4
+          },
+          "target_asset_id": "slider/id_06",
+          "threshold": 9.590509595151508
+        }
+      ],
+      "median_auc": 0.5755555555555556,
+      "median_sensitivity": 0.13333333333333333,
+      "median_specificity": 0.8666666666666667
+    },
+    "valve": {
+      "assets": [
+        {
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.05714285714285715,
+                "upper": 0.35,
+                "valid_resamples": 968
+              },
+              "pr_auc": {
+                "lower": 0.39821900436821517,
+                "upper": 0.6211751213883254,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.0,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              },
+              "roc_auc": {
+                "lower": 0.2655277777777778,
+                "upper": 0.5455833333333333,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.0,
+                "upper": 0.23333333333333334,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.7991666666666675,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "source_calib": 9,
+            "source_fit": 12,
+            "target_abnormal": 30,
+            "target_normal": 30
+          },
+          "metrics": {
+            "balanced_accuracy": 0.5,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.16666666666666669,
+            "false_negative_rate": 0.9,
+            "false_positive_rate": 0.09999999999999998,
+            "fn": 27,
+            "fp": 3,
+            "n": 60,
+            "negative_predictive_value": 0.5,
+            "negatives": 30,
+            "positives": 30,
+            "pr_auc": 0.46927899323076105,
+            "precision": 0.5,
+            "roc_auc": 0.3977777777777778,
+            "sensitivity": 0.1,
+            "specificity": 0.9,
+            "threshold": 8.542269962148293,
+            "tn": 27,
+            "tp": 3
+          },
+          "target_asset_id": "valve/id_00",
+          "threshold": 8.542269962148293
+        },
+        {
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "pr_auc": {
+                "lower": 0.4422936051112605,
+                "upper": 0.6853398848441229,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.0,
+                "upper": 0.0,
+                "valid_resamples": 878
+              },
+              "roc_auc": {
+                "lower": 0.4022222222222222,
+                "upper": 0.7022499999999999,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.0,
+                "upper": 0.0,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.8333333333333334,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "source_calib": 9,
+            "source_fit": 12,
+            "target_abnormal": 30,
+            "target_normal": 30
+          },
+          "metrics": {
+            "balanced_accuracy": 0.4666666666666667,
+            "brier_score": null,
+            "calibration": null,
+            "f1": null,
+            "false_negative_rate": 1.0,
+            "false_positive_rate": 0.06666666666666665,
+            "fn": 30,
+            "fp": 2,
+            "n": 60,
+            "negative_predictive_value": 0.4827586206896552,
+            "negatives": 30,
+            "positives": 30,
+            "pr_auc": 0.5253074317604027,
+            "precision": 0.0,
+            "roc_auc": 0.56,
+            "sensitivity": 0.0,
+            "specificity": 0.9333333333333333,
+            "threshold": 9.264923276729677,
+            "tn": 28,
+            "tp": 0
+          },
+          "target_asset_id": "valve/id_02",
+          "threshold": 9.264923276729677
+        },
+        {
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "pr_auc": {
+                "lower": 0.39959944497778666,
+                "upper": 0.6044076674722477,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.0,
+                "upper": 0.0,
+                "valid_resamples": 633
+              },
+              "roc_auc": {
+                "lower": 0.2921944444444445,
+                "upper": 0.5889166666666666,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.0,
+                "upper": 0.0,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.9,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "source_calib": 9,
+            "source_fit": 12,
+            "target_abnormal": 30,
+            "target_normal": 30
+          },
+          "metrics": {
+            "balanced_accuracy": 0.48333333333333334,
+            "brier_score": null,
+            "calibration": null,
+            "f1": null,
+            "false_negative_rate": 1.0,
+            "false_positive_rate": 0.033333333333333326,
+            "fn": 30,
+            "fp": 1,
+            "n": 60,
+            "negative_predictive_value": 0.4915254237288136,
+            "negatives": 30,
+            "positives": 30,
+            "pr_auc": 0.455804086422205,
+            "precision": 0.0,
+            "roc_auc": 0.4344444444444444,
+            "sensitivity": 0.0,
+            "specificity": 0.9666666666666667,
+            "threshold": 9.264923276729677,
+            "tn": 29,
+            "tp": 0
+          },
+          "target_asset_id": "valve/id_04",
+          "threshold": 9.264923276729677
+        }
+      ],
+      "median_auc": 0.4344444444444444,
+      "median_sensitivity": 0.0,
+      "median_specificity": 0.9333333333333333
+    }
+  },
+  "elapsed_s": 57.218,
+  "families": [
+    "fan",
+    "pump",
+    "slider",
+    "valve"
+  ],
+  "intra_asset": {
+    "fan": {
+      "assets": [
+        {
+          "asset_id": "fan/id_00",
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.32432432432432434,
+                "upper": 0.6808510638297872,
+                "valid_resamples": 1000
+              },
+              "pr_auc": {
+                "lower": 0.7591340451190461,
+                "upper": 0.9103706303956217,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.7333333333333333,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              },
+              "roc_auc": {
+                "lower": 0.35185185185185186,
+                "upper": 0.7074074074074074,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.2,
+                "upper": 0.5333333333333333,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.6666666666666666,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "calib_normal": 9,
+            "fit_normal": 12,
+            "test_abnormal": 30,
+            "test_normal": 9
+          },
+          "metrics": {
+            "balanced_accuracy": 0.6277777777777778,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.5238095238095238,
+            "false_negative_rate": 0.6333333333333333,
+            "false_positive_rate": 0.11111111111111116,
+            "fn": 19,
+            "fp": 1,
+            "n": 39,
+            "negative_predictive_value": 0.2962962962962963,
+            "negatives": 9,
+            "positives": 30,
+            "pr_auc": 0.8417808522326128,
+            "precision": 0.9166666666666666,
+            "roc_auc": 0.5444444444444445,
+            "sensitivity": 0.36666666666666664,
+            "specificity": 0.8888888888888888,
+            "threshold": 8.268712228167898,
+            "tn": 8,
+            "tp": 11
+          },
+          "threshold": 8.268712228167898
+        },
+        {
+          "asset_id": "fan/id_04",
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.4615384615384615,
+                "upper": 0.7755102040816326,
+                "valid_resamples": 1000
+              },
+              "pr_auc": {
+                "lower": 0.9306582502562932,
+                "upper": 0.9933192524321557,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 1.0,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              },
+              "roc_auc": {
+                "lower": 0.7666666666666667,
+                "upper": 0.9777777777777777,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.3,
+                "upper": 0.6333333333333333,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 1.0,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "calib_normal": 9,
+            "fit_normal": 12,
+            "test_abnormal": 30,
+            "test_normal": 9
+          },
+          "metrics": {
+            "balanced_accuracy": 0.7333333333333334,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.6363636363636364,
+            "false_negative_rate": 0.5333333333333333,
+            "false_positive_rate": 0.0,
+            "fn": 16,
+            "fp": 0,
+            "n": 39,
+            "negative_predictive_value": 0.36,
+            "negatives": 9,
+            "positives": 30,
+            "pr_auc": 0.9700689894293898,
+            "precision": 1.0,
+            "roc_auc": 0.8999999999999999,
+            "sensitivity": 0.4666666666666667,
+            "specificity": 1.0,
+            "threshold": 8.056711557009736,
+            "tn": 9,
+            "tp": 14
+          },
+          "threshold": 8.056711557009736
+        },
+        {
+          "asset_id": "fan/id_06",
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 1.0,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              },
+              "pr_auc": {
+                "lower": 0.9999999999999999,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 1.0,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              },
+              "roc_auc": {
+                "lower": 1.0,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 1.0,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 1.0,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "calib_normal": 9,
+            "fit_normal": 12,
+            "test_abnormal": 30,
+            "test_normal": 9
+          },
+          "metrics": {
+            "balanced_accuracy": 1.0,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 1.0,
+            "false_negative_rate": 0.0,
+            "false_positive_rate": 0.0,
+            "fn": 0,
+            "fp": 0,
+            "n": 39,
+            "negative_predictive_value": 1.0,
+            "negatives": 9,
+            "positives": 30,
+            "pr_auc": 0.9999999999999999,
+            "precision": 1.0,
+            "roc_auc": 1.0,
+            "sensitivity": 1.0,
+            "specificity": 1.0,
+            "threshold": 7.550472730596577,
+            "tn": 9,
+            "tp": 30
+          },
+          "threshold": 7.550472730596577
+        }
+      ],
+      "median_auc": 0.8999999999999999,
+      "median_sensitivity": 0.4666666666666667,
+      "median_specificity": 1.0
+    },
+    "pump": {
+      "assets": [
+        {
+          "asset_id": "pump/id_00",
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.6046511627906976,
+                "upper": 0.8727272727272728,
+                "valid_resamples": 1000
+              },
+              "pr_auc": {
+                "lower": 0.9092388024423482,
+                "upper": 0.9934279076619524,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.8421052631578947,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              },
+              "roc_auc": {
+                "lower": 0.7221296296296297,
+                "upper": 0.9777777777777779,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.4658333333333341,
+                "upper": 0.8,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.6666666666666666,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "calib_normal": 9,
+            "fit_normal": 12,
+            "test_abnormal": 30,
+            "test_normal": 9
+          },
+          "metrics": {
+            "balanced_accuracy": 0.7611111111111111,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.7599999999999999,
+            "false_negative_rate": 0.3666666666666667,
+            "false_positive_rate": 0.11111111111111116,
+            "fn": 11,
+            "fp": 1,
+            "n": 39,
+            "negative_predictive_value": 0.42105263157894735,
+            "negatives": 9,
+            "positives": 30,
+            "pr_auc": 0.9581830480868615,
+            "precision": 0.95,
+            "roc_auc": 0.8740740740740741,
+            "sensitivity": 0.6333333333333333,
+            "specificity": 0.8888888888888888,
+            "threshold": 7.122365864834687,
+            "tn": 8,
+            "tp": 19
+          },
+          "threshold": 7.122365864834687
+        },
+        {
+          "asset_id": "pump/id_02",
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "pr_auc": {
+                "lower": 0.7541046802556459,
+                "upper": 0.9485768985395837,
+                "valid_resamples": 1000
+              },
+              "roc_auc": {
+                "lower": 0.4222222222222222,
+                "upper": 0.837037037037037,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.0,
+                "upper": 0.0,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 1.0,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "calib_normal": 9,
+            "fit_normal": 12,
+            "test_abnormal": 30,
+            "test_normal": 9
+          },
+          "metrics": {
+            "balanced_accuracy": 0.5,
+            "brier_score": null,
+            "calibration": null,
+            "f1": null,
+            "false_negative_rate": 1.0,
+            "false_positive_rate": 0.0,
+            "fn": 30,
+            "fp": 0,
+            "n": 39,
+            "negative_predictive_value": 0.23076923076923078,
+            "negatives": 9,
+            "positives": 30,
+            "pr_auc": 0.8560531688335672,
+            "precision": null,
+            "roc_auc": 0.6370370370370371,
+            "sensitivity": 0.0,
+            "specificity": 1.0,
+            "threshold": 8.714764884058058,
+            "tn": 9,
+            "tp": 0
+          },
+          "threshold": 8.714764884058058
+        },
+        {
+          "asset_id": "pump/id_06",
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.5881127450980392,
+                "upper": 0.8518518518518519,
+                "valid_resamples": 1000
+              },
+              "pr_auc": {
+                "lower": 0.781660278565095,
+                "upper": 0.9875715589596744,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.75,
+                "upper": 0.9651785714285707,
+                "valid_resamples": 1000
+              },
+              "roc_auc": {
+                "lower": 0.5665740740740741,
+                "upper": 0.962962962962963,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.4666666666666667,
+                "upper": 0.8,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.3333333333333333,
+                "upper": 0.891666666666664,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "calib_normal": 9,
+            "fit_normal": 12,
+            "test_abnormal": 30,
+            "test_normal": 9
+          },
+          "metrics": {
+            "balanced_accuracy": 0.6499999999999999,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.7307692307692307,
+            "false_negative_rate": 0.3666666666666667,
+            "false_positive_rate": 0.33333333333333337,
+            "fn": 11,
+            "fp": 3,
+            "n": 39,
+            "negative_predictive_value": 0.35294117647058826,
+            "negatives": 9,
+            "positives": 30,
+            "pr_auc": 0.8941423088643625,
+            "precision": 0.8636363636363636,
+            "roc_auc": 0.788888888888889,
+            "sensitivity": 0.6333333333333333,
+            "specificity": 0.6666666666666666,
+            "threshold": 7.648276852574145,
+            "tn": 6,
+            "tp": 19
+          },
+          "threshold": 7.648276852574145
+        }
+      ],
+      "median_auc": 0.788888888888889,
+      "median_sensitivity": 0.6333333333333333,
+      "median_specificity": 0.8888888888888888
+    },
+    "slider": {
+      "assets": [
+        {
+          "asset_id": "slider/id_00",
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.06451612903225806,
+                "upper": 0.18181818181818182,
+                "valid_resamples": 626
+              },
+              "pr_auc": {
+                "lower": 0.9236440416871419,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 1.0,
+                "upper": 1.0,
+                "valid_resamples": 626
+              },
+              "roc_auc": {
+                "lower": 0.7888888888888889,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.0,
+                "upper": 0.1,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 1.0,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "calib_normal": 9,
+            "fit_normal": 12,
+            "test_abnormal": 30,
+            "test_normal": 9
+          },
+          "metrics": {
+            "balanced_accuracy": 0.5166666666666667,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.06451612903225806,
+            "false_negative_rate": 0.9666666666666667,
+            "false_positive_rate": 0.0,
+            "fn": 29,
+            "fp": 0,
+            "n": 39,
+            "negative_predictive_value": 0.23684210526315788,
+            "negatives": 9,
+            "positives": 30,
+            "pr_auc": 0.97324583861879,
+            "precision": 1.0,
+            "roc_auc": 0.9296296296296296,
+            "sensitivity": 0.03333333333333333,
+            "specificity": 1.0,
+            "threshold": 9.590509595151508,
+            "tn": 9,
+            "tp": 1
+          },
+          "threshold": 9.590509595151508
+        },
+        {
+          "asset_id": "slider/id_02",
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.33333333333333337,
+                "upper": 0.6956521739130436,
+                "valid_resamples": 1000
+              },
+              "pr_auc": {
+                "lower": 0.9523869188120019,
+                "upper": 0.9999999999999999,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 1.0,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              },
+              "roc_auc": {
+                "lower": 0.837037037037037,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.2,
+                "upper": 0.5333333333333333,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 1.0,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "calib_normal": 9,
+            "fit_normal": 12,
+            "test_abnormal": 30,
+            "test_normal": 9
+          },
+          "metrics": {
+            "balanced_accuracy": 0.6833333333333333,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.5365853658536585,
+            "false_negative_rate": 0.6333333333333333,
+            "false_positive_rate": 0.0,
+            "fn": 19,
+            "fp": 0,
+            "n": 39,
+            "negative_predictive_value": 0.32142857142857145,
+            "negatives": 9,
+            "positives": 30,
+            "pr_auc": 0.9800348121868793,
+            "precision": 1.0,
+            "roc_auc": 0.9333333333333333,
+            "sensitivity": 0.36666666666666664,
+            "specificity": 1.0,
+            "threshold": 8.975496576928618,
+            "tn": 9,
+            "tp": 11
+          },
+          "threshold": 8.975496576928618
+        },
+        {
+          "asset_id": "slider/id_06",
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "pr_auc": {
+                "lower": 0.6304659432129652,
+                "upper": 0.8552524030568127,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.0,
+                "upper": 0.0,
+                "valid_resamples": 908
+              },
+              "roc_auc": {
+                "lower": 0.17398148148148157,
+                "upper": 0.6815740740740741,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.0,
+                "upper": 0.0,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.4444444444444444,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "calib_normal": 9,
+            "fit_normal": 12,
+            "test_abnormal": 30,
+            "test_normal": 9
+          },
+          "metrics": {
+            "balanced_accuracy": 0.3888888888888889,
+            "brier_score": null,
+            "calibration": null,
+            "f1": null,
+            "false_negative_rate": 1.0,
+            "false_positive_rate": 0.2222222222222222,
+            "fn": 30,
+            "fp": 2,
+            "n": 39,
+            "negative_predictive_value": 0.1891891891891892,
+            "negatives": 9,
+            "positives": 30,
+            "pr_auc": 0.7053745656720836,
+            "precision": 0.0,
+            "roc_auc": 0.42592592592592593,
+            "sensitivity": 0.0,
+            "specificity": 0.7777777777777778,
+            "threshold": 9.045149450982425,
+            "tn": 7,
+            "tp": 0
+          },
+          "threshold": 9.045149450982425
+        }
+      ],
+      "median_auc": 0.9296296296296296,
+      "median_sensitivity": 0.03333333333333333,
+      "median_specificity": 1.0
+    },
+    "valve": {
+      "assets": [
+        {
+          "asset_id": "valve/id_00",
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.058823529411764705,
+                "upper": 0.2285714285714286,
+                "valid_resamples": 636
+              },
+              "pr_auc": {
+                "lower": 0.6319675907928152,
+                "upper": 0.8519984290546118,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.0,
+                "upper": 1.0,
+                "valid_resamples": 879
+              },
+              "roc_auc": {
+                "lower": 0.1666666666666667,
+                "upper": 0.6444444444444445,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.0,
+                "upper": 0.10083333333333258,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.6666666666666666,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "calib_normal": 9,
+            "fit_normal": 12,
+            "test_abnormal": 30,
+            "test_normal": 9
+          },
+          "metrics": {
+            "balanced_accuracy": 0.4611111111111111,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.0625,
+            "false_negative_rate": 0.9666666666666667,
+            "false_positive_rate": 0.11111111111111116,
+            "fn": 29,
+            "fp": 1,
+            "n": 39,
+            "negative_predictive_value": 0.21621621621621623,
+            "negatives": 9,
+            "positives": 30,
+            "pr_auc": 0.7065099295182417,
+            "precision": 0.5,
+            "roc_auc": 0.4037037037037037,
+            "sensitivity": 0.03333333333333333,
+            "specificity": 0.8888888888888888,
+            "threshold": 9.264923276729677,
+            "tn": 8,
+            "tp": 1
+          },
+          "threshold": 9.264923276729677
+        },
+        {
+          "asset_id": "valve/id_02",
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.058823529411764705,
+                "upper": 0.2777777777777778,
+                "valid_resamples": 856
+              },
+              "pr_auc": {
+                "lower": 0.697864947100759,
+                "upper": 0.9096721750477387,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.0,
+                "upper": 1.0,
+                "valid_resamples": 951
+              },
+              "roc_auc": {
+                "lower": 0.28879629629629633,
+                "upper": 0.7483333333333333,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.0,
+                "upper": 0.16666666666666666,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.6666666666666666,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "calib_normal": 9,
+            "fit_normal": 12,
+            "test_abnormal": 30,
+            "test_normal": 9
+          },
+          "metrics": {
+            "balanced_accuracy": 0.47777777777777775,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.1212121212121212,
+            "false_negative_rate": 0.9333333333333333,
+            "false_positive_rate": 0.11111111111111116,
+            "fn": 28,
+            "fp": 1,
+            "n": 39,
+            "negative_predictive_value": 0.2222222222222222,
+            "negatives": 9,
+            "positives": 30,
+            "pr_auc": 0.7933883134989317,
+            "precision": 0.6666666666666666,
+            "roc_auc": 0.5222222222222223,
+            "sensitivity": 0.06666666666666667,
+            "specificity": 0.8888888888888888,
+            "threshold": 8.542269962148293,
+            "tn": 8,
+            "tp": 2
+          },
+          "threshold": 8.542269962148293
+        },
+        {
+          "asset_id": "valve/id_04",
+          "bootstrap_ci": {
+            "confidence": 0.95,
+            "intervals": {
+              "f1": {
+                "lower": 0.058823529411764705,
+                "upper": 0.22941176470588237,
+                "valid_resamples": 636
+              },
+              "pr_auc": {
+                "lower": 0.7439834683600219,
+                "upper": 0.9779069110499994,
+                "valid_resamples": 1000
+              },
+              "precision": {
+                "lower": 0.0,
+                "upper": 1.0,
+                "valid_resamples": 888
+              },
+              "roc_auc": {
+                "lower": 0.5036111111111112,
+                "upper": 0.9223148148148148,
+                "valid_resamples": 1000
+              },
+              "sensitivity": {
+                "lower": 0.0,
+                "upper": 0.13333333333333333,
+                "valid_resamples": 1000
+              },
+              "specificity": {
+                "lower": 0.6666666666666666,
+                "upper": 1.0,
+                "valid_resamples": 1000
+              }
+            },
+            "n_boot": 1000,
+            "seed": 42
+          },
+          "counts": {
+            "calib_normal": 9,
+            "fit_normal": 12,
+            "test_abnormal": 30,
+            "test_normal": 9
+          },
+          "metrics": {
+            "balanced_accuracy": 0.4611111111111111,
+            "brier_score": null,
+            "calibration": null,
+            "f1": 0.0625,
+            "false_negative_rate": 0.9666666666666667,
+            "false_positive_rate": 0.11111111111111116,
+            "fn": 29,
+            "fp": 1,
+            "n": 39,
+            "negative_predictive_value": 0.21621621621621623,
+            "negatives": 9,
+            "positives": 30,
+            "pr_auc": 0.8572196401288998,
+            "precision": 0.5,
+            "roc_auc": 0.737037037037037,
+            "sensitivity": 0.03333333333333333,
+            "specificity": 0.8888888888888888,
+            "threshold": 8.69509142615396,
+            "tn": 8,
+            "tp": 1
+          },
+          "threshold": 8.69509142615396
+        }
+      ],
+      "median_auc": 0.5222222222222223,
+      "median_sensitivity": 0.03333333333333333,
+      "median_specificity": 0.8888888888888888
+    }
+  },
+  "protocol": {
+    "clips_per_snr_per_condition": 10,
+    "cross_asset": "referencia normal de los otros activos de la familia; activo objetivo retenido",
+    "evaluation_used": false,
+    "hop_length": 256,
+    "intra_asset": "referencia normal del mismo activo; split fit/calibracion/test por clip",
+    "n_bands": 64,
+    "n_fft": 512,
+    "partitions_used": [
+      "train",
+      "validation"
+    ],
+    "primary_aggregation": "mean",
+    "representation": "log10(potencia media por 64 bandas log) de STFT, canal 0"
+  }
+}

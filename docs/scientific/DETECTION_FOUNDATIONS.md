@@ -95,7 +95,7 @@ Se ajusta una regresión logística (Platt) sobre las puntuaciones de validació
 P(anómalo | s) = 1 / (1 + exp(-(a·s + b)))
 ```
 
-La calibración se mide en evaluación con Brier y ECE [niculescu2005]. Una puntuación alta no es una probabilidad hasta que se calibra, y la calibración puede degradarse fuera de la muestra.
+La calibración se mide en evaluación con Brier y ECE [niculescu2005]. Una puntuación alta no es una probabilidad hasta que se calibra, y la calibración puede degradarse fuera de la muestra. La especificación de la regresión logística sigue [hosmer2013].
 
 ## 10. Criterios pre-registrados
 
@@ -114,7 +114,16 @@ Antes de medir evaluación se fijaron:
 
 Si una familia no cumple, no se declara detección validada para esa familia. Los intervalos de confianza se reportan aunque el punto estimado cumpla.
 
-## 11. Supuestos y límites
+## 11. Detección intra-activo y generalización entre activos
+
+La literatura MIMII/DCASE distingue dos problemas:
+
+- **Intra-activo:** se dispone de una referencia normal del propio activo y se detectan desviaciones en ese activo. Es el ajuste habitual de MIMII, donde cada máquina/activo aporta sonidos normales [mimii2019], [dcase2020_task2].
+- **Generalización entre activos:** se ajusta con activos distintos y se evalúa en un activo no visto, sin referencia normal objetivo. Es un problema de desplazamiento de dominio [dcase2021_task2], [mimiidue2021].
+
+Un resultado intra-activo **no** demuestra generalización entre activos, ni al contrario. Las métricas deben declarar cuál de los dos protocolos se usó. F06 midió generalización entre activos y falló los criterios; F06.1 investiga las causas y evalúa una referencia normal por activo, sin declarar validación confirmatoria.
+
+## 12. Supuestos y límites
 
 - Una muestra por activo de evaluación limita la generalización entre activos.
 - Las etiquetas MIMII son binarias de carpeta; no hay tipo, causa ni severidad.
