@@ -2,6 +2,14 @@
 
 Demo/MVP para analisis rapido de audio industrial con IA. Incluye backend FastAPI con procesamiento (librosa/NumPy) y frontend Next.js 15.5.29 con graficos en Recharts. Corre sobre PostgreSQL (aiaudiosense / audiouser / audiopwd) y puede orquestarse con Docker cuando haga falta.
 
+## Normativa vigente
+
+- Plan Maestro: `docs/PLAN_MAESTRO_AUDIOSENSE.md` (v0.7.0).
+- Seis pilares permanentes de calidad: `docs/PILARES_CALIDAD.md`.
+- Revisión integral R01, obligatoria antes de F13: `docs/REVISION_INTEGRAL_R01.md`.
+- F09 ampliada: `docs/F09_EXPANDED.md`; inventario industrial: `docs/industrial/README.md`.
+- Biblioteca científica autorizada y trazabilidad: `docs/scientific/`.
+
 ## Stack
 - Backend: Python 3.10, FastAPI, SQLAlchemy, librosa, NumPy.
 - Base de datos: Postgres (via `DATABASE_URL`), BD `aiaudiosense` usuario `audiouser` pwd `audiopwd`.

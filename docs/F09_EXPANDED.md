@@ -5,8 +5,9 @@
 | Estado | Reabierta; ejecución por oleadas F09.1–F09.8 |
 | Fecha | 2026-12-07 |
 | Línea base | `2cc3858` (`main`) |
-| Plan rector | `docs/PLAN_MAESTRO_AUDIOSENSE.md` v0.6.0, sección 3.5 |
+| Plan rector | `docs/PLAN_MAESTRO_AUDIOSENSE.md` v0.7.0, secciones 3.5, 5.7 y 5.8 |
 | Línea base preservada | F09.0 (`docs/ACEPTACION_F09.0.md`) |
+| Calidad | Seis pilares (`docs/PILARES_CALIDAD.md`); R01 obligatoria antes de F13 |
 | Datos voluminosos | `/Volumes/ADATA-1TB/audiosense/f09_expanded/` |
 
 ## 1. Objetivo
@@ -51,3 +52,5 @@ Un nivel C3 no demuestra compatibilidad eléctrica, metrológica ni industrial. 
 ## 5. Condiciones de aceptación
 
 Cada oleada exige pruebas focalizadas, evidencia versionada, documentación, aceptación explícita y commit independiente con push a `main`. La aceptación final exige demostrar las capacidades software y registrar por separado las validaciones físicas, metrológicas e industriales pendientes.
+
+Los seis pilares de calidad de `docs/PILARES_CALIDAD.md` son obligatorios durante todas las oleadas. Tras la aceptación de F09 ampliada se ejecutará **R01 — Revisión integral de pilares** (`docs/REVISION_INTEGRAL_R01.md`), obligatoria antes de F13. R01 no se ejecuta durante las oleadas ni en la formalización de los pilares.
