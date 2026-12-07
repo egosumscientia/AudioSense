@@ -1,0 +1,33 @@
+{
+  "stage": "F13.3-revalidation",
+  "date": "2026-12-07",
+  "baseline_head": "8c516ce",
+  "status": "pass",
+  "total": 26,
+  "passed": 26,
+  "partial": 0,
+  "failed": 0,
+  "partial_ids": [],
+  "failed_ids": [],
+  "revalidation_on_previously_used_data": true,
+  "new_independent_confirmation": false,
+  "previous_evidence_preserved": true,
+  "freeze": "docs/evidence/f13/f13_3_revalidation_freeze.json",
+  "results": "/Users/pauloenriquetorovalderrama/Documents/Projects/AudioSense/docs/evidence/f13/f13_3_revalidation_results.json",
+  "f13_4_started": false,
+  "script": "backend/scripts/f13_3_revalidation.py",
+  "script_sha256": "7f8d470a19218bff420fa123389a4019c638e33ed199e9c83ccbc8ef5a2fc22a",
+  "freeze_sha256": "659c95a1d269747748aa04dc20d6ce0059b2ef888912bc28deea0ffe091f2f1b",
+  "results_sha256": "5098e7178e491d7e55f9c042cc423ca08b18de14906f32445b275ca3ffd7329e",
+  "log_sha256": "a11e200036c3538a312201b246921226d410408b1b30c795cd3925e76e18ba3d",
+  "real_report": {
+    "json_sha256": "a21aa96cb3f39ea11622743ac20245f4ea2e2f45b3ef8119bef4fd93ca71812f",
+    "csv_sha256": "5fdb917080751b4351ab37da3214b6a9f2ce00dd60c80678b97097874f147d63",
+    "pdf_sha256": "e81f102c3220d535267d9646eced415aecf0a325ab7a07bb4115f17a76304b45"
+  },
+  "previous_f13_3_gate_sha256": "f96e5b747212ae5e0f8d82cd81c1808f2ed19cad93f50b142ffb46a24add1850",
+  "previous_rep_gate_sha256": "f97bcba353888caeaa1465a0c13abf0e7dc7e18eced98c8ee4e1fe84573c3f22",
+  "criteria_total": 26,
+  "criteria_passed": 26,
+  "references_source": "docs/evidence/f13/f13_3_revalidation_freeze.json"
+}

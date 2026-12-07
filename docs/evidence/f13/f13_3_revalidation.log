@@ -1,0 +1,29 @@
+processed 100/960
+processed 200/960
+processed 300/960
+processed 400/960
+processed 500/960
+processed 600/960
+processed 700/960
+processed 800/960
+processed 900/960
+{
+  "summary": {
+    "total": 26,
+    "passed": 26,
+    "partial": 0,
+    "failed": 0,
+    "partial_ids": [],
+    "failed_ids": []
+  },
+  "resources": {
+    "wall_s": 130.0949156669958,
+    "rss_bytes": 254017536,
+    "disk_written_bytes": 1482632,
+    "budget": {
+      "wall_s": 1800,
+      "rss_bytes": 4294967296,
+      "disk_bytes": 5368709120
+    }
+  }
+}

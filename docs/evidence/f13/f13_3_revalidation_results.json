@@ -1,0 +1,217 @@
+{
+  "stage": "F13.3-revalidation",
+  "date": "2026-12-07",
+  "baseline_head": "8c516ce",
+  "dataset": "F13-REAL: 960 clips retenidos, canal 0, 16 kHz",
+  "single_revalidation": true,
+  "revalidation_on_previously_used_data": true,
+  "new_independent_confirmation": false,
+  "declaration": "Los 960 clips ya se usaron en F13.3; esta revalidacion no aporta independencia confirmatoria nueva.",
+  "freeze": {
+    "path": "docs/evidence/f13/f13_3_revalidation_freeze.json",
+    "hashes": {
+      "backend/app/core/dsp.py": "15d69fd27f07adca7bcc8c571b018369da15083a3527b000a2e9dcddc212de0a",
+      "backend/app/core/spectral.py": "77a7788bd6cb150e2e9a770a0f22e8b2888d4c9c1dcf3fad17ff6af8d869476b",
+      "backend/app/core/filters.py": "c6fefe0ac3310a89c467095aa4bdfc96ddcb04b6e27dc7b9b1728bb5db0bf114",
+      "backend/app/core/envelope.py": "c93e2c575d6a2d7db3ae1ec2e735b988c7ecfded9cef30a054119a3a808d5a41",
+      "backend/app/core/features_advanced.py": "efdbe3ff6872f931ed082aa988938db36b43cea657992210dd7b88025c0bc709",
+      "backend/app/core/signatures.py": "99819bea608aa89b5921dc2320cefc99f894a1ce9b06c374ec6e8716e30e0d9d",
+      "backend/app/core/evaluation.py": "9644032f7fbf93cd2de521cc595a74b36e0f45e0a992719f042e9745359971f3",
+      "backend/app/acquisition/sync.py": "0269d7e9d998f6a413b04b67b57464154c0962e7b287bdff67b6d3fc7cbd9ec6",
+      "backend/app/acquisition/ingestion.py": "9feb92cbd49ee1232eb4411f6d1043de62ac1e76801e62aece82da5a424d1993",
+      "backend/app/edge/contracts.py": "c885f89271d3e072a90c3d6186f477a6f6ff21c3fd6dfed7e6dce9b60fa614f4",
+      "backend/app/edge/storage.py": "4b49d6653d2095d9a41783463d08ff3e17bd51c676febb49c136c4af199bf0e9",
+      "backend/app/industrial/statistics.py": "019959035e13ed9df71635474dd72a4e7e3c2f3d850c10fec5bb2b3438c94ba7",
+      "backend/app/industrial/compare.py": "a8ae84beab17b466187c97852f2d7123df51defd16a888ce66ff4f21228116eb",
+      "backend/app/industrial/alarms.py": "f9a7c3838e85164c2eefdea5d3ec6eed60a608e09b41b4535d7e97994fae7c60",
+      "backend/app/industrial/reports.py": "f323b3fa534ddc42e91cdf7457fa735f38ed94449b0a63f0a8fcf5be6f92fe5f",
+      "backend/app/industrial/dashboard.py": "5d1e8c74c88a02e03547b4dec9c6448798f13dc52d63cda63c7ddf399bfbaa47",
+      "backend/app/industrial/export.py": "0ba41b8709d5d953494a24947fad0400a006a745a9c65ab2257c43b170a63775",
+      "backend/app/industrial/domain.py": "96c8950a28beb6dfe0ce0feddad5fb57e2c00b6e595c09125610bb8de3a978ab",
+      "backend/app/industrial/repository.py": "84b15bf073ebc9c0eca0b79d118d8c124616468b8fceb65787186c6e07e0092d",
+      "backend/scripts/f13_3_revalidation.py": "7f8d470a19218bff420fa123389a4019c638e33ed199e9c83ccbc8ef5a2fc22a",
+      "backend/scripts/f13_2_oracles.py": "e3a384a74708f9c070e73455701c4bf2bc09602a6eeb9636f4ec2b2dbe4744d3",
+      "docs/F13_MATRIZ.csv": "7b0dee21462e731e9c18b57e6bfdf6a1e14f66a67aebe9c4c0346068f2aa11d4",
+      "docs/F13_PROTOCOLO.md": "9d47288637ab514fb376c22777ae736eee9af6b760bb11e4259ef1ea21484a53",
+      "docs/F13.3_ADENDA.md": "93f303f7f836aaf29bfc36840021e79f2a6c38044e4d223950bd52a22ae09402",
+      "docs/evidence/f13/f13_1_retained_files.json": "054f60e3f350b576295cba4dc3d798512f123d8e83fd1bee8a9d7b815b545c4d",
+      "docs/evidence/f13/f13_1_retained_manifest.json": "e2ab6cc5d2c9ef38237953c7527adfdc21221c2460a2c8fb0afccaaa7e243f56",
+      "docs/evidence/f13/f13_1_gate.json": "4fe3089b9b4a54d906afab827bc02261a05b7d4eb8959a73530fe405b1642bc6",
+      "docs/evidence/f13/f13_3_gate.json": "f96e5b747212ae5e0f8d82cd81c1808f2ed19cad93f50b142ffb46a24add1850",
+      "docs/evidence/f13/f13_3_results.json": "06963c24d1db4275111b11b4bdc78e452432026eba536aa4b1f3af0b37a29842",
+      "docs/evidence/f13/f13_3_rep_gate.json": "f97bcba353888caeaa1465a0c13abf0e7dc7e18eced98c8ee4e1fe84573c3f22",
+      "docs/evidence/f13/f13_3_rep_correction.json": "dd6e95b270b861a701ef64a204b1209f97067601591340bb55e9e866a1e86d3a"
+    }
+  },
+  "criteria": {
+    "F13-DSP-03": {
+      "passed": true,
+      "p95": 3.802825191042681e-15,
+      "max": 6.476715387598749e-15
+    },
+    "F13-DSP-04": {
+      "passed": true,
+      "p95": 2.49211786262787e-13,
+      "max": 4.236241461028686e-11
+    },
+    "F13-DSP-06": {
+      "passed": true,
+      "p95": 1.4152077890407373e-12,
+      "max": 1.6208113232544653e-11,
+      "abs_max": 1.6653345369377348e-16
+    },
+    "F13-DSP-07": {
+      "passed": true,
+      "p95": 3.422829173125406e-14,
+      "max": 5.732769825509103e-13
+    },
+    "F13-DSP-08": {
+      "passed": true,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "F13-DSP-09": {
+      "passed": true,
+      "max_power": 0.0,
+      "max_sum": 2.715694646213799e-16
+    },
+    "F13-DSP-12": {
+      "passed": true,
+      "p95": 3.422829173125406e-14,
+      "max": 5.732769825509103e-13
+    },
+    "F13-SYNC-01": {
+      "passed": true,
+      "max": 0.0
+    },
+    "F13-SYNC-02": {
+      "passed": true,
+      "max_direct": 0.0064853861015272685,
+      "max_injected_full": 0.19517917937634977,
+      "direct_subset": 96
+    },
+    "F13-SYNC-06": {
+      "passed": true,
+      "max_r": 6.661338147750939e-16,
+      "max_p": 2.4275282459688775e-14,
+      "all_lags": true
+    },
+    "F13-ALM-01": {
+      "passed": true,
+      "agreement": true
+    },
+    "F13-ALM-02": {
+      "passed": true,
+      "schema": true
+    },
+    "F13-ALM-03": {
+      "passed": true,
+      "no_claims": true
+    },
+    "F13-STAT-01": {
+      "passed": true,
+      "max_rel": 0.0
+    },
+    "F13-STAT-02": {
+      "passed": true,
+      "max_rel": 0.0
+    },
+    "F13-STAT-03": {
+      "passed": true,
+      "rel": 0.0
+    },
+    "F13-STAT-04": {
+      "passed": true,
+      "max_abs_ci": 1.1102230246251565e-16
+    },
+    "F13-STAT-05": {
+      "passed": true,
+      "diff": 0.0
+    },
+    "F13-STAT-06": {
+      "passed": true,
+      "rel": 0.0
+    },
+    "F13-STAT-07": {
+      "passed": true,
+      "small": false,
+      "large": true
+    },
+    "F13-REP-01": {
+      "passed": true,
+      "content_sha256": "a6f8262ea8bdd0a9fb57e563c250c78720996a0dc24eaca53f598d1855496837",
+      "data_classes": {
+        "reference_recording": 960
+      },
+      "signals": 16,
+      "synthetic_compat": true,
+      "synthetic_hash": "c422539096a92f74e656059b4d90b2c573efdec4e085b59753a5258fd3fd12a9"
+    },
+    "F13-REP-02": {
+      "passed": true,
+      "csv_bytes": 21531
+    },
+    "F13-REP-03": {
+      "passed": true,
+      "pdf_bytes": 882091
+    },
+    "F13-REPRO-02": {
+      "passed": true,
+      "wall_s": 130.0949156669958,
+      "rss_bytes": 254017536
+    },
+    "F13-REPRO-03": {
+      "passed": true,
+      "external_network_calls": 0
+    },
+    "F13-REPRO-04": {
+      "passed": true,
+      "algorithm_code_changed": false
+    }
+  },
+  "summary": {
+    "total": 26,
+    "passed": 26,
+    "partial": 0,
+    "failed": 0,
+    "partial_ids": [],
+    "failed_ids": []
+  },
+  "resources": {
+    "wall_s": 130.0949156669958,
+    "rss_bytes": 254017536,
+    "disk_written_bytes": 1482632,
+    "budget": {
+      "wall_s": 1800,
+      "rss_bytes": 4294967296,
+      "disk_bytes": 5368709120
+    }
+  },
+  "statistics": {
+    "rms_n": 960,
+    "fan_n": 240,
+    "pump_n": 240,
+    "rms_min": -50.75129625617504,
+    "rms_max": -34.94071005889005
+  },
+  "reports": {
+    "real_report": true,
+    "content_sha256": "a6f8262ea8bdd0a9fb57e563c250c78720996a0dc24eaca53f598d1855496837",
+    "data_classes": {
+      "reference_recording": 960
+    },
+    "signals": 16,
+    "csv_sha256": "5fdb917080751b4351ab37da3214b6a9f2ce00dd60c80678b97097874f147d63",
+    "pdf_sha256": "e81f102c3220d535267d9646eced415aecf0a325ab7a07bb4115f17a76304b45",
+    "files": [
+      "/Volumes/ADATA-1TB/audiosense/f13/runs/revalidation/real_report.json",
+      "/Volumes/ADATA-1TB/audiosense/f13/runs/revalidation/real_report.csv",
+      "/Volumes/ADATA-1TB/audiosense/f13/runs/revalidation/real_report.pdf"
+    ],
+    "report_bytes": 1482632
+  },
+  "retained_data_used": true,
+  "labels_used_for_performance": false,
+  "previous_evidence_preserved": true,
+  "f13_4_started": false
+}
