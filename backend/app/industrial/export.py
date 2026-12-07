@@ -34,6 +34,11 @@ def report_to_csv(report: Dict[str, Any]) -> bytes:
         ("alcance", "readings", report["scope"]["readings"]),
         ("alcance", "from", report["scope"]["from"] or ""),
         ("alcance", "to", report["scope"]["to"] or ""),
+        ("alcance", "conditions", ",".join(report["scope"]["conditions"])),
+        ("alcance", "metrics", ",".join(report["scope"]["metrics"])),
+        ("alcance", "sensors", ",".join(report["scope"]["sensors"])),
+        ("configuracion", "report_type", report["report_type"]),
+        ("configuracion", "model_version", report["model_version"]),
         ("procedencia", "counts", report["provenance"]["counts"]),
         ("procedencia", "statement", report["provenance"]["statement"]),
     ]

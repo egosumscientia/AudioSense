@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from typing import List, Optional
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
@@ -60,8 +60,8 @@ class PlanMove(BaseModel):
 
 
 @router.get("/health")
-def platform_health() -> dict:
-    repo = get_platform()
+def platform_health(repo: PlatformRepository = Depends(get_platform)) -> dict:
+    repo = repo
     return {
         "status": "ok",
         "schema_version": "f10.1",
@@ -72,11 +72,11 @@ def platform_health() -> dict:
 
 
 @router.get("/catalog")
-def catalog() -> dict:
+def catalog(repo: PlatformRepository = Depends(get_platform)) -> dict:
     from app.industrial.fixtures import catalog as fixture_catalog
 
     result = fixture_catalog()
-    result["sensors"] = get_platform().sensors()
+    result["sensors"] = repo.sensors()
     return result
 
 
@@ -84,9 +84,10 @@ def catalog() -> dict:
 def dashboard(
     asset_id: Optional[str] = Query(None),
     sensor_id: Optional[str] = Query(None),
+    repo: PlatformRepository = Depends(get_platform),
 ) -> dict:
     try:
-        return build_dashboard(get_platform(), asset_id=asset_id, sensor_id=sensor_id)
+        return build_dashboard(repo, asset_id=asset_id, sensor_id=sensor_id)
     except (LookupError, ValueError) as exc:
         raise _error(exc) from exc
 
@@ -98,10 +99,11 @@ def signal(
     reading_id: Optional[str] = Query(None),
     max_waveform_points: int = Query(512, ge=32, le=2048),
     max_spectrum_bins: int = Query(256, ge=16, le=1024),
+    repo: PlatformRepository = Depends(get_platform),
 ) -> dict:
     try:
         return build_signal(
-            get_platform(),
+            repo,
             asset_id=asset_id,
             sensor_id=sensor_id,
             reading_id=reading_id,
@@ -123,9 +125,10 @@ def history(
     page: int = Query(1, ge=1),
     per_page: int = Query(25, ge=1, le=200),
     order: str = Query("asc"),
+    repo: PlatformRepository = Depends(get_platform),
 ) -> dict:
     try:
-        return get_platform().query_readings(
+        return repo.query_readings(
             asset_id=asset_id,
             sensor_id=sensor_id,
             from_ts=from_ts,
@@ -141,8 +144,8 @@ def history(
 
 
 @router.get("/history/{reading_id}")
-def reading_detail(reading_id: str) -> dict:
-    reading = get_platform().get_reading(reading_id)
+def reading_detail(reading_id: str, repo: PlatformRepository = Depends(get_platform)) -> dict:
+    reading = repo.get_reading(reading_id)
     if reading is None:
         raise HTTPException(status_code=404, detail="lectura no encontrada")
     return reading
@@ -160,6 +163,7 @@ def compare(
     target_sensor_id: Optional[str] = Query(None),
     from_ts: Optional[str] = Query(None, alias="from"),
     to_ts: Optional[str] = Query(None, alias="to"),
+    repo: PlatformRepository = Depends(get_platform),
 ) -> dict:
     baseline = {
         "asset_id": baseline_asset,
@@ -177,7 +181,7 @@ def compare(
     }
     try:
         return compare_metric(
-            get_platform(), metric=metric, baseline=baseline, target=target
+            repo, metric=metric, baseline=baseline, target=target
         )
     except (LookupError, ValueError) as exc:
         raise _error(exc) from exc
@@ -192,10 +196,11 @@ def compare_signals_endpoint(
     target_sensor_id: Optional[str] = Query(None),
     baseline_condition: Optional[str] = Query(None),
     target_condition: Optional[str] = Query(None),
+    repo: PlatformRepository = Depends(get_platform),
 ) -> dict:
     try:
         return compare_signals(
-            get_platform(),
+            repo,
             baseline_asset=baseline_asset,
             target_asset=target_asset,
             sensor_id=sensor_id,
@@ -209,10 +214,10 @@ def compare_signals_endpoint(
 
 
 @router.post("/reports")
-def create_report(request: ReportRequest) -> dict:
+def create_report(request: ReportRequest, repo: PlatformRepository = Depends(get_platform)) -> dict:
     try:
         return build_report(
-            get_platform(),
+            repo,
             title=request.title,
             author=request.author,
             asset_ids=request.asset_ids,
@@ -226,21 +231,21 @@ def create_report(request: ReportRequest) -> dict:
 
 
 @router.get("/reports")
-def list_reports() -> dict:
-    return {"items": get_platform().reports()}
+def list_reports(repo: PlatformRepository = Depends(get_platform)) -> dict:
+    return {"items": repo.reports()}
 
 
 @router.get("/reports/{report_id}")
-def get_report(report_id: str) -> dict:
-    report = get_platform().get_report(report_id)
+def get_report(report_id: str, repo: PlatformRepository = Depends(get_platform)) -> dict:
+    report = repo.get_report(report_id)
     if report is None:
         raise HTTPException(status_code=404, detail="informe no encontrado")
     return report
 
 
 @router.get("/reports/{report_id}/csv")
-def export_csv(report_id: str) -> Response:
-    report = get_platform().get_report(report_id)
+def export_csv(report_id: str, repo: PlatformRepository = Depends(get_platform)) -> Response:
+    report = repo.get_report(report_id)
     if report is None:
         raise HTTPException(status_code=404, detail="informe no encontrado")
     return Response(
@@ -255,8 +260,8 @@ def export_csv(report_id: str) -> Response:
 
 
 @router.get("/reports/{report_id}/pdf")
-def export_pdf(report_id: str) -> Response:
-    report = get_platform().get_report(report_id)
+def export_pdf(report_id: str, repo: PlatformRepository = Depends(get_platform)) -> Response:
+    report = repo.get_report(report_id)
     if report is None:
         raise HTTPException(status_code=404, detail="informe no encontrado")
     return Response(
@@ -271,13 +276,13 @@ def export_pdf(report_id: str) -> Response:
 
 
 @router.get("/plan")
-def get_plan() -> dict:
-    return plan.build_plan(get_platform())
+def get_plan(repo: PlatformRepository = Depends(get_platform)) -> dict:
+    return plan.build_plan(repo)
 
 
 @router.patch("/plan/assets/{asset_id}")
-def move_plan_asset(asset_id: str, move: PlanMove) -> dict:
+def move_plan_asset(asset_id: str, move: PlanMove, repo: PlatformRepository = Depends(get_platform)) -> dict:
     try:
-        return plan.move_asset(get_platform(), asset_id, move.x, move.y)
+        return plan.move_asset(repo, asset_id, move.x, move.y)
     except (LookupError, ValueError) as exc:
         raise _error(exc) from exc

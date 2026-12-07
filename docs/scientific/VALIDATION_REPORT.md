@@ -156,7 +156,8 @@ No se encontraron errores dimensionales en RMS, potencia media, integral PSD, Pa
 - **Comparación:** activos con n=6 y muestra suficiente; condición nominal vs carga alta con diferencia medible en nivel.
 - **Espectros y bandas:** cinco bandas relativas y similitud coseno en [0,1]; señales reconstruidas y verificadas por SHA-256.
 - **Informes F10.4:** contenido canónico reproducible; dos ejecuciones producen el mismo SHA-256 e idempotencia; incluye 24 señales, unidades, IC95, suficiencia, limitaciones y fuentes.
-- **Pruebas:** 25 focalizadas acumuladas; 13/13 comprobaciones numéricas y 15/15 de informe.
+- **Exportación F10.5:** CSV y PDF deterministas, valores idénticos al informe (1e-12), unidades y procedencia conservadas; PDF 1.4 con xref válido.
+- **Pruebas:** 29 focalizadas acumuladas; 13/13 comprobaciones numéricas, 15/15 de informe y 13/13 de exportación.
 - **Limitación:** datos sintéticos, independencia de ventanas no garantizada, sin corrección por comparaciones múltiples y sin validación instrumental. No es diagnóstico.
 
 ## 15. Conclusión

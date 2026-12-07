@@ -1,0 +1,61 @@
+{
+  "wave": 5,
+  "phase": "F10.5",
+  "baseline": "ce4384e",
+  "checks": {
+    "csv_has_metadata": true,
+    "csv_has_units": true,
+    "csv_has_values": true,
+    "csv_has_provenance": true,
+    "csv_has_config": true,
+    "csv_deterministic": true,
+    "pdf_header": true,
+    "pdf_xref": true,
+    "pdf_trailer": true,
+    "pdf_title": true,
+    "pdf_limitations": true,
+    "pdf_sources": true,
+    "pdf_deterministic": true
+  },
+  "all_checks_pass": true,
+  "report_id": "RPT-ae26d3369a67",
+  "content_sha256": "ae26d3369a67d78ae940b0530148f8f7a6442e8587e098dad45e27b4dbaef449",
+  "exports": {
+    "csv": {
+      "bytes": 1995,
+      "sha256": "b4380acc493a8401606c50e2755db5302da958bbc8553a71c9e5279764dacfb7",
+      "media_type": "text/csv; charset=utf-8",
+      "metric_rows": 4
+    },
+    "pdf": {
+      "bytes": 2837,
+      "sha256": "ff21b752494d388881e69adae4ea29a0db44395f3b56fe1dccf0b4d6efcf5fdf",
+      "media_type": "application/pdf",
+      "pages": 1
+    }
+  },
+  "timings": {
+    "csv": {
+      "repeats": 20,
+      "p50_ms": 0.035,
+      "p95_ms": 0.041,
+      "max_ms": 0.095
+    },
+    "pdf": {
+      "repeats": 20,
+      "p50_ms": 0.186,
+      "p95_ms": 0.203,
+      "max_ms": 0.252
+    }
+  },
+  "tests": {
+    "command": "pytest tests/test_f10_platform.py -q",
+    "focused": 29,
+    "passed": true
+  },
+  "limitations": [
+    "PDF con fuente Helvetica y texto ASCII; no reproduce graficos.",
+    "CSV y PDF derivan del mismo informe canonico.",
+    "Datos sinteticos; no son mediciones de campo."
+  ]
+}

@@ -498,3 +498,106 @@ def test_interfaz_informes_declara_trazabilidad():
     assert "Descargar CSV" in reports and "Descargar PDF" in reports
     assert "No es diagnóstico" in reports
     assert "sample_sufficiency" in reports
+
+
+# --- F10.5 exportacion CSV y PDF ------------------------------------------
+
+
+def _report_fixture(repo):
+    return build_report(
+        repo,
+        title="Informe de exportacion",
+        author="Operador",
+        asset_ids=["fan-01", "pump-01"],
+        conditions=["nominal", "carga_alta"],
+        metrics=["rms_dbfs", "flatness"],
+    )
+
+
+def test_csv_conserva_unidades_procedencia_y_valores(repo):
+    import csv
+    import io
+
+    report = _report_fixture(repo)
+    raw = report_to_csv(report)
+    text = raw.decode("utf-8")
+    rows = list(csv.reader(io.StringIO(text)))
+    metadata = {tuple(row[:2]): row[2] for row in rows if len(row) == 3 and row[0]}
+    assert metadata[("informe", "content_sha256")] == report["content_sha256"]
+    assert metadata[("informe", "data_version")] == report["data_version"]
+    assert metadata[("alcance", "conditions")] == "nominal,carga_alta"
+    assert metadata[("procedencia", "statement")] == report["provenance"]["statement"]
+    header_index = rows.index(
+        [
+            "asset_id", "metric", "unit", "description", "n", "mean", "sd",
+            "ci_low", "ci_high", "confidence", "sample_sufficient",
+            "provenance",
+        ]
+    )
+    metric_rows = []
+    for row in rows[header_index + 1 :]:
+        if not row or row[0] == "rule_id" or row[0] == "limitacion":
+            break
+        metric_rows.append(row)
+    assert len(metric_rows) == len(report["metrics"])
+    for row, item in zip(metric_rows, report["metrics"]):
+        assert row[0] == item["asset_id"]
+        assert row[1] == item["metric"]
+        assert row[2] == item["indicator"]["unit"]
+        assert row[3] == item["indicator"]["description"]
+        assert int(row[4]) == item["n"]
+        assert float(row[5]) == pytest.approx(item["mean"], rel=1e-12)
+        assert float(row[7]) == pytest.approx(item["ci_low"], rel=1e-12)
+        assert row[10] == str(item["sample_sufficient"])
+        assert row[11] == "synthetic"
+    assert "limitacion" in [row[0] for row in rows if row]
+    assert report_to_csv(report) == raw
+
+
+def test_pdf_estructura_xref_y_contenido(repo):
+    report = _report_fixture(repo)
+    raw = report_to_pdf(report)
+    assert raw.startswith(b"%PDF-1.4")
+    assert raw.rstrip().endswith(b"%%EOF")
+    text = raw.decode("latin-1")
+    startxref = int(text.rsplit("startxref", 1)[1].split()[0])
+    assert text[startxref:].startswith("xref")
+    size_line = text.rsplit("trailer", 1)[1].split("/Size", 1)[1].split()[0]
+    size = int(size_line)
+    assert size >= 5
+    for object_id in range(1, size):
+        marker = f"{object_id} 0 obj"
+        assert marker in text
+        offset_line = text[startxref:].splitlines()[object_id + 2]
+        offset = int(offset_line.split()[0])
+        assert text[offset:].startswith(marker)
+    assert "Informe de exportacion" in text
+    assert "LIMITACIONES" in text
+    assert "FUENTES CIENTIFICAS" in text
+    assert report_to_pdf(report) == raw
+
+
+def test_api_exportacion_csv_y_pdf(repo):
+    client = api_client(repo)
+    report = _report_fixture(repo)
+    csv_response = client.get(f"/v3/platform/reports/{report['report_id']}/csv")
+    assert csv_response.status_code == 200
+    assert csv_response.headers["content-type"].startswith("text/csv")
+    assert "attachment" in csv_response.headers["content-disposition"]
+    assert csv_response.content.startswith(b"seccion,campo,valor")
+    pdf_response = client.get(f"/v3/platform/reports/{report['report_id']}/pdf")
+    assert pdf_response.status_code == 200
+    assert pdf_response.headers["content-type"] == "application/pdf"
+    assert "attachment" in pdf_response.headers["content-disposition"]
+    assert pdf_response.content.startswith(b"%PDF-1.4")
+    assert client.get("/v3/platform/reports/no-existe/csv").status_code == 404
+    assert client.get("/v3/platform/reports/no-existe/pdf").status_code == 404
+
+
+def test_interfaz_exportacion_ofrece_descargas():
+    reports = (
+        ROOT / "frontend" / "app" / "components" / "industrial" / "ReportsPanel.tsx"
+    ).read_text()
+    assert "Descargar CSV" in reports and "Descargar PDF" in reports
+    assert "/csv" in reports and "/pdf" in reports
+    assert "downloadFile" in reports

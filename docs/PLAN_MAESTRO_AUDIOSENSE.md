@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.3.3 (F10.1–F10.4 aceptadas; F10.5–F10.6 en curso) |
+| Versión | 0.3.4 (F10.1–F10.5 aceptadas; F10.6 en curso) |
 | Fecha | 2026-12-07 |
 | Línea base | `010f93d` (rama `main`) |
 | Estado | Documento rector vigente |
@@ -146,7 +146,7 @@ Sensores (audio, vibración, otros)
 - **Planificado:** alcance definido, sin implementación iniciada.
 - **Aceptado:** evidencia revisada y acta de aceptación registrada.
 
-C01–C03 están **aceptados formalmente** (`docs/ACEPTACION_C01_C03.md`), F04 está **aceptada** (`docs/ACEPTACION_F04.md`) y F05 está **aceptada** (`docs/ACEPTACION_F05.md`). F06 está **completado técnicamente**, pero sus criterios pre-registrados de detección no se cumplen y **no se declara aceptada**. F06.1 completó la investigación de causas y la alternativa tiempo-frecuencia. F06.2 amplió el banco con MIMII DUE/MIMII DG y preparó un protocolo confirmatorio con conjuntos reservados; su alcance de datos fue aceptado (`docs/ACEPTACION_F06.2.md`). F06.3 desarrolló y congeló un detector personalizado y ejecutó una única confirmación en MIMII DG: **0/5 familias cumplen los criterios**, por lo que F06 sigue no aceptada (`docs/F06.3_DETECCION_PERSONALIZADA.md`). F06.4 ejecutó una única comparación con el autoencoder oficial DCASE 2022: **0/4 familias cumplen** y no supera a F06.3 (`docs/F06.4_EVALUACION_AUTOENCODER_DCASE.md`). F08 está **aceptada** (`docs/ACEPTACION_F08.md`) y F09 está **aceptada** (`docs/ACEPTACION_F09.md`). F10 se ejecuta por subfases: **F10.1–F10.4 aceptadas** (`docs/ACEPTACION_F10.1.md` a `docs/ACEPTACION_F10.4.md`); F10.5–F10.6 están en curso. F11–F15 están planificadas y no iniciadas. La línea científica F06/F07/F14 no bloquea la línea comercial.
+C01–C03 están **aceptados formalmente** (`docs/ACEPTACION_C01_C03.md`), F04 está **aceptada** (`docs/ACEPTACION_F04.md`) y F05 está **aceptada** (`docs/ACEPTACION_F05.md`). F06 está **completado técnicamente**, pero sus criterios pre-registrados de detección no se cumplen y **no se declara aceptada**. F06.1 completó la investigación de causas y la alternativa tiempo-frecuencia. F06.2 amplió el banco con MIMII DUE/MIMII DG y preparó un protocolo confirmatorio con conjuntos reservados; su alcance de datos fue aceptado (`docs/ACEPTACION_F06.2.md`). F06.3 desarrolló y congeló un detector personalizado y ejecutó una única confirmación en MIMII DG: **0/5 familias cumplen los criterios**, por lo que F06 sigue no aceptada (`docs/F06.3_DETECCION_PERSONALIZADA.md`). F06.4 ejecutó una única comparación con el autoencoder oficial DCASE 2022: **0/4 familias cumplen** y no supera a F06.3 (`docs/F06.4_EVALUACION_AUTOENCODER_DCASE.md`). F08 está **aceptada** (`docs/ACEPTACION_F08.md`) y F09 está **aceptada** (`docs/ACEPTACION_F09.md`). F10 se ejecuta por subfases: **F10.1–F10.5 aceptadas** (`docs/ACEPTACION_F10.1.md` a `docs/ACEPTACION_F10.5.md`); F10.6 está en curso. F11–F15 están planificadas y no iniciadas. La línea científica F06/F07/F14 no bloquea la línea comercial.
 
 ### 3.2 Fases
 
@@ -370,7 +370,7 @@ Estas extensiones no forman parte de F04–F15 y no deben introducir dependencia
 | F06.4 | Completado | No aplica | Autoencoder oficial DCASE 2022: 0/4 familias cumplen; no supera a F06.3 (`docs/F06.4_EVALUACION_AUTOENCODER_DCASE.md`) |
 | F08 | Completado | Aceptado | Laboratorio virtual, sensores simulados, adquisición y alarmas deterministas (`docs/ACEPTACION_F08.md`) |
 | F09 | Completado | Aceptado | Edge: buffer acotado, secuenciación, salud, persistencia y recuperación; 5 escenarios y 15 pruebas (`docs/ACEPTACION_F09.md`) |
-| F10 | En curso | F10.1–F10.4 aceptadas | Dashboard, históricos, comparación e informes con 25 pruebas; F10.5–F10.6 en curso (`docs/ACEPTACION_F10.4.md`) |
+| F10 | En curso | F10.1–F10.5 aceptadas | Dashboard, históricos, comparación, informes y exportación con 29 pruebas; F10.6 en curso (`docs/ACEPTACION_F10.5.md`) |
 | F11–F13 | Planificado | No iniciada | Línea comercial: dependencias F08/F09/F10, sin requisito F06/F07 |
 | F14 | Planificado (investigación) | No iniciada | Línea científica; requiere F13 y evidencia longitudinal; no bloquea F15 |
 | F15 | Planificado | No iniciada | Línea comercial: F13 + F11 + F12; no requiere F14 |
@@ -379,6 +379,6 @@ Estas extensiones no forman parte de F04–F15 y no deben introducir dependencia
 
 **Línea de investigación:** F06 no aceptada; F07 y F14 permanecen planificadas como I+D. La pregunta, resultados negativos, hipótesis y patrimonio se conservan en `docs/F06_LINEA_INVESTIGACION.md`. Su aceptación no bloquea la línea comercial.
 
-La aceptación formal de C01–C03 habilitó F04, la de F04 habilitó F05 y la de F05 habilitó F08 y F06. F08 y F09 quedaron aceptadas y F09 habilitó F10. F10.1–F10.4 están aceptadas; F10.5–F10.6 se ejecutan por oleadas con aceptación propia. F06 no se declara aceptada porque sus criterios pre-registrados de detección no se cumplieron; F06.1 documenta causas, F06.2 aporta un banco independiente, F06.3 ejecuta la confirmación personalizada y F06.4 compara el AE oficial, sin que ninguna alcance los criterios. F07 no se inicia. Ninguna fase posterior puede declararse iniciada por conveniencia de calendario; solo por cumplimiento de dependencias y criterios verificables, incluida la trazabilidad científica de la sección 5.6.
+La aceptación formal de C01–C03 habilitó F04, la de F04 habilitó F05 y la de F05 habilitó F08 y F06. F08 y F09 quedaron aceptadas y F09 habilitó F10. F10.1–F10.5 están aceptadas; F10.6 se ejecuta con aceptación propia. F06 no se declara aceptada porque sus criterios pre-registrados de detección no se cumplieron; F06.1 documenta causas, F06.2 aporta un banco independiente, F06.3 ejecuta la confirmación personalizada y F06.4 compara el AE oficial, sin que ninguna alcance los criterios. F07 no se inicia. Ninguna fase posterior puede declararse iniciada por conveniencia de calendario; solo por cumplimiento de dependencias y criterios verificables, incluida la trazabilidad científica de la sección 5.6.
 
 Todas las fases se ejecutan en modalidad **exclusivamente software**. Las limitaciones de validación física de la sección 5.5 se mantienen vigentes y no bloquean la ejecución ni la aceptación. La validación instrumental e industrial podrá incorporarse cuando existan sensores, banco de ensayo o dispositivos disponibles, sin alterar las dependencias ni los criterios de aceptación software aquí definidos. La fundamentación científica externa y la trazabilidad bibliográfica de la sección 5.6 son requisitos permanentes de aceptación.

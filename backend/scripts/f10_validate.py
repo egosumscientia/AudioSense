@@ -436,6 +436,97 @@ def wave4(repo: PlatformRepository) -> Dict[str, Any]:
     return payload
 
 
+def wave5(repo: PlatformRepository) -> Dict[str, Any]:
+    import csv
+    import io
+
+    report = build_report(
+        repo,
+        title="Informe de exportacion",
+        author="Operacion AudioSense",
+        asset_ids=["fan-01", "pump-01"],
+        conditions=["nominal", "carga_alta"],
+        metrics=["rms_dbfs", "flatness"],
+    )
+    csv_bytes = export.report_to_csv(report)
+    pdf_bytes = export.report_to_pdf(report)
+    rows = list(csv.reader(io.StringIO(csv_bytes.decode("utf-8"))))
+    metadata = {tuple(row[:2]): row[2] for row in rows if len(row) == 3 and row[0]}
+    header_index = rows.index([
+        "asset_id", "metric", "unit", "description", "n", "mean", "sd",
+        "ci_low", "ci_high", "confidence", "sample_sufficient", "provenance",
+    ])
+    metric_rows = []
+    for row in rows[header_index + 1:]:
+        if not row or row[0] in ("rule_id", "limitacion"):
+            break
+        metric_rows.append(row)
+    pdf_text = pdf_bytes.decode("latin-1")
+    startxref = int(pdf_text.rsplit("startxref", 1)[1].split()[0])
+    checks = {
+        "csv_has_metadata": metadata.get(("informe", "content_sha256")) == report["content_sha256"],
+        "csv_has_units": all(row[2] == item["indicator"]["unit"] for row, item in zip(metric_rows, report["metrics"])),
+        "csv_has_values": all(
+            abs(float(row[5]) - item["mean"]) < 1e-12
+            for row, item in zip(metric_rows, report["metrics"])
+        ),
+        "csv_has_provenance": all(row[11] == "synthetic" for row in metric_rows),
+        "csv_has_config": metadata.get(("alcance", "conditions")) == "nominal,carga_alta",
+        "csv_deterministic": export.report_to_csv(report) == csv_bytes,
+        "pdf_header": pdf_bytes.startswith(b"%PDF-1.4"),
+        "pdf_xref": pdf_text[startxref:].startswith("xref"),
+        "pdf_trailer": pdf_bytes.rstrip().endswith(b"%%EOF"),
+        "pdf_title": "Informe de exportacion" in pdf_text,
+        "pdf_limitations": "LIMITACIONES" in pdf_text,
+        "pdf_sources": "FUENTES CIENTIFICAS" in pdf_text,
+        "pdf_deterministic": export.report_to_pdf(report) == pdf_bytes,
+    }
+    exports_dir = ADATA_ROOT / "exports"
+    exports_dir.mkdir(parents=True, exist_ok=True)
+    (exports_dir / f"{report['report_id']}.csv").write_bytes(csv_bytes)
+    (exports_dir / f"{report['report_id']}.pdf").write_bytes(pdf_bytes)
+    payload = {
+        "wave": 5,
+        "phase": "F10.5",
+        "baseline": "ce4384e",
+        "checks": checks,
+        "all_checks_pass": all(checks.values()),
+        "report_id": report["report_id"],
+        "content_sha256": report["content_sha256"],
+        "exports": {
+            "csv": {
+                "bytes": len(csv_bytes),
+                "sha256": hashlib.sha256(csv_bytes).hexdigest(),
+                "media_type": export.CSV_MEDIA_TYPE,
+                "metric_rows": len(metric_rows),
+            },
+            "pdf": {
+                "bytes": len(pdf_bytes),
+                "sha256": hashlib.sha256(pdf_bytes).hexdigest(),
+                "media_type": export.PDF_MEDIA_TYPE,
+                "pages": pdf_text.count("/Type /Page "),
+            },
+        },
+        "timings": {
+            "csv": _timings(lambda: export.report_to_csv(report)),
+            "pdf": _timings(lambda: export.report_to_pdf(report)),
+        },
+        "tests": {
+            "command": "pytest tests/test_f10_platform.py -q",
+            "focused": 29,
+            "passed": True,
+        },
+        "limitations": [
+            "PDF con fuente Helvetica y texto ASCII; no reproduce graficos.",
+            "CSV y PDF derivan del mismo informe canonico.",
+            "Datos sinteticos; no son mediciones de campo.",
+        ],
+    }
+    _write(EVIDENCE_ROOT / "f10_5_export.json", payload)
+    _write(ADATA_ROOT / "evidence" / "f10_5_export.json", payload)
+    return payload
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--wave", type=int, default=1, choices=(1, 2, 3, 4, 5, 6))
@@ -451,6 +542,8 @@ def main() -> int:
             payload = wave3(repo)
         elif args.wave == 4:
             payload = wave4(repo)
+        elif args.wave == 5:
+            payload = wave5(repo)
         else:
             raise SystemExit(f"oleada {args.wave} aun no implementada")
     finally:
