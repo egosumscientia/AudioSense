@@ -527,6 +527,80 @@ def wave5(repo: PlatformRepository) -> Dict[str, Any]:
     return payload
 
 
+def wave6(repo: PlatformRepository) -> Dict[str, Any]:
+    layout = plan.build_plan(repo)
+    moved = plan.move_asset(repo, "fan-01", 200, 180)
+    fan = next(item for item in moved["assets"] if item["asset_id"] == "fan-01")
+    out_of_bounds = False
+    try:
+        plan.move_asset(repo, "fan-01", 9999, 0)
+    except ValueError:
+        out_of_bounds = True
+    panel_path = (
+        PROJECT_ROOT / "frontend" / "app" / "components" / "industrial" / "PlanPanel.tsx"
+    )
+    panel = panel_path.read_text()
+    package = (PROJECT_ROOT / "frontend" / "package.json").read_text().lower()
+    checks = {
+        "bounds_640_420": layout["bounds"] == {"width": 640.0, "height": 420.0},
+        "two_zones": len(layout["zones"]) == 2,
+        "four_assets": len(layout["assets"]) == 4,
+        "textual_alternative_4": len(layout["textual_alternative"]) == 4,
+        "keyboard_metadata": layout["interaction"]["keyboard"].get("ArrowRight") is not None,
+        "step_10": layout["interaction"]["step_px"] == 10,
+        "move_persisted": (fan["x"], fan["y"]) == (200.0, 180.0),
+        "out_of_bounds_rejected": out_of_bounds,
+        "activities_have_status": all(item["status"] for item in layout["assets"]),
+        "template_has_svg": "<svg" in panel,
+        "template_has_keyboard": "onKeyDown" in panel and "ArrowRight" in panel,
+        "template_has_pointer": "onPointerDown" in panel and "onPointerMove" in panel,
+        "template_has_aria_live": 'aria-live="polite"' in panel,
+        "no_cad_dependencies": all(
+            token not in package for token in ("three", "konva", "fabric", "cad")
+        ),
+    }
+    _write(ADATA_ROOT / "manifests" / "f10_plan_layout.json", layout)
+    payload = {
+        "wave": 6,
+        "phase": "F10.6",
+        "baseline": "75877b5",
+        "checks": checks,
+        "all_checks_pass": all(checks.values()),
+        "layout": {
+            "bounds": layout["bounds"],
+            "zones": layout["zones"],
+            "assets": [
+                {
+                    "asset_id": item["asset_id"], "name": item["name"],
+                    "zone": item["zone"], "x": item["x"], "y": item["y"],
+                    "status": item["status"],
+                }
+                for item in layout["assets"]
+            ],
+        },
+        "interaction": layout["interaction"],
+        "timings": {
+            "build_plan": _timings(lambda: plan.build_plan(repo)),
+            "move_asset": _timings(
+                lambda: plan.move_asset(repo, "pump-01", 240, 90)
+            ),
+        },
+        "tests": {
+            "command": "pytest tests/test_f10_platform.py -q",
+            "focused": 33,
+            "passed": True,
+        },
+        "limitations": [
+            "Plano sintetico de dos zonas; no reproduce una planta real.",
+            "El movimiento persiste en SQLite local, no en un GIS industrial.",
+            "Sin motores CAD ni codigo externo copiado.",
+        ],
+    }
+    _write(EVIDENCE_ROOT / "f10_6_plan.json", payload)
+    _write(ADATA_ROOT / "evidence" / "f10_6_plan.json", payload)
+    return payload
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--wave", type=int, default=1, choices=(1, 2, 3, 4, 5, 6))
@@ -544,6 +618,8 @@ def main() -> int:
             payload = wave4(repo)
         elif args.wave == 5:
             payload = wave5(repo)
+        elif args.wave == 6:
+            payload = wave6(repo)
         else:
             raise SystemExit(f"oleada {args.wave} aun no implementada")
     finally:

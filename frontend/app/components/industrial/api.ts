@@ -45,6 +45,25 @@ export async function postJson(path: string, body: Json): Promise<any> {
   return response.json();
 }
 
+export async function patchJson(path: string, body: Json): Promise<any> {
+  const response = await fetch(`${apiBase}${path}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!response.ok) {
+    let detail = `HTTP ${response.status}`;
+    try {
+      const payload = await response.json();
+      detail = payload?.detail || detail;
+    } catch (_) {
+      // respuesta sin JSON
+    }
+    throw new Error(detail);
+  }
+  return response.json();
+}
+
 export async function downloadFile(path: string, filename: string): Promise<void> {
   const response = await fetch(`${apiBase}${path}`);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);

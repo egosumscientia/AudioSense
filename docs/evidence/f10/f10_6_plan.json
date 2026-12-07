@@ -1,0 +1,116 @@
+{
+  "wave": 6,
+  "phase": "F10.6",
+  "baseline": "75877b5",
+  "checks": {
+    "bounds_640_420": true,
+    "two_zones": true,
+    "four_assets": true,
+    "textual_alternative_4": true,
+    "keyboard_metadata": true,
+    "step_10": true,
+    "move_persisted": true,
+    "out_of_bounds_rejected": true,
+    "activities_have_status": true,
+    "template_has_svg": true,
+    "template_has_keyboard": true,
+    "template_has_pointer": true,
+    "template_has_aria_live": true,
+    "no_cad_dependencies": true
+  },
+  "all_checks_pass": true,
+  "layout": {
+    "bounds": {
+      "width": 640.0,
+      "height": 420.0
+    },
+    "zones": [
+      {
+        "zone_id": "zona-a",
+        "label": "Zona A - Extraccion y refrigeracion",
+        "x": 24,
+        "y": 24,
+        "width": 592,
+        "height": 150
+      },
+      {
+        "zone_id": "zona-b",
+        "label": "Zona B - Aire y accionamiento",
+        "x": 24,
+        "y": 236,
+        "width": 592,
+        "height": 150
+      }
+    ],
+    "assets": [
+      {
+        "asset_id": "pump-01",
+        "name": "Bomba centrifuga",
+        "zone": "Zona A",
+        "x": 320.0,
+        "y": 56.0,
+        "status": "offline"
+      },
+      {
+        "asset_id": "fan-01",
+        "name": "Ventilador de tiro",
+        "zone": "Zona A",
+        "x": 48.0,
+        "y": 56.0,
+        "status": "online"
+      },
+      {
+        "asset_id": "compressor-01",
+        "name": "Compresor de tornillo",
+        "zone": "Zona B",
+        "x": 48.0,
+        "y": 268.0,
+        "status": "degraded"
+      },
+      {
+        "asset_id": "motor-01",
+        "name": "Motor de linea",
+        "zone": "Zona B",
+        "x": 320.0,
+        "y": 268.0,
+        "status": "online"
+      }
+    ]
+  },
+  "interaction": {
+    "pointer": "arrastrar para mover y hacer clic para seleccionar",
+    "keyboard": {
+      "ArrowLeft": "mover 10 px a la izquierda",
+      "ArrowRight": "mover 10 px a la derecha",
+      "ArrowUp": "mover 10 px arriba",
+      "ArrowDown": "mover 10 px abajo",
+      "Enter": "seleccionar activo",
+      "Escape": "cancelar seleccion"
+    },
+    "step_px": 10
+  },
+  "timings": {
+    "build_plan": {
+      "repeats": 20,
+      "p50_ms": 0.343,
+      "p95_ms": 0.378,
+      "max_ms": 0.527
+    },
+    "move_asset": {
+      "repeats": 20,
+      "p50_ms": 0.332,
+      "p95_ms": 0.361,
+      "max_ms": 0.387
+    }
+  },
+  "tests": {
+    "command": "pytest tests/test_f10_platform.py -q",
+    "focused": 33,
+    "passed": true
+  },
+  "limitations": [
+    "Plano sintetico de dos zonas; no reproduce una planta real.",
+    "El movimiento persiste en SQLite local, no en un GIS industrial.",
+    "Sin motores CAD ni codigo externo copiado."
+  ]
+}

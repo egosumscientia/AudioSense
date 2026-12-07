@@ -601,3 +601,74 @@ def test_interfaz_exportacion_ofrece_descargas():
     assert "Descargar CSV" in reports and "Descargar PDF" in reports
     assert "/csv" in reports and "/pdf" in reports
     assert "downloadFile" in reports
+
+
+# --- F10.6 plano industrial 2D --------------------------------------------
+
+
+def test_plano_estructura_y_alternativa_textual(repo):
+    layout = plan.build_plan(repo)
+    assert layout["bounds"] == {"width": 640.0, "height": 420.0}
+    assert len(layout["zones"]) == 2
+    assert len(layout["assets"]) == 4
+    assert len(layout["textual_alternative"]) == 4
+    assert layout["interaction"]["step_px"] == 10
+    assert layout["interaction"]["keyboard"]["ArrowRight"]
+    assert layout["interaction"]["keyboard"]["Enter"]
+    for asset in layout["assets"]:
+        assert 0 <= asset["x"] <= layout["bounds"]["width"] - asset["width"]
+        assert 0 <= asset["y"] <= layout["bounds"]["height"] - asset["height"]
+        assert asset["status"] in {"online", "degraded", "offline"}
+        assert asset["aria_label"]
+        assert asset["href"].startswith("#/history?asset=")
+    assert {item["status"] for item in layout["assets"]} == {
+        "online", "degraded", "offline"
+    }
+
+
+def test_plano_movimiento_valida_limites(repo):
+    layout = plan.move_asset(repo, "fan-01", 200, 180)
+    moved = next(a for a in layout["assets"] if a["asset_id"] == "fan-01")
+    assert (moved["x"], moved["y"]) == (200.0, 180.0)
+    with pytest.raises(ValueError):
+        plan.move_asset(repo, "fan-01", 640, 100)
+    with pytest.raises(ValueError):
+        plan.move_asset(repo, "fan-01", -1, 100)
+    with pytest.raises(ValueError):
+        plan.move_asset(repo, "fan-01", float("nan"), 100)
+    with pytest.raises(LookupError):
+        plan.move_asset(repo, "no-existe", 10, 10)
+
+
+def test_api_plano_y_movimiento(repo):
+    client = api_client(repo)
+    response = client.get("/v3/platform/plan")
+    assert response.status_code == 200
+    assert len(response.json()["assets"]) == 4
+    moved = client.patch(
+        "/v3/platform/plan/assets/pump-01", json={"x": 240, "y": 90}
+    )
+    assert moved.status_code == 200
+    asset = next(
+        item for item in moved.json()["assets"] if item["asset_id"] == "pump-01"
+    )
+    assert (asset["x"], asset["y"]) == (240.0, 90.0)
+    assert client.patch(
+        "/v3/platform/plan/assets/pump-01", json={"x": 9999, "y": 90}
+    ).status_code == 400
+    assert client.patch(
+        "/v3/platform/plan/assets/no-existe", json={"x": 10, "y": 10}
+    ).status_code == 404
+
+
+def test_interfaz_plano_accesible_y_sin_cad():
+    plan_panel = (
+        ROOT / "frontend" / "app" / "components" / "industrial" / "PlanPanel.tsx"
+    ).read_text()
+    assert 'role="button"' in plan_panel
+    assert "tabIndex={0}" in plan_panel
+    assert 'ArrowRight' in plan_panel and 'ArrowLeft' in plan_panel
+    assert "onPointerDown" in plan_panel and "onPointerMove" in plan_panel
+    assert "Alternativa textual" in plan_panel
+    assert "aria-live" in plan_panel
+    assert "<svg" in plan_panel
