@@ -1,0 +1,11 @@
+{
+  "head": "3e3ae8eb9b3d079677f035afb0e6e0c13a000172",
+  "branch": "main",
+  "clean_at_freeze": true,
+  "working_tree_at_freeze": "clean",
+  "note": "Solo cambios documentales de R01.0 despues de congelar la linea base",
+  "tracked_files": 434,
+  "baseline_manifest": "/Volumes/ADATA-1TB/audiosense/f09_expanded/r01/manifests/baseline_sha256.txt",
+  "baseline_manifest_sha256": "230c11718be46920a476b3599833cdfc2f2b136e40c5c954cc7967b3cca4ac58",
+  "date": "2026-12-07"
+}

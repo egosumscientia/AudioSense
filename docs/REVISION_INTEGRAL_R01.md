@@ -2,11 +2,11 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Planificada; no ejecutada |
+| Estado | En ejecución (R01.0 completado; R01.1 en curso) |
 | Fecha | 2026-12-07 |
 | Dependencia | F09 ampliada aceptada; F10 aceptada |
 | Sucesora | F13 (no puede iniciar sin R01 aceptada) |
-| Norma | `docs/PILARES_CALIDAD.md`; Plan Maestro v0.7.0, sección 5.8 |
+| Norma | `docs/PILARES_CALIDAD.md`; Plan Maestro v0.8.0, sección 5.8 |
 | Resultado esperado | Matriz consolidada, correcciones mínimas verificadas y acta R01 |
 
 ## 1. Objetivo
@@ -96,3 +96,8 @@ R01 se acepta solo si:
 ## 8. Estado actual
 
 R01 está **planificada y no ejecutada**. Esta intervención solo formaliza los pilares y el plan; no revisa el software ni modifica código funcional.
+
+> **Nota de ejecución (R01.0, 2026-12-07).** La ejecución comenzó sobre la referencia verificada
+> `3e3ae8eb9b3d079677f035afb0e6e0c13a000172` (rama `main`, árbol limpio). El prerregistro,
+> el inventario y los criterios congelados están en `docs/R01_PREREGISTRO.md`; la matriz
+> en `docs/R01_MATRIZ.csv`. La nota anterior se conserva como hecho histórico.

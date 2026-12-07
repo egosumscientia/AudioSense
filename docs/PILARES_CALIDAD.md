@@ -4,7 +4,7 @@
 |---|---|
 | Estado | Norma interna vigente y obligatoria |
 | Fecha | 2026-12-07 |
-| Plan rector | `docs/PLAN_MAESTRO_AUDIOSENSE.md` v0.7.0, secciones 5.7–5.8 |
+| Plan rector | `docs/PLAN_MAESTRO_AUDIOSENSE.md` v0.8.0, secciones 5.7–5.8 |
 | Revisión integral | `docs/REVISION_INTEGRAL_R01.md` |
 | Alcance | Todo el ciclo de vida de AudioSense, desde el diseño hasta la operación comercial |
 

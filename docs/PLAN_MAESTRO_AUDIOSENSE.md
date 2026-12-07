@@ -4,7 +4,7 @@
 |---|---|
 | Versión | 0.8.0 (F09 ampliada aceptada; R01 es la siguiente puerta obligatoria) |
 | Fecha | 2026-12-07 |
-| Línea base | `09351e9` (rama `main`) |
+| Línea base | `3e3ae8e` (rama `main`; referencia verificada por R01.0) |
 | Estado | Documento rector vigente |
 | Alcance | AudioSense Industrial, todas las fases C01–C03 y F04–F15, exclusivamente software |
 | Autoridad | Este documento prevalece sobre planes parciales; los cambios requieren control de versiones |
