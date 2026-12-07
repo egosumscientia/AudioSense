@@ -53,7 +53,10 @@ def _fetch_recent_measurements(session: Session, window_size: int) -> Optional[l
 def score_recent_window(session: Optional[Session] = None) -> Dict:
     model_bundle = get_model()
     if not model_bundle:
-        return {"detail": "Modelo no cargado. Entrena y guarda model_if.pkl primero."}
+        return {
+            "detail": "Modelo no cargado. Entrena y guarda model_if.pkl primero.",
+            "method": "IsolationForest.score_samples",
+        }
 
     window_size = int(model_bundle.get("window_size", DEFAULT_WINDOW_SIZE))
     own_session = False
@@ -68,7 +71,10 @@ def score_recent_window(session: Optional[Session] = None) -> Dict:
             session.close()
 
     if not records:
-        return {"detail": f"Datos insuficientes para ventana de {window_size} muestras."}
+        return {
+            "detail": f"Datos insuficientes para ventana de {window_size} muestras.",
+            "method": "IsolationForest.score_samples",
+        }
 
     feats = compute_window_features(records)
     feature_vector = ensure_feature_vector(feats, model_bundle["feature_names"])
@@ -84,6 +90,7 @@ def score_recent_window(session: Optional[Session] = None) -> Dict:
 
     return {
         "status": "Anomalo" if is_anomaly else "OK",
+        "is_anomaly": is_anomaly,
         "anomaly_score": score,
         "threshold": threshold,
         "margin": margin,
@@ -92,5 +99,9 @@ def score_recent_window(session: Optional[Session] = None) -> Dict:
         "z_score": z_score,
         "threshold_pct": model_bundle.get("threshold_pct"),
         "window_size": window_size,
+        # La salida es un puntaje estadistico, no una probabilidad ni un
+        # diagnostico; valores menores indican mayor rareza.
+        "method": "IsolationForest.score_samples",
+        "score_direction": "lower_is_more_anomalous",
         "detail": None,
     }

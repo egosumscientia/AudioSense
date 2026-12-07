@@ -20,6 +20,9 @@ def _slope(values: np.ndarray) -> float:
 def compute_window_features(records: List[Dict]) -> Dict[str, float]:
     """
     Calcula estadisticas para una ventana de mediciones (value, frequency, status).
+
+    ``value`` es una amplitud lineal relativa (no dB) y ``frequency`` esta en
+    Hz; las features conservan esas unidades salvo ``anom_rate`` (fraccion).
     Devuelve solo tipos nativos para serializar/guardar.
     """
     if not records:
@@ -28,6 +31,8 @@ def compute_window_features(records: List[Dict]) -> Dict[str, float]:
     values = np.asarray([float(r.get("value", 0.0)) for r in records], dtype=float)
     freqs = np.asarray([float(r.get("frequency", 0.0)) for r in records], dtype=float)
     statuses = [str(r.get("status", "") or "").lower() for r in records]
+    if not np.all(np.isfinite(values)) or not np.all(np.isfinite(freqs)):
+        raise ValueError("la ventana contiene valores no finitos (NaN/Inf)")
 
     def stats(arr: np.ndarray, name: str) -> Dict[str, float]:
         if arr.size == 0:
@@ -54,7 +59,9 @@ def compute_window_features(records: List[Dict]) -> Dict[str, float]:
     else:
         feats["corr_value_frequency"] = 0.0
 
-    # Tasa de anomalías en la ventana (segun status simulado)
+    # Fraccion de etiquetas declaradas como anomalas en la ventana.
+    # Es una variable derivada de etiquetas (posiblemente simuladas), no una
+    # medicion acustica; no usar como feature de inferencia.
     anomalous = sum(1 for s in statuses if s.startswith("anom"))
     feats["anom_rate"] = anomalous / len(statuses) if statuses else 0.0
 
@@ -65,6 +72,8 @@ def build_feature_matrix(records: List[Dict], window_size: int = DEFAULT_WINDOW_
     """
     Genera features para todas las ventanas deslizantes de tamaño window_size.
     """
+    if window_size < 1:
+        raise ValueError(f"window_size debe ser >= 1 (recibido {window_size})")
     if len(records) < window_size:
         return []
 
@@ -82,4 +91,9 @@ def ensure_feature_vector(features: Dict[str, float], feature_names: Iterable[st
     """
     Reordena y rellena features segun la lista usada en entrenamiento.
     """
-    return np.asarray([float(features.get(name, 0.0)) for name in feature_names], dtype=float).reshape(1, -1)
+    vector = np.asarray(
+        [float(features.get(name, 0.0)) for name in feature_names], dtype=float
+    ).reshape(1, -1)
+    if not np.all(np.isfinite(vector)):
+        raise ValueError("el vector de features contiene valores no finitos")
+    return vector

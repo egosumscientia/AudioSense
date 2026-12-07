@@ -10,3 +10,4 @@ librosa
 python-multipart
 scikit-learn
 joblib
+pytest

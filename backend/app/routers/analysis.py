@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 from datetime import datetime, timedelta
@@ -10,7 +10,12 @@ from app.utils.features import compute_window_features, ensure_feature_vector
 router = APIRouter(prefix="/analyses", tags=["Analyses"])
 
 @router.get("/")
-def read_measurements(skip: int = 0, limit: int = 10000, minutes: int | None = None, db: Session = Depends(get_db)):
+def read_measurements(
+    skip: int = Query(0, ge=0),
+    limit: int = Query(10000, ge=1, le=50000),
+    minutes: int | None = Query(None, ge=1),
+    db: Session = Depends(get_db),
+):
     """
     Devuelve los datos reales de la tabla measurements para el dashboard.
     Obtiene los ùltimos registros y los reordena cronol¢gicamente.
@@ -28,7 +33,8 @@ def read_measurements(skip: int = 0, limit: int = 10000, minutes: int | None = N
             SELECT
                 id,
                 timestamp,
-                value AS rms_db,
+                value,
+                frequency,
                 frequency AS dominant_freq_hz,
                 status
             FROM measurements
@@ -43,8 +49,8 @@ def read_measurements(skip: int = 0, limit: int = 10000, minutes: int | None = N
     # Devuelve cronol¢gico ascendente para el chart
     rows = [dict(row._mapping) for row in query][::-1]
 
-    # Métricas derivadas: snr_db, flatness (ventana de 10), banda dominante y score/margen si hay modelo
-    # Prepara modelo si está cargado
+    # Derivados: nivel en dBFS, indicador temporal de planitud y, si hay
+    # modelo cargado, score/margen de IsolationForest sobre la ventana.
     model_bundle = model_loader.get_model()
     have_model = bool(model_bundle and model_bundle.get("model") and model_bundle.get("scaler"))
     window_size = int(model_bundle.get("window_size", 0)) if have_model else 0
@@ -61,30 +67,20 @@ def read_measurements(skip: int = 0, limit: int = 10000, minutes: int | None = N
 
     values_seen: list[float] = []
     for idx, row in enumerate(rows):
-        val = float(row.get("rms_db") or 0.0)
-        values_seen.append(max(val, 1e-6))
-        snr = 20 * math.log10(max(val, 1e-6))
-        window_vals = values_seen[max(0, len(values_seen) - 10) :]
-        flat = 0.0
-        if window_vals:
-            amean = sum(window_vals) / len(window_vals)
-            gmean = geom_mean(window_vals)
-            flat = gmean / amean if amean > 0 else 0.0
-        
-        row["snr_db"] = round(snr, 2)
-        row["flatness"] = round(flat, 3)
+        # ``value`` es amplitud lineal (escala completa = 1.0) en la BD.
+        val = float(row.get("value") or 0.0)
+        values_seen.append(max(val, 1e-12))
 
-        # Banda simple (5 bandas)
-        freq = float(row.get("dominant_freq_hz") or 0.0)
-        bands = [0, 500, 1000, 4000, 8000, 12000]
-        levels = []
-        for i in range(len(bands) - 1):
-            if bands[i] <= freq < bands[i + 1]:
-                energy = val + 1e-3
-                levels.append(round(20 * math.log10(energy), 1))
-            else:
-                levels.append(-120.0)
-        row["band_levels"] = levels
+        # Nivel en dBFS: conversion explicita, no una etiqueta "dB" sobre
+        # una amplitud lineal. Silencio -> None.
+        row["rms_dbfs"] = round(20 * math.log10(val), 2) if val > 0 else None
+
+        # Indicador temporal adimensional de planitud sobre los ultimos
+        # niveles; NO es flatness espectral (requiere senal de audio).
+        window_vals = values_seen[max(0, len(values_seen) - 10) :]
+        amean = sum(window_vals) / len(window_vals)
+        gmean = geom_mean(window_vals)
+        row["level_flatness_index"] = round(gmean / amean, 3) if amean > 0 else None
 
         # Score/margen usando IsolationForest si hay datos suficientes
         if have_model and scaler is not None and model is not None and threshold is not None and idx + 1 >= window_size:
@@ -105,7 +101,7 @@ def read_measurements(skip: int = 0, limit: int = 10000, minutes: int | None = N
 
 
 @router.get("/logs")
-def stream_logs(limit: int = 200, db: Session = Depends(get_db)):
+def stream_logs(limit: int = Query(200, ge=1, le=1000), db: Session = Depends(get_db)):
     """
     Devuelve las ùltimas filas de measurements en orden descendente (log en vivo).
     """
@@ -170,7 +166,20 @@ def kpis(db: Session = Depends(get_db)):
     ).scalar()
 
     anomalies_percent = (anomalies_window / count_window * 100) if count_window else 0.0
-    ingest_rate = count_window / window_minutes if window_minutes else 0.0
+
+    # La tasa se calcula sobre el intervalo realmente cubierto por los datos.
+    # Si la ventana nominal (60 min) excede el historico disponible, usar el
+    # intervalo observado evita subestimar la ingesta.
+    first_ts = db.execute(
+        text("SELECT MIN(timestamp) FROM measurements WHERE timestamp >= :t_window"),
+        {"t_window": t_window},
+    ).scalar()
+    span_minutes = window_minutes
+    if first_ts is not None:
+        elapsed = (reference_time - first_ts).total_seconds() / 60.0
+        if elapsed > 0:
+            span_minutes = elapsed
+    ingest_rate = count_window / span_minutes if span_minutes else 0.0
 
     return {
         "last_timestamp": last_row.get("timestamp") if last_row else None,
@@ -181,16 +190,17 @@ def kpis(db: Session = Depends(get_db)):
         "total_measurements": total_count,
         "ingest_rate_per_min": ingest_rate,
         "window_minutes": window_minutes,
+        "window_span_minutes": round(span_minutes, 2),
         "last_anomaly_ts": last_anomaly,
     }
 
 
 @router.get("/events")
 def recent_anomalies(
-    limit: int | None = None,
-    minutes: int = 1440,
-    page: int = 1,
-    per_page: int = 15,
+    limit: int | None = Query(None, ge=1),
+    minutes: int = Query(1440, ge=1),
+    page: int = Query(1, ge=1),
+    per_page: int = Query(15, ge=1, le=100),
     db: Session = Depends(get_db),
 ):
     """

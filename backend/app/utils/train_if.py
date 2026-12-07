@@ -35,6 +35,12 @@ def fetch_measurements(session) -> List[Dict]:
 
 
 def train_model(records: List[Dict], window_size: int, threshold_pct: float) -> Dict:
+    if window_size < 1:
+        raise ValueError(f"window_size debe ser >= 1 (recibido {window_size})")
+    if not (0.0 < float(threshold_pct) < 100.0):
+        raise ValueError(
+            f"threshold_pct debe estar en (0, 100) (recibido {threshold_pct})"
+        )
     feature_rows = build_feature_matrix(records, window_size=window_size, include_anom_rate=True)
     if not feature_rows:
         raise RuntimeError(f"No hay suficientes datos para ventana={window_size}")
@@ -56,7 +62,12 @@ def train_model(records: List[Dict], window_size: int, threshold_pct: float) -> 
         raise RuntimeError("No hay ventanas utilizables para entrenar")
 
     feature_names = [k for k in clean_rows[0].keys() if k != "anom_rate"]
-    X_raw = np.asarray([[float(r.get(k, 0.0)) for k in feature_names] for r in clean_rows], dtype=float)
+    X_raw = np.asarray(
+        [[float(r.get(k, 0.0)) for k in feature_names] for r in clean_rows],
+        dtype=float,
+    )
+    if not np.all(np.isfinite(X_raw)):
+        raise ValueError("las features de entrenamiento contienen NaN/Inf")
 
     scaler = StandardScaler()
     X = scaler.fit_transform(X_raw)
@@ -90,9 +101,14 @@ def train_model(records: List[Dict], window_size: int, threshold_pct: float) -> 
 def train_and_save(window_size: int = DEFAULT_WINDOW_SIZE, threshold_pct: float = None) -> Dict:
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
     pct = float(threshold_pct) if threshold_pct is not None else float(os.getenv("MODEL_THRESHOLD_PCT", "5"))
+    if not (0.0 < pct < 100.0):
+        raise ValueError(f"threshold_pct debe estar en (0, 100) (recibido {pct})")
+    requested_window = int(window_size or DEFAULT_WINDOW_SIZE)
+    if requested_window < 1:
+        raise ValueError(f"window_size debe ser >= 1 (recibido {requested_window})")
     with SessionLocal() as session:
         records = fetch_measurements(session)
-    effective_window = min(window_size or DEFAULT_WINDOW_SIZE, len(records))
+    effective_window = min(requested_window, len(records))
     if effective_window < 10:
         raise RuntimeError(f"Datos insuficientes: {len(records)} muestras, se necesitan >= 10")
     bundle = train_model(records, window_size=effective_window, threshold_pct=pct)

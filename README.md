@@ -10,7 +10,8 @@ Demo/MVP para analisis rapido de audio industrial con IA. Incluye backend FastAP
 
 ## Estructura
 - `backend/app/main.py`: entry FastAPI, CORS, routers.
-- `backend/app/utils/audio_processing.py`: ingestion y metricas (RMS, SNR, flatness, bandas, crest, frecuencia dominante, flag de anomalia).
+- `backend/app/utils/audio_processing.py`: ingesta y metricas acusticas (dBFS, SNR estimado, flatness, bandas, crest, frecuencia dominante) + heuristica de tamizaje.
+- `backend/app/utils/units.py`: magnitudes/estimadores DSP puros, sin dependencias de FastAPI ni DB.
 - `backend/app/utils/data_generator.py`: datos sinteticos para mediciones y analisis.
 - `backend/app/routers/analysis.py`: `GET /analyses` (dashboard de mediciones).
 - `backend/app/routers/developer.py`: `/v2/generate|train|update|clear` para poblar/entrenar/testear.
@@ -29,6 +30,8 @@ pip install -r requirements.txt
 # configura tu Postgres local:
 echo DATABASE_URL=postgresql+psycopg://audiouser:audiopwd@localhost:5432/aiaudiosense > .env
 uvicorn app.main:app --reload --port 8000
+# pruebas unitarias con senales sinteticas (no requieren base de datos):
+pytest -q
 ```
 
 ### Frontend
@@ -63,7 +66,7 @@ python -m app.utils.realtime_simulator
 ## Endpoints principales
 - `GET /analyses`  
   - Query: `skip`, `limit` (por defecto 0/10000).  
-  - Devuelve filas de `measurements` para el dashboard (timestamp, rms_db, dominant_freq_hz, status).
+  - Devuelve filas de `measurements` para el dashboard (`timestamp`, `value` como amplitud lineal, `frequency`, `dominant_freq_hz`, `status`) mas `rms_dbfs` (conversion explicita) y `level_flatness_index` (indicador temporal, no flatness espectral).
 
 - Modo desarrollador (`/v2/*`)  
   - `POST /v2/generate`: inserta 10k mediciones sintéticas.  
@@ -76,9 +79,12 @@ python -m app.utils.realtime_simulator
   - `GET /anomaly/stream`: puntúa la última ventana y entrega estado/score/umbral.
 
 ## Notas de datos/modelo
-- Procesamiento actual: FFT basica, normalizacion, calculo de RMS/SNR/flatness/crest y energia por bandas 0–12 kHz.  
-- Heuristica de anomalia: `dominant_freq_hz > 8500` o `flatness > 0.3`. Ajustar segun dominio real.  
-- Generador sintetico: `populate_measurements` produce valores 0–1 (value) y 100–5000 Hz (frequency); status "Anomalo" cuando value > 0.8 o desvio tras update.
+- Procesamiento: FFT basica, calculo de RMS/crest y energia por bandas 0-12 kHz. **No se normaliza** la senal antes de medir nivel.
+- Unidades: niveles en **dBFS relativos a escala completa digital** (no dB SPL calibrados). `value` en la BD es amplitud lineal (escala completa = 1.0). `rms_dbfs = 20*log10(value)`.
+- `flatness` es un indicador adimensional 0..1; para ruido blanco finito ronda 0.56 (mediana exponencial), no 1.0.
+- `snr_db` es una **estimacion** por piso de ruido espectral; devuelve `None` si no hay piso medible (tono puro).
+- Heuristica de tamizaje (no diagnostico): nivel > -3 dBFS, dominante > 8500 Hz, flatness > 0.25, crest > 6, SNR < 3 dB. Umbrales documentados en `audio_processing.HEURISTIC_THRESHOLDS`.
+- Generador sintetico: `populate_measurements` produce amplitud lineal 0-1 y frecuencia 100-5000 Hz; status simulado "OK"/"Anomalo".
 
 ## UI rapida
 - Toggle "Modo desarrollador": dispara generate/train/update/clear y refresca dashboard.  
@@ -88,6 +94,11 @@ python -m app.utils.realtime_simulator
 ## Entornos
 - Desarrollo y produccion: Postgres (local o contenedor) con `DATABASE_URL=postgresql+psycopg://audiouser:audiopwd@localhost:5432/aiaudiosense` (ajusta host si usas Docker).
 
+## Pruebas
+- Unitarias con senales sinteticas de resultado conocido: `cd backend && pytest -q`.
+- Cubren RMS/dBFS, frecuencia dominante, flatness, SNR estimado, bandas/Nyquist, validacion de archivos y features.
+- No requieren PostgreSQL ni levantar servidores.
+
 ## Proximos pasos sugeridos
-- Mejorar textos/UX y agregar validaciones de formato de audio.  
-- Tests basicos de integracion (flujo `/v2/*` y consultas del dashboard), y pipelines de CI simples.
+- Tests de integracion (flujo `/v2/*` y consultas del dashboard) y CI simple.
+- Calibracion con un microfono/ruido de referencia si se requieren dB SPL absolutos.

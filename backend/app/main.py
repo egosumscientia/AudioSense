@@ -1,4 +1,6 @@
-from fastapi import FastAPI, UploadFile, File
+import logging
+
+from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
 from app.routers import analysis, developer, anomaly
@@ -23,18 +25,23 @@ app.include_router(anomaly.router)
 def health():
     return {"status": "ok"}
 
+logger = logging.getLogger(__name__)
+
+
 @app.post("/analyze")
 async def analyze(file: UploadFile = File(...), machine_type: str = "generic"):
+    from app.utils.audio_processing import analyze_audio
+
     try:
-        from app.utils.audio_processing import analyze_audio
-        result = await analyze_audio(file, machine_type=machine_type)
-        result["filename"] = file.filename
-        return result
-    except Exception as e:
-        import traceback
-        print("?? Error en /analyze:", e)
-        traceback.print_exc()
-        return {"error": str(e)}
+        return await analyze_audio(file, machine_type=machine_type)
+    except ValueError as exc:
+        # Entrada invalida (formato, senal vacia, parametros fisicos).
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception:
+        logger.exception("Error interno al procesar el audio")
+        raise HTTPException(
+            status_code=500, detail="Error interno al procesar el audio"
+        )
 
 if __name__ == "__main__":
     uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)

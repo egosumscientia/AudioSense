@@ -4,8 +4,10 @@ from datetime import datetime
 from sqlalchemy.orm import Session
 from app.models import Analysis, Measurement
 
+# ``amplitude`` es una amplitud lineal relativa con escala completa = 1.0.
+# No se supera 1.0 porque en audio digital implicaria recorte (clipping).
 NORMAL_RANGES = {"amplitude": (0.2, 0.6), "frequency": (800, 2000)}
-ANOMALY_RANGES = {"amplitude": (0.8, 1.2), "frequency": (2000, 6000)}
+ANOMALY_RANGES = {"amplitude": (0.8, 1.0), "frequency": (2000, 6000)}
 
 
 def generate_fake_analysis(normal: bool = True):
@@ -17,7 +19,7 @@ def generate_fake_analysis(normal: bool = True):
     mu_freq = sum(ranges["frequency"]) / 2
     sigma_freq = (ranges["frequency"][1] - ranges["frequency"][0]) / 4
 
-    amplitude = max(0.01, random.gauss(mu_amp, sigma_amp))
+    amplitude = min(1.0, max(0.0, random.gauss(mu_amp, sigma_amp)))
     frequency = max(20, random.gauss(mu_freq, sigma_freq))
 
     data = {
@@ -52,7 +54,7 @@ def populate_measurements(db: Session, n: int = 10_000):
         mu_freq = sum(ranges["frequency"]) / 2
         sigma_freq = (ranges["frequency"][1] - ranges["frequency"][0]) / 6
 
-        value = max(0.01, random.gauss(mu_amp, sigma_amp))
+        value = min(1.0, max(0.0, random.gauss(mu_amp, sigma_amp)))
         freq = max(20, random.gauss(mu_freq, sigma_freq))
 
         rows.append(

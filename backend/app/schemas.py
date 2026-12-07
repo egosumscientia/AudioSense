@@ -7,9 +7,8 @@ from datetime import datetime
 # -------------------------------------------------------------------
 class AnalysisBase(BaseModel):
     filename: str
-    rms_db: float
+    rms_db: float  # dBFS relativo a escala completa digital
     dominant_freq_hz: float
-    confidence_percent: float
     status: str
     mensaje: str
 

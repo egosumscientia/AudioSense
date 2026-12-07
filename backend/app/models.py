@@ -7,8 +7,9 @@ class Analysis(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     filename = Column(String, nullable=False)
-    rms_db = Column(Float)
+    rms_db = Column(Float)  # dBFS (escala completa digital)
     dominant_freq_hz = Column(Float)
+    # Columna legada: ya no se calcula. Se conserva para no destruir datos.
     confidence_percent = Column(Float)
     status = Column(String)
     mensaje = Column(String)

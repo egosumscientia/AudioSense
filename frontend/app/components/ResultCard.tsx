@@ -3,13 +3,12 @@ import * as React from "react";
 
 type Props = {
   data: {
-    rms_db?: number;
+    rms_db?: number; // dBFS (escala completa digital)
     dominant_freq_hz?: number;
-    confidence_percent?: number; // 0..100
-    status?: string; // "Normal" | "An¢malo"
+    status?: string; // "Normal" | "Anómalo" (heurística, no diagnóstico)
     mensaje?: string;
-    snr_db?: number;
-    flatness?: number;
+    snr_db?: number | null; // estimación, no medición calibrada
+    flatness?: number; // indicador adimensional 0..1
     crest_factor?: number;
   };
 };
@@ -18,10 +17,9 @@ export default function ResultCard({ data }: Props) {
   const {
     rms_db = 0,
     dominant_freq_hz = 0,
-    confidence_percent = 0,
     status = "",
     mensaje = "",
-    snr_db = 0,
+    snr_db = null,
     flatness = 0,
     crest_factor = 0,
   } = data || {};
@@ -58,29 +56,20 @@ export default function ResultCard({ data }: Props) {
         <div className="px-5 py-5">
           {/* M‚tricas en grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Metric label="Nivel RMS" value={`${rms_db.toFixed(2)} dB`} />
+            <Metric label="Nivel RMS" value={`${rms_db.toFixed(2)} dBFS`} />
             <Metric label="Frecuencia dominante" value={`${dominant_freq_hz.toLocaleString()} Hz`} />
-            <Metric label="Relaci¢n SNR" value={`${snr_db.toFixed(2)} dB`} />
-            <Metric label="Flatness" value={flatness.toFixed(3)} />
+            <Metric
+              label="SNR estimado"
+              value={snr_db != null ? `${snr_db.toFixed(2)} dB` : "No medible"}
+            />
+            <Metric label="Flatness (indicador)" value={flatness.toFixed(3)} />
             <Metric label="Crest Factor" value={crest_factor.toFixed(2)} />
-            <Metric label="Confianza IA" value={`${confidence_percent.toFixed(0)}%`} />
           </div>
 
-          {/* Barra de confianza */}
-          <div className="mt-4">
-            <div className="flex justify-between text-xs text-slate-400 mb-1">
-              <span>Confianza del diagn¢stico</span>
-              <span className="text-slate-300 font-medium">{confidence_percent.toFixed(0)}%</span>
-            </div>
-            <div className="h-2 w-full rounded-full bg-slate-700 overflow-hidden">
-              <div
-                className={`h-full ${
-                  isAnomaly ? "bg-amber-400" : "bg-emerald-400"
-                }`}
-                style={{ width: `${Math.max(0, Math.min(100, confidence_percent))}%` }}
-              />
-            </div>
-          </div>
+          <p className="mt-3 text-xs text-slate-500">
+            Resultado heurístico de tamizaje; no es un diagnóstico ni una
+            probabilidad calibrada.
+          </p>
 
           {/* Mensaje */}
           {mensaje ? (
