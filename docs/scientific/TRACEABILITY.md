@@ -111,6 +111,7 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 | [nist_handbook151] | Suficiencia por semiancho del IC | `compare_metric` | `test_suficiencia_muestral_se_declara` | n=2 insuficiente; sin conclusión |
 | [nist_sematech_percentiles] | Comparación de bandas y espectros | `app/industrial/compare.py` | `test_comparacion_de_senales_bandas_y_espectros` | 5 bandas; similitud coseno en [0,1] |
 | Evidencia F10.3 | 13 comprobaciones numéricas | `scripts/f10_validate.py --wave 3` | `f10_3_analysis.json` | 13/13 verdaderas |
+| F10.4 | Informe reproducible con evidencia, unidades y limitaciones | `app/industrial/reports.py`, `reports.py: report_text_lines` | `test_informe_reproducible_con_evidencias_y_unidades` | SHA-256 estable; 24 señales; idempotente |
 
 ## Estado de validación
 

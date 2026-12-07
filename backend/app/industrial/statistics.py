@@ -12,6 +12,7 @@ los resultados con calculos analiticos y con la propia funcion de referencia.
 from __future__ import annotations
 
 import math
+import warnings
 from typing import Any, Dict, Iterable, Optional, Sequence
 
 import numpy as np
@@ -120,7 +121,12 @@ def welch_test(
     numerator = (v1 / n1 + v2 / n2) ** 2
     denominator = (v1 / n1) ** 2 / (n1 - 1) + (v2 / n2) ** 2 / (n2 - 1)
     df = numerator / denominator
-    result = stats.ttest_ind(a, b, equal_var=False)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always", RuntimeWarning)
+        result = stats.ttest_ind(a, b, equal_var=False)
+    numeric_warning = any(
+        issubclass(item.category, RuntimeWarning) for item in caught
+    )
     t_value = float(result.statistic)
     p_value = float(result.pvalue)
     alpha = 1.0 - float(confidence)
@@ -134,6 +140,12 @@ def welch_test(
         "df": df,
         "t": t_value,
         "p_value": p_value,
+        "reliable": not numeric_warning,
+        "numeric_warning": (
+            "precision numerica insuficiente; datos casi identicos"
+            if numeric_warning
+            else None
+        ),
         "confidence": float(confidence),
         "ci_low": difference - half,
         "ci_high": difference + half,

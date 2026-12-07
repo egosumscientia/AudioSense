@@ -385,3 +385,116 @@ def test_interfaz_comparacion_declara_incertidumbre():
     assert "Muestra insuficiente" in comparison
     assert "no es diagnóstico" in comparison or "no diagnóstico" in comparison
     assert "cosine_similarity" in comparison
+
+
+# --- F10.4 informes --------------------------------------------------------
+
+
+def test_informe_reproducible_con_evidencias_y_unidades(repo):
+    request = dict(
+        title="Informe de comparación",
+        author="Operación AudioSense",
+        asset_ids=["fan-01", "pump-01"],
+        conditions=["nominal"],
+        metrics=["rms_dbfs", "crest_factor"],
+    )
+    first = build_report(repo, **request)
+    second = build_report(repo, **request)
+    assert first["report_id"] == second["report_id"]
+    assert first["content_sha256"] == second["content_sha256"]
+    assert first["reproducible_sha256"] == second["reproducible_sha256"]
+    assert first["created_now"] is True
+    assert second["created_now"] is False
+    assert first["report_type"] == "technical_report"
+    assert first["units"]["rms_dbfs"]["unit"] == "dBFS"
+    assert first["provenance"]["counts"]["synthetic"] == 24
+    assert first["evidence"]["signal_sha256_digest"]
+    assert len(first["evidence"]["signal_hashes"]) == 24
+    assert first["scope"]["readings"] == 24
+    assert first["limitations"] and first["scientific_sources"]
+    assert first["sample_sufficiency"]["all_sufficient"] is True
+    assert first["alarms"]["is_diagnosis"] is False
+    assert first["not_a_diagnosis"] is True
+    assert first["model_version"] == "not_applicable_no_inference_model"
+    assert {m["asset_id"] for m in first["metrics"]} == {"fan-01", "pump-01"}
+    assert all(m["sample_sufficient"] for m in first["metrics"])
+
+
+def test_informe_declara_muestra_insuficiente(repo):
+    report = build_report(
+        repo,
+        title="Muestra mínima",
+        author="Operación AudioSense",
+        asset_ids=["fan-01"],
+        from_ts="2026-12-01T00:00:00+00:00",
+        to_ts="2026-12-01T00:00:00+00:00",
+        metrics=["rms_dbfs"],
+    )
+    assert report["scope"]["readings"] == 2
+    assert report["sample_sufficiency"]["all_sufficient"] is False
+    assert all(m["sample_sufficient"] is False for m in report["metrics"])
+    from app.industrial.reports import report_text_lines
+
+    text = "\n".join(report_text_lines(report))
+    assert "insuficiente" in text
+
+
+def test_informe_valida_entradas(repo):
+    with pytest.raises(ValueError):
+        build_report(repo, title="", author="A", asset_ids=["fan-01"])
+    with pytest.raises(ValueError):
+        build_report(repo, title="T", author="", asset_ids=["fan-01"])
+    with pytest.raises(ValueError):
+        build_report(repo, title="T", author="A", asset_ids=[])
+    with pytest.raises(LookupError):
+        build_report(repo, title="T", author="A", asset_ids=["no-existe"])
+    with pytest.raises(ValueError):
+        build_report(
+            repo, title="T", author="A", asset_ids=["fan-01"],
+            metrics=["no-existe"],
+        )
+    with pytest.raises(LookupError):
+        build_report(
+            repo, title="T", author="A", asset_ids=["fan-01"],
+            from_ts="2030-01-01T00:00:00+00:00",
+            to_ts="2030-01-02T00:00:00+00:00",
+        )
+
+
+def test_api_informes_y_persistencia(repo):
+    client = api_client(repo)
+    payload = {
+        "title": "Informe API",
+        "author": "Operador",
+        "asset_ids": ["motor-01"],
+        "conditions": ["nominal", "carga_alta"],
+        "metrics": ["rms_dbfs", "flatness"],
+    }
+    created = client.post("/v3/platform/reports", json=payload)
+    assert created.status_code == 200
+    report = created.json()
+    assert report["report_id"].startswith("RPT-")
+    assert report["scope"]["readings"] == 24
+    listing = client.get("/v3/platform/reports")
+    assert listing.status_code == 200
+    assert any(item["report_id"] == report["report_id"] for item in listing.json()["items"])
+    detail = client.get(f"/v3/platform/reports/{report['report_id']}")
+    assert detail.status_code == 200
+    assert detail.json()["content_sha256"] == report["content_sha256"]
+    assert client.get("/v3/platform/reports/no-existe").status_code == 404
+    assert client.post("/v3/platform/reports", json={**payload, "asset_ids": []}).status_code == 422
+    assert client.post(
+        "/v3/platform/reports", json={**payload, "asset_ids": ["no-existe"]}
+    ).status_code == 404
+
+
+def test_interfaz_informes_declara_trazabilidad():
+    reports = (
+        ROOT / "frontend" / "app" / "components" / "industrial" / "ReportsPanel.tsx"
+    ).read_text()
+    assert 'aria-label="Configuración del informe"' in reports
+    assert "SHA-256 reproducible" in reports
+    assert "Limitaciones" in reports and "Fuentes" in reports
+    assert "Descargar CSV" in reports and "Descargar PDF" in reports
+    assert "No es diagnóstico" in reports
+    assert "sample_sufficiency" in reports

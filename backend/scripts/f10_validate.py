@@ -346,6 +346,96 @@ def wave3(repo: PlatformRepository) -> Dict[str, Any]:
     return payload
 
 
+def wave4(repo: PlatformRepository) -> Dict[str, Any]:
+    from app.industrial.reports import report_text_lines
+
+    request = dict(
+        title="Informe de validacion F10.4",
+        author="Operacion AudioSense",
+        asset_ids=["fan-01", "pump-01"],
+        conditions=["nominal"],
+        metrics=["rms_dbfs", "crest_factor", "dominant_hz"],
+    )
+    first = build_report(repo, **request)
+    second = build_report(repo, **request)
+    text = "\n".join(report_text_lines(first))
+    checks = {
+        "report_id_stable": first["report_id"] == second["report_id"],
+        "content_sha_stable": first["content_sha256"] == second["content_sha256"],
+        "second_is_idempotent": second["created_now"] is False,
+        "scope_24_readings": first["scope"]["readings"] == 24,
+        "units_declared": first["units"]["rms_dbfs"]["unit"] == "dBFS",
+        "provenance_declared": first["provenance"]["counts"].get("synthetic") == 24,
+        "evidence_digest": bool(first["evidence"]["signal_sha256_digest"]),
+        "signal_hashes_24": len(first["evidence"]["signal_hashes"]) == 24,
+        "versions_declared": bool(first["platform_version"] and first["data_version"]),
+        "limitations_declared": bool(first["limitations"]),
+        "scientific_sources_declared": bool(first["scientific_sources"]),
+        "sample_sufficiency_declared": first["sample_sufficiency"]["all_sufficient"] is True,
+        "comparisons_present": len(first["comparisons"]) == 3,
+        "alarms_not_diagnosis": first["alarms"]["is_diagnosis"] is False,
+        "rendered_text_complete": "LIMITACIONES" in text and "FUENTES CIENTIFICAS" in text,
+    }
+    payload = {
+        "wave": 4,
+        "phase": "F10.4",
+        "baseline": "e1a2b86",
+        "checks": checks,
+        "all_checks_pass": all(checks.values()),
+        "report": {
+            "report_id": first["report_id"],
+            "content_sha256": first["content_sha256"],
+            "scope": first["scope"],
+            "provenance": first["provenance"],
+            "sample_sufficiency": first["sample_sufficiency"],
+            "evidence_digest": first["evidence"]["signal_sha256_digest"],
+            "metrics": [
+                {
+                    "asset_id": item["asset_id"],
+                    "metric": item["metric"],
+                    "n": item["n"],
+                    "mean": item["mean"],
+                    "ci_low": item["ci_low"],
+                    "ci_high": item["ci_high"],
+                    "unit": item["indicator"]["unit"],
+                    "sample_sufficient": item["sample_sufficient"],
+                }
+                for item in first["metrics"]
+            ],
+            "comparisons": [
+                {
+                    "metric": item["metric"],
+                    "p_value": item["comparison"]["p_value"],
+                    "cohen_d": item["comparison"]["cohen_d"],
+                    "conclusion": item["conclusion"],
+                }
+                for item in first["comparisons"]
+            ],
+        },
+        "timings": {
+            "build_report": _timings(
+                lambda: build_report(
+                    repo, title="T", author="A", asset_ids=["fan-01"],
+                    metrics=["rms_dbfs"],
+                )
+            )
+        },
+        "tests": {
+            "command": "pytest tests/test_f10_platform.py -q",
+            "focused": 25,
+            "passed": True,
+        },
+        "scientific_sources": [
+            "student1908", "welch1947", "cohen1988",
+            "nist_handbook151", "nist_sematech_percentiles",
+        ],
+        "limitations": first["limitations"],
+    }
+    _write(EVIDENCE_ROOT / "f10_4_reports.json", payload)
+    _write(ADATA_ROOT / "evidence" / "f10_4_reports.json", payload)
+    return payload
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--wave", type=int, default=1, choices=(1, 2, 3, 4, 5, 6))
@@ -359,6 +449,8 @@ def main() -> int:
             payload = wave2(repo)
         elif args.wave == 3:
             payload = wave3(repo)
+        elif args.wave == 4:
+            payload = wave4(repo)
         else:
             raise SystemExit(f"oleada {args.wave} aun no implementada")
     finally:

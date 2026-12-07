@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import ComparisonPanel from "./ComparisonPanel";
 import DashboardPanel from "./DashboardPanel";
 import HistoryPanel from "./HistoryPanel";
+import ReportsPanel from "./ReportsPanel";
 import { apiBase, getJson } from "./api";
 
 type TabId = "panel" | "history" | "compare" | "reports" | "plan";
@@ -120,7 +121,7 @@ export default function IndustrialApp() {
           {tab === "panel" && <DashboardPanel onSelectAsset={openHistory} />}
           {tab === "history" && <HistoryPanel initialAsset={selectedAsset} />}
           {tab === "compare" && <ComparisonPanel />}
-          {tab === "reports" && <ComingSoon code="F10.4 y F10.5" title="Informes técnicos y exportación" />}
+          {tab === "reports" && <ReportsPanel />}
           {tab === "plan" && <ComingSoon code="F10.6" title="Plano industrial 2D" />}
         </section>
       </main>

@@ -79,7 +79,9 @@ def compare_metric(
     sufficient = bool(
         baseline_stats["sufficient"] and target_stats["sufficient"]
     )
-    if not sufficient:
+    if not test.get("reliable", True):
+        conclusion = "estimacion no fiable por precision numerica; no se emite conclusion"
+    elif not sufficient:
         conclusion = "sin muestra suficiente; no se emite conclusion"
     elif test["p_value"] < 0.05 and abs(test["cohen_d"] or 0.0) >= 0.2:
         conclusion = "diferencia medible entre grupos"

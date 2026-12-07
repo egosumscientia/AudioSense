@@ -288,9 +288,14 @@ def report_text_lines(report: Dict[str, Any]) -> List[str]:
     for item in report["metrics"]:
         ci_low = item["ci_low"]
         ci_high = item["ci_high"]
+        interval = (
+            f"[{ci_low:.6g}, {ci_high:.6g}]"
+            if ci_low is not None and ci_high is not None
+            else "no estimable"
+        )
         lines.append(
             f"{item['asset_id']} | {item['metric']} | n={item['n']} | "
-            f"media={item['mean']:.6g} | IC95=[{ci_low:.6g}, {ci_high:.6g}] | "
+            f"media={item['mean']:.6g} | IC95={interval} | "
             f"{'suficiente' if item['sample_sufficient'] else 'insuficiente'}"
         )
     lines.extend(["", "COMPARACIONES"])

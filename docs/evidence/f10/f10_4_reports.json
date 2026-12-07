@@ -1,0 +1,174 @@
+{
+  "wave": 4,
+  "phase": "F10.4",
+  "baseline": "e1a2b86",
+  "checks": {
+    "report_id_stable": true,
+    "content_sha_stable": true,
+    "second_is_idempotent": true,
+    "scope_24_readings": true,
+    "units_declared": true,
+    "provenance_declared": true,
+    "evidence_digest": true,
+    "signal_hashes_24": true,
+    "versions_declared": true,
+    "limitations_declared": true,
+    "scientific_sources_declared": true,
+    "sample_sufficiency_declared": true,
+    "comparisons_present": true,
+    "alarms_not_diagnosis": true,
+    "rendered_text_complete": true
+  },
+  "all_checks_pass": true,
+  "report": {
+    "report_id": "RPT-a124b3d8bc67",
+    "content_sha256": "a124b3d8bc67a16a058b5096615e4ef53532f63d5def15cbd5f0374e0d532c18",
+    "scope": {
+      "asset_ids": [
+        "fan-01",
+        "pump-01"
+      ],
+      "asset_names": [
+        "Ventilador de tiro",
+        "Bomba centrifuga"
+      ],
+      "from": null,
+      "to": null,
+      "conditions": [
+        "nominal"
+      ],
+      "metrics": [
+        "rms_dbfs",
+        "crest_factor",
+        "dominant_hz"
+      ],
+      "readings": 24,
+      "sensors": [
+        "fan-01-acc",
+        "fan-01-mic",
+        "pump-01-acc",
+        "pump-01-mic"
+      ]
+    },
+    "provenance": {
+      "counts": {
+        "synthetic": 24
+      },
+      "statement": "Datos sinteticos; no son mediciones de campo."
+    },
+    "sample_sufficiency": {
+      "criterion": "n>=3 y semiancho relativo del IC95 <= 0.20",
+      "all_sufficient": true
+    },
+    "evidence_digest": "28d2581b0ef2b0c42a2eac386223fa994a465250aa2f64b9d74c40b8019ecb72",
+    "metrics": [
+      {
+        "asset_id": "fan-01",
+        "metric": "rms_dbfs",
+        "n": 12,
+        "mean": -15.979081652412084,
+        "ci_low": -15.981348365568321,
+        "ci_high": -15.976814939255847,
+        "unit": "dBFS",
+        "sample_sufficient": true
+      },
+      {
+        "asset_id": "fan-01",
+        "metric": "crest_factor",
+        "n": 12,
+        "mean": 1.9270615274284169,
+        "ci_low": 1.7886635100752537,
+        "ci_high": 2.06545954478158,
+        "unit": "adimensional",
+        "sample_sufficient": true
+      },
+      {
+        "asset_id": "fan-01",
+        "metric": "dominant_hz",
+        "n": 12,
+        "mean": 120.0,
+        "ci_low": 120.0,
+        "ci_high": 120.0,
+        "unit": "Hz",
+        "sample_sufficient": true
+      },
+      {
+        "asset_id": "pump-01",
+        "metric": "rms_dbfs",
+        "n": 12,
+        "mean": -16.002997064871618,
+        "ci_low": -16.036513985665184,
+        "ci_high": -15.969480144078052,
+        "unit": "dBFS",
+        "sample_sufficient": true
+      },
+      {
+        "asset_id": "pump-01",
+        "metric": "crest_factor",
+        "n": 12,
+        "mean": 1.9802925173489996,
+        "ci_low": 1.835437815416233,
+        "ci_high": 2.125147219281766,
+        "unit": "adimensional",
+        "sample_sufficient": true
+      },
+      {
+        "asset_id": "pump-01",
+        "metric": "dominant_hz",
+        "n": 12,
+        "mean": 90.66666666666667,
+        "ci_low": 89.41532903248105,
+        "ci_high": 91.91800430085229,
+        "unit": "Hz",
+        "sample_sufficient": true
+      }
+    ],
+    "comparisons": [
+      {
+        "metric": "rms_dbfs",
+        "p_value": 0.14518433255727847,
+        "cohen_d": 0.6396823321462544,
+        "conclusion": "sin diferencia concluyente en esta muestra"
+      },
+      {
+        "metric": "crest_factor",
+        "p_value": 0.5646423807818328,
+        "cohen_d": -0.23874492082254758,
+        "conclusion": "sin diferencia concluyente en esta muestra"
+      },
+      {
+        "metric": "dominant_hz",
+        "p_value": 1.7836508624745425e-14,
+        "cohen_d": 21.06339637063944,
+        "conclusion": "estimacion no fiable por precision numerica; no se emite conclusion"
+      }
+    ]
+  },
+  "timings": {
+    "build_report": {
+      "repeats": 20,
+      "p50_ms": 2.16,
+      "p95_ms": 2.272,
+      "max_ms": 2.278
+    }
+  },
+  "tests": {
+    "command": "pytest tests/test_f10_platform.py -q",
+    "focused": 25,
+    "passed": true
+  },
+  "scientific_sources": [
+    "student1908",
+    "welch1947",
+    "cohen1988",
+    "nist_handbook151",
+    "nist_sematech_percentiles"
+  ],
+  "limitations": [
+    "Datos sinteticos de laboratorio; no son mediciones fisicas de campo.",
+    "Sensores simulados sin calibracion metrologica.",
+    "Niveles en dBFS; no son SPL.",
+    "Las comparaciones y alarmas indican cambios medibles, no diagnosticos.",
+    "Sin ensayos instrumentales ni validacion industrial."
+  ]
+}
