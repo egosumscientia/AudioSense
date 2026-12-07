@@ -1,0 +1,54 @@
+{
+  "baseline": "010f93d",
+  "f09_evidence_sha256": "2f3039a8668bfd9556996f88e001f4174dc87846534d3ef98e3a3095a75ce5cc",
+  "checks": {
+    "all_repeatable": true,
+    "disconnect_invariant": true,
+    "disconnect_offline": true,
+    "latency_percentiles_ordered": true,
+    "no_unaccounted_loss": true,
+    "normal_invariant": true,
+    "normal_no_loss": true,
+    "reconnect_duplicate_rejected": true,
+    "reconnect_gap_detected": true,
+    "reconnect_invariant": true,
+    "recovery_idempotent_replay": true,
+    "recovery_new_block_written": true,
+    "recovery_order_preserved": true,
+    "recovery_prefix_recovered": true,
+    "recovery_truncated_tail": true,
+    "saturation_invariant": true,
+    "saturation_overflow_recorded": true
+  },
+  "all_checks_pass": true,
+  "scenarios": 5,
+  "all_repeatable": true,
+  "loss_invariants": {
+    "disconnect": true,
+    "normal": true,
+    "reconnect": true,
+    "recovery": true,
+    "saturation": true
+  },
+  "no_unaccounted_loss": true,
+  "recovery_prefix_recovered": true,
+  "tests": {
+    "command": "pytest tests/test_f09_edge.py -q",
+    "focused": 15,
+    "passed": true
+  },
+  "contracts": {
+    "block_identity": "device_id:stream_id:sequence",
+    "idempotent_replay": true,
+    "append_only_crc32_sha256": true,
+    "source_interface": "AcquisitionSource.open/read/close",
+    "loss_invariant": "esperados = persistidos + perdidos_contabilizados"
+  },
+  "isolation": "app/edge no importa FastAPI, SQLAlchemy, Docker ni app.lab.safety",
+  "limitations": [
+    "fuente simulada",
+    "reloj virtual",
+    "consumidor cooperativo",
+    "sin hardware fisico"
+  ]
+}

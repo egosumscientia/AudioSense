@@ -1,0 +1,140 @@
+{
+  "wave": 1,
+  "baseline": "010f93d",
+  "checks": {
+    "assets_4": true,
+    "sensors_8": true,
+    "readings_144": true,
+    "all_synthetic": true,
+    "indicators_have_units": true,
+    "alarms_are_measurement_change": true,
+    "health_states_present": true,
+    "not_spl_declared": true,
+    "signal_sha_matches": true,
+    "waveform_nonempty": true,
+    "spectrum_nonempty": true,
+    "provenance_declared": true
+  },
+  "all_checks_pass": true,
+  "metrics": {
+    "assets_total": 4,
+    "assets_online": 2,
+    "assets_degraded": 1,
+    "assets_offline": 1,
+    "readings_total": 144,
+    "active_alarms": 11,
+    "last_update": "2026-12-02T10:00:00+00:00",
+    "measurements_by_source": {
+      "synthetic": 144,
+      "real": 0,
+      "unknown": 0
+    },
+    "units": "niveles en dBFS; no son SPL calibrado",
+    "not_spl": true
+  },
+  "assets": [
+    {
+      "asset_id": "pump-01",
+      "status": "offline",
+      "active_alarms": 2,
+      "sensors": 2
+    },
+    {
+      "asset_id": "fan-01",
+      "status": "online",
+      "active_alarms": 3,
+      "sensors": 2
+    },
+    {
+      "asset_id": "compressor-01",
+      "status": "degraded",
+      "active_alarms": 3,
+      "sensors": 2
+    },
+    {
+      "asset_id": "motor-01",
+      "status": "online",
+      "active_alarms": 3,
+      "sensors": 2
+    }
+  ],
+  "alarm_rules": [
+    {
+      "rule_id": "f10-nivel-alto",
+      "feature": "rms_dbfs",
+      "comparator": "above",
+      "threshold": -13.0,
+      "unit": "dBFS",
+      "description": "Nivel RMS por encima del umbral configurado.",
+      "result_type": "measurement_change",
+      "is_diagnosis": false
+    },
+    {
+      "rule_id": "f10-nivel-bajo",
+      "feature": "rms_dbfs",
+      "comparator": "below",
+      "threshold": -20.0,
+      "unit": "dBFS",
+      "description": "Nivel RMS por debajo del umbral configurado.",
+      "result_type": "measurement_change",
+      "is_diagnosis": false
+    },
+    {
+      "rule_id": "f10-cresta-alta",
+      "feature": "crest_factor",
+      "comparator": "above",
+      "threshold": 2.2,
+      "unit": "adimensional",
+      "description": "Factor de cresta por encima del umbral configurado.",
+      "result_type": "measurement_change",
+      "is_diagnosis": false
+    },
+    {
+      "rule_id": "f10-envolvente-alta",
+      "feature": "envelope_cv",
+      "comparator": "above",
+      "threshold": 0.35,
+      "unit": "adimensional",
+      "description": "Variacion de envolvente por encima del umbral.",
+      "result_type": "measurement_change",
+      "is_diagnosis": false
+    }
+  ],
+  "signal": {
+    "reading_id": "RD-fan-01-microphone-17",
+    "signal_sha256": "87d2df7f7e528b7000c983b13836af7058266a4d5a98093617c65e491a58fb6c",
+    "waveform_points": 500,
+    "spectrum_bins": 251,
+    "peak_hz": 240.0,
+    "sample_rate_hz": 16000.0
+  },
+  "timings": {
+    "dashboard": {
+      "repeats": 20,
+      "p50_ms": 0.398,
+      "p95_ms": 0.715,
+      "max_ms": 0.852
+    },
+    "signal": {
+      "repeats": 20,
+      "p50_ms": 0.718,
+      "p95_ms": 0.794,
+      "max_ms": 0.83
+    }
+  },
+  "tests": {
+    "command": "pytest tests/test_f10_platform.py -q",
+    "focused": 7,
+    "passed": true
+  },
+  "scientific_sources": [
+    "nist_handbook151",
+    "nist_sematech_percentiles",
+    "welch1967"
+  ],
+  "limitations": [
+    "Sensores simulados no calibrados.",
+    "Sin validacion instrumental ni de campo.",
+    "Las alarmas indican cambio medible, no diagnostico."
+  ]
+}

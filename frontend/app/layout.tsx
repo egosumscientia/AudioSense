@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "AI-AudioSense",
-  description: "Demo de análisis de sonido industrial con IA",
+  title: "AudioSense Industrial",
+  description: "Plataforma de monitorización acústica industrial",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
