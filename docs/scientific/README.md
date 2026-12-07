@@ -30,6 +30,7 @@ Una fuente externa respalda un método; no certifica esta implementación. La co
 | `documents/` | Copias completas solo si la licencia lo autoriza, con sidecar SHA-256 |
 | `FOUNDATIONS.md` | Ecuaciones, unidades, supuestos y límites numéricos del DSP |
 | `DETECTION_FOUNDATIONS.md` | Firmas, detectores, umbrales, métricas y calibración F06 |
+| `DCASE_AE_REFERENCE.md` | Autoencoder denso log-mel oficial DCASE 2022 y desviaciones F06.4 |
 | `TRACEABILITY.md` | Matriz fuente → ecuación → implementación → prueba → resultado |
 | `VALIDATION_REPORT.md` | Contraste numérico, discrepancias, correcciones y capacidades no validadas |
 

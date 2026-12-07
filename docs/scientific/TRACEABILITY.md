@@ -69,6 +69,15 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 | [saito2015], [fawcett2006], [efron1979] | ROC-AUC, PR-AUC y bootstrap | `core/evaluation.py`, `scripts/f06_3_confirm.py` | Confirmación única | 0/5 familias cumplen criterios primarios |
 | Licencias F06.2 | DUE no comercial; DG CC BY 4.0 | `scripts/f06_3_*` | Revisión de datos usados | DUE no usado; DG usado solo en confirmación |
 
+### F06.4 — autoencoder oficial DCASE 2022
+
+| Fuente | Ecuación / sección | Implementación | Prueba / evidencia | Resultado |
+|---|---|---|---|---|
+| [dcase2022_baseline_ae], [dcase2022_task2] | Arquitectura 640→4×128→8→4×128→640, log-mel 128×5, gamma 0,90 | `app/reference/dcase_ae.py`, `scripts/f06_4_ae.py` | `test_reference_dcase_ae.py` | Arquitectura/forma/umbral verificados |
+| [smith2011sasp] | STFT/mel y ventanas | `app/reference/dcase_ae.py` | Test de features | Vectores 640 finitos |
+| [saito2015], [fawcett2006], [efron1979] | ROC/PR/bootstrap | `core/evaluation.py` | `ae_metrics.json` | 0/4 familias cumplen criterios |
+| MIMII original F04 | Misma partición de test que F06.3 | `scripts/f06_4_ae.py` | `docs/evidence/f06_4/` | AE 326,1 s; sin superar a F06.3 |
+
 ## Estado de validación
 
 - **Verificado numéricamente:** DFT/Parseval, normalizaciones, ventanas, Welch, STFT, Butterworth, envolvente Hilbert, métricas temporales, centroide/rolloff, flatness, bandas, armónicos y bandas laterales.
@@ -78,4 +87,5 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 - **F06.1:** causa demostrada de desplazamiento entre activos; la alternativa T-F intra-activo es prometedora (3/4 familias >0,75 AUC) pero la generalización entre activos falla y no hay activos no vistos para confirmación.
 - **F06.2:** banco independiente preparado y auditado; aceptado en alcance de datos.
 - **F06.3:** detector personalizado desarrollado y congelado; confirmación única en MIMII DG con 0/5 familias que cumplen criterios; F06 sigue no aceptada.
+- **F06.4:** autoencoder oficial DCASE 2022 ejecutado una vez; 0/4 familias cumplen criterios y no supera a F06.3 en la misma partición de test.
 - **No conformidad normativa:** THD no reproduce IEEE 519 completo; dBFS legado no es AES17.

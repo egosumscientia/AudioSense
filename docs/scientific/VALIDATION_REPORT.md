@@ -118,6 +118,15 @@ No se encontraron errores dimensionales en RMS, potencia media, integral PSD, Pa
 - **Licencias:** MIMII DUE no usado; MIMII DG CC BY 4.0 usado solo en confirmación.
 - **Pruebas:** componentes reutilizados cubiertos por 22 pruebas focalizadas (T-F, detección, evaluación e independencia).
 
-## 11. Conclusión
+## 11. F06.4 — autoencoder oficial DCASE 2022
 
-Las capacidades DSP de F05 están numéricamente verificadas contra soluciones analíticas e implementaciones independientes. F06 tiene implementación y protocolo reproducibles, pero **no cumple los criterios pre-registrados de detección en MIMII**. No existe validación física ni autorización para afirmar detección, diagnóstico, pronóstico o generalización industrial.
+- **Implementación:** arquitectura oficial `640 → 4×128 → 8 → 4×128 → 640`, log-mel 128×5, MSE, Adam 1e-3, batch 512, semilla 42; canal 0 explícito.
+- **Entrenamiento:** solo MIMII original train+validation normales; `evaluation`, DG y DUE excluidos; 100 épocas máx., parada temprana, presupuesto 30 min; una sola ejecución.
+- **Resultados (ROC-AUC / PR-AUC / sens. / espec.):** fan 0,740/0,837/0,728/0,644; pump 0,755/0,838/0,583/0,778; slider 0,889/0,943/0,861/0,667; valve 0,510/0,673/0,317/0,711.
+- **Criterios:** 0/4 familias; el AE no supera a F06.3 en la misma partición de test y falla especialmente en valve.
+- **Costo:** 326,1 s de pared; 219,1 s de entrenamiento; 11,7 s de inferencia; modelos 3,2 MB; sin GPU.
+- **Pruebas:** 4 focalizadas de features, arquitectura, umbral y entradas inválidas.
+
+## 12. Conclusión
+
+Las capacidades DSP de F05 están numéricamente verificadas contra soluciones analíticas e implementaciones independientes. F06 tiene implementación y protocolo reproducibles, pero **no cumple los criterios pre-registrados de detección en MIMII**; el autoencoder oficial DCASE 2022 tampoco los cumple ni supera a F06.3. No existe validación física ni autorización para afirmar detección, diagnóstico, pronóstico o generalización industrial.

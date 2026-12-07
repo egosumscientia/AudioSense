@@ -1,0 +1,683 @@
+{
+  "families": {
+    "fan": {
+      "architecture": "DCASE2022_AE_4x128_8_4x128",
+      "bootstrap_ci": {
+        "confidence": 0.95,
+        "intervals": {
+          "f1": {
+            "lower": 0.7155218268121494,
+            "upper": 0.8047562296858072,
+            "valid_resamples": 1000
+          },
+          "pr_auc": {
+            "lower": 0.7942118956890482,
+            "upper": 0.8821370532531728,
+            "valid_resamples": 1000
+          },
+          "precision": {
+            "lower": 0.7590308291991495,
+            "upper": 0.8518573307034846,
+            "valid_resamples": 1000
+          },
+          "roc_auc": {
+            "lower": 0.6760493827160494,
+            "upper": 0.8006959876543209,
+            "valid_resamples": 1000
+          },
+          "sensitivity": {
+            "lower": 0.6611111111111111,
+            "upper": 0.7944444444444444,
+            "valid_resamples": 1000
+          },
+          "specificity": {
+            "lower": 0.5444444444444444,
+            "upper": 0.7444444444444445,
+            "valid_resamples": 1000
+          }
+        },
+        "n_boot": 1000,
+        "seed": 42
+      },
+      "budget_exhausted": false,
+      "criteria": {
+        "met": false,
+        "pr_auc_ok": true,
+        "roc_auc_ok": false,
+        "sensitivity_ok": true,
+        "specificity_ok": false
+      },
+      "epochs_run": 45,
+      "f06_3_comparison": {
+        "aggregation": "top10",
+        "config": "top10|0.70",
+        "target_specificity": 0.7,
+        "test": {
+          "pr_auc": 0.8933385210034828,
+          "roc_auc": 0.77,
+          "sensitivity": 0.6166666666666667,
+          "specificity": 0.8666666666666667
+        }
+      },
+      "gamma": {
+        "loc": 8.007818511546823,
+        "method": "gamma_fit",
+        "quantile": 0.9,
+        "scale": 0.6138386585366067,
+        "shape": 2.831048398899922,
+        "threshold": 11.130200707280437
+      },
+      "inference_seconds": 3.343,
+      "input_dim": 640,
+      "metrics": {
+        "balanced_accuracy": 0.6861111111111111,
+        "brier_score": null,
+        "calibration": null,
+        "f1": 0.7638483965014579,
+        "false_negative_rate": 0.27222222222222225,
+        "false_positive_rate": 0.3555555555555555,
+        "fn": 49,
+        "fp": 32,
+        "n": 270,
+        "negative_predictive_value": 0.5420560747663551,
+        "negatives": 90,
+        "positives": 180,
+        "pr_auc": 0.8369810475685313,
+        "precision": 0.803680981595092,
+        "roc_auc": 0.739753086419753,
+        "sensitivity": 0.7277777777777777,
+        "specificity": 0.6444444444444445,
+        "threshold": 11.130200707280437,
+        "tn": 58,
+        "tp": 131
+      },
+      "model_path": "dcase2022_ae_fan.keras",
+      "per_asset": {
+        "fan/id_00": {
+          "balanced_accuracy": 0.575,
+          "brier_score": null,
+          "calibration": null,
+          "f1": 0.6666666666666666,
+          "false_negative_rate": 0.3833333333333333,
+          "false_positive_rate": 0.4666666666666667,
+          "fn": 23,
+          "fp": 14,
+          "n": 90,
+          "negative_predictive_value": 0.41025641025641024,
+          "negatives": 30,
+          "positives": 60,
+          "pr_auc": 0.7719380157486182,
+          "precision": 0.7254901960784313,
+          "roc_auc": 0.6144444444444443,
+          "sensitivity": 0.6166666666666667,
+          "specificity": 0.5333333333333333,
+          "threshold": 11.130200707280437,
+          "tn": 16,
+          "tp": 37
+        },
+        "fan/id_04": {
+          "balanced_accuracy": 0.8500000000000001,
+          "brier_score": null,
+          "calibration": null,
+          "f1": 0.9,
+          "false_negative_rate": 0.09999999999999998,
+          "false_positive_rate": 0.19999999999999996,
+          "fn": 6,
+          "fp": 6,
+          "n": 90,
+          "negative_predictive_value": 0.8,
+          "negatives": 30,
+          "positives": 60,
+          "pr_auc": 0.9338789248337426,
+          "precision": 0.9,
+          "roc_auc": 0.8905555555555555,
+          "sensitivity": 0.9,
+          "specificity": 0.8,
+          "threshold": 11.130200707280437,
+          "tn": 24,
+          "tp": 54
+        },
+        "fan/id_06": {
+          "balanced_accuracy": 0.6333333333333333,
+          "brier_score": null,
+          "calibration": null,
+          "f1": 0.7142857142857142,
+          "false_negative_rate": 0.33333333333333337,
+          "false_positive_rate": 0.4,
+          "fn": 20,
+          "fp": 12,
+          "n": 90,
+          "negative_predictive_value": 0.47368421052631576,
+          "negatives": 30,
+          "positives": 60,
+          "pr_auc": 0.8103490407560043,
+          "precision": 0.7692307692307693,
+          "roc_auc": 0.7066666666666667,
+          "sensitivity": 0.6666666666666666,
+          "specificity": 0.6,
+          "threshold": 11.130200707280437,
+          "tn": 18,
+          "tp": 40
+        }
+      },
+      "test_clips": 270,
+      "train_clips": 270,
+      "train_samples": 83430,
+      "train_seconds": 54.543
+    },
+    "pump": {
+      "architecture": "DCASE2022_AE_4x128_8_4x128",
+      "bootstrap_ci": {
+        "confidence": 0.95,
+        "intervals": {
+          "f1": {
+            "lower": 0.6283783783783784,
+            "upper": 0.7437646642394822,
+            "valid_resamples": 1000
+          },
+          "pr_auc": {
+            "lower": 0.7836795747255185,
+            "upper": 0.8882319213353715,
+            "valid_resamples": 1000
+          },
+          "precision": {
+            "lower": 0.7846043165467625,
+            "upper": 0.8898305084745762,
+            "valid_resamples": 1000
+          },
+          "roc_auc": {
+            "lower": 0.690662037037037,
+            "upper": 0.815074074074074,
+            "valid_resamples": 1000
+          },
+          "sensitivity": {
+            "lower": 0.5111111111111111,
+            "upper": 0.6555555555555556,
+            "valid_resamples": 1000
+          },
+          "specificity": {
+            "lower": 0.6777777777777778,
+            "upper": 0.8555555555555555,
+            "valid_resamples": 1000
+          }
+        },
+        "n_boot": 1000,
+        "seed": 42
+      },
+      "budget_exhausted": false,
+      "criteria": {
+        "met": false,
+        "pr_auc_ok": true,
+        "roc_auc_ok": true,
+        "sensitivity_ok": false,
+        "specificity_ok": false
+      },
+      "epochs_run": 42,
+      "f06_3_comparison": {
+        "aggregation": "q95",
+        "config": "q95|0.80",
+        "target_specificity": 0.8,
+        "test": {
+          "pr_auc": 0.9803101810899801,
+          "roc_auc": 0.9650000000000001,
+          "sensitivity": 0.6833333333333333,
+          "specificity": 0.8333333333333334
+        }
+      },
+      "gamma": {
+        "loc": 8.353325875000248,
+        "method": "gamma_fit",
+        "quantile": 0.9,
+        "scale": 1.3673823454237934,
+        "shape": 2.692944056299082,
+        "threshold": 15.043052544104004
+      },
+      "inference_seconds": 2.158,
+      "input_dim": 640,
+      "metrics": {
+        "balanced_accuracy": 0.6805555555555556,
+        "brier_score": null,
+        "calibration": null,
+        "f1": 0.6885245901639344,
+        "false_negative_rate": 0.41666666666666663,
+        "false_positive_rate": 0.2222222222222222,
+        "fn": 75,
+        "fp": 20,
+        "n": 270,
+        "negative_predictive_value": 0.4827586206896552,
+        "negatives": 90,
+        "positives": 180,
+        "pr_auc": 0.8382409995332887,
+        "precision": 0.84,
+        "roc_auc": 0.7545061728395062,
+        "sensitivity": 0.5833333333333334,
+        "specificity": 0.7777777777777778,
+        "threshold": 15.043052544104004,
+        "tn": 70,
+        "tp": 105
+      },
+      "model_path": "dcase2022_ae_pump.keras",
+      "per_asset": {
+        "pump/id_00": {
+          "balanced_accuracy": 0.6416666666666666,
+          "brier_score": null,
+          "calibration": null,
+          "f1": 0.709090909090909,
+          "false_negative_rate": 0.35,
+          "false_positive_rate": 0.3666666666666667,
+          "fn": 21,
+          "fp": 11,
+          "n": 90,
+          "negative_predictive_value": 0.475,
+          "negatives": 30,
+          "positives": 60,
+          "pr_auc": 0.8538151470217188,
+          "precision": 0.78,
+          "roc_auc": 0.7427777777777778,
+          "sensitivity": 0.65,
+          "specificity": 0.6333333333333333,
+          "threshold": 15.043052544104004,
+          "tn": 19,
+          "tp": 39
+        },
+        "pump/id_02": {
+          "balanced_accuracy": 0.6333333333333333,
+          "brier_score": null,
+          "calibration": null,
+          "f1": 0.5957446808510638,
+          "false_negative_rate": 0.5333333333333333,
+          "false_positive_rate": 0.19999999999999996,
+          "fn": 32,
+          "fp": 6,
+          "n": 90,
+          "negative_predictive_value": 0.42857142857142855,
+          "negatives": 30,
+          "positives": 60,
+          "pr_auc": 0.749788576090776,
+          "precision": 0.8235294117647058,
+          "roc_auc": 0.686111111111111,
+          "sensitivity": 0.4666666666666667,
+          "specificity": 0.8,
+          "threshold": 15.043052544104004,
+          "tn": 24,
+          "tp": 28
+        },
+        "pump/id_06": {
+          "balanced_accuracy": 0.7666666666666666,
+          "brier_score": null,
+          "calibration": null,
+          "f1": 0.7524752475247526,
+          "false_negative_rate": 0.3666666666666667,
+          "false_positive_rate": 0.09999999999999998,
+          "fn": 22,
+          "fp": 3,
+          "n": 90,
+          "negative_predictive_value": 0.5510204081632653,
+          "negatives": 30,
+          "positives": 60,
+          "pr_auc": 0.9130583065850766,
+          "precision": 0.926829268292683,
+          "roc_auc": 0.8388888888888889,
+          "sensitivity": 0.6333333333333333,
+          "specificity": 0.9,
+          "threshold": 15.043052544104004,
+          "tn": 27,
+          "tp": 38
+        }
+      },
+      "test_clips": 270,
+      "train_clips": 270,
+      "train_samples": 83430,
+      "train_seconds": 48.941
+    },
+    "slider": {
+      "architecture": "DCASE2022_AE_4x128_8_4x128",
+      "bootstrap_ci": {
+        "confidence": 0.95,
+        "intervals": {
+          "f1": {
+            "lower": 0.8131868131868132,
+            "upper": 0.879797754811119,
+            "valid_resamples": 1000
+          },
+          "pr_auc": {
+            "lower": 0.921035494363065,
+            "upper": 0.9620135335841861,
+            "valid_resamples": 1000
+          },
+          "precision": {
+            "lower": 0.7999742268041238,
+            "upper": 0.8771152721839678,
+            "valid_resamples": 1000
+          },
+          "roc_auc": {
+            "lower": 0.8498719135802468,
+            "upper": 0.9238287037037037,
+            "valid_resamples": 1000
+          },
+          "sensitivity": {
+            "lower": 0.8055555555555556,
+            "upper": 0.9111111111111111,
+            "valid_resamples": 1000
+          },
+          "specificity": {
+            "lower": 0.5666666666666667,
+            "upper": 0.7555555555555555,
+            "valid_resamples": 1000
+          }
+        },
+        "n_boot": 1000,
+        "seed": 42
+      },
+      "budget_exhausted": false,
+      "criteria": {
+        "met": false,
+        "pr_auc_ok": true,
+        "roc_auc_ok": true,
+        "sensitivity_ok": true,
+        "specificity_ok": false
+      },
+      "epochs_run": 54,
+      "f06_3_comparison": {
+        "aggregation": "q90",
+        "config": "q90|0.70",
+        "target_specificity": 0.7,
+        "test": {
+          "pr_auc": 1.0000000000000002,
+          "roc_auc": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.8
+        }
+      },
+      "gamma": {
+        "loc": 8.608454998604575,
+        "method": "gamma_fit",
+        "quantile": 0.9,
+        "scale": 1.14231791559188,
+        "shape": 2.2426637840834376,
+        "threshold": 13.459702662420064
+      },
+      "inference_seconds": 4.134,
+      "input_dim": 640,
+      "metrics": {
+        "balanced_accuracy": 0.7638888888888888,
+        "brier_score": null,
+        "calibration": null,
+        "f1": 0.8493150684931507,
+        "false_negative_rate": 0.13888888888888884,
+        "false_positive_rate": 0.33333333333333337,
+        "fn": 25,
+        "fp": 30,
+        "n": 270,
+        "negative_predictive_value": 0.7058823529411765,
+        "negatives": 90,
+        "positives": 180,
+        "pr_auc": 0.9425125195952109,
+        "precision": 0.8378378378378378,
+        "roc_auc": 0.8894444444444445,
+        "sensitivity": 0.8611111111111112,
+        "specificity": 0.6666666666666666,
+        "threshold": 13.459702662420064,
+        "tn": 60,
+        "tp": 155
+      },
+      "model_path": "dcase2022_ae_slider.keras",
+      "per_asset": {
+        "slider/id_00": {
+          "balanced_accuracy": 0.8666666666666667,
+          "brier_score": null,
+          "calibration": null,
+          "f1": 0.9375,
+          "false_negative_rate": 0.0,
+          "false_positive_rate": 0.2666666666666667,
+          "fn": 0,
+          "fp": 8,
+          "n": 90,
+          "negative_predictive_value": 1.0,
+          "negatives": 30,
+          "positives": 60,
+          "pr_auc": 0.9907654102169587,
+          "precision": 0.8823529411764706,
+          "roc_auc": 0.9816666666666667,
+          "sensitivity": 1.0,
+          "specificity": 0.7333333333333333,
+          "threshold": 13.459702662420064,
+          "tn": 22,
+          "tp": 60
+        },
+        "slider/id_02": {
+          "balanced_accuracy": 0.8166666666666667,
+          "brier_score": null,
+          "calibration": null,
+          "f1": 0.8852459016393444,
+          "false_negative_rate": 0.09999999999999998,
+          "false_positive_rate": 0.2666666666666667,
+          "fn": 6,
+          "fp": 8,
+          "n": 90,
+          "negative_predictive_value": 0.7857142857142857,
+          "negatives": 30,
+          "positives": 60,
+          "pr_auc": 0.977629486032898,
+          "precision": 0.8709677419354839,
+          "roc_auc": 0.9522222222222222,
+          "sensitivity": 0.9,
+          "specificity": 0.7333333333333333,
+          "threshold": 13.459702662420064,
+          "tn": 22,
+          "tp": 54
+        },
+        "slider/id_06": {
+          "balanced_accuracy": 0.6083333333333334,
+          "brier_score": null,
+          "calibration": null,
+          "f1": 0.7130434782608696,
+          "false_negative_rate": 0.31666666666666665,
+          "false_positive_rate": 0.4666666666666667,
+          "fn": 19,
+          "fp": 14,
+          "n": 90,
+          "negative_predictive_value": 0.45714285714285713,
+          "negatives": 30,
+          "positives": 60,
+          "pr_auc": 0.746211115629375,
+          "precision": 0.7454545454545455,
+          "roc_auc": 0.6477777777777778,
+          "sensitivity": 0.6833333333333333,
+          "specificity": 0.5333333333333333,
+          "threshold": 13.459702662420064,
+          "tn": 16,
+          "tp": 41
+        }
+      },
+      "test_clips": 270,
+      "train_clips": 270,
+      "train_samples": 83430,
+      "train_seconds": 64.649
+    },
+    "valve": {
+      "architecture": "DCASE2022_AE_4x128_8_4x128",
+      "bootstrap_ci": {
+        "confidence": 0.95,
+        "intervals": {
+          "f1": {
+            "lower": 0.3636188136188136,
+            "upper": 0.5037608333811628,
+            "valid_resamples": 1000
+          },
+          "pr_auc": {
+            "lower": 0.6276249226465374,
+            "upper": 0.7365492024056457,
+            "valid_resamples": 1000
+          },
+          "precision": {
+            "lower": 0.6070958646616541,
+            "upper": 0.7714466546112116,
+            "valid_resamples": 1000
+          },
+          "roc_auc": {
+            "lower": 0.4380833333333333,
+            "upper": 0.5879768518518519,
+            "valid_resamples": 1000
+          },
+          "sensitivity": {
+            "lower": 0.25555555555555554,
+            "upper": 0.38333333333333336,
+            "valid_resamples": 1000
+          },
+          "specificity": {
+            "lower": 0.6111111111111112,
+            "upper": 0.8,
+            "valid_resamples": 1000
+          }
+        },
+        "n_boot": 1000,
+        "seed": 42
+      },
+      "budget_exhausted": false,
+      "criteria": {
+        "met": false,
+        "pr_auc_ok": true,
+        "roc_auc_ok": false,
+        "sensitivity_ok": false,
+        "specificity_ok": false
+      },
+      "epochs_run": 45,
+      "f06_3_comparison": {
+        "aggregation": "max",
+        "config": "max|0.89",
+        "target_specificity": 0.89,
+        "test": {
+          "pr_auc": 0.9267909459821226,
+          "roc_auc": 0.8500000000000001,
+          "sensitivity": 0.55,
+          "specificity": 0.8333333333333334
+        }
+      },
+      "gamma": {
+        "loc": 9.427202875815084,
+        "method": "gamma_fit",
+        "quantile": 0.9,
+        "scale": 1.3552986379207934,
+        "shape": 1.9530246714215584,
+        "threshold": 14.604023862450315
+      },
+      "inference_seconds": 2.05,
+      "input_dim": 640,
+      "metrics": {
+        "balanced_accuracy": 0.5138888888888888,
+        "brier_score": null,
+        "calibration": null,
+        "f1": 0.4334600760456274,
+        "false_negative_rate": 0.6833333333333333,
+        "false_positive_rate": 0.28888888888888886,
+        "fn": 123,
+        "fp": 26,
+        "n": 270,
+        "negative_predictive_value": 0.3422459893048128,
+        "negatives": 90,
+        "positives": 180,
+        "pr_auc": 0.6725421731408128,
+        "precision": 0.6867469879518072,
+        "roc_auc": 0.509753086419753,
+        "sensitivity": 0.31666666666666665,
+        "specificity": 0.7111111111111111,
+        "threshold": 14.604023862450315,
+        "tn": 64,
+        "tp": 57
+      },
+      "model_path": "dcase2022_ae_valve.keras",
+      "per_asset": {
+        "valve/id_00": {
+          "balanced_accuracy": 0.5583333333333333,
+          "brier_score": null,
+          "calibration": null,
+          "f1": 0.379746835443038,
+          "false_negative_rate": 0.75,
+          "false_positive_rate": 0.1333333333333333,
+          "fn": 45,
+          "fp": 4,
+          "n": 90,
+          "negative_predictive_value": 0.36619718309859156,
+          "negatives": 30,
+          "positives": 60,
+          "pr_auc": 0.6980735496959274,
+          "precision": 0.7894736842105263,
+          "roc_auc": 0.5733333333333334,
+          "sensitivity": 0.25,
+          "specificity": 0.8666666666666667,
+          "threshold": 14.604023862450315,
+          "tn": 26,
+          "tp": 15
+        },
+        "valve/id_02": {
+          "balanced_accuracy": 0.44166666666666665,
+          "brier_score": null,
+          "calibration": null,
+          "f1": 0.38202247191011235,
+          "false_negative_rate": 0.7166666666666667,
+          "false_positive_rate": 0.4,
+          "fn": 43,
+          "fp": 12,
+          "n": 90,
+          "negative_predictive_value": 0.29508196721311475,
+          "negatives": 30,
+          "positives": 60,
+          "pr_auc": 0.6318570961672043,
+          "precision": 0.5862068965517241,
+          "roc_auc": 0.43111111111111106,
+          "sensitivity": 0.2833333333333333,
+          "specificity": 0.6,
+          "threshold": 14.604023862450315,
+          "tn": 18,
+          "tp": 17
+        },
+        "valve/id_04": {
+          "balanced_accuracy": 0.5416666666666666,
+          "brier_score": null,
+          "calibration": null,
+          "f1": 0.5263157894736842,
+          "false_negative_rate": 0.5833333333333333,
+          "false_positive_rate": 0.33333333333333337,
+          "fn": 35,
+          "fp": 10,
+          "n": 90,
+          "negative_predictive_value": 0.36363636363636365,
+          "negatives": 30,
+          "positives": 60,
+          "pr_auc": 0.7400623527596311,
+          "precision": 0.7142857142857143,
+          "roc_auc": 0.5616666666666666,
+          "sensitivity": 0.4166666666666667,
+          "specificity": 0.6666666666666666,
+          "threshold": 14.604023862450315,
+          "tn": 20,
+          "tp": 25
+        }
+      },
+      "test_clips": 270,
+      "train_clips": 270,
+      "train_samples": 83430,
+      "train_seconds": 51.016
+    }
+  },
+  "families_meeting_criteria": [],
+  "protocol": {
+    "batch_size": 512,
+    "early_stopping_patience": 5,
+    "epochs_max": 100,
+    "excluded": [
+      "MIMII evaluation",
+      "MIMII DG",
+      "MIMII DUE"
+    ],
+    "features": "128 mel, 5 frames, log; canal 0 explicito",
+    "learning_rate": 0.001,
+    "model": "autoencoder oficial DCASE 2022",
+    "seed": 42,
+    "threshold": "gamma fit sobre scores por archivo de normales; cuantil 0.90",
+    "time_budget_seconds": 1800,
+    "training_data": "MIMII original train+validation normales; evaluation excluida"
+  },
+  "total_wall_seconds": 326.113
+}

@@ -1,0 +1,3 @@
+# Dependencia experimental F06.4 (autoencoder oficial DCASE 2022).
+# No forma parte del nucleo DSP ni de los requisitos base del backend.
+tensorflow==2.22.0

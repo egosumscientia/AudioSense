@@ -1,0 +1,28 @@
+{
+  "models": [
+    {
+      "bytes": 3357189,
+      "family": "fan",
+      "file": "dcase2022_ae_fan.keras",
+      "sha256": "891dc5009ec83109b4ebffb7b17f43f5162b80277e61df07b4ec73661ac7f909"
+    },
+    {
+      "bytes": 3357193,
+      "family": "pump",
+      "file": "dcase2022_ae_pump.keras",
+      "sha256": "9f5d55dbc8d3fd54e3178b07b5a01e497663675bc8ba2325348e7f1c3c4df859"
+    },
+    {
+      "bytes": 3357193,
+      "family": "slider",
+      "file": "dcase2022_ae_slider.keras",
+      "sha256": "acfa5e14f8955d98dfec7bb70cf0f9964fbd1829b1f45afea289e68ead3d0f1a"
+    },
+    {
+      "bytes": 3357193,
+      "family": "valve",
+      "file": "dcase2022_ae_valve.keras",
+      "sha256": "3620ebeb1244072c62688f07bd19fa55ddbce5cf4c33f90172ce68d81a47ff86"
+    }
+  ]
+}
