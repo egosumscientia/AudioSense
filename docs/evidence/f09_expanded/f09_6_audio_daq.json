@@ -1,0 +1,49 @@
+{
+  "phase": "F09.6",
+  "title": "Instrumentacion acustica, USB Audio y DAQ",
+  "date": "2026-12-07",
+  "line_base": "b2a9240c04193f2aa470eb5e24622fba9e5abc2f",
+  "tests": {
+    "audio_daq": "8/8",
+    "suite_f09": "60/60"
+  },
+  "checks": {
+    "uac_descriptor_parse": "2 canales, 16 bit, 48000/44100 Hz, endpoint 0x81",
+    "invalid_descriptor_rejected": true,
+    "virtual_usb_reproducible": true,
+    "quantization_step": "2/(2^24-1)",
+    "saturation_flagged": "suspect/saturated",
+    "usb_ingestion": "persistido 1 bloque",
+    "daq_nyquist_and_antialias": "rechazo de violaciones",
+    "daq_mixed_units": "rechazado; flujos separados",
+    "daq_saturation": "flagged",
+    "daq_reproducible": true
+  },
+  "artifacts": {
+    "backend/app/acquisition/adapters/usb_audio.py": {
+      "sha256": "134ccb93652922da94e6a733fc6ac302cbc997eb48e0a00ab4d7362c126fb73b",
+      "bytes": 17403
+    },
+    "backend/app/acquisition/adapters/daq.py": {
+      "sha256": "191ada74281f4b24e52372fc5745e1e10d00c7cf589ba24f1ec3823febd96582",
+      "bytes": 11553
+    },
+    "backend/tests/test_f09x_audio_daq.py": {
+      "sha256": "c6e1ecc6668d2d236dff0918a76620c5be7b53d324fad6b0f7839dcefd81ac62",
+      "bytes": 8133
+    },
+    "docs/industrial/DAQ_ROUTES.md": {
+      "sha256": "8953905eeb1b2abb47531d1c815aff731708cbfe227b492089957974b1f6d37e",
+      "bytes": 3010
+    }
+  },
+  "limitations": [
+    "No hay dispositivo USB Audio, IEPE, DAQ ni microfono real.",
+    "El backend sounddevice es opcional y no se probo con hardware.",
+    "No se valida acondicionamiento analogico, aislamiento, ENOB, linealidad ni respuesta en frecuencia.",
+    "No hay calibracion metrologica ni valores dB SPL.",
+    "NI, Dewesoft, HBK, Advantech, MCC, Bruel & Kjaer, PCB y GRAS no estan implementados; rutas documentadas.",
+    "No se declara C4/C5."
+  ],
+  "accepted_scope": "F09.6 USB Audio, parser UAC, fuente virtual, calidad/acondicionamiento y arquitectura DAQ; no se acepta aun F09 ampliada."
+}

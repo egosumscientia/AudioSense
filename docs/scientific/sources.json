@@ -1291,6 +1291,26 @@
       "used_for": [
         "ruta pendiente IO-Link, no implementada"
       ]
+    },
+    {
+      "id": "usb_uac2",
+      "authors": [
+        "USB Implementers Forum"
+      ],
+      "title": "USB Audio Device Class Specification 2.0",
+      "year": 2020,
+      "type": "institutional_standard",
+      "venue": "USB-IF",
+      "url": "https://www.usb.org/document-library/audio-device-class-specification-20",
+      "doi": null,
+      "license": "USB-IF copyright; especificacion publica",
+      "redistribution": "reference_only",
+      "local_document": null,
+      "sha256": null,
+      "provenance": "USB Implementers Forum official specification",
+      "used_for": [
+        "descriptores UAC 1.0/2.0, formato tipo I y streaming F09.6"
+      ]
     }
   ],
   "updated": "2026-12-07"

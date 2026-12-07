@@ -165,3 +165,12 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 | [modbus_serial_v1_02] | Trama RTU y CRC16 | `adapters/modbus.py`, `modbus_sim.py` | `test_f09x_industrial.py` | CRC `0xCDC5`; lectura RTU 42; escritura rechazada |
 | [iec_62541] | Nodos, sesión y lectura | `adapters/opcua.py`, `opcua_sim.py` | `test_f09x_industrial.py` | Speed 1500, Current 12.5; credenciales inválidas rechazadas |
 | [iec_61131_9] | Ruta IO-Link | `docs/industrial/FIELDBUS_ROUTES.md` | Revisión documental | No implementado; ruta por gateway declarada |
+
+### F09.6 — instrumentación acústica y DAQ
+
+| Fuente | Ecuación / sección | Implementación | Prueba / evidencia | Resultado |
+|---|---|---|---|---|
+| [usb_uac2] | Descriptores AC/AS, formato tipo I | `adapters/usb_audio.py: parse_uac_descriptors` | `test_f09x_audio_daq.py` | 2 canales, 16 bit, 48000/44100 Hz, endpoint 0x81 |
+| [smith2011sasp] | Cuantización y frecuencia digital | `adapters/usb_audio.py` | `test_f09x_audio_daq.py` | Paso 2/(2^24−1); tono 1000 Hz dentro de un bin |
+| [iso16063_1], [ieee21451_4] | Calibración y unidades de vibración | `adapters/daq.py`; `docs/industrial/DAQ_ROUTES.md` | Revisión documental y pruebas de perfil | Unidades homogéneas; calibración declarada; sin validación metrológica |
+| [ieee21451_4] | TEDS y metadatos de transductor | `contracts.Calibration`; perfil DAQ | `test_f09x_audio_daq.py` | Sensibilidad y unidad declaradas; no se infieren |
