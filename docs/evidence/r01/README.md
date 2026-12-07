@@ -24,6 +24,7 @@ Directorio de evidencia pequeña de la revisión integral R01. Los volúmenes gr
 | `git_diff.txt` | 0 cambios en documentos/evidencias F06 |
 | `science_tests_after.log` | 15/15 pruebas científicas e inventario |
 | `summary.json` | Resultados consolidados y SHA-256 de la evidencia |
+| `r01_4_*` | Evidencia R01.4: suite final, PostgreSQL, memoria de recuperación, F09.8, build de firmware, build/auditoría frontend, aislamiento local y `lsof` |
 
 ## Reproducción mínima
 
@@ -35,6 +36,9 @@ F10_TEST_POSTGRES_URL="postgresql+psycopg://audiouser:audiopwd@localhost:5432/ai
 .venv/bin/python ../backend/scripts/f09x_validate.py /tmp/f09x.json
 cd ../frontend && npm run build
 cd ../android && ./gradlew testDebugUnitTest
+cd ../firmware/esp32
+export IDF_PYTHON_ENV_PATH="$HOME/.espressif/python_env/idf5.4_py3.12_env"
+source ~/esp/esp-idf/export.sh && idf.py -B build build
 ```
 
 El acta y la decisión están en `docs/ACEPTACION_R01.md`; la matriz en

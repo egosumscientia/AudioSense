@@ -33,19 +33,21 @@
 #include "f09x_protocol.h"
 
 #define F09X_MAX_BLOCK_SAMPLES 1024
-#define F09X_MAX_CHANNELS 2
+#define F09X_LOCAL_MAX_CHANNELS 2
+_Static_assert(F09X_LOCAL_MAX_CHANNELS <= F09X_MAX_CHANNELS,
+               "canales locales exceden el codec ASF1");
 #define F09X_WIFI_BIT BIT0
 #define F09X_TAG "f09x_edge"
 
 #if CONFIG_F09X_BLOCK_SAMPLES > F09X_MAX_BLOCK_SAMPLES
 #error "CONFIG_F09X_BLOCK_SAMPLES excede el maximo"
 #endif
-#if CONFIG_F09X_SOURCE_I2S && CONFIG_F09X_I2S_CHANNELS > F09X_MAX_CHANNELS
+#if CONFIG_F09X_SOURCE_I2S && CONFIG_F09X_I2S_CHANNELS > F09X_LOCAL_MAX_CHANNELS
 #error "CONFIG_F09X_I2S_CHANNELS excede el maximo"
 #endif
 
 typedef struct {
-    float data[F09X_MAX_BLOCK_SAMPLES * F09X_MAX_CHANNELS];
+    float data[F09X_MAX_BLOCK_SAMPLES * F09X_LOCAL_MAX_CHANNELS];
     uint32_t n_samples;
     uint16_t channels;
     uint16_t dropped_before;
@@ -69,8 +71,8 @@ static uint32_t s_unreported_drops;
 static int s_socket = -1;
 
 static f09x_block_t s_producer_block;
-static int32_t s_raw[F09X_MAX_BLOCK_SAMPLES * F09X_MAX_CHANNELS];
-static uint8_t s_tx_frame[F09X_FRAME_OVERHEAD + F09X_MAX_BLOCK_SAMPLES * F09X_MAX_CHANNELS * 4];
+static int32_t s_raw[F09X_MAX_BLOCK_SAMPLES * F09X_LOCAL_MAX_CHANNELS];
+static uint8_t s_tx_frame[F09X_FRAME_OVERHEAD + F09X_MAX_BLOCK_SAMPLES * F09X_LOCAL_MAX_CHANNELS * 4];
 
 static void wifi_event_handler(void *arg, esp_event_base_t base, int32_t id, void *data) {
     (void)arg;

@@ -103,5 +103,7 @@ R01 está **planificada y no ejecutada**. Esta intervención solo formaliza los 
 > en `docs/R01_MATRIZ.csv`. La nota anterior se conserva como hecho histórico.
 >
 > **Cierre (R01.3, 2026-12-07).** R01 fue **ACEPTADA** con 69 filas de matriz
-> (51 `pass`, 18 `partial`, 0 `fail`), correcciones mínimas verificadas y riesgos residuales
+> (58 `pass`, 11 `partial`, 0 `fail`), correcciones mínimas verificadas y riesgos residuales
 > declarados. El acta es `docs/ACEPTACION_R01.md`; F13 queda habilitada.
+> **R01.4** (referencia `db1e880`) resolvió los siete hallazgos focalizados y mantuvo
+> la aceptación; la matriz y el acta se actualizaron sin ocultar riesgos pendientes.

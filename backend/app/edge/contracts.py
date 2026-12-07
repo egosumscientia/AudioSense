@@ -14,7 +14,8 @@ from typing import Any, Dict, Optional, Tuple
 
 import numpy as np
 
-BLOCK_SCHEMA_VERSION = "1.0"
+BLOCK_SCHEMA_VERSION = "1.1"
+SUPPORTED_BLOCK_SCHEMA_VERSIONS = ("1.0", "1.1")
 
 
 class DeviceStatus(str, Enum):
@@ -50,17 +51,33 @@ class BlockEnvelope:
     calibration_status: str = "uncalibrated_simulation"
     units: str = "amplitud digital (FS=1.0)"
     schema_version: str = BLOCK_SCHEMA_VERSION
+    session_id: Optional[int] = None
+
+    def __post_init__(self):
+        if self.schema_version not in SUPPORTED_BLOCK_SCHEMA_VERSIONS:
+            raise ValueError(
+                f"schema_version no soportada: {self.schema_version}"
+            )
+        if self.session_id is not None and int(self.session_id) < 0:
+            raise ValueError("session_id debe ser >= 0")
+        if self.session_id is not None and self.schema_version == "1.0":
+            raise ValueError("session_id requiere schema_version >= 1.1")
 
     @property
     def block_id(self) -> str:
-        return f"{self.device_id}:{self.stream_id}:{self.sequence}"
+        if self.session_id is None:
+            return f"{self.device_id}:{self.stream_id}:{self.sequence}"
+        return (
+            f"{self.device_id}:{self.stream_id}:"
+            f"s{int(self.session_id)}:{int(self.sequence)}"
+        )
 
     @property
     def n_samples(self) -> int:
         return int(self.payload.shape[0])
 
     def header(self) -> Dict[str, Any]:
-        return {
+        header = {
             "schema_version": self.schema_version,
             "device_id": self.device_id,
             "stream_id": self.stream_id,
@@ -76,6 +93,9 @@ class BlockEnvelope:
             "calibration_status": self.calibration_status,
             "units": self.units,
         }
+        if self.session_id is not None:
+            header["session_id"] = int(self.session_id)
+        return header
 
 
 def payload_sha256(payload: np.ndarray) -> str:
@@ -96,9 +116,17 @@ def make_block(
     provenance: str = "synthetic",
     calibration_status: str = "uncalibrated_simulation",
     units: str = "amplitud digital (FS=1.0)",
+    session_id: Optional[int] = None,
+    schema_version: str = BLOCK_SCHEMA_VERSION,
 ) -> BlockEnvelope:
     """Construye y valida un bloque; el payload se copia y es contiguo."""
 
+    if schema_version not in SUPPORTED_BLOCK_SCHEMA_VERSIONS:
+        raise ValueError(f"schema_version no soportada: {schema_version}")
+    if session_id is not None and int(session_id) < 0:
+        raise ValueError("session_id debe ser >= 0")
+    if session_id is not None and schema_version == "1.0":
+        raise ValueError("session_id requiere schema_version >= 1.1")
     if not device_id or not stream_id:
         raise ValueError("device_id y stream_id son obligatorios")
     if int(sequence) < 0 or int(start_sample) < 0:
@@ -128,6 +156,8 @@ def make_block(
         provenance=provenance,
         calibration_status=calibration_status,
         units=units,
+        schema_version=schema_version,
+        session_id=None if session_id is None else int(session_id),
     )
 
 
@@ -188,6 +218,22 @@ class AppendResult:
 
 
 @dataclass(frozen=True)
+class SessionRecovery:
+    """Resumen compacto por sesion; no retiene payloads."""
+
+    device_id: str
+    stream_id: str
+    session_id: Optional[int]
+    blocks: int
+    first_sequence: int
+    last_sequence: int
+    last_end_sample: int
+    first_sha256: str
+    last_sha256: str
+    gap_blocks: int = 0
+
+
+@dataclass(frozen=True)
 class RecoveryReport:
     recovered_blocks: Tuple[BlockEnvelope, ...]
     duplicates_removed: int
@@ -197,14 +243,17 @@ class RecoveryReport:
     ordering_anomalies: int
     streams: Tuple[str, ...]
     sequence_gaps: int = 0
+    recovered_total: int = 0
+    sessions: Tuple[SessionRecovery, ...] = ()
 
     @property
     def recovered_count(self) -> int:
-        return len(self.recovered_blocks)
+        return len(self.recovered_blocks) or self.recovered_total
 
     def summary(self) -> Dict[str, Any]:
         return {
             "recovered_blocks": self.recovered_count,
+            "recovered_total": self.recovered_total,
             "duplicates_removed": self.duplicates_removed,
             "corrupt_records": self.corrupt_records,
             "truncated_bytes": self.truncated_bytes,
@@ -212,4 +261,5 @@ class RecoveryReport:
             "ordering_anomalies": self.ordering_anomalies,
             "streams": list(self.streams),
             "sequence_gaps": self.sequence_gaps,
+            "sessions": len(self.sessions),
         }

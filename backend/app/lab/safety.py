@@ -31,13 +31,20 @@ def require_lab_enabled() -> None:
         )
 
 
-def delete_synthetic_measurements(db) -> int:
-    """Borra solo filas sinteticas; nunca datos reales o desconocidos."""
+def delete_synthetic_measurements(db, *, commit: bool = True) -> int:
+    """Borra solo filas sinteticas; nunca datos reales o desconocidos.
+
+    ``commit=False`` permite agrupar borrado e insercion en una unica
+    transaccion; el llamador decide el commit o rollback.
+    """
     result = db.execute(
         text("DELETE FROM measurements WHERE source = :source"),
         {"source": SYNTHETIC_SOURCE},
     )
-    db.commit()
+    if commit:
+        db.commit()
+    else:
+        db.flush()
     return int(result.rowcount or 0)
 
 

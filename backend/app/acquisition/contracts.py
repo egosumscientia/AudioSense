@@ -360,8 +360,11 @@ class SampledSignal:
     provenance: str = "synthetic"
     calibration_status: str = CalibrationStatus.UNCALIBRATED_SIMULATION.value
     schema_version: str = "f09.2"
+    session_id: Optional[int] = None
 
     def __post_init__(self):
+        if self.session_id is not None and int(self.session_id) < 0:
+            raise ValueError("session_id debe ser >= 0")
         object.__setattr__(self, "device_id", _text(self.device_id, "device_id"))
         object.__setattr__(self, "stream_id", _text(self.stream_id, "stream_id"))
         if int(self.sequence) < 0 or int(self.start_sample) < 0:
@@ -398,7 +401,12 @@ class SampledSignal:
 
     @property
     def block_id(self) -> str:
-        return f"{self.device_id}:{self.stream_id}:{int(self.sequence)}"
+        if self.session_id is None:
+            return f"{self.device_id}:{self.stream_id}:{int(self.sequence)}"
+        return (
+            f"{self.device_id}:{self.stream_id}:"
+            f"s{int(self.session_id)}:{int(self.sequence)}"
+        )
 
     @property
     def n_samples(self) -> int:
@@ -414,7 +422,10 @@ class SampledSignal:
             raise ValueError("unidades heterogeneas: separe el flujo por unidad")
         return unique[0]
 
-    def to_block(self) -> BlockEnvelope:
+    def to_block(self, session_id: Optional[int] = None) -> BlockEnvelope:
+        effective_session = (
+            self.session_id if session_id is None else int(session_id)
+        )
         return make_block(
             device_id=self.device_id,
             stream_id=self.stream_id,
@@ -427,6 +438,7 @@ class SampledSignal:
             provenance=self.provenance,
             calibration_status=self.calibration_status,
             units=self.uniform_units(),
+            session_id=effective_session,
         )
 
     def sidecar(self) -> Dict[str, Any]:
@@ -443,6 +455,7 @@ class SampledSignal:
             "quality": [q.as_dict() for q in self.quality],
             "provenance": self.provenance,
             "calibration_status": self.calibration_status,
+            "session_id": self.session_id,
             "device_time_ns": int(self.device_time_ns),
             "acquired_monotonic_ns": int(self.acquired_monotonic_ns),
             "payload_sha256": hashlib.sha256(

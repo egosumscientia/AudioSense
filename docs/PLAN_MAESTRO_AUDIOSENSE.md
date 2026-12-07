@@ -468,7 +468,7 @@ Estas extensiones no forman parte de F04–F15 y no deben introducir dependencia
 | F10 | Completado | Aceptado y ratificado | Plataforma web completa; Next 15.5.29; PostgreSQL; PDF Unicode con señales; 38 pruebas; 0 vulnerabilidades altas/críticas (`docs/ACEPTACION_F10.md`) |
 | F11 | Completado | Aceptado | Android nativo Kotlin/Compose; 6/6 flujos, 16 pruebas, adquisición F09 y offline (`docs/ACEPTACION_F11.md`) |
 | F12 | Bloqueado | No aceptada | iOS nativo no compilado: sin Xcode ni SDK de simulador; paridad no establecida (`docs/F12_IOS.md`) |
-| R01 | Completado | Aceptada | Revisión integral de los seis pilares; 69 filas (51 pass, 18 partial, 0 fail); riesgos residuales declarados (`docs/ACEPTACION_R01.md`) |
+| R01 | Completado | Aceptada | Revisión integral de los seis pilares; 69 filas (58 pass, 11 partial, 0 fail); R01.4 resolvió 7 hallazgos focalizados; riesgos residuales declarados (`docs/ACEPTACION_R01.md`) |
 | F13 | Planificado | No iniciada | Línea comercial: requiere F09 ampliada, F10 y R01; sin requisito F06/F07 |
 | F14 | Planificado (investigación) | No iniciada | Línea científica; requiere F13 y evidencia longitudinal; no bloquea F15 |
 | F15 | Planificado | No iniciada | Línea comercial: F13; integra F11/F12 cuando existan, sin exigir su finalización; no requiere F14 |

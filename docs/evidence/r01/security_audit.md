@@ -41,16 +41,24 @@ genérico sin filtrar la excepción. Verificación: `test_anomaly_train_exige_la
 
 | Hallazgo | Evidencia | Clasificación | Mitigación / fase |
 |---|---|---|---|
-| API sin autenticación ni autorización | `main.py`, routers | Riesgo residual | F15; despliegue local, sin datos reales |
+| API sin autenticación ni autorización | `main.py`, routers | Riesgo residual | F15; aislamiento local verificado en `r01_4_isolation.md` |
+| Configuración remota explícita anula el aislamiento | `AUDIOSENSE_HOST`, `docker-compose.yml` | Riesgo residual | F15; por defecto solo loopback |
 | Credenciales de desarrollo en `db.py`, `repository.py` y `docker-compose.yml` | `audiouser:audiopwd` | Riesgo residual | F15; no son credenciales de producción; rotación y secretos externos |
 | Dependencias Python sin versiones fijas | `backend/requirements.txt` | Riesgo residual | F15; `pip-audit` sin vulnerabilidades conocidas; lock futuro |
 | OPC UA permite usuario/contraseña con `security_policy="None"`; MQTT/TCP con TLS opcional | `adapters/opcua.py`, `mqtt.py`, `tcp.py`; aviso del servidor simulado | Riesgo residual | F15/F09 hardware; usar TLS y red aislada |
 | Contenedores como root y frontend con servidor de desarrollo | Dockerfiles | Riesgo residual | F15 |
 | Android permite cleartext y usa `http://` por defecto | `AndroidManifest.xml`, `SettingsStore.kt` | Riesgo residual | F15; desarrollo móvil suspendido, no se modifica |
-| `move_asset` es lectura-modificación-escritura sin bloqueo | `industrial/repository.py` | Riesgo residual menor | F15; coordenadas acotadas, sin pérdida de seguridad |
-| Migración `ADD COLUMN` no versionada ni bloqueada | `db.py` | Riesgo residual menor | F15/Alembic; despliegue actual de un worker |
-| `POST /v2/generate` no es atómico (borra e inserta sintéticos) | `routers/developer.py` | Riesgo residual menor | Solo afecta `source='synthetic'` |
-| Reinicio de dispositivo reutiliza `sequence=0` y colisiona con `block_id` | `edge/contracts.py`, `storage.py`; demostración con `IngestionService` | Riesgo residual | `block_id` es contrato congelado F09.0; requiere versión de contrato/sesión en F13. La pérdida se contabiliza como duplicado, no como silencio |
+| Reinicio con primer bloque idéntico a una sesión previa | `edge/contracts.py`, `ingestion.py` | Riesgo residual muy bajo | Se trata como replay; sin boot id del dispositivo. El contrato 1.1 admite `session_id` explícito; F13/hardware |
+
+### 2.1 Resueltos en R01.4
+
+| Hallazgo | Corrección | Verificación |
+|---|---|---|
+| `move_asset` sin bloqueo | `SELECT ... FOR UPDATE` + transacción única | `test_move_asset_concurrente_postgres` |
+| Migración sin serialización | Advisory lock + `ADD COLUMN IF NOT EXISTS` | `test_migracion_source_idempotente` |
+| `POST /v2/generate` no atómico | Transacción única con rollback | `test_regeneracion_laboratorio_atomica` |
+| Reinicio reutiliza `sequence=0` | Contrato 1.1 con `session_id`; detección de reinicio | `test_reinicio_crea_sesion_y_conserva_bloques`; F09.8 45/45 |
+| Recuperación sin cota de memoria | Escaneo streaming y `collect=False` | `r01_4_recovery_memory.json` |
 
 ## 3. Controles verificados
 

@@ -1,0 +1,1 @@
+7a610f1bc27c2d79ac3578ee2b01c6c701b066ba0530293e157378dba594b6c8  firmware/esp32/build/audiosense_f09x_edge.bin

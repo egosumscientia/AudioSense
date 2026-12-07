@@ -66,4 +66,10 @@ async def analyze(file: UploadFile = File(...), machine_type: str = "generic"):
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
+    # Aislamiento local por defecto mientras no exista autenticacion.
+    uvicorn.run(
+        "app.main:app",
+        host=os.getenv("AUDIOSENSE_HOST", "127.0.0.1"),
+        port=int(os.getenv("AUDIOSENSE_PORT", "8000")),
+        reload=True,
+    )

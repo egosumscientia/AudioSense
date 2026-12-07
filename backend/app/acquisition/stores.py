@@ -151,6 +151,10 @@ class IdempotentJsonlStore:
             self.bytes_written += len(line)
             return AppendOutcome(True, False, len(line))
 
+    def keys(self) -> Set[str]:
+        """Claves vivas (incluye escrituras de esta sesion)."""
+        return set(self._seen)
+
     def read_all(self, *, kind: Optional[str] = None) -> List[Dict[str, Any]]:
         if not self.opened:
             self.open()

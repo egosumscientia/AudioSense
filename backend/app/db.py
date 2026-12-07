@@ -1,7 +1,10 @@
 from sqlalchemy import create_engine, inspect, text
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 from dotenv import load_dotenv
 import os
+
+_ADVISORY_LOCK_KEY = 0x41533031  # "AS01": serializa la migracion entre workers
 
 class Base(DeclarativeBase):
     pass
@@ -29,29 +32,51 @@ def get_db():
 from app import models
 
 
-def _ensure_measurement_source_column() -> None:
-    """Migracion no destructiva: agrega ``source`` a BDs existentes.
+def _ensure_measurement_source_column(bind=None) -> None:
+    """Migracion no destructiva e idempotente: agrega ``source`` si falta.
 
+    En PostgreSQL se toma un advisory lock transaccional y se usa
+    ``ADD COLUMN IF NOT EXISTS``; dos workers concurrentes no colisionan.
     Las filas previas quedan como 'unknown' (no se puede inferir su origen).
     """
-    inspector = inspect(engine)
+    bind = engine if bind is None else bind
+    inspector = inspect(bind)
     if not inspector.has_table("measurements"):
         return
     columns = {c["name"] for c in inspector.get_columns("measurements")}
     if "source" in columns:
         return
-    with engine.begin() as conn:
-        conn.execute(text("ALTER TABLE measurements ADD COLUMN source VARCHAR(16)"))
+    with bind.begin() as conn:
+        if bind.dialect.name == "postgresql":
+            conn.execute(
+                text("SELECT pg_advisory_xact_lock(:key)"), {"key": _ADVISORY_LOCK_KEY}
+            )
+            current = {c["name"] for c in inspect(conn).get_columns("measurements")}
+            if "source" in current:
+                return
+            conn.execute(
+                text("ALTER TABLE measurements ADD COLUMN IF NOT EXISTS source VARCHAR(16)")
+            )
+        else:
+            try:
+                conn.execute(
+                    text("ALTER TABLE measurements ADD COLUMN source VARCHAR(16)")
+                )
+            except OperationalError as exc:
+                if "duplicate column" not in str(exc).lower():
+                    raise
+                return
         conn.execute(
             text("UPDATE measurements SET source = 'unknown' WHERE source IS NULL")
         )
 
 
-def init_db() -> None:
+def init_db(bind=None) -> None:
     """Crea/migra el esquema de forma explicita (startup de FastAPI).
 
     No se ejecuta al importar el modulo para que el nucleo y los routers
     puedan importarse sin una base de datos disponible.
     """
-    models.Base.metadata.create_all(bind=engine)
-    _ensure_measurement_source_column()
+    bind = engine if bind is None else bind
+    models.Base.metadata.create_all(bind=bind)
+    _ensure_measurement_source_column(bind)

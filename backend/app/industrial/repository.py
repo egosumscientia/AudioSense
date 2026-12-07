@@ -475,26 +475,35 @@ class PlatformRepository:
     def move_asset(
         self, asset_id: str, x: float, y: float, *, bounds: Tuple[float, float]
     ) -> Dict[str, Any]:
-        asset = self.get_asset(asset_id)
-        if asset is None:
-            raise LookupError(f"activo no encontrado: {asset_id}")
         for value in (x, y):
             if not isinstance(value, (int, float)) or not math.isfinite(float(value)):
                 raise ValueError("coordenadas deben ser numeros finitos")
-        width, height = float(asset["width"]), float(asset["height"])
-        max_x, max_y = float(bounds[0]) - width, float(bounds[1]) - height
-        if not 0.0 <= float(x) <= max_x or not 0.0 <= float(y) <= max_y:
-            raise ValueError(
-                f"coordenadas fuera del plano: x en [0, {max_x}], "
-                f"y en [0, {max_y}]"
-            )
         with self.engine.begin() as conn:
+            statement = select(assets_table).where(
+                assets_table.c.asset_id == asset_id
+            )
+            if conn.dialect.name == "postgresql":
+                statement = statement.with_for_update()
+            row = conn.execute(statement).first()
+            if row is None:
+                raise LookupError(f"activo no encontrado: {asset_id}")
+            asset = dict(row._mapping)
+            width, height = float(asset["width"]), float(asset["height"])
+            max_x, max_y = float(bounds[0]) - width, float(bounds[1]) - height
+            if not 0.0 <= float(x) <= max_x or not 0.0 <= float(y) <= max_y:
+                raise ValueError(
+                    f"coordenadas fuera del plano: x en [0, {max_x}], "
+                    f"y en [0, {max_y}]"
+                )
             conn.execute(
                 update(assets_table)
                 .where(assets_table.c.asset_id == asset_id)
                 .values(x=float(x), y=float(y))
             )
-        return self.get_asset(asset_id)  # type: ignore[return-value]
+            updated = conn.execute(
+                select(assets_table).where(assets_table.c.asset_id == asset_id)
+            ).first()
+        return dict(updated._mapping)  # type: ignore[union-attr]
 
     # --------------------------------------------------------------- informes
     def save_report(

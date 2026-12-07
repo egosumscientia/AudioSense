@@ -1,0 +1,17 @@
+{
+  "blocks": 200,
+  "samples_per_block": 4096,
+  "channels": 2,
+  "segment_bytes": 13189210,
+  "store_open": {
+    "peak_bytes": 363774,
+    "recovered_total": 200,
+    "retained_payload_blocks": 0
+  },
+  "recover_full": {
+    "peak_bytes": 13516548,
+    "recovered_total": 200,
+    "retained_payload_blocks": 200
+  },
+  "peak_reduction_factor": 37.16
+}

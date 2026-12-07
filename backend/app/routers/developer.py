@@ -40,8 +40,13 @@ def generate_data(db: Session = Depends(get_db)):
     _require_lab()
     from app.lab.synthetic import populate_measurements
 
-    deleted = delete_synthetic_measurements(db)
-    populate_measurements(db, n=10_000)
+    try:
+        deleted = delete_synthetic_measurements(db, commit=False)
+        populate_measurements(db, n=10_000, commit=False)
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
 
     return {
         "message": "Se generaron 10 000 mediciones sinteticas",

@@ -49,7 +49,7 @@ def populate_fake_data(db: Session, n: int = 100):
     db.commit()
 
 
-def populate_measurements(db: Session, n: int = 10_000):
+def populate_measurements(db: Session, n: int = 10_000, *, commit: bool = True):
     """Inserta n mediciones SINTETICAS usando rangos fisicos consistentes."""
     rows = []
     for _ in range(n):
@@ -75,4 +75,7 @@ def populate_measurements(db: Session, n: int = 10_000):
             }
         )
     db.bulk_insert_mappings(Measurement, rows)
-    db.commit()
+    if commit:
+        db.commit()
+    else:
+        db.flush()

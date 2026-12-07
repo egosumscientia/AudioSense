@@ -1,36 +1,36 @@
 {
-  "stage": "R01.3",
+  "stage": "R01.4",
   "date": "2026-12-07",
-  "baseline_head": "3e3ae8eb9b3d079677f035afb0e6e0c13a000172",
+  "baseline_head": "db1e880",
   "decision": "ACEPTADA",
   "matrix": {
     "rows": 69,
-    "pass": 51,
-    "partial": 18,
+    "pass": 58,
+    "partial": 11,
     "fail": 0,
     "not_applicable": 0
   },
   "pillars": {
     "I": "CUMPLE",
-    "II": "CUMPLE CON RIESGOS",
+    "II": "CUMPLE",
     "III": "CUMPLE",
-    "IV": "CUMPLE",
-    "V": "CUMPLE CON RIESGOS",
+    "IV": "CUMPLE (limitaciones declaradas)",
+    "V": "CUMPLE",
     "VI": "CUMPLE CON RIESGOS (F15)"
   },
   "tests": {
     "backend": {
-      "passed": 310,
-      "skipped": 1,
+      "passed": 314,
+      "skipped": 2,
       "failed": 0,
-      "seconds": 21.63
+      "seconds": 22.33
     },
     "postgresql": {
-      "passed": 1,
+      "passed": 6,
       "failed": 0
     },
-    "regressions_r01": {
-      "passed": 6,
+    "r01_4_focused": {
+      "passed": 5,
       "failed": 0
     },
     "scientific_reference": {
@@ -69,18 +69,29 @@
       "f10_variables_read_only": true
     },
     "unaccounted_loss": 0,
-    "ingest_p95_ms": 31.09,
-    "peak_memory_bytes": 628833,
+    "ingest_p95_ms": 39.44,
+    "recovery_peak_bytes_open": 363774,
+    "recovery_peak_bytes_full": 13516548,
+    "recovery_peak_reduction_factor": 37.16,
     "api_p95_max_ms": 10.08,
     "http_routes": 32,
     "scientific_sources": 55,
     "scientific_cards": 55
   },
+  "r01_4_resolved": [
+    "R01-17",
+    "R01-29",
+    "R01-30",
+    "R01-56",
+    "R01-57",
+    "R01-58",
+    "R01-69"
+  ],
   "evidence_sha256": {
     "docs/R01_PREREGISTRO.md": "014fc20b33c144b5bc25999c77db2c8508d507d89dbbc9706656754f6d98a6e5",
-    "docs/R01_MATRIZ.csv": "0a8f1028aeb1f6d58252a3eea7d746c6facce41397186b59a3f5ccca7bf000fd",
+    "docs/R01_MATRIZ.csv": "d678d8cab17bf5c4a7c63a4a7ce31183100e3c232f0700f5dbaef1df85af68b8",
     "docs/R01_BACKUP_RESTORE.md": "fc3707552334010d0ef7a8ee2e5cdbeec114305d1019616ca4d3911e7818cc9d",
-    "docs/ACEPTACION_R01.md": "d74da3461df52b58d935a35558af814ac36a306657262e71432210aad3776dbe",
+    "docs/ACEPTACION_R01.md": "f6e4bc6b92af02cde43f79174d0aba59c2cba119cfc2f388df4b93098681bb9a",
     "docs/evidence/r01/pytest_final.log": "e0abab9a0bfb9929433a9117a0e54a18136d489a96e0637df49af9fea7be45a2",
     "docs/evidence/r01/f09x_validate_final.json": "991f924cdc2a4fd18f18db80920ae79c9912aeb2871a6c32de6e9f393297d7f2",
     "docs/evidence/r01/api_latency.json": "e44867e95a33ac5a4b689eb2dceb3da066868e38c299d37c06f94fdb376a0025",
@@ -89,10 +100,20 @@
     "docs/evidence/r01/firmware_test.log": "56d51356012836df0badb1b9e765079509160d119c85a9c23909ab1908b10f4f",
     "docs/evidence/r01/postgres_test_final.log": "320418a142dbb681dcc95cf0e2eab02616c1e2706712b2586cfb6de4b81dfb5b",
     "docs/evidence/r01/deps_audit.log": "afcb8101d190725760a88adf41f6559af7c2dd5e5062f6140cd20b03e3413d2c",
-    "docs/evidence/r01/security_audit.md": "7d4fd79d54e9f43c6390460d890c4259938e2f524ce53579d59537ee23b14984",
+    "docs/evidence/r01/security_audit.md": "efdd46e0c9862b178d1a2b77e1a4eeb23aaaf95c48a7a9e52ffa3393c6431df1",
     "docs/evidence/r01/science_audit.md": "8248ce69bfd687869608fdb2b879e6ad3dc2fe623b803afb7e088cd9d0b36f74",
     "docs/evidence/r01/routes_after.txt": "b9a88509e3854918504fa14f294dd0e0756511e70908065c690daf46fa4b48a7",
     "docs/evidence/r01/git_diff.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "docs/evidence/r01/science_tests_after.log": "fb2807863c84f1b79bfb5296847f09dfd562984392c1765db7142beaae456e4b"
+    "docs/evidence/r01/science_tests_after.log": "fb2807863c84f1b79bfb5296847f09dfd562984392c1765db7142beaae456e4b",
+    "docs/evidence/r01/r01_4_pytest_final.log": "3190b00b8fdff054dbc217e0315dffd33076c7258b43b871aa871b7c84a71a85",
+    "docs/evidence/r01/r01_4_postgres.log": "858276a2553a790b7b5f8dca79432911c7bb0336b4b922000a67406888e98ec9",
+    "docs/evidence/r01/r01_4_recovery_memory.json": "5f3f261e2a05f4fa208e4040f83dc73f857a4dd18c2ccf24459701cb3e210236",
+    "docs/evidence/r01/r01_4_f09x_validate.json": "a967305247a336cb94d4b81c86be8ab026e2ce34fba2cd2368679d0d3630bfd2",
+    "docs/evidence/r01/r01_4_firmware_build.log": "95f5c5c1cedf6d28bf3f9dd5dc1bd6f5ff1286c32a7838ba582298521d891194",
+    "docs/evidence/r01/r01_4_firmware_sha256.txt": "77946aded188c6f3cce8e16dabca30908244d3f0f8726c2f0e370e2947d65577",
+    "docs/evidence/r01/r01_4_frontend_build.log": "787c434f55f18709eb4ab474fc58fee6c3945ecf6f9a4cc113112e711e47d225",
+    "docs/evidence/r01/r01_4_npm_audit.log": "6d8c5c8f3d7684adb070417bd608d01ae90aa3dc26a65af03ffda4955f38d9a3",
+    "docs/evidence/r01/r01_4_isolation.md": "d1f9764ddeac247fe58ae19656f96404c647220478c0c45a1ec86dda3a7ca1ad",
+    "docs/evidence/r01/r01_4_isolation_lsof.txt": "e355ecf33cd795d40b96cf5989c33000a77e8d34b232272acaf0b7138b8fa98e"
   }
 }

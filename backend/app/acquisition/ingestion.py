@@ -62,6 +62,18 @@ class _StreamState:
     out_of_order: int = 0
 
 
+@dataclass
+class _SessionState:
+    """Sesion logica de un flujo; cambia tras un reinicio del dispositivo."""
+
+    session_id: int
+    first_sha256: str
+    last_sequence: int
+    last_end_sample: int
+    last_sha256: str
+    first_hashes: set[str] = field(default_factory=set)
+
+
 class IngestionService:
     """Ingesta concurrente de senales, variables y eventos."""
 
@@ -80,6 +92,8 @@ class IngestionService:
         self._trackers: Dict[str, SequenceTracker] = {}
         self._streams: Dict[str, _StreamState] = {}
         self._stream_devices: Dict[str, str] = {}
+        self._sessions: Dict[str, _SessionState] = {}
+        self._session_ranges: Dict[str, Dict[int, Tuple[int, int]]] = {}
         self._opened = False
         self._recovery: Dict[str, Any] = {}
 
@@ -88,17 +102,38 @@ class IngestionService:
             if self._opened:
                 return self._recovery
             self._recovery = self.stores.open()
-            for block in self.stores.sampled.recovery.recovered_blocks:
-                self._claim_stream(block.device_id, block.stream_id)
-                tracker = self._tracker(block.stream_id)
-                observed = tracker.observe(
-                    block.sequence, block.start_sample, block.n_samples
+            report = self.stores.sampled.recovery
+            first_hashes: Dict[str, set[str]] = {}
+            for row in report.sessions:
+                first_hashes.setdefault(row.stream_id, set()).add(row.first_sha256)
+            for row in report.sessions:
+                self._claim_stream(row.device_id, row.stream_id)
+                state = self._state(row.stream_id)
+                state.persisted += int(row.blocks)
+                state.gap_blocks += int(row.gap_blocks)
+                self._note_sequence(state, int(row.first_sequence))
+                self._note_sequence(state, int(row.last_sequence))
+                self._note_session_range(
+                    row.stream_id, row.session_id, int(row.first_sequence)
                 )
-                state = self._state(block.stream_id)
-                if observed.discontinuity is not None:
-                    state.gap_blocks += int(observed.discontinuity.missing_blocks)
-                self._note_sequence(state, block.sequence)
-                state.persisted += 1
+                self._note_session_range(
+                    row.stream_id, row.session_id, int(row.last_sequence)
+                )
+                session_id = 0 if row.session_id is None else int(row.session_id)
+                current = self._sessions.get(row.stream_id)
+                if current is None or session_id >= current.session_id:
+                    self._sessions[row.stream_id] = _SessionState(
+                        session_id=session_id,
+                        first_sha256=row.first_sha256,
+                        last_sequence=int(row.last_sequence),
+                        last_end_sample=int(row.last_end_sample),
+                        last_sha256=row.last_sha256,
+                        first_hashes=set(first_hashes[row.stream_id]),
+                    )
+                    tracker = SequenceTracker(row.stream_id)
+                    tracker.last_sequence = int(row.last_sequence)
+                    tracker.last_end_sample = int(row.last_end_sample)
+                    self._trackers[row.stream_id] = tracker
             self._opened = True
             return self._recovery
 
@@ -128,6 +163,107 @@ class IngestionService:
             state.first_sequence = sequence
         if state.last_sequence is None or sequence > state.last_sequence:
             state.last_sequence = sequence
+
+    def _note_session_range(
+        self, stream_id: str, session_id: Optional[int], sequence: int
+    ) -> None:
+        key = 0 if session_id is None else int(session_id)
+        ranges = self._session_ranges.setdefault(stream_id, {})
+        first, last = ranges.get(key, (int(sequence), int(sequence)))
+        ranges[key] = (min(first, int(sequence)), max(last, int(sequence)))
+
+    def _session_for_block(self, block: BlockEnvelope) -> int:
+        """Asigna sesion; detecta reinicio por secuencia 0 con datos nuevos."""
+
+        current = self._sessions.get(block.stream_id)
+        if block.session_id is not None:
+            session_id = int(block.session_id)
+            if current is None or current.session_id != session_id:
+                self._sessions[block.stream_id] = _SessionState(
+                    session_id=session_id,
+                    first_sha256=block.data_sha256,
+                    last_sequence=block.sequence,
+                    last_end_sample=block.start_sample + block.n_samples,
+                    last_sha256=block.data_sha256,
+                    first_hashes={block.data_sha256},
+                )
+                self._trackers[block.stream_id] = SequenceTracker(block.stream_id)
+            return session_id
+        if current is None:
+            self._sessions[block.stream_id] = _SessionState(
+                session_id=0,
+                first_sha256=block.data_sha256,
+                last_sequence=block.sequence,
+                last_end_sample=block.start_sample + block.n_samples,
+                last_sha256=block.data_sha256,
+                first_hashes={block.data_sha256},
+            )
+            return 0
+        if block.sequence > current.last_sequence:
+            return current.session_id
+        if (
+            block.sequence == current.last_sequence
+            and block.start_sample + block.n_samples == current.last_end_sample
+            and block.data_sha256 == current.last_sha256
+        ):
+            return current.session_id
+        if block.sequence == 0 and block.data_sha256 in current.first_hashes:
+            return current.session_id
+        if block.sequence == 0 and block.data_sha256 != current.first_sha256:
+            session_id = current.session_id + 1
+            self._sessions[block.stream_id] = _SessionState(
+                session_id=session_id,
+                first_sha256=block.data_sha256,
+                last_sequence=block.sequence,
+                last_end_sample=block.start_sample + block.n_samples,
+                last_sha256=block.data_sha256,
+                first_hashes=current.first_hashes | {block.data_sha256},
+            )
+            self._trackers[block.stream_id] = SequenceTracker(block.stream_id)
+            return session_id
+        return current.session_id
+
+    @staticmethod
+    def _rebuild_block(block: BlockEnvelope, session_id: int) -> BlockEnvelope:
+        return make_block(
+            device_id=block.device_id,
+            stream_id=block.stream_id,
+            sequence=block.sequence,
+            start_sample=block.start_sample,
+            sample_rate_hz=block.sample_rate_hz,
+            acquired_monotonic_ns=block.acquired_monotonic_ns,
+            device_time_ns=block.device_time_ns,
+            payload=block.payload,
+            provenance=block.provenance,
+            calibration_status=block.calibration_status,
+            units=block.units,
+            session_id=session_id,
+        )
+
+    @staticmethod
+    def _sidecar_with_session(
+        sidecar: Dict[str, Any], block_id: str, session_id: int
+    ) -> Dict[str, Any]:
+        updated = dict(sidecar)
+        updated["block_id"] = block_id
+        updated["session_id"] = session_id
+        return updated
+
+    def _advance_session(self, block: BlockEnvelope, session_id: int) -> None:
+        current = self._sessions.get(block.stream_id)
+        if current is None or current.session_id != session_id:
+            self._sessions[block.stream_id] = _SessionState(
+                session_id=session_id,
+                first_sha256=block.data_sha256,
+                last_sequence=block.sequence,
+                last_end_sample=block.start_sample + block.n_samples,
+                last_sha256=block.data_sha256,
+                first_hashes={block.data_sha256},
+            )
+            return
+        current.last_sequence = block.sequence
+        current.last_end_sample = block.start_sample + block.n_samples
+        current.last_sha256 = block.data_sha256
 
     def _claim_stream(self, device_id: str, stream_id: str) -> None:
         owner = self._stream_devices.get(stream_id)
@@ -231,6 +367,7 @@ class IngestionService:
             quality=quality,
             provenance=block.provenance,
             calibration_status=block.calibration_status,
+            session_id=block.session_id,
         )
         return self.ingest_signal(signal)
 
@@ -239,6 +376,12 @@ class IngestionService:
     ) -> IngestionOutcome:
         now_ns = int(self.clock())
         with self._lock:
+            session_id = self._session_for_block(block)
+            if block.session_id != session_id:
+                block = self._rebuild_block(block, session_id)
+                sidecar = self._sidecar_with_session(
+                    sidecar, block.block_id, session_id
+                )
             stream = self._state(block.stream_id)
             tracker = self._tracker(block.stream_id)
             state = tracker.observe(block.sequence, block.start_sample, block.n_samples)
@@ -282,6 +425,8 @@ class IngestionService:
                 )
             self.stores.quality.append(block.block_id, sidecar)
             self._note_sequence(stream, block.sequence)
+            self._note_session_range(block.stream_id, session_id, block.sequence)
+            self._advance_session(block, session_id)
             stream.received += 1
             stream.persisted += 1
             return IngestionOutcome(
@@ -299,6 +444,9 @@ class IngestionService:
         total = 0
         with self._lock:
             for block in sorted(blocks, key=lambda item: item.sequence):
+                session_id = self._session_for_block(block)
+                if block.session_id != session_id:
+                    block = self._rebuild_block(block, session_id)
                 stream = self._state(block.stream_id)
                 tracker = self._tracker(block.stream_id)
                 state = tracker.observe(block.sequence, block.start_sample, block.n_samples)
@@ -318,6 +466,8 @@ class IngestionService:
                     )
                 stream.gap_blocks += 1
                 self._note_sequence(stream, block.sequence)
+                self._note_session_range(block.stream_id, session_id, block.sequence)
+                self._advance_session(block, session_id)
                 total += 1 + (
                     state.discontinuity.missing_blocks if state.discontinuity else 0
                 )
@@ -354,10 +504,8 @@ class IngestionService:
 
     def recover(self) -> Dict[str, Any]:
         self._ensure_open()
-        sampled_keys = {
-            block.block_id for block in self.stores.sampled.recovery.recovered_blocks
-        }
-        quality_keys = set(self.stores.quality.recovery.keys) if self.stores.quality.recovery else set()
+        sampled_keys = self.stores.sampled.block_ids()
+        quality_keys = self.stores.quality.keys()
         return {
             "sampled": self.stores.sampled.recovery.summary(),
             "quality": self.stores.quality.recovery.summary(),
@@ -381,10 +529,11 @@ class IngestionService:
             }
             for stream_id in sorted(self._streams):
                 stream = self._streams[stream_id]
-                expected = (
-                    stream.last_sequence - stream.first_sequence + 1
-                    if stream.first_sequence is not None and stream.last_sequence is not None
-                    else 0
+                expected = sum(
+                    last - first + 1
+                    for first, last in self._session_ranges.get(
+                        stream_id, {}
+                    ).values()
                 )
                 unaccounted = expected - stream.persisted - stream.gap_blocks
                 row = {

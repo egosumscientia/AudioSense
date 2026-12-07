@@ -18,7 +18,7 @@ import os
 import struct
 import zlib
 from pathlib import Path
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Callable, Dict, List, Optional, Set, Tuple
 
 import numpy as np
 
@@ -26,6 +26,7 @@ from app.edge.contracts import (
     AppendResult,
     BlockEnvelope,
     RecoveryReport,
+    SessionRecovery,
     make_block,
 )
 
@@ -93,6 +94,12 @@ def _decode_record(raw: bytes, offset: int) -> Tuple[BlockEnvelope, int]:
             provenance=str(header["provenance"]),
             calibration_status=str(header["calibration_status"]),
             units=str(header["units"]),
+            session_id=(
+                None
+                if header.get("session_id") is None
+                else int(header["session_id"])
+            ),
+            schema_version=str(header.get("schema_version", "1.0")),
         )
     except (ValueError, KeyError, TypeError) as exc:
         raise _CorruptRecord(f"bloque invalido: {exc}") from exc
@@ -107,8 +114,68 @@ def _segment_files(root: Path) -> List[Path]:
     return sorted(root.glob("segment-*.asb"))
 
 
-def recover(root: Path | str, *, repair: bool = True) -> RecoveryReport:
-    """Recupera bloques validos, trunca cola corrupta y deduplica."""
+def _scan_segment(
+    path: Path, *, repair: bool, on_block: Callable[[BlockEnvelope], None]
+) -> Tuple[int, int]:
+    """Lee un segmento registro a registro; nunca carga el archivo completo."""
+
+    size = path.stat().st_size
+    valid_end = 0
+    corrupt = 0
+    truncated = 0
+    with open(path, "rb") as handle:
+        offset = 0
+        while offset < size:
+            record_header = handle.read(_HEADER_STRUCT.size)
+            if len(record_header) < _HEADER_STRUCT.size:
+                corrupt += 1
+                truncated = size - valid_end
+                break
+            magic, header_len, payload_len = _HEADER_STRUCT.unpack(record_header)
+            if (
+                magic != MAGIC
+                or header_len > _MAX_HEADER_BYTES
+                or payload_len > _MAX_PAYLOAD_BYTES
+            ):
+                corrupt += 1
+                truncated = size - valid_end
+                break
+            body = handle.read(header_len + payload_len)
+            crc_raw = handle.read(_CRC_STRUCT.size)
+            if (
+                len(body) != header_len + payload_len
+                or len(crc_raw) != _CRC_STRUCT.size
+            ):
+                corrupt += 1
+                truncated = size - valid_end
+                break
+            record = record_header + body + crc_raw
+            try:
+                block, end = _decode_record(record, 0)
+            except _CorruptRecord:
+                corrupt += 1
+                truncated = size - valid_end
+                break
+            if end != len(record):
+                corrupt += 1
+                truncated = size - valid_end
+                break
+            valid_end = offset + len(record)
+            offset = valid_end
+            on_block(block)
+    if truncated and repair:
+        os.truncate(path, valid_end)
+    return corrupt, truncated
+
+
+def _scan(
+    root: Path | str, *, repair: bool, collect: bool
+) -> Tuple[RecoveryReport, Set[str], Dict[Tuple[str, Optional[int]], int]]:
+    """Escanea segmentos con memoria acotada por registro.
+
+    ``collect=False`` no retiene payloads; devuelve solo identificadores y el
+    resumen compacto por sesion.
+    """
 
     root = Path(root)
     blocks: List[BlockEnvelope] = []
@@ -118,47 +185,89 @@ def recover(root: Path | str, *, repair: bool = True) -> RecoveryReport:
     truncated = 0
     ordering = 0
     sequence_gaps = 0
-    segments = []
-    last_sequence: Dict[str, int] = {}
+    segments: List[str] = []
+    last_sequence: Dict[Tuple[str, Optional[int]], int] = {}
+    sessions: Dict[Tuple[str, Optional[int]], Dict[str, object]] = {}
+
+    def on_block(block: BlockEnvelope) -> None:
+        nonlocal duplicates, ordering, sequence_gaps
+        if block.block_id in seen:
+            duplicates += 1
+            return
+        key = (block.stream_id, block.session_id)
+        previous = last_sequence.get(key)
+        if previous is not None:
+            if block.sequence <= previous:
+                ordering += 1
+            elif block.sequence > previous + 1:
+                gap = block.sequence - previous - 1
+                sequence_gaps += gap
+                sessions[key]["gap_blocks"] = int(sessions[key]["gap_blocks"]) + gap
+        seen.add(block.block_id)
+        last_sequence[key] = block.sequence
+        if key not in sessions:
+            sessions[key] = {
+                "device_id": block.device_id,
+                "stream_id": block.stream_id,
+                "session_id": block.session_id,
+                "blocks": 0,
+                "first_sequence": block.sequence,
+                "last_sequence": block.sequence,
+                "last_end_sample": block.start_sample + block.n_samples,
+                "first_sha256": block.data_sha256,
+                "last_sha256": block.data_sha256,
+                "gap_blocks": 0,
+            }
+        state = sessions[key]
+        state["blocks"] = int(state["blocks"]) + 1
+        state["last_sequence"] = block.sequence
+        state["last_end_sample"] = block.start_sample + block.n_samples
+        state["last_sha256"] = block.data_sha256
+        if collect:
+            blocks.append(block)
 
     for path in _segment_files(root):
         segments.append(path.name)
-        raw = path.read_bytes()
-        offset = 0
-        valid_end = 0
-        while offset < len(raw):
-            try:
-                block, offset = _decode_record(raw, offset)
-            except _CorruptRecord:
-                corrupt += 1
-                truncated += len(raw) - valid_end
-                if repair:
-                    os.truncate(path, valid_end)
-                break
-            valid_end = offset
-            if block.block_id in seen:
-                duplicates += 1
-                continue
-            previous = last_sequence.get(block.stream_id)
-            if previous is not None:
-                if block.sequence <= previous:
-                    ordering += 1
-                elif block.sequence > previous + 1:
-                    sequence_gaps += block.sequence - previous - 1
-            seen.add(block.block_id)
-            last_sequence[block.stream_id] = block.sequence
-            blocks.append(block)
+        segment_corrupt, segment_truncated = _scan_segment(
+            path, repair=repair, on_block=on_block
+        )
+        corrupt += segment_corrupt
+        truncated += segment_truncated
 
-    return RecoveryReport(
+    session_rows = tuple(
+        SessionRecovery(
+            device_id=str(row["device_id"]),
+            stream_id=str(row["stream_id"]),
+            session_id=row["session_id"],
+            blocks=int(row["blocks"]),
+            first_sequence=int(row["first_sequence"]),
+            last_sequence=int(row["last_sequence"]),
+            last_end_sample=int(row["last_end_sample"]),
+            first_sha256=str(row["first_sha256"]),
+            last_sha256=str(row["last_sha256"]),
+            gap_blocks=int(row["gap_blocks"]),
+        )
+        for row in sessions.values()
+    )
+    report = RecoveryReport(
         recovered_blocks=tuple(blocks),
         duplicates_removed=duplicates,
         corrupt_records=corrupt,
         truncated_bytes=truncated,
         segments=tuple(segments),
         ordering_anomalies=ordering,
-        streams=tuple(sorted(last_sequence)),
+        streams=tuple(sorted({row.stream_id for row in session_rows})),
         sequence_gaps=sequence_gaps,
+        recovered_total=sum(row.blocks for row in session_rows),
+        sessions=session_rows,
     )
+    return report, seen, last_sequence
+
+
+def recover(root: Path | str, *, repair: bool = True) -> RecoveryReport:
+    """Recupera bloques validos, trunca cola corrupta y deduplica."""
+    report, _, _ = _scan(root, repair=repair, collect=True)
+    return report
 
 
 class SegmentStore:
@@ -177,7 +286,7 @@ class SegmentStore:
         self.max_records_per_segment = int(max_records_per_segment)
         self.fsync_each = bool(fsync_each)
         self._seen: Set[str] = set()
-        self._last_sequence: Dict[str, int] = {}
+        self._last_sequence: Dict[Tuple[str, Optional[int]], int] = {}
         self._segment_index = 0
         self._segment_records = 0
         self._file = None
@@ -191,10 +300,11 @@ class SegmentStore:
 
     def open(self, *, repair: bool = True) -> RecoveryReport:
         self.root.mkdir(parents=True, exist_ok=True)
-        self.recovery = recover(self.root, repair=repair)
-        for block in self.recovery.recovered_blocks:
-            self._seen.add(block.block_id)
-            self._last_sequence[block.stream_id] = block.sequence
+        self.recovery, seen, last_sequence = _scan(
+            self.root, repair=repair, collect=False
+        )
+        self._seen = set(seen)
+        self._last_sequence = dict(last_sequence)
         existing = [p.name for p in _segment_files(self.root)]
         if existing:
             last = existing[-1]
@@ -233,7 +343,8 @@ class SegmentStore:
         if block.block_id in self._seen:
             self.duplicates_rejected += 1
             return AppendResult(False, True, False, 0, None)
-        previous = self._last_sequence.get(block.stream_id)
+        key = (block.stream_id, block.session_id)
+        previous = self._last_sequence.get(key)
         if previous is not None and block.sequence <= previous:
             self.out_of_order_rejected += 1
             return AppendResult(False, False, True, 0, None)
@@ -246,7 +357,7 @@ class SegmentStore:
         if self.fsync_each:
             os.fsync(self._file.fileno())
         self._seen.add(block.block_id)
-        self._last_sequence[block.stream_id] = block.sequence
+        self._last_sequence[key] = block.sequence
         self._segment_records += 1
         self.records_written += 1
         self.bytes_written += len(record)
@@ -257,6 +368,10 @@ class SegmentStore:
     def close(self) -> None:
         self._close_segment()
         self.opened = False
+
+    def block_ids(self) -> Set[str]:
+        """Identificadores recuperados, sin conservar payloads."""
+        return set(self._seen)
 
     def status(self) -> dict:
         return {

@@ -123,3 +123,4 @@ firmware/esp32/managed_components/
 
 # R01: evidencia reproducible (logs pequenos)
 !docs/evidence/r01/*.log
+firmware/esp32/.cache/
