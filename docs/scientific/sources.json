@@ -870,6 +870,174 @@
       ],
       "venue": "ISO/IEC/IEEE",
       "year": 2010
+    },
+    {
+      "authors": [
+        "Schulzrinne, H.",
+        "Casner, S.",
+        "Frederick, R.",
+        "Jacobson, V."
+      ],
+      "doi": "10.17487/RFC3550",
+      "id": "rfc3550",
+      "license": "IETF Trust; texto RFC distribuible con atribucion",
+      "local_document": null,
+      "provenance": "RFC Editor / IETF Datatracker",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "RTP: A Transport Protocol for Real-Time Applications",
+      "type": "internet_standard",
+      "url": "https://www.rfc-editor.org/rfc/rfc3550",
+      "used_for": [
+        "numeros de secuencia y marcas de tiempo",
+        "deteccion de perdida y duplicados",
+        "estimacion de jitter de interarribo (seccion 6.4.1 y A.8)"
+      ],
+      "venue": "IETF RFC 3550 (STD 64)",
+      "year": 2003
+    },
+    {
+      "authors": [
+        "Mills, D.",
+        "Martin, J.",
+        "Burbank, J.",
+        "Kasch, W."
+      ],
+      "doi": "10.17487/RFC5905",
+      "id": "rfc5905",
+      "license": "IETF Trust; texto RFC distribuible con atribucion",
+      "local_document": null,
+      "provenance": "RFC Editor / IETF Datatracker",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Network Time Protocol Version 4: Protocol and Algorithms Specification",
+      "type": "internet_standard",
+      "url": "https://www.rfc-editor.org/rfc/rfc5905",
+      "used_for": [
+        "offset y retardo de reloj (seccion 8)",
+        "sincronizacion temporal de adquisicion"
+      ],
+      "venue": "IETF RFC 5905",
+      "year": 2010
+    },
+    {
+      "authors": [
+        "Fielding, R.",
+        "Nottingham, M.",
+        "Reschke, J."
+      ],
+      "doi": "10.17487/RFC9110",
+      "id": "rfc9110",
+      "license": "IETF Trust; texto RFC distribuible con atribucion",
+      "local_document": null,
+      "provenance": "RFC Editor / IETF Datatracker",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "HTTP Semantics",
+      "type": "internet_standard",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "used_for": [
+        "definicion de idempotencia (seccion 9.2.2)",
+        "reintento seguro de bloques ya persistidos"
+      ],
+      "venue": "IETF RFC 9110 (STD 97)",
+      "year": 2022
+    },
+    {
+      "authors": [
+        "Mohan, C.",
+        "Haderle, D.",
+        "Lindsay, B.",
+        "Pirahesh, H.",
+        "Schwarz, P."
+      ],
+      "doi": "10.1145/128765.128770",
+      "id": "mohan1992aries",
+      "issue": "1",
+      "license": "ACM copyright; todos los derechos reservados",
+      "local_document": null,
+      "pages": "94-162",
+      "provenance": "ACM Digital Library / DOI metadata",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging",
+      "type": "peer_reviewed_article",
+      "url": "https://doi.org/10.1145/128765.128770",
+      "used_for": [
+        "registro previo (write-ahead logging)",
+        "recuperacion tras interrupcion",
+        "replay idempotente por identificador de registro"
+      ],
+      "venue": "ACM Transactions on Database Systems",
+      "volume": "17",
+      "year": 1992
+    },
+    {
+      "authors": [
+        "NIST/SEMATECH"
+      ],
+      "doi": "10.18434/M32189",
+      "id": "nist_sematech_percentiles",
+      "license": "NIST/SEMATECH; se cita como referencia, no se redistribuye",
+      "local_document": null,
+      "provenance": "National Institute of Standards and Technology",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "e-Handbook of Statistical Methods, seccion 1.3.5.6 Percentiles",
+      "type": "institutional_standard",
+      "url": "https://www.itl.nist.gov/div898/handbook/",
+      "used_for": [
+        "definicion de percentil por rango cercano",
+        "latencia p50/p95/p99"
+      ],
+      "venue": "NIST/SEMATECH",
+      "year": 2012
+    },
+    {
+      "authors": [
+        "Peterson, W. W.",
+        "Brown, D. T."
+      ],
+      "doi": "10.1109/JRPROC.1961.287814",
+      "id": "peterson1961crc",
+      "issue": "1",
+      "license": "IEEE copyright; todos los derechos reservados",
+      "local_document": null,
+      "pages": "228-235",
+      "provenance": "IEEE Xplore / DOI metadata",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Cyclic Codes for Error Detection",
+      "type": "peer_reviewed_article",
+      "url": "https://doi.org/10.1109/JRPROC.1961.287814",
+      "used_for": [
+        "CRC32 como codigo ciclico de deteccion de errores",
+        "integridad de registros persistidos"
+      ],
+      "venue": "Proceedings of the IRE",
+      "volume": "49",
+      "year": 1961
+    },
+    {
+      "authors": [
+        "National Institute of Standards and Technology"
+      ],
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "id": "nist_fips180_4",
+      "license": "Obra del Gobierno de EE. UU.; dominio publico en EE. UU.",
+      "local_document": null,
+      "provenance": "National Institute of Standards and Technology",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Secure Hash Standard (SHS)",
+      "type": "institutional_standard",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf",
+      "used_for": [
+        "SHA-256 del payload",
+        "integridad y recuperacion"
+      ],
+      "venue": "FIPS PUB 180-4",
+      "year": 2015
     }
   ],
   "updated": "2026-12-07"

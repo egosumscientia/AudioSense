@@ -1,0 +1,800 @@
+{
+  "baseline": "45fff26",
+  "checks": {
+    "all_repeatable": true,
+    "disconnect_invariant": true,
+    "disconnect_offline": true,
+    "latency_percentiles_ordered": true,
+    "no_unaccounted_loss": true,
+    "normal_invariant": true,
+    "normal_no_loss": true,
+    "reconnect_duplicate_rejected": true,
+    "reconnect_gap_detected": true,
+    "reconnect_invariant": true,
+    "recovery_idempotent_replay": true,
+    "recovery_new_block_written": true,
+    "recovery_order_preserved": true,
+    "recovery_prefix_recovered": true,
+    "recovery_truncated_tail": true,
+    "saturation_invariant": true,
+    "saturation_overflow_recorded": true
+  },
+  "scenario": {
+    "channels": 1,
+    "duration_s": 1.0,
+    "metadata": {
+      "calibration_status": "uncalibrated_simulation",
+      "channels": 1,
+      "description": "tono de ventilador simulado para Edge",
+      "duration_s": 1.0,
+      "not_a_fault_diagnosis": true,
+      "provenance": "synthetic",
+      "sample_rate_hz": 16000.0,
+      "scenario_id": "edge_fan_1s",
+      "seed": 909,
+      "sensor_id": "mic-edge",
+      "source_id": "fan-edge",
+      "units": {
+        "sensor_output": "amplitud digital (FS=1.0)",
+        "source_input": "amplitud lineal sintetica"
+      }
+    },
+    "provenance": "synthetic",
+    "sample_rate_hz": 16000.0,
+    "samples": 16000,
+    "scenario_id": "edge_fan_1s",
+    "seed": 909,
+    "sensor": {
+      "bandwidth_hz": 7000.0,
+      "bit_depth": 24,
+      "calibration_status": "uncalibrated_simulation",
+      "channels": 1,
+      "full_scale": 1.0,
+      "gain": 1.0,
+      "input_unit": "amplitud lineal sintetica",
+      "kind": "microphone",
+      "noise_rms": 0.001,
+      "output_unit": "amplitud digital (FS=1.0)",
+      "provenance": "synthetic",
+      "quantization_step": 1.1920928955078125e-07,
+      "sample_rate_hz": 16000.0,
+      "sensor_id": "mic-edge"
+    },
+    "sha256": "ea87acd34053fd4c0c41558656945e68e5693daabbfafcd95c37829ba4be8a55",
+    "source_truth": {
+      "amplitude": 0.3,
+      "channels": 1,
+      "condition": "nominal",
+      "duration_s": 1.0,
+      "effective_fundamental_hz": 600.0,
+      "family": "fan",
+      "frequency_shift_hz": 0.0,
+      "fundamental_hz": 600.0,
+      "harmonics": [
+        [
+          2,
+          0.08
+        ]
+      ],
+      "impulse_rate_hz": 0.0,
+      "modulation_depth": 0.0,
+      "modulation_hz": 0.0,
+      "noise_rms": 0.001,
+      "not_a_fault_diagnosis": true,
+      "phase_rad": 0.0,
+      "provenance": "synthetic",
+      "resonance_hz": 0.0,
+      "sample_rate_hz": 16000.0,
+      "source_id": "fan-edge"
+    }
+  },
+  "scenarios": {
+    "disconnect": {
+      "gaps": [],
+      "health": {
+        "final_status": "offline",
+        "streams": {
+          "acoustic-01": {
+            "blocks": 14,
+            "last_block_monotonic_ns": 27000000,
+            "last_sequence": 13,
+            "status": "offline",
+            "stream_id": "acoustic-01",
+            "transitions": 3
+          }
+        }
+      },
+      "recovery": null,
+      "repeatable": true,
+      "summary": {
+        "buffer_dropped_blocks": 0,
+        "completeness": 1.0,
+        "duplicate_blocks_rejected": 0,
+        "expected_blocks": 14,
+        "latency_ns": {
+          "count": 14,
+          "max": 1000000,
+          "p50": 1000000.0,
+          "p95": 1000000.0,
+          "p99": 1000000.0
+        },
+        "loss_invariant_holds": true,
+        "persisted_blocks": 14,
+        "source_missing_blocks": 0
+      }
+    },
+    "normal": {
+      "gaps": [],
+      "health": {
+        "final_status": "online",
+        "streams": {
+          "acoustic-01": {
+            "blocks": 63,
+            "last_block_monotonic_ns": 125000000,
+            "last_sequence": 62,
+            "status": "online",
+            "stream_id": "acoustic-01",
+            "transitions": 1
+          }
+        }
+      },
+      "recovery": null,
+      "repeatable": true,
+      "summary": {
+        "buffer_dropped_blocks": 0,
+        "completeness": 1.0,
+        "duplicate_blocks_rejected": 0,
+        "expected_blocks": 63,
+        "latency_ns": {
+          "count": 63,
+          "max": 1000000,
+          "p50": 1000000.0,
+          "p95": 1000000.0,
+          "p99": 1000000.0
+        },
+        "loss_invariant_holds": true,
+        "persisted_blocks": 63,
+        "source_missing_blocks": 0
+      }
+    },
+    "reconnect": {
+      "gaps": [
+        {
+          "detail": "hueco de secuencia detectado",
+          "detected_monotonic_ns": 429000000,
+          "kind": "source_gap",
+          "missing_blocks": 3,
+          "sequence_end": 16,
+          "sequence_start": 14,
+          "stream_id": "acoustic-01"
+        }
+      ],
+      "health": {
+        "final_status": "online",
+        "streams": {
+          "acoustic-01": {
+            "blocks": 60,
+            "last_block_monotonic_ns": 520000000,
+            "last_sequence": 62,
+            "status": "online",
+            "stream_id": "acoustic-01",
+            "transitions": 3
+          }
+        }
+      },
+      "recovery": null,
+      "repeatable": true,
+      "summary": {
+        "buffer_dropped_blocks": 0,
+        "completeness": 0.9523809523809523,
+        "duplicate_blocks_rejected": 1,
+        "expected_blocks": 63,
+        "latency_ns": {
+          "count": 60,
+          "max": 1000000,
+          "p50": 1000000.0,
+          "p95": 1000000.0,
+          "p99": 1000000.0
+        },
+        "loss_invariant_holds": true,
+        "persisted_blocks": 60,
+        "source_missing_blocks": 3
+      }
+    },
+    "recovery": {
+      "gaps": [],
+      "health": {
+        "final_status": "online",
+        "streams": {
+          "acoustic-01": {
+            "blocks": 24,
+            "last_block_monotonic_ns": 47000000,
+            "last_sequence": 23,
+            "status": "online",
+            "stream_id": "acoustic-01",
+            "transitions": 1
+          }
+        }
+      },
+      "recovery": {
+        "corrupt_records": 1,
+        "digest": "745df7884f132a1bedb2426e544014f9258fb4c341cb73f111a533e45d9c833b",
+        "duplicates_replayed": 23,
+        "idempotent_replay": true,
+        "new_block_written": true,
+        "ordering_anomalies": 0,
+        "ordering_preserved": true,
+        "persisted_before_crash": 24,
+        "recovered_blocks": 23,
+        "recovered_ratio": 0.9583333333333334,
+        "sequence_gaps": 0,
+        "truncated_bytes": 2460
+      },
+      "repeatable": true,
+      "summary": {
+        "buffer_dropped_blocks": 0,
+        "completeness": 1.0,
+        "duplicate_blocks_rejected": 0,
+        "expected_blocks": 24,
+        "latency_ns": {
+          "count": 24,
+          "max": 1000000,
+          "p50": 1000000.0,
+          "p95": 1000000.0,
+          "p99": 1000000.0
+        },
+        "loss_invariant_holds": true,
+        "persisted_blocks": 24,
+        "source_missing_blocks": 0
+      }
+    },
+    "saturation": {
+      "gaps": [
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 3000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 0,
+          "sequence_start": 0,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 4000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 1,
+          "sequence_start": 1,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 5000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 2,
+          "sequence_start": 2,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 6000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 3,
+          "sequence_start": 3,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 7000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 4,
+          "sequence_start": 4,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 8000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 5,
+          "sequence_start": 5,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 18000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 7,
+          "sequence_start": 7,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 19000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 8,
+          "sequence_start": 8,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 20000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 9,
+          "sequence_start": 9,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 21000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 10,
+          "sequence_start": 10,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 22000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 11,
+          "sequence_start": 11,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 23000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 12,
+          "sequence_start": 12,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 24000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 13,
+          "sequence_start": 13,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 34000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 15,
+          "sequence_start": 15,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 35000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 16,
+          "sequence_start": 16,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 36000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 17,
+          "sequence_start": 17,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 37000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 18,
+          "sequence_start": 18,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 38000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 19,
+          "sequence_start": 19,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 39000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 20,
+          "sequence_start": 20,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 40000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 21,
+          "sequence_start": 21,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 50000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 23,
+          "sequence_start": 23,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 51000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 24,
+          "sequence_start": 24,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 52000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 25,
+          "sequence_start": 25,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 53000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 26,
+          "sequence_start": 26,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 54000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 27,
+          "sequence_start": 27,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 55000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 28,
+          "sequence_start": 28,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 56000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 29,
+          "sequence_start": 29,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 66000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 31,
+          "sequence_start": 31,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 67000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 32,
+          "sequence_start": 32,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 68000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 33,
+          "sequence_start": 33,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 69000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 34,
+          "sequence_start": 34,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 70000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 35,
+          "sequence_start": 35,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 71000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 36,
+          "sequence_start": 36,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 72000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 37,
+          "sequence_start": 37,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 82000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 39,
+          "sequence_start": 39,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 83000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 40,
+          "sequence_start": 40,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 84000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 41,
+          "sequence_start": 41,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 85000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 42,
+          "sequence_start": 42,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 86000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 43,
+          "sequence_start": 43,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 87000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 44,
+          "sequence_start": 44,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 88000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 45,
+          "sequence_start": 45,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 98000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 47,
+          "sequence_start": 47,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 99000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 48,
+          "sequence_start": 48,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 100000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 49,
+          "sequence_start": 49,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 101000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 50,
+          "sequence_start": 50,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 102000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 51,
+          "sequence_start": 51,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 103000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 52,
+          "sequence_start": 52,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 104000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 53,
+          "sequence_start": 53,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 114000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 55,
+          "sequence_start": 55,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 115000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 56,
+          "sequence_start": 56,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 116000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 57,
+          "sequence_start": 57,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 117000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 58,
+          "sequence_start": 58,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 118000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 59,
+          "sequence_start": 59,
+          "stream_id": "acoustic-01"
+        },
+        {
+          "detail": "bloque expulsado por buffer acotado",
+          "detected_monotonic_ns": 119000000,
+          "kind": "buffer_overflow",
+          "missing_blocks": 1,
+          "sequence_end": 60,
+          "sequence_start": 60,
+          "stream_id": "acoustic-01"
+        }
+      ],
+      "health": {
+        "final_status": "degraded",
+        "streams": {
+          "acoustic-01": {
+            "blocks": 63,
+            "last_block_monotonic_ns": 119000000,
+            "last_sequence": 62,
+            "status": "degraded",
+            "stream_id": "acoustic-01",
+            "transitions": 2
+          }
+        }
+      },
+      "recovery": null,
+      "repeatable": true,
+      "summary": {
+        "buffer_dropped_blocks": 54,
+        "completeness": 0.14285714285714285,
+        "duplicate_blocks_rejected": 0,
+        "expected_blocks": 63,
+        "latency_ns": {
+          "count": 9,
+          "max": 2000000,
+          "p50": 2000000.0,
+          "p95": 2000000.0,
+          "p99": 2000000.0
+        },
+        "loss_invariant_holds": true,
+        "persisted_blocks": 9,
+        "source_missing_blocks": 0
+      }
+    }
+  },
+  "scientific_sources": [
+    "rfc3550",
+    "rfc5905",
+    "rfc9110",
+    "mohan1992aries",
+    "nist_sematech_percentiles",
+    "peterson1961crc",
+    "nist_fips180_4"
+  ],
+  "summary": {
+    "all_checks_pass": true,
+    "scenario_data_sha256": "ea87acd34053fd4c0c41558656945e68e5693daabbfafcd95c37829ba4be8a55",
+    "scenario_names": [
+      "disconnect",
+      "normal",
+      "reconnect",
+      "recovery",
+      "saturation"
+    ],
+    "scenarios": 5,
+    "storage_root": "/Volumes/ADATA-1TB/audiosense/f09"
+  },
+  "tests": {
+    "command": "pytest tests/test_f09_edge.py -q",
+    "focused": 15,
+    "passed": true
+  }
+}

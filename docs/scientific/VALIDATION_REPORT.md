@@ -1,6 +1,6 @@
 # Informe de validación científica y discrepancias (F05–F06)
 
-Fecha: 2026-12-07. Alcance: núcleo DSP y detección de anomalías. No se declara validación física, diagnóstica ni predictiva.
+Fecha: 2026-12-07. Alcance: núcleo DSP, detección de anomalías, laboratorio virtual y Edge. No se declara validación física, diagnóstica ni predictiva.
 
 ## 1. Método
 
@@ -135,6 +135,19 @@ No se encontraron errores dimensionales en RMS, potencia media, integral PSD, Pa
 - **Pruebas:** 10 focalizadas.
 - **Limitación:** sensores simulados no calibrados; no sustituyen instrumentación física.
 
-## 13. Conclusión
+## 13. F09 — AudioSense Edge
 
-Las capacidades DSP de F05 están numéricamente verificadas contra soluciones analíticas e implementaciones independientes. F06 tiene implementación y protocolo reproducibles, pero **no cumple los criterios pre-registrados de detección en MIMII**; el autoencoder oficial DCASE 2022 tampoco los cumple ni supera a F06.3. No existe validación física ni autorización para afirmar detección, diagnóstico, pronóstico o generalización industrial.
+- **Alcance:** adquisición continua por bloques, buffer acotado, secuenciación, sincronización, salud, persistencia append-only y recuperación idempotente.
+- **Sincronización:** offset/retardo NTP (RFC 5905 §8) verificados con un intercambio analítico: offset 3.950 ns, retardo 100 ns. Jitter RTP (RFC 3550 §6.4.1/A.8): 0; 0; 0,625; 0,5859375.
+- **Percentiles:** rango cercano (NIST/SEMATECH 1.3.5.6); p50=5 y p95=10 sobre 1..10, sin interpolación.
+- **Integridad:** CRC32 con vector conocido 0xCBF43926 y SHA-256 con vector de "abc"; una corrupción de payload se detecta y la recuperación trunca la cola inválida.
+- **Pérdida:** invariante `esperados = persistidos + perdidos` en los cinco escenarios; 0 bloques no contabilizados. El desbordamiento expulsa y registra 54 bloques en saturación.
+- **Escenarios:** normal 63/63; desconexión con estado offline; reconexión con hueco de 3 y 1 duplicado rechazado; saturación 9/63 persistidos; recuperación 23/24 con replay idempotente.
+- **Repetibilidad:** 2 ejecuciones por escenario con proyección determinista idéntica; 5/5.
+- **Recursos:** 0,005–0,145 s de pared; CPU 0,002–0,010 s; memoria trazada 25–42 KB; 21–155 KB escritos por escenario.
+- **Pruebas:** 15 focalizadas.
+- **Limitación:** fuente y reloj virtuales; no se mide hardware, driver ni temporización real del sistema operativo. No se implementa NTP ni ARIES completos.
+
+## 14. Conclusión
+
+Las capacidades DSP de F05 están numéricamente verificadas contra soluciones analíticas e implementaciones independientes. F06 tiene implementación y protocolo reproducibles, pero **no cumple los criterios pre-registrados de detección en MIMII**; el autoencoder oficial DCASE 2022 tampoco los cumple ni supera a F06.3. F08 fue aceptada en alcance software y F09 demuestra adquisición, pérdida explícita y recuperación con fuentes simuladas. No existe validación física ni autorización para afirmar detección, diagnóstico, pronóstico o generalización industrial.

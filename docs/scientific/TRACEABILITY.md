@@ -87,6 +87,20 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 | [smith2007dft], [smith2011sasp], [harris1978] | Tono, armónicos, AM, impulsos, resonancia | `app/lab/sources.py`, `scenarios.py` | Tests y `f08_validation.json` | Frecuencia 0 Hz error; armónicos <10 %; modulación 0 Hz error |
 | Contratos F08 | Adquisición por bloques y alarmas deterministas | `acquisition.py`, `alarms.py` | `test_f08_lab.py` | 5/5 reconstrucción; alarmas `measurement_change`, no diagnóstico |
 
+### F09 — AudioSense Edge
+
+| Fuente | Ecuación / sección | Implementación | Prueba / evidencia | Resultado |
+|---|---|---|---|---|
+| [rfc5905] | Offset y retardo NTP, §8 | `app/edge/clock.py: TimeSyncSample, ClockSynchronizer` | `test_ntp_offset_y_retardo_analiticos` | Offset 3.950 ns; retardo 100 ns |
+| [rfc3550] | Jitter de interarribo, §6.4.1 y A.8 | `app/edge/clock.py: JitterEstimator` | `test_jitter_rfc3550_valor_calculado` | Secuencia 0; 0; 0,625; 0,5859375 |
+| [nist_sematech_percentiles] | Percentil por rango cercano, §1.3.5.6 | `app/edge/clock.py: nearest_rank_percentile` | `test_percentil_rango_cercano_nist` | p50=5; p95=10 sobre 1..10 |
+| [peterson1961crc], [nist_fips180_4] | CRC32 y SHA-256 | `app/edge/storage.py: _encode_record, _decode_record` | `test_checksums_vectores_conocidos_y_corrupcion` | CRC32("123456789")=0xCBF43926; corrupción detectada |
+| [mohan1992aries], [rfc9110] | Registro previo, recuperación e idempotencia | `app/edge/storage.py: recover, SegmentStore.append` | `test_recuperacion_trunca_cola_y_deduplica` | Cola truncada; replay rechazado; orden preservado |
+| [rfc3550] | Secuencia, duplicado y hueco | `app/edge/clock.py: SequenceTracker` | `test_secuenciador_hueco_y_duplicado` | Hueco 2; duplicado rechazado |
+| Protocolo F09 | Pérdida explícita y buffer acotado | `app/edge/buffer.py`, `service.py` | `test_servicio_saturacion_sin_perdida_silenciosa` | 54 expulsados; invariante de pérdida verdadera |
+| Protocolo F09 | Desconexión, reconexión y salud | `app/edge/monitor.py`, `simulated.py` | `test_servicio_desconexion_reconexion_y_duplicado` | Hueco 3; duplicado 1; estado online |
+| Evidencia F09 | Cinco escenarios reproducibles | `scripts/f09_simulate.py` | `docs/evidence/f09/f09_validation.json` | 17/17 comprobaciones; repetibilidad 5/5 |
+
 ## Estado de validación
 
 - **Verificado numéricamente:** DFT/Parseval, normalizaciones, ventanas, Welch, STFT, Butterworth, envolvente Hilbert, métricas temporales, centroide/rolloff, flatness, bandas, armónicos y bandas laterales.
@@ -97,5 +111,6 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 - **F06.2:** banco independiente preparado y auditado; aceptado en alcance de datos.
 - **F06.3:** detector personalizado desarrollado y congelado; confirmación única en MIMII DG con 0/5 familias que cumplen criterios; F06 sigue no aceptada.
 - **F06.4:** autoencoder oficial DCASE 2022 ejecutado una vez; 0/4 familias cumplen criterios y no supera a F06.3 en la misma partición de test.
-- **F08:** laboratorio virtual y adquisición validados en repetibilidad, exactitud numérica, contratos y aislamiento; sensores simulados sin calibración física.
+- **F08:** laboratorio virtual y adquisición validados en repetibilidad, exactitud numérica, contratos y aislamiento; sensores simulados sin calibración física. **Aceptada** en alcance software.
+- **F09:** adquisición continua validada en cinco escenarios; pérdida explícita con invariante `esperados = persistidos + perdidos`; recuperación con truncado de cola y replay idempotente. La latencia usa reloj virtual y no mide el sistema operativo real.
 - **No conformidad normativa:** THD no reproduce IEEE 519 completo; dBFS legado no es AES17.

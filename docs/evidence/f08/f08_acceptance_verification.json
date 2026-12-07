@@ -1,0 +1,26 @@
+{
+  "baseline": "45fff26",
+  "checks": {
+    "acquisition_reconstruction_all": true,
+    "alarms_not_diagnosis": true,
+    "data_root_present": true,
+    "evidence_json_present": true,
+    "f08_tests_10_of_10": true,
+    "lab_isolated_from_web_and_db": true,
+    "regeneration_exact_hash_match_5_of_5": true,
+    "regeneration_summary_equal": true,
+    "repeatability_all": true,
+    "traceability_rows_present": true
+  },
+  "decision": "accepted_software_scope",
+  "phase": "F08",
+  "rerun_root": "/Volumes/ADATA-1TB/audiosense/f08/acceptance_rerun",
+  "scenario_hashes": {
+    "acoustic_harmonic": "73daefeb7ec9d9a683adaa2f1f9c01f14bb960bdb164ad3277b37d4aa24c570a",
+    "acoustic_modulated": "7ea3b502f8f0e22befccf7eda767cb012866ebda3703fb98f3cb5b4af7dcff86",
+    "acoustic_nominal": "f9bcbfc06ace6eca77a127550193021c52a04e24938e3bf7f0171bd55b9bafcb",
+    "acoustic_transient": "ef3b3ce057ddcb86b4d07910e7edbb78480b198414a981879a76d48cc0775005",
+    "vibration_2ch": "ed3c77c0e32530b6eddeec90847cf20c205ac7db07cda635543a004a5f13f304"
+  },
+  "verified_at": "2026-12-07"
+}
