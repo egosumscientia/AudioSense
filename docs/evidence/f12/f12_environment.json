@@ -1,0 +1,32 @@
+{
+  "phase": "F12",
+  "date": "2026-12-07",
+  "status": "blocked",
+  "reason": "No hay Xcode ni SDK de iOS/simulador instalados; solo Command Line Tools de macOS. Sin Apple ID y descarga autenticada no es posible instalar Xcode desde la sesión.",
+  "evidence": "/Volumes/ADATA-1TB/audiosense/f12/environment.txt",
+  "checks": {
+    "xcodebuild_available": false,
+    "iphonesimulator_sdk_available": false,
+    "swift_ios_target_available": false,
+    "simctl_available": false,
+    "xcode_app_present": false
+  },
+  "observed": {
+    "xcode_select": "/Library/Developer/CommandLineTools",
+    "xcodebuild_error": "requires Xcode, but active developer directory is a command line tools instance",
+    "xcrun_iphonesimulator": "SDK iphonesimulator cannot be located",
+    "swiftc_target": "arm64-apple-macosx27.2.0",
+    "disk_free_gib": 67,
+    "host_ram_gib": 8
+  },
+  "blocking_actions": [
+    "Instalar Xcode desde App Store o developer.apple.com con Apple ID",
+    "Aceptar licencia e instalar runtime de simulador iOS",
+    "Reejecutar F12 y la matriz de paridad"
+  ],
+  "not_accepted": true,
+  "notes": [
+    "No se escribió implementación SwiftUI no compilable como sustituto.",
+    "No se declara paridad Android/iOS."
+  ]
+}

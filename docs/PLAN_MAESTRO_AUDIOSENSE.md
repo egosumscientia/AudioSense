@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.4.3 (F10 ratificada; Next 15.5.29 sin vulnerabilidades altas/críticas y PDF Unicode) |
+| Versión | 0.5.0 (F11 Android aceptada; F12 bloqueada por ausencia de Xcode/iOS SDK) |
 | Fecha | 2026-12-07 |
-| Línea base | `303b575` (rama `main`) |
+| Línea base | `7a652d7` (rama `main`) |
 | Estado | Documento rector vigente |
 | Alcance | AudioSense Industrial, todas las fases C01–C03 y F04–F15, exclusivamente software |
 | Autoridad | Este documento prevalece sobre planes parciales; los cambios requieren control de versiones |
@@ -146,7 +146,7 @@ Sensores (audio, vibración, otros)
 - **Planificado:** alcance definido, sin implementación iniciada.
 - **Aceptado:** evidencia revisada y acta de aceptación registrada.
 
-C01–C03 están **aceptados formalmente** (`docs/ACEPTACION_C01_C03.md`), F04 está **aceptada** (`docs/ACEPTACION_F04.md`) y F05 está **aceptada** (`docs/ACEPTACION_F05.md`). F06 está **completado técnicamente**, pero sus criterios pre-registrados de detección no se cumplen y **no se declara aceptada**. F06.1 completó la investigación de causas y la alternativa tiempo-frecuencia. F06.2 amplió el banco con MIMII DUE/MIMII DG y preparó un protocolo confirmatorio con conjuntos reservados; su alcance de datos fue aceptado (`docs/ACEPTACION_F06.2.md`). F06.3 desarrolló y congeló un detector personalizado y ejecutó una única confirmación en MIMII DG: **0/5 familias cumplen los criterios**, por lo que F06 sigue no aceptada (`docs/F06.3_DETECCION_PERSONALIZADA.md`). F06.4 ejecutó una única comparación con el autoencoder oficial DCASE 2022: **0/4 familias cumplen** y no supera a F06.3 (`docs/F06.4_EVALUACION_AUTOENCODER_DCASE.md`). F08 está **aceptada** (`docs/ACEPTACION_F08.md`) y F09 está **aceptada** (`docs/ACEPTACION_F09.md`). F10 se ejecuta por subfases: **F10 aceptada** (`docs/ACEPTACION_F10.md`), con sus seis subfases aceptadas. F11–F15 están planificadas y no iniciadas. La línea científica F06/F07/F14 no bloquea la línea comercial.
+C01–C03 están **aceptados formalmente** (`docs/ACEPTACION_C01_C03.md`), F04 está **aceptada** (`docs/ACEPTACION_F04.md`) y F05 está **aceptada** (`docs/ACEPTACION_F05.md`). F06 está **completado técnicamente**, pero sus criterios pre-registrados de detección no se cumplen y **no se declara aceptada**. F06.1 completó la investigación de causas y la alternativa tiempo-frecuencia. F06.2 amplió el banco con MIMII DUE/MIMII DG y preparó un protocolo confirmatorio con conjuntos reservados; su alcance de datos fue aceptado (`docs/ACEPTACION_F06.2.md`). F06.3 desarrolló y congeló un detector personalizado y ejecutó una única confirmación en MIMII DG: **0/5 familias cumplen los criterios**, por lo que F06 sigue no aceptada (`docs/F06.3_DETECCION_PERSONALIZADA.md`). F06.4 ejecutó una única comparación con el autoencoder oficial DCASE 2022: **0/4 familias cumplen** y no supera a F06.3 (`docs/F06.4_EVALUACION_AUTOENCODER_DCASE.md`). F08 está **aceptada** (`docs/ACEPTACION_F08.md`) y F09 está **aceptada** (`docs/ACEPTACION_F09.md`). F10 se ejecuta por subfases: **F10 aceptada** (`docs/ACEPTACION_F10.md`), con sus seis subfases aceptadas. **F11 está aceptada** en alcance software (`docs/ACEPTACION_F11.md`). **F12 no está aceptada**: el entorno carece de Xcode y SDK de simulador iOS (`docs/F12_IOS.md`). F13–F15 están planificadas y no iniciadas. La línea científica F06/F07/F14 no bloquea la línea comercial.
 
 ### 3.2 Fases
 
@@ -371,14 +371,16 @@ Estas extensiones no forman parte de F04–F15 y no deben introducir dependencia
 | F08 | Completado | Aceptado | Laboratorio virtual, sensores simulados, adquisición y alarmas deterministas (`docs/ACEPTACION_F08.md`) |
 | F09 | Completado | Aceptado | Edge: buffer acotado, secuenciación, salud, persistencia y recuperación; 5 escenarios y 15 pruebas (`docs/ACEPTACION_F09.md`) |
 | F10 | Completado | Aceptado y ratificado | Plataforma web completa; Next 15.5.29; PostgreSQL; PDF Unicode con señales; 38 pruebas; 0 vulnerabilidades altas/críticas (`docs/ACEPTACION_F10.md`) |
-| F11–F13 | Planificado | No iniciada | Línea comercial: dependencias F08/F09/F10, sin requisito F06/F07 |
+| F11 | Completado | Aceptado | Android nativo Kotlin/Compose; 6/6 flujos, 16 pruebas, adquisición F09 y offline (`docs/ACEPTACION_F11.md`) |
+| F12 | Bloqueado | No aceptada | iOS nativo no compilado: sin Xcode ni SDK de simulador; paridad no establecida (`docs/F12_IOS.md`) |
+| F13 | Planificado | No iniciada | Línea comercial: dependencias F08/F09/F10, sin requisito F06/F07 |
 | F14 | Planificado (investigación) | No iniciada | Línea científica; requiere F13 y evidencia longitudinal; no bloquea F15 |
 | F15 | Planificado | No iniciada | Línea comercial: F13 + F11 + F12; no requiere F14 |
 
-**Línea comercial:** F08 y F09 aceptadas; F10 en curso con F10.1 aceptada; F11–F13 y F15 planificadas sin depender de F06/F07/F14. F10 implementa monitorización, históricos, comparación de firmas y alarmas deterministas rotuladas como cambio medible.
+**Línea comercial:** F08, F09 y F10 aceptadas; F11 aceptada; F12 bloqueada por entorno; F13 y F15 planificadas sin depender de F06/F07/F14. F10 implementa monitorización, históricos, comparación de firmas y alarmas deterministas rotuladas como cambio medible; F11 traslada operación y consulta a Android nativo.
 
 **Línea de investigación:** F06 no aceptada; F07 y F14 permanecen planificadas como I+D. La pregunta, resultados negativos, hipótesis y patrimonio se conservan en `docs/F06_LINEA_INVESTIGACION.md`. Su aceptación no bloquea la línea comercial.
 
-La aceptación formal de C01–C03 habilitó F04, la de F04 habilitó F05 y la de F05 habilitó F08 y F06. F08 y F09 quedaron aceptadas y F09 habilitó F10. F10 está aceptada y ratificada tras la verificación de frontend, PostgreSQL, migración de seguridad a Next 15.5.29 y PDF Unicode; habilita F11, F12 y F13. La verificación se documenta en `docs/F10_VERIFICACION_CONSOLIDACION.md`. F06 no se declara aceptada porque sus criterios pre-registrados de detección no se cumplieron; F06.1 documenta causas, F06.2 aporta un banco independiente, F06.3 ejecuta la confirmación personalizada y F06.4 compara el AE oficial, sin que ninguna alcance los criterios. F07 no se inicia. Ninguna fase posterior puede declararse iniciada por conveniencia de calendario; solo por cumplimiento de dependencias y criterios verificables, incluida la trazabilidad científica de la sección 5.6.
+La aceptación formal de C01–C03 habilitó F04, la de F04 habilitó F05 y la de F05 habilitó F08 y F06. F08 y F09 quedaron aceptadas y F09 habilitó F10. F10 está aceptada y ratificada tras la verificación de frontend, PostgreSQL, migración de seguridad a Next 15.5.29 y PDF Unicode; habilitó F11, F12 y F13. F11 quedó aceptada tras compilar y ejecutar la app Android en emulador con seis flujos y recuperación F09 (`docs/F11_ANDROID.md`). F12 no puede ejecutarse sin Xcode/iOS SDK y no se declara paridad (`docs/F12_IOS.md`). F13 no se inicia. F06 no se declara aceptada porque sus criterios pre-registrados de detección no se cumplieron; F06.1 documenta causas, F06.2 aporta un banco independiente, F06.3 ejecuta la confirmación personalizada y F06.4 compara el AE oficial, sin que ninguna alcance los criterios. F07 no se inicia. Ninguna fase posterior puede declararse iniciada por conveniencia de calendario; solo por cumplimiento de dependencias y criterios verificables, incluida la trazabilidad científica de la sección 5.6.
 
 Todas las fases se ejecutan en modalidad **exclusivamente software**. Las limitaciones de validación física de la sección 5.5 se mantienen vigentes y no bloquean la ejecución ni la aceptación. La validación instrumental e industrial podrá incorporarse cuando existan sensores, banco de ensayo o dispositivos disponibles, sin alterar las dependencias ni los criterios de aceptación software aquí definidos. La fundamentación científica externa y la trazabilidad bibliográfica de la sección 5.6 son requisitos permanentes de aceptación.
