@@ -1,0 +1,112 @@
+{
+  "phase": "F09.7",
+  "title": "Sincronizacion multisensor y validacion numerica independiente",
+  "date": "2026-12-07",
+  "methods": {
+    "resampling": "resample_poly, filtro antialias, Smith/Butterworth",
+    "delay": "correlacion cruzada normalizada con pico parabolico; contraste por pendiente de fase DFT",
+    "drift": "regresion lineal NIST/SEMATECH",
+    "uncertainty": "dispersion por segmentos; no se presenta como CRLB",
+    "correlation": "Pearson con variable operativa y valor p de Student"
+  },
+  "metrics": {
+    "resample": {
+      "samples": 8000,
+      "peak_hz": 1000.0,
+      "peak_error_hz": 0.0,
+      "rms": 0.3535620623996453,
+      "rms_reference": 0.35355339059327373,
+      "rms_relative_error": 2.4527572361969696e-05,
+      "up": 1,
+      "down": 3
+    },
+    "delay": {
+      "true_samples": 12.37,
+      "correlation_estimate": 12.368117366741176,
+      "correlation_error_samples": 0.0018826332588233186,
+      "correlation": 0.9960576447439986,
+      "uncertainty_samples": 1.5576711096102043,
+      "phase_estimate_samples": 12.369999999886662,
+      "phase_error_samples": 1.1333689542425418e-10
+    },
+    "drift": {
+      "ppm": 24.999999993724487,
+      "intercept_ns": 999526221.5000001,
+      "residual_std_ns": 3.627362810480896e-06,
+      "max_abs_residual_ns": 6.4373016357421875e-06,
+      "slope_standard_error_ppm": 1.405622635313837e-10,
+      "n": 2000
+    },
+    "timing": {
+      "samples": 17,
+      "duration_ns": 19000000,
+      "expected_samples": 20,
+      "missing_samples": 3,
+      "jitter_std_ns": 750000.0,
+      "discontinuities": [
+        {
+          "kind": "gap",
+          "index": 10,
+          "delta_ns": 4000000,
+          "nominal_ns": 1000000,
+          "missing_samples": 3
+        }
+      ]
+    },
+    "alignment": {
+      "samples": 6400,
+      "channels": 2,
+      "channel_ids": [
+        "a0",
+        "b0"
+      ],
+      "units": [
+        "V",
+        "Pa"
+      ],
+      "stream_ids": [
+        "a",
+        "b"
+      ],
+      "sample_rate_hz": 16000.0,
+      "valid_samples": 12800,
+      "missing_samples": 0,
+      "start_time_ns": 10000000,
+      "end_time_ns": 409937500
+    },
+    "variable_correlation": {
+      "correlation": 0.9987790556961266,
+      "lag_samples": 200,
+      "lag_seconds": 0.2,
+      "p_value": 0.0,
+      "n": 2791,
+      "method": "pearson_cross_correlation"
+    }
+  },
+  "criteria": {
+    "resample_peak_error_hz": "< 10",
+    "resample_rms_relative_error": "< 0.02",
+    "delay_correlation_error_samples": "< 0.1",
+    "delay_phase_error_samples": "< 0.5",
+    "drift_ppm_error": "< 0.5",
+    "variable_correlation_abs": "> 0.98",
+    "variable_lag_error_s": "< 0.02"
+  },
+  "checks": {
+    "resample_peak": true,
+    "resample_rms": true,
+    "delay_correlation": true,
+    "delay_phase_independent": true,
+    "drift": true,
+    "variable_correlation": true,
+    "alignment_valid": true,
+    "timing_loss_detected": true
+  },
+  "limitations": [
+    "Referencias sinteticas; no hay relojes, sensores ni redes reales.",
+    "El retardo de una senal periodica es ambiguo modulo su periodo; se valida con chirp y tono.",
+    "La incertidumbre se estima por segmentos, no por una cota teorica de Cramer-Rao.",
+    "No se implementan PTP ni compensacion de deriva en tiempo real.",
+    "No se emiten diagnosticos ni deteccion."
+  ]
+}

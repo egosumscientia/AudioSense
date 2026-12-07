@@ -462,7 +462,8 @@ Estas extensiones no forman parte de F04–F15 y no deben introducir dependencia
 | F09.4 | Completado | Aceptado | MQTT 3.1.1 y TCP/ASF1 con TLS, autenticación, límites, reconexión, flujo e idempotencia; 7 pruebas (`docs/ACEPTACION_F09.4.md`) |
 | F09.5 | Completado | Aceptado | Modbus TCP/RTU y OPC UA de solo lectura; servidores simulados; rutas de buses; 7 pruebas (`docs/ACEPTACION_F09.5.md`) |
 | F09.6 | Completado | Aceptado | USB Audio/UAC, fuente virtual, calidad y arquitectura DAQ; 8 pruebas (`docs/ACEPTACION_F09.6.md`) |
-| F09.7–F09.8 | En ejecución | No aceptadas | Sincronización y validación integral |
+| F09.7 | Completado | Aceptado | Remuestreo, alineación, retardo, deriva, pérdida y correlación; error de retardo 0,0019 muestras; 8 pruebas (`docs/ACEPTACION_F09.7.md`) |
+| F09.8 | En ejecución | No aceptada | Validación integral, matriz de compatibilidad e integración F10 |
 | F10 | Completado | Aceptado y ratificado | Plataforma web completa; Next 15.5.29; PostgreSQL; PDF Unicode con señales; 38 pruebas; 0 vulnerabilidades altas/críticas (`docs/ACEPTACION_F10.md`) |
 | F11 | Completado | Aceptado | Android nativo Kotlin/Compose; 6/6 flujos, 16 pruebas, adquisición F09 y offline (`docs/ACEPTACION_F11.md`) |
 | F12 | Bloqueado | No aceptada | iOS nativo no compilado: sin Xcode ni SDK de simulador; paridad no establecida (`docs/F12_IOS.md`) |

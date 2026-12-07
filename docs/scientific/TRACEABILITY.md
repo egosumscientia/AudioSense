@@ -174,3 +174,15 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 | [smith2011sasp] | Cuantización y frecuencia digital | `adapters/usb_audio.py` | `test_f09x_audio_daq.py` | Paso 2/(2^24−1); tono 1000 Hz dentro de un bin |
 | [iso16063_1], [ieee21451_4] | Calibración y unidades de vibración | `adapters/daq.py`; `docs/industrial/DAQ_ROUTES.md` | Revisión documental y pruebas de perfil | Unidades homogéneas; calibración declarada; sin validación metrológica |
 | [ieee21451_4] | TEDS y metadatos de transductor | `contracts.Calibration`; perfil DAQ | `test_f09x_audio_daq.py` | Sensibilidad y unidad declaradas; no se infieren |
+
+### F09.7 — sincronización multisensor
+
+| Fuente | Ecuación / sección | Implementación | Prueba / evidencia | Resultado |
+|---|---|---|---|---|
+| [smith2011sasp], [smith2007filters] | Remuestreo y filtro antialias | `acquisition/sync.py: resample_payload` | `test_f09x_sync.py`; `f09_7_sync.json` | 48→16 kHz: pico 1000,0 Hz (error 0); RMS relativo 2,45e-5 |
+| [smith2007dft], [nist_handbook151] | Correlación cruzada normalizada y pico parabólico | `sync.py: estimate_delay` | `test_f09x_sync.py` | Retardo 12,3681 vs 12,37 muestras; error 0,0019 |
+| [smith2007dft] | Pendiente de fase DFT (estimador independiente) | `sync.py: estimate_phase_delay` | `test_f09x_sync.py` | Retardo 12,3700; error 1,1e-10 muestras |
+| [efron1979] | Incertidumbre empírica por segmentos | `sync.py: estimate_delay` | `test_f09x_sync.py` | Dispersión reportada; no se presenta como CRLB |
+| [nist_handbook151] | Regresión lineal y deriva | `sync.py: estimate_drift` | `test_f09x_sync.py` | 25,000 ppm; residual 3,6e-6 ns |
+| [rfc5905] | Discontinuidad de reloj y tiempo | `sync.py: detect_discontinuities` | `test_f09x_sync.py` | Hueco de 4 ms detectado; 3 muestras perdidas |
+| [nist_handbook151], [student1908], [cohen1988] | Correlación de Pearson y valor p | `sync.py: correlate_variable` | `test_f09x_sync.py` | r=0,9988; retardo 0,2 s; p≈0 |
