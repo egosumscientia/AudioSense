@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://audiosense.local/schemas/f09.1-inventory.schema.json",
+  "title": "Inventario industrial AudioSense F09.1",
+  "type": "object",
+  "required": ["schema_version", "generated", "universe", "levels", "evidence_policy", "counts", "categories"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "string", "pattern": "^1\\.0\\.[0-9]+$"},
+    "generated": {"type": "string", "format": "date"},
+    "title": {"type": "string"},
+    "universe": {
+      "type": "object",
+      "required": ["description", "included", "excluded", "scope_statement"],
+      "additionalProperties": false,
+      "properties": {
+        "description": {"type": "string"},
+        "included": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "excluded": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "scope_statement": {"type": "string"}
+      }
+    },
+    "levels": {
+      "type": "object",
+      "required": ["C0", "C1", "C2", "C3", "C4", "C5"],
+      "additionalProperties": false,
+      "properties": {
+        "C0": {"type": "string"},
+        "C1": {"type": "string"},
+        "C2": {"type": "string"},
+        "C3": {"type": "string"},
+        "C4": {"type": "string"},
+        "C5": {"type": "string"}
+      }
+    },
+    "evidence_policy": {"type": "string"},
+    "counts": {
+      "type": "object",
+      "required": ["total", "by_category", "by_level", "by_family", "by_adapter_required"],
+      "additionalProperties": false,
+      "properties": {
+        "total": {"type": "integer", "minimum": 1},
+        "by_category": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "by_level": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "by_family": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}},
+        "by_adapter_required": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}
+      }
+    },
+    "categories": {
+      "type": "object",
+      "required": ["sensors", "microcontrollers", "embedded_computers", "plcs", "drives", "daq_instrumentation", "interfaces", "protocols"],
+      "additionalProperties": false,
+      "properties": {
+        "sensors": {"$ref": "#/$defs/devices"},
+        "microcontrollers": {"$ref": "#/$defs/devices"},
+        "embedded_computers": {"$ref": "#/$defs/devices"},
+        "plcs": {"$ref": "#/$defs/devices"},
+        "drives": {"$ref": "#/$defs/devices"},
+        "daq_instrumentation": {"$ref": "#/$defs/devices"},
+        "interfaces": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/interface"}},
+        "protocols": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/protocol"}}
+      }
+    }
+  },
+  "$defs": {
+    "level": {"enum": ["C0", "C1", "C2", "C3", "C4", "C5"]},
+    "documentation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "url", "retrieved"],
+        "additionalProperties": false,
+        "properties": {
+          "title": {"type": "string", "minLength": 1},
+          "url": {"type": "string", "pattern": "^https?://"},
+          "retrieved": {"type": ["string", "null"], "format": "date"}
+        }
+      }
+    },
+    "device": {
+      "type": "object",
+      "required": ["id", "category", "family", "manufacturer", "model", "magnitude", "units", "resolution", "sample_rate_hz", "bandwidth_hz", "power", "conditioning", "calibration", "interface", "protocol", "sdk", "license", "restrictions", "documentation", "adapter_required", "level", "evidence", "limitations"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 3},
+        "category": {"type": "string"},
+        "family": {"type": "string"},
+        "manufacturer": {"type": "string"},
+        "model": {"type": "string"},
+        "magnitude": {"type": "string"},
+        "units": {"type": "string"},
+        "resolution": {"type": ["string", "number", "null"]},
+        "sample_rate_hz": {"type": ["number", "null"]},
+        "bandwidth_hz": {"type": ["number", "null"]},
+        "power": {"type": ["string", "null"]},
+        "conditioning": {"type": ["string", "null"]},
+        "calibration": {"type": ["string", "null"]},
+        "interface": {"type": "string"},
+        "protocol": {"type": "string"},
+        "sdk": {"type": "string"},
+        "license": {"type": "string"},
+        "restrictions": {"type": "string"},
+        "documentation": {"$ref": "#/$defs/documentation"},
+        "adapter_required": {"type": "string"},
+        "level": {"$ref": "#/$defs/level"},
+        "evidence": {"type": "string"},
+        "limitations": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    },
+    "devices": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/device"}},
+    "interface": {
+      "type": "object",
+      "required": ["id", "name", "family", "direction", "electrical", "bandwidth", "adapter", "level", "documentation", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "family": {"type": "string"},
+        "direction": {"type": "string"},
+        "electrical": {"type": "string"},
+        "bandwidth": {"type": "string"},
+        "adapter": {"type": "string"},
+        "level": {"$ref": "#/$defs/level"},
+        "documentation": {"$ref": "#/$defs/documentation"},
+        "notes": {"type": "string"}
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "required": ["id", "name", "transport", "port", "security", "adapter", "level", "read_only", "documentation", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "transport": {"type": "string"},
+        "port": {"type": ["integer", "null"]},
+        "security": {"type": "string"},
+        "adapter": {"type": "string"},
+        "level": {"$ref": "#/$defs/level"},
+        "read_only": {"type": "boolean"},
+        "documentation": {"$ref": "#/$defs/documentation"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

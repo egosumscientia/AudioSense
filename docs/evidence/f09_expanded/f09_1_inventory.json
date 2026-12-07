@@ -1,0 +1,232 @@
+{
+  "phase": "F09.1",
+  "title": "Inventario industrial legible por software",
+  "date": "2026-12-07",
+  "line_base": "2cc38587039d02ce6818bf56102e6ff1c4321bb5",
+  "artifacts": {
+    "inventory": {
+      "path": "docs/industrial/inventory.json",
+      "sha256": "f6c32c8415eac786f2399d7d5c98d77d9f62f723ca8d8e6d64da5644d354a921",
+      "bytes": 252296
+    },
+    "schema": {
+      "path": "docs/industrial/inventory.schema.json",
+      "sha256": "44ac96f68d3bf841ba8f5a28b6d0276b9af990f025e866e05b5cdb4c123a98ce",
+      "bytes": 6289
+    }
+  },
+  "counts": {
+    "total": 196,
+    "by_category": {
+      "sensors": 84,
+      "microcontrollers": 17,
+      "embedded_computers": 10,
+      "plcs": 22,
+      "drives": 12,
+      "daq_instrumentation": 16,
+      "interfaces": 17,
+      "protocols": 18
+    },
+    "by_level": {
+      "C0": 2,
+      "C1": 193,
+      "C3": 1
+    },
+    "by_family": {
+      "sensors": {
+        "acelerómetro IEPE": 4,
+        "acelerómetro MEMS": 5,
+        "acelerómetro piezoeléctrico": 2,
+        "calibrador acústico": 2,
+        "caudal": 4,
+        "corriente": 4,
+        "corriente/tensión/potencia": 1,
+        "desplazamiento": 3,
+        "encoder": 4,
+        "esfuerzo": 2,
+        "micrófono MEMS": 6,
+        "micrófono de contacto": 2,
+        "micrófono de medición": 4,
+        "micrófono dinámico": 3,
+        "micrófono electret": 2,
+        "micrófono piezoeléctrico": 2,
+        "nivel": 3,
+        "potencia": 3,
+        "presión": 3,
+        "presión diferencial": 1,
+        "tacómetro": 2,
+        "temperatura": 5,
+        "tensión": 2,
+        "torque": 3,
+        "ultrasonido": 5,
+        "variables ambientales": 4,
+        "velocidad": 3
+      },
+      "microcontrollers": {
+        "Arduino": 4,
+        "ESP32": 4,
+        "Nordic": 4,
+        "RP2040": 1,
+        "RP2350": 1,
+        "STM32": 3
+      },
+      "embedded_computers": {
+        "BeagleBone": 2,
+        "Jetson": 4,
+        "Raspberry Pi": 4
+      },
+      "plcs": {
+        "ABB": 2,
+        "Beckhoff": 2,
+        "Delta": 2,
+        "Mitsubishi": 2,
+        "Omron": 3,
+        "Rockwell": 3,
+        "Schneider": 3,
+        "Siemens": 3,
+        "WAGO": 2
+      },
+      "drives": {
+        "ABB": 2,
+        "Danfoss": 2,
+        "Mitsubishi": 2,
+        "Schneider": 2,
+        "Siemens": 2,
+        "Yaskawa": 2
+      },
+      "daq_instrumentation": {
+        "Advantech": 2,
+        "Brüel & Kjær": 1,
+        "Dewesoft": 2,
+        "GRAS": 2,
+        "HBK": 2,
+        "MCC": 2,
+        "NI": 4,
+        "PCB Piezotronics": 1
+      },
+      "interfaces": {
+        "analog": 5,
+        "digital_audio": 3,
+        "digital_bus": 3,
+        "digital_io": 1,
+        "fieldbus": 1,
+        "network": 2,
+        "serial": 2
+      },
+      "protocols": {
+        "Bluetooth / BLE": 1,
+        "CANopen": 1,
+        "EtherCAT": 1,
+        "EtherNet/IP": 1,
+        "HTTP": 1,
+        "IO-Link": 1,
+        "LTE / 5G": 1,
+        "MQTT": 1,
+        "Modbus RTU": 1,
+        "Modbus TCP": 1,
+        "NTP": 1,
+        "OPC UA": 1,
+        "PROFINET": 1,
+        "PTP": 1,
+        "TCP/IP": 1,
+        "UDP": 1,
+        "WebSocket": 1,
+        "Wi-Fi": 1
+      }
+    },
+    "by_adapter_required": {
+      "analog_daq": 38,
+      "analog_daq / mcu_gpio_bus": 1,
+      "arduino_firmware_pending": 4,
+      "ble_pending": 1,
+      "calibration_reference": 2,
+      "can_gateway_pending": 1,
+      "canopen_gateway_pending": 1,
+      "cellular_firmware_pending": 1,
+      "cellular_pending": 1,
+      "charge_daq": 2,
+      "dewesoft_pending": 2,
+      "encoder_adapter_pending": 5,
+      "esp32_firmware": 1,
+      "esp32_firmware_pending": 4,
+      "ethercat_gateway_pending": 2,
+      "ethernet_ip_pending": 1,
+      "ethernet_ip_pending / ethercat_gateway_pending": 1,
+      "hbk_pending": 3,
+      "http_pending": 1,
+      "i2s_microphone": 2,
+      "i2s_microphone / esp32_firmware": 1,
+      "iepe_daq": 14,
+      "iolink_adapter_pending": 3,
+      "manual_or_display": 1,
+      "mcu_gpio_bus": 16,
+      "mcu_gpio_bus / serial_rs232": 1,
+      "modbus_tcp": 3,
+      "modbus_tcp / cc_link_pending": 1,
+      "modbus_tcp / ethernet_ip_pending": 1,
+      "modbus_tcp / serial_modbus_rtu": 11,
+      "mqtt": 1,
+      "ni_daq_pending": 1,
+      "nordic_firmware_pending": 3,
+      "ntp": 1,
+      "opcua": 2,
+      "opcua / ethercat_gateway_pending": 3,
+      "opcua / ethernet_ip_pending": 2,
+      "opcua / modbus_tcp": 1,
+      "opcua / modbus_tcp_pending": 1,
+      "opcua / profinet_gateway_pending": 1,
+      "opcua_gateway_pending": 1,
+      "pdm_microphone": 3,
+      "profinet_gateway_pending": 1,
+      "ptp_pending": 1,
+      "rp2040_firmware_pending": 1,
+      "rp2350_firmware_pending": 1,
+      "serial_modbus_rtu": 16,
+      "serial_modbus_rtu / ethercat_gateway_pending": 1,
+      "serial_modbus_rtu / modbus_tcp": 1,
+      "serial_rs232": 2,
+      "stm32_firmware_pending": 3,
+      "strain_daq": 2,
+      "tcp_ip": 8,
+      "tcp_ip / mqtt / modbus_tcp / opcua": 1,
+      "tcp_ip / serial_modbus_rtu": 1,
+      "tdm_microphone": 2,
+      "udp_pending": 1,
+      "usb_audio / iepe_daq": 1,
+      "usb_audio / tcp_ip": 2,
+      "usb_audio / usb_daq": 1,
+      "usb_daq_pending": 3,
+      "websocket_pending": 1
+    }
+  },
+  "checks": {
+    "inventory_tests": "6/6",
+    "f09_0_regression": "15/15",
+    "unique_ids": true,
+    "no_c4_c5": true,
+    "all_required_families": true
+  },
+  "universe": {
+    "description": "Familias tecnológicas y modelos representativos de adquisición industrial disponibles en catálogos públicos de fabricante. No es un catálogo exhaustivo de todos los modelos comerciales.",
+    "included": [
+      "Sensores acústicos, vibratorios, de proceso y ambientales",
+      "Microcontroladores, computadores embebidos, PLC, variadores y DAQ",
+      "Interfaces eléctricas/digitales y protocolos de comunicación"
+    ],
+    "excluded": [
+      "Equipos de seguridad certificados (SIL/PL) sin documentación pública suficiente",
+      "Protocolos propietarios sin especificación pública",
+      "Instrumentación médica, aeroespacial y metrología primaria",
+      "Modelos descatalogados sin documentación vigente (salvo legado declarado)",
+      "Compatibilidad eléctrica, metrológica e industrial no demostrada"
+    ],
+    "scope_statement": "C0–C3 son niveles software. C4/C5 requieren hardware real y ensayo industrial; no se atribuyen en esta fase."
+  },
+  "limitations": [
+    "C1 acredita documentación de interfaz/protocolo, no compatibilidad probada.",
+    "Sin hardware real, banco de ensayo ni validación metrológica.",
+    "Los mapas de registros y perfiles concretos quedan pendientes.",
+    "Especificaciones de referencia; debe consultarse el datasheet vigente del fabricante."
+  ],
+  "accepted_scope": "Inventario F09.1 y preservación F09.0; no se acepta aún F09 ampliada."
+}

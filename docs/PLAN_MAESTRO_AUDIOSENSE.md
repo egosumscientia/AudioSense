@@ -2,14 +2,16 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.5.0 (F11 Android aceptada; F12 bloqueada por ausencia de Xcode/iOS SDK) |
+| Versión | 0.6.0 (F09 reabierta y ampliada; desarrollo móvil suspendido sin retirar F11/F12) |
 | Fecha | 2026-12-07 |
-| Línea base | `7a652d7` (rama `main`) |
+| Línea base | `2cc3858` (rama `main`) |
 | Estado | Documento rector vigente |
 | Alcance | AudioSense Industrial, todas las fases C01–C03 y F04–F15, exclusivamente software |
 | Autoridad | Este documento prevalece sobre planes parciales; los cambios requieren control de versiones |
 
 > **Adenda prevalente — desarrollo exclusivamente software.** Todo el desarrollo actual es de software. No se dispone de sensores físicos ni de maquinaria de ensayo; ninguna fase puede exigirlos como condición de ejecución o aceptación. Las limitaciones de validación física se registran y comunican, pero no bloquean el desarrollo.
+
+> **Adenda F09 ampliada (v0.6.0).** F09 se reabre como infraestructura abierta, extensible y verificable de adquisición industrial multisensor, independiente de fabricantes. La implementación y el acta originales se preservan sin cambios como **F09.0**. La ampliación se ejecuta en las subfases F09.1–F09.8 de la sección 3.5. El desarrollo móvil queda **suspendido**: F11 Android se preserva como aceptada y F12 iOS como aplazada, sin modificar sus aplicaciones ni instalar Xcode. F10 se mantiene como interfaz operativa principal. Completar aplicaciones móviles deja de ser obligatorio para la línea comercial. F13 queda condicionada a la aceptación de F09 ampliada. F06/F07/F14 se preservan como línea de investigación y no bloquean la línea comercial.
 
 ---
 
@@ -31,10 +33,10 @@ Principios rectores:
 
 ### 1.1 Alcance inicial
 
-- Adquisición multisensor de audio y vibración en entorno industrial, con fuentes simuladas y adaptadores desacoplados.
+- Adquisición multisensor de audio, vibración, variables operativas y eventos en entorno industrial, con fuentes simuladas y adaptadores desacoplados e independientes de fabricante (F09 ampliada).
 - Procesamiento DSP, extracción de características y firmas acústicas.
 - Detección de anomalías y diagnóstico por familias de maquinaria, condicionados a validación.
-- Plataforma web industrial y aplicaciones nativas Android/iOS.
+- Plataforma web industrial F10 como interfaz operativa principal. Aplicaciones nativas F11 Android (aceptada) y F12 iOS (aplazada), preservadas y sin desarrollo activo.
 - Operación Edge con fuentes simuladas y preparación para hardware futuro.
 - Validación algorítmica independiente; ensayos instrumentales e industriales quedan pendientes.
 - Pronóstico de degradación solo con evidencia longitudinal suficiente.
@@ -55,7 +57,7 @@ AudioSense se organiza en dos líneas que comparten núcleo DSP, datos gobernado
 
 | Línea | Alcance | Estado |
 |---|---|---|
-| **Tecnológica y comercial** | Adquisición, DSP, instrumentación, laboratorio virtual, monitorización, históricos, comparación de firmas, **alarmas deterministas configurables**, plataforma web y aplicaciones móviles | Desarrollo independiente de F06/F07/F14; aceptación por fase técnica |
+| **Tecnológica y comercial** | Adquisición multisensor F09 ampliada, DSP, instrumentación, laboratorio virtual, monitorización, históricos, comparación de firmas, **alarmas deterministas configurables** y plataforma web. Aplicaciones móviles preservadas pero suspendidas | Desarrollo independiente de F06/F07/F14; aceptación por fase técnica; F10 es la interfaz operativa principal |
 | **Investigación científica permanente** | F06 detección inteligente, F07 diagnóstico por familia, F14 pronóstico de degradación | Línea de I+D de makeAutomatic; F06 **no aceptada**; sin bloquear la línea comercial |
 
 La línea comercial no presenta alarmas deterministas como diagnóstico. Una alarma determinista indica un **cambio medible** respecto a un umbral configurable; no identifica causa, fallo ni gravedad. Las capacidades de detección/diagnóstico/pronóstico solo se anuncian si la línea científica las acepta con evidencia suficiente.
@@ -146,7 +148,7 @@ Sensores (audio, vibración, otros)
 - **Planificado:** alcance definido, sin implementación iniciada.
 - **Aceptado:** evidencia revisada y acta de aceptación registrada.
 
-C01–C03 están **aceptados formalmente** (`docs/ACEPTACION_C01_C03.md`), F04 está **aceptada** (`docs/ACEPTACION_F04.md`) y F05 está **aceptada** (`docs/ACEPTACION_F05.md`). F06 está **completado técnicamente**, pero sus criterios pre-registrados de detección no se cumplen y **no se declara aceptada**. F06.1 completó la investigación de causas y la alternativa tiempo-frecuencia. F06.2 amplió el banco con MIMII DUE/MIMII DG y preparó un protocolo confirmatorio con conjuntos reservados; su alcance de datos fue aceptado (`docs/ACEPTACION_F06.2.md`). F06.3 desarrolló y congeló un detector personalizado y ejecutó una única confirmación en MIMII DG: **0/5 familias cumplen los criterios**, por lo que F06 sigue no aceptada (`docs/F06.3_DETECCION_PERSONALIZADA.md`). F06.4 ejecutó una única comparación con el autoencoder oficial DCASE 2022: **0/4 familias cumplen** y no supera a F06.3 (`docs/F06.4_EVALUACION_AUTOENCODER_DCASE.md`). F08 está **aceptada** (`docs/ACEPTACION_F08.md`) y F09 está **aceptada** (`docs/ACEPTACION_F09.md`). F10 se ejecuta por subfases: **F10 aceptada** (`docs/ACEPTACION_F10.md`), con sus seis subfases aceptadas. **F11 está aceptada** en alcance software (`docs/ACEPTACION_F11.md`). **F12 no está aceptada**: el entorno carece de Xcode y SDK de simulador iOS (`docs/F12_IOS.md`). F13–F15 están planificadas y no iniciadas. La línea científica F06/F07/F14 no bloquea la línea comercial.
+C01–C03 están **aceptados formalmente** (`docs/ACEPTACION_C01_C03.md`), F04 está **aceptada** (`docs/ACEPTACION_F04.md`) y F05 está **aceptada** (`docs/ACEPTACION_F05.md`). F06 está **completado técnicamente**, pero sus criterios pre-registrados de detección no se cumplen y **no se declara aceptada**. F06.1 completó la investigación de causas y la alternativa tiempo-frecuencia. F06.2 amplió el banco con MIMII DUE/MIMII DG y preparó un protocolo confirmatorio con conjuntos reservados; su alcance de datos fue aceptado (`docs/ACEPTACION_F06.2.md`). F06.3 desarrolló y congeló un detector personalizado y ejecutó una única confirmación en MIMII DG: **0/5 familias cumplen los criterios**, por lo que F06 sigue no aceptada (`docs/F06.3_DETECCION_PERSONALIZADA.md`). F06.4 ejecutó una única comparación con el autoencoder oficial DCASE 2022: **0/4 familias cumplen** y no supera a F06.3 (`docs/F06.4_EVALUACION_AUTOENCODER_DCASE.md`). F08 está **aceptada** (`docs/ACEPTACION_F08.md`). La implementación y el acta originales de F09 se preservan como **F09.0 aceptada** (`docs/ACEPTACION_F09.0.md`); F09 se reabre y amplía como infraestructura multisensor abierta (F09.1–F09.8, sección 3.5) y **no se declara ampliada hasta su aceptación final**. F10 se ejecuta por subfases: **F10 aceptada** (`docs/ACEPTACION_F10.md`), con sus seis subfases aceptadas, y se mantiene como interfaz operativa principal. **F11 está aceptada** en alcance software (`docs/ACEPTACION_F11.md`) y se preserva sin modificación. **F12 no está aceptada** y queda aplazada: el entorno carece de Xcode y SDK de simulador iOS (`docs/F12_IOS.md`). El desarrollo móvil está suspendido y su finalización no bloquea la línea comercial. F13 queda condicionada a F09 ampliada y F10; F14–F15 permanecen planificadas. La línea científica F06/F07/F14 no bloquea la línea comercial.
 
 ### 3.2 Fases
 
@@ -164,25 +166,24 @@ C01–C03 están **aceptados formalmente** (`docs/ACEPTACION_C01_C03.md`), F04 e
 | F06.4 | Evaluación acotada del autoencoder DCASE | Baseline oficial DCASE 2022, una ejecución y comparación con F06.3 | F06.3 completado |
 | F07 | Diagnóstico por familias de maquinaria | Clasificación de fallos por familia, solo con validación independiente | F06 aceptado (línea científica) |
 | F08 | Laboratorio virtual e interfaces de adquisición | Simulación, modelos de sensor y diseño de interfaces para hardware futuro | F05 aceptado (línea comercial) |
-| F09 | AudioSense Edge con fuentes simuladas | Adquisición simulada, buffering, sincronización, salud y adaptadores desacoplados | F08 aceptado |
-| F10 | Plataforma web industrial | Dashboard, históricos, reportes, informes, exportación, comparación de firmas, alarmas deterministas y plano 2D | F08 y F09 aceptados; **F10 aceptada** |
-| F11 | Aplicación Android nativa | Operación y consulta con pruebas software; adquisición física cuando existan dispositivos | F10 aceptado |
-| F12 | Aplicación iOS nativa | Operación y consulta con pruebas software; adquisición física cuando existan dispositivos | F10 aceptado |
-| F13 | Validación algorítmica independiente (comercial) | Validación del software con conjuntos retenidos y grabaciones reales; ensayos instrumentales e industriales pendientes | F09 y F10 aceptados |
+| F09 | AudioSense Edge ampliado (F09.0–F09.8) | F09.0 preservada; F09.1–F09.8: inventario, registro multisensor, firmware de referencia, MQTT/TCP, Modbus/OPC UA, USB Audio/DAQ, sincronización y validación integral | F08 aceptado; F09.0 aceptada |
+| F10 | Plataforma web industrial | Dashboard, históricos, reportes, informes, exportación, comparación de firmas, alarmas deterministas y plano 2D; interfaz operativa principal | **F10 aceptada**; integra F09.0 y F09 ampliada |
+| F11 | Aplicación Android nativa (preservada) | Operación y consulta con pruebas software; adquisición física cuando existan dispositivos | F10 aceptado; **desarrollo suspendido** |
+| F12 | Aplicación iOS nativa (aplazada) | Operación y consulta con pruebas software; adquisición física cuando existan dispositivos | F10 aceptado; **desarrollo suspendido; no bloquea** |
+| F13 | Validación algorítmica independiente (comercial) | Validación del software con conjuntos retenidos y grabaciones reales; ensayos instrumentales e industriales pendientes | **F09 ampliada aceptada** y F10 aceptada |
 | F14 | Pronóstico de degradación (investigación) | Capacidad predictiva condicionada a evidencia longitudinal suficiente, sin afirmar validación física inexistente | F13 completado y datos longitudinales suficientes |
-| F15 | Seguridad y preparación comercial del software | Endurecimiento, recuperación, privacidad y preparación de despliegue; sin afirmar validación física | F13 aceptado; integra resultados de F11 y F12 |
+| F15 | Seguridad y preparación comercial del software | Endurecimiento, recuperación, privacidad y preparación de despliegue; sin afirmar validación física | F13 aceptado; integra F11/F12 cuando estén disponibles, sin exigir su finalización |
 
 ### 3.3 Grafo de dependencias
 
 ```text
 LINEA COMERCIAL
 C01 -> C02 -> C03 -> F04 -> F05
-F05 -> F08 -> F09
+F05 -> F08 -> F09.0 -> F09 ampliada (F09.1..F09.8)
 F08 + F09 -> F10
-F10 -> F11
-F10 -> F12
-F09 + F10 -> F13
-F13 + F11 + F12 -> F15
+F10 -> F11 (preservada) ; F10 -> F12 (aplazada)
+F09 ampliada + F10 -> F13
+F13 -> F15  (integra F11/F12 cuando existan; no las exige)
 
 LINEA DE INVESTIGACION (no bloquea la comercial)
 F05 -> F06 -> F07
@@ -194,13 +195,13 @@ Reglas de secuencia:
 1. La aceptación formal de C01–C03 habilita F04.
 2. La secuencia vigente es F04 → F05 → F08 → F09; no hay paralelismo F05/F08. F08 requiere F05 aceptada y F09 requiere F08 aceptada.
 3. F10 no inicia desarrollo funcional sin contratos estables de F08 y F09; **no requiere F06 ni F07**.
-4. F11 y F12 pueden avanzar en paralelo tras F10.
-5. F13 requiere F09 y F10, y un protocolo de validación algorítmica independiente; **no requiere F07**. Los ensayos instrumentales e industriales quedan pendientes.
+4. F11 y F12 quedan suspendidas. F11 se preserva aceptada; F12 aplazada. Ninguna de las dos se modifica ni bloquea la línea comercial.
+5. F13 requiere **F09 ampliada aceptada** y F10 aceptada, y un protocolo de validación algorítmica independiente; **no requiere F07 ni las aplicaciones móviles**. Los ensayos instrumentales e industriales quedan pendientes.
 6. F14 es línea de investigación: requiere F13 completado y datos longitudinales suficientes; **no es requisito de F15**.
-7. F15 requiere F13, F11 y F12; no requiere F14. La seguridad y preparación comercial no dependen de la aceptación científica de F06/F07/F14.
+7. F15 requiere F13; no requiere F14 ni la finalización de F11/F12. La seguridad y preparación comercial no dependen de la aceptación científica de F06/F07/F14.
 8. F06/F07/F14 conservan sus criterios y evidencias; su avance o aceptación no bloquea F10, F13 ni F15.
-7. F15 integra todo; no sustituye validaciones científicas pendientes ni puede afirmar validación física inexistente.
-8. Ninguna fase se bloquea por ausencia de sensores, banco de ensayo o maquinaria. La falta de validación física se registra como limitación, no como impedimento de ejecución o aceptación.
+9. F15 integra F11/F12 cuando estén disponibles; no sustituye validaciones científicas pendientes ni puede afirmar validación física inexistente.
+10. Ninguna fase se bloquea por ausencia de sensores, banco de ensayo, maquinaria o aplicaciones móviles. La falta de validación física se registra como limitación, no como impedimento de ejecución o aceptación.
 
 ### 3.4 Hitos verificables
 
@@ -208,7 +209,35 @@ Cada fase se cierra con un **acto de aceptación** que registra: alcance entrega
 
 ---
 
-### 3.4 Línea permanente de investigación científica
+## 3.5 Descomposición de F09 ampliada
+
+F09 se reabre como infraestructura de adquisición industrial multisensor, abierta, extensible y verificable, independiente de fabricantes. F09.0 conserva la implementación y aceptación originales sin modificación.
+
+| ID | Subfase | Objetivo | Evidencia de cierre |
+|---|---|---|---|
+| F09.0 | Preservación | Implementación y acta F09 originales | `docs/ACEPTACION_F09.0.md`; código `app/edge/` intacto |
+| F09.1 | Inventario industrial | Familias, modelos representativos, interfaces, protocolos y niveles C0–C5, legible por software | `docs/industrial/inventory.json`, esquema y validador |
+| F09.2 | Arquitectura e ingesta | Registro, descubrimiento, configuración, contratos de señal/variable/evento, ingesta multisensor y adaptadores extensibles | `app/acquisition/`, pruebas focalizadas |
+| F09.3 | Microcontroladores | Firmware de referencia ESP32 (I²S/ADC), protocolo de bloques, simulador e interoperabilidad | `firmware/esp32/`, núcleo de protocolo compilado y probado |
+| F09.4 | Comunicaciones distribuidas | Adaptadores MQTT y TCP/IP con seguridad, límites, reconexión, flujo e idempotencia | adaptadores y pruebas con servicios locales |
+| F09.5 | Automatización industrial | Modbus TCP/RTU y OPC UA de solo lectura; rutas documentadas para buses de campo | adaptadores, servidores simulados y auditoría de no escritura |
+| F09.6 | Instrumentación acústica y DAQ | USB Audio, descriptores UAC y arquitectura de adaptadores acústicos/vibratorios/DAQ | adaptador, fuente virtual y pruebas de señal |
+| F09.7 | Sincronización multisensor | Alineación temporal, remuestreo, correlación con variables, incertidumbre, deriva y pérdida | métodos contrastados numéricamente con referencias independientes |
+| F09.8 | Seguridad e interoperabilidad | Validación integral, criterios cuantitativos pre-registrados, matriz de compatibilidad e integración F10 | evidencia consolidada y acta de aceptación |
+
+Reglas de F09 ampliada:
+
+1. No se duplica el motor DSP ni se sustituye la infraestructura F09.0; se reutilizan `BlockEnvelope`, `AcquisitionSource`, buffer, persistencia y recuperación.
+2. Ninguna compatibilidad se declara sin evidencia. Los niveles C2/C3 solo se asignan tras implementación o validación demostrada; C4/C5 requieren hardware real y no se atribuyen por simulación.
+3. Los adaptadores son genéricos y extensibles; un adaptador de protocolo no implica compatibilidad eléctrica, metrológica ni de mapa de registros de un modelo concreto.
+4. Las operaciones industriales son estrictamente de solo lectura. No se implementan escrituras, comandos de actuación ni modificaciones de maquinaria.
+5. Datos, capturas y evidencias voluminosas residen en `/Volumes/ADATA-1TB/audiosense/f09_expanded/`; el repositorio conserva manifiestos y evidencias pequeñas.
+6. Cada subfase exige pruebas focalizadas, evidencia, documentación, aceptación explícita de alcance y commit independiente con push a `main`.
+7. La aceptación final de F09 ampliada exige demostrar las capacidades software y registrar por separado las validaciones físicas, metrológicas e industriales pendientes.
+
+---
+
+### 3.6 Línea permanente de investigación científica
 
 F06 (detección inteligente), F07 (diagnóstico) y F14 (pronóstico) forman la línea permanente de I+D de makeAutomatic. Su pregunta central es cómo distinguir anomalías mecánicas de variaciones acústicas normales bajo distintas condiciones operativas y ambientales.
 
@@ -272,7 +301,7 @@ Tipos de evidencia admitidos: commit y revisión, reporte de pruebas, manifiesto
 | F06 | Detección sobre conjunto retenido; línea base; calibración; criterios cuantitativos pre-registrados | ROC-AUC/PR-AUC, sensibilidad/especificidad, tasa de falsos positivos en punto operativo, calibración, incertidumbre | Reproducible en datos no usados en ajuste; limitaciones declaradas; si los criterios no se cumplen, no se declara detección |
 | F07 | Validación independiente por familia; revisión de expertos | Matriz de confusión, sensibilidad/especificidad por familia, cobertura | Diagnóstico solo para familias validadas; sin extrapolación |
 | F08 | Laboratorio virtual, modelos de sensor, pruebas de simulación e interfaces documentadas | Cobertura de escenarios simulados, repetibilidad, contratos de interfaz | Interfaces extensibles documentadas; sin certificados físicos requeridos |
-| F09 | Pruebas con fuentes simuladas, adaptadores, buffer, sincronización y caída | Completitud, latencia (percentiles), pérdida, recuperación offline | Sin pérdida silenciosa; adaptadores desacoplados; hardware no requerido |
+| F09 ampliada | Pruebas por subfase: inventario validado, registro e ingesta, firmware, MQTT/TCP, Modbus/OPC UA, USB Audio, sincronización y consolidación; fuentes simuladas y servicios locales | Completitud, pérdida contabilizada, latencia, recursos, integridad, idempotencia, solo lectura, error de sincronización y remuestreo | Sin pérdida silenciosa; adaptadores desacoplados; criterios cuantitativos pre-registrados; niveles C2–C5 solo con evidencia; hardware no requerido |
 | F10 | Pruebas por subfase y contratos de interfaz; alarmas deterministas rotuladas | Exactitud de consultas, tiempos de respuesta, exportación íntegra, accesibilidad, alarma como cambio medible | F10.1–F10.6 aceptadas con evidencias y trazabilidad; sin diagnóstico implícito |
 | F11 | Pruebas software en emulador y dispositivos disponibles; paridad de flujos | Cobertura funcional, estabilidad, accesibilidad, operación offline | Pruebas software aprobadas; adquisición física cuando existan dispositivos |
 | F12 | Pruebas software en emulador y dispositivos disponibles; paridad de flujos | Cobertura funcional, estabilidad, accesibilidad, operación offline | Pruebas software aprobadas; adquisición física cuando existan dispositivos |
@@ -369,7 +398,9 @@ Estas extensiones no forman parte de F04–F15 y no deben introducir dependencia
 | F06.3 | Completado | No declarada | Detector personalizado congelado; confirmación única en MIMII DG: 0/5 familias cumplen criterios; F06 no aceptada (`docs/F06.3_DETECCION_PERSONALIZADA.md`) |
 | F06.4 | Completado | No aplica | Autoencoder oficial DCASE 2022: 0/4 familias cumplen; no supera a F06.3 (`docs/F06.4_EVALUACION_AUTOENCODER_DCASE.md`) |
 | F08 | Completado | Aceptado | Laboratorio virtual, sensores simulados, adquisición y alarmas deterministas (`docs/ACEPTACION_F08.md`) |
-| F09 | Completado | Aceptado | Edge: buffer acotado, secuenciación, salud, persistencia y recuperación; 5 escenarios y 15 pruebas (`docs/ACEPTACION_F09.md`) |
+| F09.0 | Completado | Aceptado | Edge original preservado: buffer acotado, secuenciación, salud, persistencia y recuperación; 5 escenarios y 15 pruebas (`docs/ACEPTACION_F09.0.md`) |
+| F09.1 | Completado | Aceptado | Inventario industrial: 196 elementos, esquema JSON, 6 pruebas; C0=2, C1=193, C3=1 (`docs/ACEPTACION_F09.1.md`) |
+| F09.2–F09.8 | En ejecución | No aceptadas | Arquitectura, firmware, comunicaciones, automatización, instrumentación, sincronización y validación integral |
 | F10 | Completado | Aceptado y ratificado | Plataforma web completa; Next 15.5.29; PostgreSQL; PDF Unicode con señales; 38 pruebas; 0 vulnerabilidades altas/críticas (`docs/ACEPTACION_F10.md`) |
 | F11 | Completado | Aceptado | Android nativo Kotlin/Compose; 6/6 flujos, 16 pruebas, adquisición F09 y offline (`docs/ACEPTACION_F11.md`) |
 | F12 | Bloqueado | No aceptada | iOS nativo no compilado: sin Xcode ni SDK de simulador; paridad no establecida (`docs/F12_IOS.md`) |
