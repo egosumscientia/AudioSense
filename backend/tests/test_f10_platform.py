@@ -133,3 +133,92 @@ def test_interfaz_declarada_accesible_y_sin_cad():
         assert forbidden not in package
 
 
+
+
+# --- F10.2 historicos ------------------------------------------------------
+
+
+def test_historial_filtra_y_pagina_de_forma_determinista(repo):
+    page = repo.query_readings(
+        asset_id="fan-01", sensor_id="fan-01-mic", condition="nominal",
+        page=1, per_page=4, order="asc",
+    )
+    assert page["total"] == 6
+    assert len(page["items"]) == 4
+    assert page["pages"] == 2 and page["has_next"] is True
+    assert all(item["condition"] == "nominal" for item in page["items"])
+    assert all(
+        item["indicator_meta"]["rms_dbfs"]["unit"] == "dBFS"
+        for item in page["items"]
+    )
+    again = repo.query_readings(
+        asset_id="fan-01", sensor_id="fan-01-mic", condition="nominal",
+        page=1, per_page=4, order="asc",
+    )
+    assert page["result_sha256"] == again["result_sha256"]
+    assert page["deterministic"] is True
+
+
+def test_historial_filtra_por_intervalo_y_procedencia(repo):
+    result = repo.query_readings(
+        from_ts="2026-12-01T04:00:00+00:00",
+        to_ts="2026-12-01T08:00:00+00:00",
+        provenance="synthetic",
+        per_page=200,
+    )
+    assert result["total"] == 3 * 8
+    assert {item["recorded_at"] for item in result["items"]} == {
+        "2026-12-01T04:00:00+00:00",
+        "2026-12-01T06:00:00+00:00",
+        "2026-12-01T08:00:00+00:00",
+    }
+
+
+def test_historial_valida_filtros(repo):
+    with pytest.raises(ValueError):
+        repo.query_readings(provenance="inventada")
+    with pytest.raises(ValueError):
+        repo.query_readings(
+            from_ts="2026-12-02T00:00:00+00:00",
+            to_ts="2026-12-01T00:00:00+00:00",
+        )
+    with pytest.raises(ValueError):
+        repo.query_readings(per_page=201)
+    with pytest.raises(LookupError):
+        repo.query_readings(asset_id="no-existe")
+    with pytest.raises(ValueError):
+        repo.query_readings(from_ts="no-es-fecha")
+
+
+def test_api_historial_y_detalle(repo):
+    client = api_client(repo)
+    listing = client.get(
+        "/v3/platform/history",
+        params={"asset_id": "pump-01", "provenance": "synthetic", "per_page": 5},
+    )
+    assert listing.status_code == 200
+    body = listing.json()
+    assert body["total"] == 36
+    assert len(body["items"]) == 5
+    reading_id = body["items"][0]["reading_id"]
+    detail = client.get(f"/v3/platform/history/{reading_id}")
+    assert detail.status_code == 200
+    assert detail.json()["reading_id"] == reading_id
+    assert client.get("/v3/platform/history/no-existe").status_code == 404
+    assert client.get(
+        "/v3/platform/history", params={"provenance": "inventada"}
+    ).status_code == 400
+    assert client.get(
+        "/v3/platform/history", params={"per_page": 201}
+    ).status_code == 422
+
+
+def test_interfaz_historicos_tiene_filtros_y_paginacion():
+    history = (
+        ROOT / "frontend" / "app" / "components" / "industrial" / "HistoryPanel.tsx"
+    ).read_text()
+    assert 'aria-label="Filtros de histórico"' in history
+    assert 'aria-label="Paginación de lecturas"' in history
+    assert "Procedencia" in history and "Sintética" in history
+    assert "result_sha256" in history
+    assert "sensor_id" in history and "condition" in history

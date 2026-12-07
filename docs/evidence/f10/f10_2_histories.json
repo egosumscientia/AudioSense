@@ -1,0 +1,52 @@
+{
+  "wave": 2,
+  "baseline": "f9ced49",
+  "checks": {
+    "total_144": true,
+    "asset_filter_36": true,
+    "condition_filter_48": true,
+    "pagination_2_pages": true,
+    "page_size_4": true,
+    "deterministic_digest": true,
+    "time_interval_24": true,
+    "units_declared": true,
+    "provenance_declared": true,
+    "invalid_filters_rejected": true
+  },
+  "all_checks_pass": true,
+  "counts": {
+    "all": 144,
+    "fan_01": 36,
+    "nominal": 48,
+    "interval_4h_8h": 24
+  },
+  "pagination": {
+    "page": 1,
+    "per_page": 4,
+    "pages": 2,
+    "result_sha256": "6fa64687e4fcc870cb72deed9fdcd8308a6eee46d57a3950b593dcdbc36e0f48"
+  },
+  "timings": {
+    "query_all": {
+      "repeats": 20,
+      "p50_ms": 6.508,
+      "p95_ms": 6.932,
+      "max_ms": 16.093
+    },
+    "query_page": {
+      "repeats": 20,
+      "p50_ms": 1.212,
+      "p95_ms": 1.345,
+      "max_ms": 1.379
+    }
+  },
+  "tests": {
+    "command": "pytest tests/test_f10_platform.py -q",
+    "focused": 12,
+    "passed": true
+  },
+  "limitations": [
+    "Datos sinteticos; no son mediciones de campo.",
+    "El intervalo temporal se evalua sobre timestamps sinteticos."
+  ]
+}

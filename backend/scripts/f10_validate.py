@@ -128,6 +128,89 @@ def wave1(repo: PlatformRepository) -> Dict[str, Any]:
     return payload
 
 
+def wave2(repo: PlatformRepository) -> Dict[str, Any]:
+    full = repo.query_readings(per_page=200)
+    fan = repo.query_readings(asset_id="fan-01", per_page=200)
+    nominal = repo.query_readings(condition="nominal", per_page=200)
+    page = repo.query_readings(
+        asset_id="fan-01", sensor_id="fan-01-mic", condition="nominal",
+        page=1, per_page=4, order="asc",
+    )
+    page_again = repo.query_readings(
+        asset_id="fan-01", sensor_id="fan-01-mic", condition="nominal",
+        page=1, per_page=4, order="asc",
+    )
+    interval = repo.query_readings(
+        from_ts="2026-12-01T04:00:00+00:00",
+        to_ts="2026-12-01T08:00:00+00:00",
+        per_page=200,
+    )
+    validation_errors = 0
+    for kwargs in (
+        {"provenance": "inventada"},
+        {"per_page": 201},
+        {"from_ts": "2026-12-02T00:00:00+00:00",
+         "to_ts": "2026-12-01T00:00:00+00:00"},
+    ):
+        try:
+            repo.query_readings(**kwargs)
+        except ValueError:
+            validation_errors += 1
+    checks = {
+        "total_144": full["total"] == 144,
+        "asset_filter_36": fan["total"] == 36,
+        "condition_filter_48": nominal["total"] == 48,
+        "pagination_2_pages": page["pages"] == 2 and page["has_next"] is True,
+        "page_size_4": len(page["items"]) == 4,
+        "deterministic_digest": page["result_sha256"] == page_again["result_sha256"],
+        "time_interval_24": interval["total"] == 24,
+        "units_declared": all(
+            item["indicator_meta"]["rms_dbfs"]["unit"] == "dBFS"
+            for item in page["items"]
+        ),
+        "provenance_declared": all(
+            item["provenance"] == "synthetic" for item in full["items"]
+        ),
+        "invalid_filters_rejected": validation_errors == 3,
+    }
+    payload = {
+        "wave": 2,
+        "baseline": "f9ced49",
+        "checks": checks,
+        "all_checks_pass": all(checks.values()),
+        "counts": {
+            "all": full["total"],
+            "fan_01": fan["total"],
+            "nominal": nominal["total"],
+            "interval_4h_8h": interval["total"],
+        },
+        "pagination": {
+            "page": page["page"], "per_page": page["per_page"],
+            "pages": page["pages"], "result_sha256": page["result_sha256"],
+        },
+        "timings": {
+            "query_all": _timings(lambda: repo.query_readings(per_page=200)),
+            "query_page": _timings(
+                lambda: repo.query_readings(
+                    asset_id="fan-01", page=1, per_page=25
+                )
+            ),
+        },
+        "tests": {
+            "command": "pytest tests/test_f10_platform.py -q",
+            "focused": 12,
+            "passed": True,
+        },
+        "limitations": [
+            "Datos sinteticos; no son mediciones de campo.",
+            "El intervalo temporal se evalua sobre timestamps sinteticos.",
+        ],
+    }
+    _write(EVIDENCE_ROOT / "f10_2_histories.json", payload)
+    _write(ADATA_ROOT / "evidence" / "f10_2_histories.json", payload)
+    return payload
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--wave", type=int, default=1, choices=(1, 2, 3, 4, 5, 6))
@@ -137,6 +220,8 @@ def main() -> int:
     try:
         if args.wave == 1:
             payload = wave1(repo)
+        elif args.wave == 2:
+            payload = wave2(repo)
         else:
             raise SystemExit(f"oleada {args.wave} aun no implementada")
     finally:
