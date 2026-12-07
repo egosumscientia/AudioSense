@@ -1,8 +1,8 @@
-"""Repositorio SQLite deterministico de la plataforma F10.
+"""Adaptador de persistencia F10 sobre SQLAlchemy.
 
-No depende de PostgreSQL ni de un servicio externo. El camino por defecto es
-en memoria; un fichero explicito permite persistir catalogos e informes sin
-introducir datos volumetricos en el repositorio.
+El runtime usa PostgreSQL (``DATABASE_URL``), conforme a la arquitectura del
+Plan Maestro. Las pruebas pueden inyectar SQLite en memoria mediante la misma
+interfaz, sin duplicar contratos ni logica de consulta.
 """
 
 from __future__ import annotations
@@ -10,10 +10,29 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-import sqlite3
+import os
 import threading
 from datetime import datetime
 from typing import Any, Dict, Iterable, List, Optional, Tuple
+
+from sqlalchemy import (
+    Column,
+    Float,
+    Index,
+    Integer,
+    MetaData,
+    String,
+    Table,
+    Text,
+    and_,
+    create_engine,
+    func,
+    insert,
+    select,
+    update,
+)
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.pool import StaticPool
 
 from app.industrial import fixtures
 from app.industrial.domain import (
@@ -24,10 +43,71 @@ from app.industrial.domain import (
 )
 
 ORDERINGS = ("asc", "desc")
+DEFAULT_DATABASE_URL = (
+    "postgresql+psycopg://audiouser:audiopwd@localhost:5432/aiaudiosense"
+)
+
+metadata = MetaData()
+
+assets_table = Table(
+    "f10_assets",
+    metadata,
+    Column("asset_id", String(64), primary_key=True),
+    Column("name", String(200), nullable=False),
+    Column("family", String(64), nullable=False),
+    Column("zone", String(64), nullable=False),
+    Column("x", Float, nullable=False),
+    Column("y", Float, nullable=False),
+    Column("width", Float, nullable=False),
+    Column("height", Float, nullable=False),
+    Column("description", Text, nullable=False, default=""),
+)
+
+sensors_table = Table(
+    "f10_sensors",
+    metadata,
+    Column("sensor_id", String(96), primary_key=True),
+    Column("asset_id", String(64), nullable=False),
+    Column("kind", String(32), nullable=False),
+    Column("sample_rate_hz", Float, nullable=False),
+    Column("channels", Integer, nullable=False),
+    Column("bandwidth_hz", Float, nullable=False),
+    Column("calibration_status", String(64), nullable=False),
+    Column("provenance", String(16), nullable=False),
+)
+
+readings_table = Table(
+    "f10_readings",
+    metadata,
+    Column("reading_id", String(96), primary_key=True),
+    Column("asset_id", String(64), nullable=False),
+    Column("sensor_id", String(96), nullable=False),
+    Column("recorded_at", String(40), nullable=False),
+    Column("condition", String(32), nullable=False),
+    Column("provenance", String(16), nullable=False),
+    Column("signal_seed", Integer, nullable=False),
+    Column("signal_sha256", String(64), nullable=False),
+    Column("indicators", Text, nullable=False),
+    Column("acquisition_health", Text, nullable=False),
+    Column("metadata", Text, nullable=False),
+    Index("idx_f10_readings_time", "recorded_at", "asset_id", "sensor_id"),
+    Index("idx_f10_readings_asset", "asset_id", "sensor_id", "recorded_at"),
+)
+
+reports_table = Table(
+    "f10_reports",
+    metadata,
+    Column("report_id", String(64), primary_key=True),
+    Column("content_sha256", String(64), nullable=False, unique=True),
+    Column("created_at", String(40), nullable=False),
+    Column("payload", Text, nullable=False),
+)
 
 
 def _canonical(value: Any) -> str:
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return json.dumps(
+        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
 
 
 def digest_items(items: Iterable[Dict[str, Any]]) -> str:
@@ -46,173 +126,211 @@ def parse_timestamp(value: Optional[str]) -> Optional[str]:
     return parsed.isoformat()
 
 
-class PlatformRepository:
-    """Catalogo, historicos, planos e informes en una unica conexion."""
+def _make_engine(url: str):
+    if url in (":memory:", "sqlite://", "sqlite:///:memory:"):
+        url = "sqlite+pysqlite:///:memory:"
+    kwargs: Dict[str, Any] = {"pool_pre_ping": True, "future": True}
+    if url.startswith("sqlite"):
+        kwargs["connect_args"] = {"check_same_thread": False}
+        if ":memory:" in url:
+            kwargs["poolclass"] = StaticPool
+    return create_engine(url, **kwargs)
 
-    def __init__(self, path: str = ":memory:", *, seed: bool = True):
-        self.path = str(path)
-        self._lock = threading.RLock()
-        self._connection = sqlite3.connect(
-            self.path, check_same_thread=False
+
+class PlatformRepository:
+    """Catalogo, historicos, planos e informes con SQLAlchemy."""
+
+    def __init__(
+        self,
+        url: Optional[str] = None,
+        *,
+        seed: bool = True,
+        database_url: Optional[str] = None,
+    ):
+        self.database_url = (
+            database_url
+            or url
+            or os.getenv("AUDIOSENSE_F10_DB")
+            or os.getenv("DATABASE_URL")
+            or DEFAULT_DATABASE_URL
         )
-        self._connection.row_factory = sqlite3.Row
+        self._lock = threading.RLock()
+        self.engine = _make_engine(str(self.database_url))
         self._create_schema()
         if seed and self.count("readings") == 0:
             self.seed()
 
-    # ------------------------------------------------------------------ base
-    def _execute(self, sql: str, params: Iterable[Any] = ()):
-        with self._lock:
-            cur = self._connection.execute(sql, tuple(params))
-            self._connection.commit()
-            return cur
-
-    def _query(self, sql: str, params: Iterable[Any] = ()) -> List[sqlite3.Row]:
-        with self._lock:
-            return list(self._connection.execute(sql, tuple(params)))
+    @property
+    def path(self) -> str:
+        return str(self.database_url)
 
     def _create_schema(self) -> None:
-        self._connection.executescript(
-            """
-            CREATE TABLE IF NOT EXISTS assets (
-                asset_id TEXT PRIMARY KEY,
-                name TEXT NOT NULL,
-                family TEXT NOT NULL,
-                zone TEXT NOT NULL,
-                x REAL NOT NULL,
-                y REAL NOT NULL,
-                width REAL NOT NULL,
-                height REAL NOT NULL,
-                description TEXT NOT NULL DEFAULT ''
-            );
-            CREATE TABLE IF NOT EXISTS sensors (
-                sensor_id TEXT PRIMARY KEY,
-                asset_id TEXT NOT NULL,
-                kind TEXT NOT NULL,
-                sample_rate_hz REAL NOT NULL,
-                channels INTEGER NOT NULL,
-                bandwidth_hz REAL NOT NULL,
-                calibration_status TEXT NOT NULL,
-                provenance TEXT NOT NULL
-            );
-            CREATE TABLE IF NOT EXISTS readings (
-                reading_id TEXT PRIMARY KEY,
-                asset_id TEXT NOT NULL,
-                sensor_id TEXT NOT NULL,
-                recorded_at TEXT NOT NULL,
-                condition TEXT NOT NULL,
-                provenance TEXT NOT NULL,
-                signal_seed INTEGER NOT NULL,
-                signal_sha256 TEXT NOT NULL,
-                indicators TEXT NOT NULL,
-                acquisition_health TEXT NOT NULL,
-                metadata TEXT NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS idx_readings_time
-                ON readings(recorded_at, asset_id, sensor_id);
-            CREATE INDEX IF NOT EXISTS idx_readings_asset
-                ON readings(asset_id, sensor_id, recorded_at);
-            CREATE TABLE IF NOT EXISTS reports (
-                report_id TEXT PRIMARY KEY,
-                content_sha256 TEXT NOT NULL UNIQUE,
-                created_at TEXT NOT NULL,
-                payload TEXT NOT NULL
-            );
-            """
-        )
-        self._connection.commit()
+        metadata.create_all(self.engine)
 
+    # ------------------------------------------------------------------ base
     def seed(self) -> None:
-        with self._lock:
+        with self._lock, self.engine.begin() as conn:
             for asset in fixtures.ASSETS:
-                self._connection.execute(
-                    "INSERT OR REPLACE INTO assets VALUES (?,?,?,?,?,?,?,?,?)",
-                    (
-                        asset.asset_id, asset.name, asset.family, asset.zone,
-                        asset.x, asset.y, asset.width, asset.height,
-                        asset.description,
-                    ),
-                )
+                values = {
+                    "asset_id": asset.asset_id,
+                    "name": asset.name,
+                    "family": asset.family,
+                    "zone": asset.zone,
+                    "x": asset.x,
+                    "y": asset.y,
+                    "width": asset.width,
+                    "height": asset.height,
+                    "description": asset.description,
+                }
+                existing = conn.execute(
+                    select(assets_table.c.asset_id).where(
+                        assets_table.c.asset_id == asset.asset_id
+                    )
+                ).first()
+                if existing:
+                    conn.execute(
+                        update(assets_table)
+                        .where(assets_table.c.asset_id == asset.asset_id)
+                        .values(**values)
+                    )
+                else:
+                    conn.execute(insert(assets_table).values(**values))
             for asset in fixtures.ASSETS:
                 for sensor in fixtures.sensors_for_asset(asset):
-                    self._connection.execute(
-                        "INSERT OR REPLACE INTO sensors VALUES (?,?,?,?,?,?,?,?)",
-                        (
-                            sensor.sensor_id, sensor.asset_id, sensor.kind,
-                            sensor.sample_rate_hz, sensor.channels,
-                            sensor.bandwidth_hz, sensor.calibration_status,
-                            sensor.provenance,
-                        ),
-                    )
-            for reading in fixtures.generate_readings():
-                self._connection.execute(
-                    "INSERT OR REPLACE INTO readings VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                    (
-                        reading.reading_id, reading.asset_id, reading.sensor_id,
-                        reading.recorded_at, reading.condition, reading.provenance,
-                        reading.signal_seed, reading.signal_sha256,
-                        _canonical(reading.indicators),
-                        _canonical(reading.acquisition_health),
-                        _canonical(reading.metadata),
-                    ),
-                )
-            self._connection.commit()
+                    values = {
+                        "sensor_id": sensor.sensor_id,
+                        "asset_id": sensor.asset_id,
+                        "kind": sensor.kind,
+                        "sample_rate_hz": sensor.sample_rate_hz,
+                        "channels": sensor.channels,
+                        "bandwidth_hz": sensor.bandwidth_hz,
+                        "calibration_status": sensor.calibration_status,
+                        "provenance": sensor.provenance,
+                    }
+                    existing = conn.execute(
+                        select(sensors_table.c.sensor_id).where(
+                            sensors_table.c.sensor_id == sensor.sensor_id
+                        )
+                    ).first()
+                    if existing:
+                        conn.execute(
+                            update(sensors_table)
+                            .where(sensors_table.c.sensor_id == sensor.sensor_id)
+                            .values(**values)
+                        )
+                    else:
+                        conn.execute(insert(sensors_table).values(**values))
+            readings = [
+                {
+                    "reading_id": reading.reading_id,
+                    "asset_id": reading.asset_id,
+                    "sensor_id": reading.sensor_id,
+                    "recorded_at": reading.recorded_at,
+                    "condition": reading.condition,
+                    "provenance": reading.provenance,
+                    "signal_seed": reading.signal_seed,
+                    "signal_sha256": reading.signal_sha256,
+                    "indicators": _canonical(reading.indicators),
+                    "acquisition_health": _canonical(reading.acquisition_health),
+                    "metadata": _canonical(reading.metadata),
+                }
+                for reading in fixtures.generate_readings()
+            ]
+            if readings:
+                existing_ids = {
+                    row[0]
+                    for row in conn.execute(
+                        select(readings_table.c.reading_id)
+                    ).fetchall()
+                }
+                fresh = [
+                    row for row in readings
+                    if row["reading_id"] not in existing_ids
+                ]
+                if fresh:
+                    conn.execute(insert(readings_table), fresh)
 
     def count(self, table: str) -> int:
-        if table not in ("assets", "sensors", "readings", "reports"):
+        mapping = {
+            "assets": assets_table,
+            "sensors": sensors_table,
+            "readings": readings_table,
+            "reports": reports_table,
+        }
+        if table not in mapping:
             raise ValueError("tabla no permitida")
-        row = self._query(f"SELECT COUNT(*) AS n FROM {table}")[0]
-        return int(row["n"])
+        with self.engine.connect() as conn:
+            return int(
+                conn.execute(select(func.count()).select_from(mapping[table])).scalar()
+                or 0
+            )
 
     def provenance_counts(self) -> Dict[str, int]:
-        rows = self._query(
-            "SELECT provenance, COUNT(*) AS n FROM readings GROUP BY provenance"
-        )
-        counts = {str(row["provenance"]): int(row["n"]) for row in rows}
+        with self.engine.connect() as conn:
+            rows = conn.execute(
+                select(
+                    readings_table.c.provenance,
+                    func.count().label("n"),
+                ).group_by(readings_table.c.provenance)
+            ).fetchall()
+        counts = {str(row[0]): int(row[1]) for row in rows}
         for value in PROVENANCES:
             counts.setdefault(value, 0)
         return counts
 
     def close(self) -> None:
         with self._lock:
-            self._connection.close()
+            self.engine.dispose()
 
     # --------------------------------------------------------------- catalogo
     def assets(self) -> List[Dict[str, Any]]:
-        return [dict(row) for row in self._query(
-            "SELECT * FROM assets ORDER BY zone, name"
-        )]
+        with self.engine.connect() as conn:
+            rows = conn.execute(
+                select(assets_table).order_by(
+                    assets_table.c.zone, assets_table.c.name
+                )
+            ).fetchall()
+        return [dict(row._mapping) for row in rows]
 
     def get_asset(self, asset_id: str) -> Optional[Dict[str, Any]]:
-        rows = self._query("SELECT * FROM assets WHERE asset_id = ?", (asset_id,))
-        return dict(rows[0]) if rows else None
+        with self.engine.connect() as conn:
+            row = conn.execute(
+                select(assets_table).where(
+                    assets_table.c.asset_id == asset_id
+                )
+            ).first()
+        return dict(row._mapping) if row else None
 
     def sensors(self, asset_id: Optional[str] = None) -> List[Dict[str, Any]]:
+        statement = select(sensors_table)
         if asset_id:
-            rows = self._query(
-                "SELECT * FROM sensors WHERE asset_id = ? ORDER BY sensor_id",
-                (asset_id,),
-            )
-        else:
-            rows = self._query(
-                "SELECT * FROM sensors ORDER BY asset_id, sensor_id"
-            )
+            statement = statement.where(sensors_table.c.asset_id == asset_id)
+        statement = statement.order_by(
+            sensors_table.c.asset_id, sensors_table.c.sensor_id
+        )
+        with self.engine.connect() as conn:
+            rows = conn.execute(statement).fetchall()
         result = []
         for row in rows:
-            item = dict(row)
+            item = dict(row._mapping)
             item["unit"] = "amplitud digital (FS=1.0)"
             item["not_spl"] = True
             result.append(item)
         return result
 
     def get_sensor(self, sensor_id: str) -> Optional[Dict[str, Any]]:
-        rows = self._query("SELECT * FROM sensors WHERE sensor_id = ?", (sensor_id,))
-        return dict(rows[0]) if rows else None
+        with self.engine.connect() as conn:
+            row = conn.execute(
+                select(sensors_table).where(
+                    sensors_table.c.sensor_id == sensor_id
+                )
+            ).first()
+        return dict(row._mapping) if row else None
 
     # -------------------------------------------------------------- lecturas
     @staticmethod
-    def _reading(row: sqlite3.Row) -> Dict[str, Any]:
-        item = dict(row)
+    def _reading(row) -> Dict[str, Any]:
+        item = dict(row._mapping)
         item["indicators"] = json.loads(item["indicators"])
         item["indicator_meta"] = {
             key: dict(INDICATOR_SPECS[key])
@@ -258,33 +376,42 @@ class PlatformRepository:
         provenance = validate_provenance(provenance)
 
         clauses = []
-        params: List[Any] = []
         for column, value in (
-            ("asset_id", asset_id),
-            ("sensor_id", sensor_id),
-            ("provenance", provenance),
-            ("condition", condition),
+            (readings_table.c.asset_id, asset_id),
+            (readings_table.c.sensor_id, sensor_id),
+            (readings_table.c.provenance, provenance),
+            (readings_table.c.condition, condition),
         ):
             if value:
-                clauses.append(f"{column} = ?")
-                params.append(value)
+                clauses.append(column == value)
         if start:
-            clauses.append("recorded_at >= ?")
-            params.append(start)
+            clauses.append(readings_table.c.recorded_at >= start)
         if end:
-            clauses.append("recorded_at <= ?")
-            params.append(end)
-        where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
-        total = int(self._query(
-            f"SELECT COUNT(*) AS n FROM readings {where}", params
-        )[0]["n"])
-        offset = (int(page) - 1) * int(per_page)
-        rows = self._query(
-            f"SELECT * FROM readings {where} "
-            f"ORDER BY recorded_at {order.upper()}, asset_id, sensor_id "
-            "LIMIT ? OFFSET ?",
-            [*params, int(per_page), offset],
-        )
+            clauses.append(readings_table.c.recorded_at <= end)
+        where = and_(*clauses) if clauses else None
+
+        count_statement = select(func.count()).select_from(readings_table)
+        statement = select(readings_table)
+        if where is not None:
+            count_statement = count_statement.where(where)
+            statement = statement.where(where)
+        with self.engine.connect() as conn:
+            total = int(conn.execute(count_statement).scalar() or 0)
+            order_column = (
+                readings_table.c.recorded_at.asc()
+                if order == "asc"
+                else readings_table.c.recorded_at.desc()
+            )
+            statement = (
+                statement.order_by(
+                    order_column,
+                    readings_table.c.asset_id,
+                    readings_table.c.sensor_id,
+                )
+                .offset((int(page) - 1) * int(per_page))
+                .limit(int(per_page))
+            )
+            rows = conn.execute(statement).fetchall()
         items = [self._reading(row) for row in rows]
         pages = math.ceil(total / int(per_page)) if total else 0
         return {
@@ -309,29 +436,39 @@ class PlatformRepository:
         }
 
     def get_reading(self, reading_id: str) -> Optional[Dict[str, Any]]:
-        rows = self._query(
-            "SELECT * FROM readings WHERE reading_id = ?", (reading_id,)
-        )
-        return self._reading(rows[0]) if rows else None
+        with self.engine.connect() as conn:
+            row = conn.execute(
+                select(readings_table).where(
+                    readings_table.c.reading_id == reading_id
+                )
+            ).first()
+        return self._reading(row) if row else None
 
     def latest_readings(self, asset_id: Optional[str] = None) -> List[Dict[str, Any]]:
-        clauses = "WHERE asset_id = ?" if asset_id else ""
-        params: Tuple[Any, ...] = (asset_id,) if asset_id else ()
-        rows = self._query(
-            f"""
-            SELECT r.* FROM readings r
-            JOIN (
-                SELECT asset_id, sensor_id, MAX(recorded_at) AS recorded_at
-                FROM readings {clauses}
-                GROUP BY asset_id, sensor_id
-            ) latest
-            ON r.asset_id = latest.asset_id
-               AND r.sensor_id = latest.sensor_id
-               AND r.recorded_at = latest.recorded_at
-            ORDER BY r.asset_id, r.sensor_id
-            """,
-            params,
+        latest = (
+            select(
+                readings_table.c.asset_id,
+                readings_table.c.sensor_id,
+                func.max(readings_table.c.recorded_at).label("recorded_at"),
+            )
+            .group_by(readings_table.c.asset_id, readings_table.c.sensor_id)
+            .subquery()
         )
+        statement = select(readings_table).join(
+            latest,
+            and_(
+                readings_table.c.asset_id == latest.c.asset_id,
+                readings_table.c.sensor_id == latest.c.sensor_id,
+                readings_table.c.recorded_at == latest.c.recorded_at,
+            ),
+        )
+        if asset_id:
+            statement = statement.where(readings_table.c.asset_id == asset_id)
+        statement = statement.order_by(
+            readings_table.c.asset_id, readings_table.c.sensor_id
+        )
+        with self.engine.connect() as conn:
+            rows = conn.execute(statement).fetchall()
         return [self._reading(row) for row in rows]
 
     # ------------------------------------------------------------------ plan
@@ -351,10 +488,12 @@ class PlatformRepository:
                 f"coordenadas fuera del plano: x en [0, {max_x}], "
                 f"y en [0, {max_y}]"
             )
-        self._execute(
-            "UPDATE assets SET x = ?, y = ? WHERE asset_id = ?",
-            (float(x), float(y), asset_id),
-        )
+        with self.engine.begin() as conn:
+            conn.execute(
+                update(assets_table)
+                .where(assets_table.c.asset_id == asset_id)
+                .values(x=float(x), y=float(y))
+            )
         return self.get_asset(asset_id)  # type: ignore[return-value]
 
     # --------------------------------------------------------------- informes
@@ -362,30 +501,54 @@ class PlatformRepository:
         self, *, report_id: str, content_sha256: str, created_at: str,
         payload: Dict[str, Any],
     ) -> Tuple[Dict[str, Any], bool]:
-        existing = self._query(
-            "SELECT payload FROM reports WHERE content_sha256 = ?",
-            (content_sha256,),
-        )
-        if existing:
-            return json.loads(existing[0]["payload"]), False
-        self._execute(
-            "INSERT INTO reports VALUES (?,?,?,?)",
-            (report_id, content_sha256, created_at, _canonical(payload)),
-        )
+        try:
+            with self.engine.begin() as conn:
+                existing = conn.execute(
+                    select(reports_table.c.payload).where(
+                        reports_table.c.content_sha256 == content_sha256
+                    )
+                ).first()
+                if existing:
+                    return json.loads(existing[0]), False
+                conn.execute(
+                    insert(reports_table).values(
+                        report_id=report_id,
+                        content_sha256=content_sha256,
+                        created_at=created_at,
+                        payload=_canonical(payload),
+                    )
+                )
+        except IntegrityError:
+            with self.engine.connect() as conn:
+                existing = conn.execute(
+                    select(reports_table.c.payload).where(
+                        reports_table.c.content_sha256 == content_sha256
+                    )
+                ).first()
+            if existing:
+                return json.loads(existing[0]), False
+            raise
         return payload, True
 
     def get_report(self, report_id: str) -> Optional[Dict[str, Any]]:
-        rows = self._query(
-            "SELECT payload FROM reports WHERE report_id = ?", (report_id,)
-        )
-        return json.loads(rows[0]["payload"]) if rows else None
+        with self.engine.connect() as conn:
+            row = conn.execute(
+                select(reports_table.c.payload).where(
+                    reports_table.c.report_id == report_id
+                )
+            ).first()
+        return json.loads(row[0]) if row else None
 
     def reports(self) -> List[Dict[str, Any]]:
-        rows = self._query(
-            "SELECT report_id, content_sha256, created_at FROM reports "
-            "ORDER BY created_at DESC"
-        )
-        return [dict(row) for row in rows]
+        with self.engine.connect() as conn:
+            rows = conn.execute(
+                select(
+                    reports_table.c.report_id,
+                    reports_table.c.content_sha256,
+                    reports_table.c.created_at,
+                ).order_by(reports_table.c.created_at.desc())
+            ).fetchall()
+        return [dict(row._mapping) for row in rows]
 
     # --------------------------------------------------------------- resumen
     def summary(self) -> Dict[str, Any]:
@@ -396,4 +559,9 @@ class PlatformRepository:
             "reports": self.count("reports"),
             "provenances": [p for p in PROVENANCES],
             "conditions": list(CONDITION_LABELS),
+            "backend": (
+                "postgresql"
+                if str(self.database_url).startswith("postgresql")
+                else "sqlite"
+            ),
         }

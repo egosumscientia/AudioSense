@@ -4,10 +4,10 @@
 |---|---|
 | Documento | Registro único de aceptación integral de F10 |
 | Fecha | 2026-12-07 |
-| Línea base verificada | `9d87e29` (`main`) |
-| Plan rector | `docs/PLAN_MAESTRO_AUDIOSENSE.md` v0.4.0 |
-| Evidencia | `docs/evidence/f10/`, `/Volumes/ADATA-1TB/audiosense/f10/` |
-| Pruebas | **36/36** focalizadas |
+| Línea base verificada | `46a78c5` (`main`) |
+| Plan rector | `docs/PLAN_MAESTRO_AUDIOSENSE.md` v0.4.1 |
+| Evidencia | `docs/evidence/f10/`, `docs/F10_VERIFICACION_CONSOLIDACION.md`, `/Volumes/ADATA-1TB/audiosense/f10/` |
+| Pruebas | **37/37** focalizadas (36 de plataforma + 1 de PostgreSQL) |
 | Decisión | **Aceptada técnica y científicamente en alcance software** |
 | Modalidad | Datos sintéticos; sin hardware, Docker ni validación instrumental |
 
@@ -23,9 +23,9 @@ Se acepta F10 — Plataforma web industrial: dashboard, históricos, comparació
 | F10.2 Históricos | `docs/ACEPTACION_F10.2.md` | 12/12; 10/10 comprobaciones |
 | F10.3 Análisis | `docs/ACEPTACION_F10.3.md` | 20/20; 13/13 comprobaciones |
 | F10.4 Informes | `docs/ACEPTACION_F10.4.md` | 25/25; 15/15 comprobaciones |
-| F10.5 Exportación | `docs/ACEPTACION_F10.5.md` | 29/29; 13/13 comprobaciones |
+| F10.5 Exportación | `docs/ACEPTACION_F10.5.md` | 29/29; 13/13 comprobaciones, PDF con gráficos verificado después |
 | F10.6 Plano 2D | `docs/ACEPTACION_F10.6.md` | 33/33; 14/14 comprobaciones |
-| Integral | Este acto | 36/36; 14/14 comprobaciones |
+| Integral | Este acto | 37/37; 20/20 comprobaciones |
 
 No se aceptó ninguna subfase con comprobaciones fallidas. F10.3 se aceptó antes de implementar F10.4.
 
@@ -62,12 +62,27 @@ Las fuentes son externas e independientes; no se usan documentos generados por a
 1. Datos y sensores sintéticos; no son mediciones de campo ni SPL calibrado.
 2. Sin validación instrumental, industrial ni de campo.
 3. Las comparaciones y alarmas son descriptivas; no son diagnóstico, pronóstico ni probabilidad de fallo.
-4. SQLite local; sin despliegue distribuido, multiusuario ni alta disponibilidad.
-5. Sin compilador TypeScript ni auditor automatizado de accesibilidad en el entorno; validación por contratos y revisión estática.
-6. PDF con Helvetica estándar y texto ASCII, sin gráficos ni firma digital.
+4. PostgreSQL local; sin despliegue distribuido, multiusuario ni alta disponibilidad.
+5. Build y seis flujos verificados en Chromium headless; sin auditor axe/WAVE ni prueba en otros navegadores.
+6. PDF con Helvetica estándar, texto ASCII y gráficos vectoriales de señal; sin firma digital.
 7. Los tiempos medidos no incluyen red ni hardware.
 
-## 6. Decisiones
+## 6. Ratificación posterior
+
+La verificación del 2026-12-07 corrigió tres limitaciones: el frontend no compilado, el uso indebido de SQLite en runtime y el PDF sin señal fuente ni evidencia explícita. Se instalaron las dependencias declaradas, se generó el build de producción, se verificaron los seis flujos en Chromium headless, se migró el adaptador de persistencia a PostgreSQL y se añadieron al PDF evidencia, forma de onda y espectro por activo.
+
+| Verificación | Resultado |
+|---|---|
+| Build de producción | correcto, Next.js 14.0.0 |
+| Flujos en navegador | 6/6, 0 errores de consola, 0 peticiones fallidas |
+| PostgreSQL | 8/8 comprobaciones; persistencia tras reapertura |
+| Fidelidad PDF/CSV | 19/19 comprobaciones; 4 páginas, 30.085 bytes |
+| Pruebas | 37/37 |
+| Comprobaciones finales | 20/20 |
+
+Se **ratifica la aceptación de F10**. Las limitaciones residuales se registran en la sección 5 y en `docs/F10_VERIFICACION_CONSOLIDACION.md`.
+
+## 7. Decisiones
 
 F10 cumple los criterios de las secciones 4.1 y 5.2 del Plan Maestro para alcance software: subfases completas, contratos estables, evidencia reproducible, trazabilidad científica y ausencia de pérdida o invención de datos.
 

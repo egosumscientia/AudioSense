@@ -26,7 +26,7 @@
 
 ## Limitaciones
 
-Plano sintético de dos zonas, sin zoom ni capas, persistencia SQLite local y auditoría de accesibilidad estática. No reproduce una planta real.
+Plano sintético de dos zonas, sin zoom ni capas, persistencia PostgreSQL local y auditoría de accesibilidad estática. No reproduce una planta real.
 
 ## Decisión
 

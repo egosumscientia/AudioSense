@@ -29,15 +29,15 @@
   "timings": {
     "query_all": {
       "repeats": 20,
-      "p50_ms": 6.508,
-      "p95_ms": 6.932,
-      "max_ms": 16.093
+      "p50_ms": 6.809,
+      "p95_ms": 6.977,
+      "max_ms": 19.893
     },
     "query_page": {
       "repeats": 20,
-      "p50_ms": 1.212,
-      "p95_ms": 1.345,
-      "max_ms": 1.379
+      "p50_ms": 1.409,
+      "p95_ms": 1.539,
+      "max_ms": 1.599
     }
   },
   "tests": {

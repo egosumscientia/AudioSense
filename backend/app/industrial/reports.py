@@ -14,6 +14,7 @@ from typing import Any, Dict, Iterable, List, Optional
 from app.industrial import statistics
 from app.industrial.alarms import evaluate_reading, rules_as_dicts
 from app.industrial.compare import compare_metric
+from app.industrial.dashboard import build_signal
 from app.industrial.domain import (
     DATA_VERSION,
     INDICATOR_SPECS,
@@ -196,6 +197,40 @@ def build_report(
             ]
         )
     ).hexdigest()
+    signals_block = []
+    for asset in selected_assets:
+        candidates = [r for r in readings if r["asset_id"] == asset["asset_id"]]
+        if not candidates:
+            continue
+        representative = max(
+            candidates, key=lambda r: (r["recorded_at"], r["sensor_id"])
+        )
+        signal = build_signal(
+            repo, asset_id=asset["asset_id"], reading_id=representative["reading_id"]
+        )
+        signals_block.append(
+            {
+                "asset_id": asset["asset_id"],
+                "asset_name": asset["name"],
+                "reading_id": representative["reading_id"],
+                "sensor_id": representative["sensor_id"],
+                "recorded_at": representative["recorded_at"],
+                "condition": representative["condition"],
+                "provenance": representative["provenance"],
+                "signal_sha256": signal["signal_sha256"],
+                "sample_rate_hz": signal["sample_rate_hz"],
+                "samples": signal["samples"],
+                "waveform": signal["waveform"],
+                "spectrum": {
+                    "freqs_hz": signal["spectrum"]["freqs_hz"],
+                    "amplitude": signal["spectrum"]["amplitude"],
+                    "unit": signal["spectrum"]["unit"],
+                    "peak_hz": signal["spectrum"]["peak_hz"],
+                    "window": signal["spectrum"]["window"],
+                },
+                "not_spl": True,
+            }
+        )
     provenance_counts: Dict[str, int] = {}
     for reading in readings:
         provenance_counts[reading["provenance"]] = (
@@ -238,6 +273,7 @@ def build_report(
             "signal_sha256_digest": evidence_digest,
             "signal_hashes": sorted({r["signal_sha256"] for r in readings}),
         },
+        "signals": signals_block,
         "limitations": LIMITATIONS,
         "scientific_sources": SCIENTIFIC_SOURCES,
         "model_version": "not_applicable_no_inference_model",
@@ -282,6 +318,9 @@ def report_text_lines(report: Dict[str, Any]) -> List[str]:
         f"Lecturas: {report['scope']['readings']}",
         f"Periodo: {report['scope']['from'] or 'inicio'} a {report['scope']['to'] or 'fin'}",
         f"Condiciones: {', '.join(report['scope']['conditions']) or 'todas'}",
+        f"Modelo: {report['model_version']}",
+        f"Evidencia: {len(report['evidence']['reading_ids'])} lecturas; "
+        f"digest SHA-256 {report['evidence']['signal_sha256_digest']}",
         "",
         "METRICAS (media e IC95)",
     ]
@@ -308,6 +347,17 @@ def report_text_lines(report: Dict[str, Any]) -> List[str]:
             )
     else:
         lines.append("Sin comparacion entre activos en este alcance.")
+    lines.extend(["", "SENALES REPRESENTATIVAS"])
+    if report.get("signals"):
+        for item in report["signals"]:
+            lines.append(
+                f"{item['asset_id']} | {item['reading_id']} | "
+                f"{item['condition']} | {item['sample_rate_hz']:.0f} Hz | "
+                f"pico {item['spectrum']['peak_hz']:.1f} Hz | "
+                f"SHA-256 {item['signal_sha256']}"
+            )
+    else:
+        lines.append("Sin senales representativas en este alcance.")
     lines.extend(["", "ALARMAS (cambio medible, no diagnostico)"])
     counts = report["alarms"]["triggered_by_rule"]
     if counts:

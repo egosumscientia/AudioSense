@@ -23,9 +23,7 @@ _repository: Optional[PlatformRepository] = None
 def get_platform() -> PlatformRepository:
     global _repository
     if _repository is None:
-        _repository = PlatformRepository(
-            os.getenv("AUDIOSENSE_F10_DB", ":memory:")
-        )
+        _repository = PlatformRepository(os.getenv("AUDIOSENSE_F10_DB") or None)
     return _repository
 
 

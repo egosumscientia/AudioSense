@@ -22,10 +22,10 @@
 
 ## 2. Arquitectura
 
-- Backend: `app/industrial/` (dominio, fixtures, repositorio SQLite, dashboard, comparación, informes, exportación, plano) y `app/routers/industrial.py` bajo `/v3/platform`.
+- Backend: `app/industrial/` (dominio, fixtures, repositorio SQLAlchemy, dashboard, comparación, informes, exportación, plano) y `app/routers/industrial.py` bajo `/v3/platform`.
 - Núcleo científico reutilizado: `app.core.dsp`, `spectral`, `signatures`, `app.lab` y contratos F09. No se duplica lógica DSP.
 - Frontend: Next.js/React/Recharts con estilos Tailwind; componentes en `frontend/app/components/industrial/`.
-- Almacenamiento: SQLite local para catálogo, lecturas, informes y posiciones; exportaciones y evidencias voluminosas en `/Volumes/ADATA-1TB/audiosense/f10/`.
+- Almacenamiento: PostgreSQL para catálogo, lecturas, informes y posiciones; SQLite solo en pruebas; exportaciones y evidencias voluminosas en `/Volumes/ADATA-1TB/audiosense/f10/`.
 
 ## 3. Contratos verificados
 
@@ -46,15 +46,18 @@
 |---|---|
 | Activos / sensores / lecturas | 4 / 8 / 144 |
 | Alarmas activas | 11 |
-| Pruebas focalizadas | 36/36 |
+| Pruebas focalizadas | 37/37 |
 | Comprobaciones de subfases | 6/6 evidencias |
-| Comprobaciones integrales | 14/14 |
-| Dashboard p50/p95 | 0,348 / 0,385 ms |
-| Histórico p50/p95 | 6,592 / 6,972 ms |
-| Informe p50/p95 | 2,212 / 2,315 ms |
-| CSV / PDF p50 | 0,035 / 0,183 ms |
-| Plano p50/p95 | 0,360 / 0,374 ms |
-| CSV / PDF del informe | 1.892 / 2.740 bytes |
+| Persistencia PostgreSQL | 8/8 comprobaciones |
+| Build y flujos de navegador | build correcto; 6/6 flujos; 0 errores |
+| Fidelidad PDF/CSV | 19/19 comprobaciones |
+| Comprobaciones integrales | 20/20 |
+| Dashboard p50/p95 | 1,617 / 1,755 ms |
+| Histórico p50/p95 | 7,047 / 7,870 ms |
+| Informe p50/p95 | 3,919 / 4,281 ms |
+| CSV / PDF p50 | 0,040 / 1,079 ms |
+| Plano p50/p95 | 1,666 / 1,765 ms |
+| CSV / PDF del informe | 2.452 / 29.977 bytes |
 
 Los tiempos son de software en memoria y no representan latencia de red ni de un despliegue industrial.
 
@@ -71,9 +74,9 @@ Los tiempos son de software en memoria y no representan latencia de red ni de un
 1. Datos sintéticos de laboratorio; no son mediciones de campo.
 2. Sensores simulados sin calibración metrológica; sin validación instrumental.
 3. Las alarmas y comparaciones no son diagnóstico ni predicción.
-4. SQLite local; sin despliegue distribuido ni multiusuario.
-5. Sin compilador TypeScript instalado ni auditor automatizado de accesibilidad; la interfaz se valida por contratos y revisión estática.
-6. El PDF usa Helvetica estándar y texto ASCII, sin gráficos ni firma digital.
+4. PostgreSQL local; sin despliegue distribuido, multiusuario ni alta disponibilidad.
+5. Build de producción y seis flujos verificados en Chromium headless; sin auditor axe/WAVE ni prueba en Safari/Firefox/móvil.
+6. El PDF usa Helvetica estándar, texto ASCII y gráficos vectoriales de una señal por activo; sin firma digital.
 7. La latencia medida no incluye red ni hardware.
 
 ## 7. Fuera de alcance

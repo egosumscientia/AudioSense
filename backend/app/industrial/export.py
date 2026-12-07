@@ -39,6 +39,9 @@ def report_to_csv(report: Dict[str, Any]) -> bytes:
         ("alcance", "sensors", ",".join(report["scope"]["sensors"])),
         ("configuracion", "report_type", report["report_type"]),
         ("configuracion", "model_version", report["model_version"]),
+        ("evidencia", "readings", len(report["evidence"]["reading_ids"])),
+        ("evidencia", "signal_sha256_digest", report["evidence"]["signal_sha256_digest"]),
+        ("senales", "representativas", len(report.get("signals", []))),
         ("procedencia", "counts", report["provenance"]["counts"]),
         ("procedencia", "statement", report["provenance"]["statement"]),
     ]
@@ -67,6 +70,25 @@ def report_to_csv(report: Dict[str, Any]) -> bytes:
                 item["confidence"],
                 item["sample_sufficient"],
                 ",".join(sorted(report["provenance"]["counts"])),
+            ]
+        )
+    writer.writerow([])
+    writer.writerow(
+        ["signal_asset", "reading_id", "condition", "unit", "sample_rate_hz",
+         "samples", "peak_hz", "signal_sha256", "provenance"]
+    )
+    for item in report.get("signals", []):
+        writer.writerow(
+            [
+                item["asset_id"],
+                item["reading_id"],
+                item["condition"],
+                item["waveform"]["unit"],
+                item["sample_rate_hz"],
+                item["samples"],
+                item["spectrum"]["peak_hz"],
+                item["signal_sha256"],
+                item["provenance"],
             ]
         )
     writer.writerow([])
@@ -133,12 +155,109 @@ class _PdfBuilder:
         return bytes(output)
 
 
+def _pdf_text(x: float, y: float, text: str, size: float = 8) -> str:
+    return (
+        f"BT /F1 {size} Tf {x:.2f} {y:.2f} Td "
+        f"({_escape_pdf(_ascii(text))}) Tj ET"
+    )
+
+
+def _plot_commands(
+    values: List[float], x: float, y: float, width: float, height: float,
+    rgb: str,
+) -> str:
+    numeric = [float(value) for value in values if value is not None]
+    if len(numeric) < 2:
+        return ""
+    low = min(numeric)
+    high = max(numeric)
+    span = high - low if high > low else 1.0
+    commands = [f"{rgb} RG", "1 w"]
+    points = []
+    for index, value in enumerate(numeric):
+        px = x + (index / (len(numeric) - 1)) * width
+        py = y + ((value - low) / span) * height
+        points.append((px, py))
+    commands.append(f"{points[0][0]:.2f} {points[0][1]:.2f} m")
+    for px, py in points[1:]:
+        commands.append(f"{px:.2f} {py:.2f} l")
+    commands.append("S")
+    return "\n".join(commands)
+
+
+def _chart_stream(signal: Dict[str, Any]) -> bytes:
+    commands: List[str] = [
+        _pdf_text(40, 802, "AudioSense - Senales y espectros", 14),
+        _pdf_text(
+            40, 785,
+            f"Activo {signal.get('asset_id')} | lectura {signal.get('reading_id')} | "
+            f"condicion {signal.get('condition')} | procedencia {signal.get('provenance')}",
+        ),
+        _pdf_text(
+            40, 770,
+            f"Frecuencia de muestreo {signal.get('sample_rate_hz')} Hz | "
+            f"muestras {signal.get('samples')} | SHA-256 {signal.get('signal_sha256')}",
+        ),
+        _pdf_text(40, 735, "FORMA DE ONDA", 10),
+        "0.4 G\n0.5 w\n40 555 515 160 re S",
+    ]
+    waveform = signal.get("waveform", {}).get("amplitude", [])
+    commands.append(_plot_commands(waveform, 40, 555, 515, 160, "0.1 0.7 0.9"))
+    if waveform:
+        commands.append(_pdf_text(40, 540, f"min {min(waveform):.6g}", 7))
+        commands.append(_pdf_text(470, 540, f"max {max(waveform):.6g}", 7))
+    commands.append(
+        _pdf_text(
+            40, 522,
+            f"Unidad: {signal.get('waveform', {}).get('unit', 'amplitud digital')}",
+        )
+    )
+
+    commands.extend([
+        _pdf_text(40, 485, "ESPECTRO DE AMPLITUD", 10),
+        "0.4 G\n0.5 w\n40 305 515 160 re S",
+    ])
+    spectrum = signal.get("spectrum", {})
+    amplitude = spectrum.get("amplitude", [])
+    commands.append(_plot_commands(amplitude, 40, 305, 515, 160, "0.9 0.55 0.1"))
+    if amplitude:
+        commands.append(_pdf_text(40, 290, f"min {min(amplitude):.6g}", 7))
+        commands.append(_pdf_text(470, 290, f"max {max(amplitude):.6g}", 7))
+    commands.append(
+        _pdf_text(
+            40, 272,
+            f"Ventana {spectrum.get('window')} | pico {spectrum.get('peak_hz')} Hz | "
+            f"unidad: {spectrum.get('unit')}",
+        )
+    )
+    commands.append(
+        _pdf_text(
+            40, 245,
+            "dBFS no es SPL. Grafico descriptivo; no es diagnostico ni medicion calibrada.",
+        )
+    )
+    return "\n".join(commands).encode("ascii")
+
+
+def _text_stream(page_lines: List[str]) -> bytes:
+    commands = ["BT", "/F1 9 Tf", "40 802 Td", "14 TL"]
+    for line in page_lines:
+        commands.append(f"({_escape_pdf(line)}) Tj")
+        commands.append("T*")
+    commands.append("ET")
+    return "\n".join(commands).encode("ascii")
+
+
 def report_to_pdf(report: Dict[str, Any]) -> bytes:
     lines = _wrap(report_text_lines(report))
     per_page = 52
     pages = [lines[i : i + per_page] for i in range(0, len(lines), per_page)]
     if not pages:
         pages = [["Sin contenido"]]
+    streams = [_text_stream(page_lines) for page_lines in pages]
+    streams.extend(
+        _chart_stream(signal) for signal in report.get("signals", [])
+    )
 
     builder = _PdfBuilder()
     catalog_id = builder.add(b"<< /Type /Catalog /Pages 2 0 R >>")
@@ -148,13 +267,7 @@ def report_to_pdf(report: Dict[str, Any]) -> bytes:
         b"/Encoding /WinAnsiEncoding >>"
     )
     page_ids: List[int] = []
-    for page_lines in pages:
-        commands = ["BT", "/F1 9 Tf", "40 802 Td", "14 TL"]
-        for line in page_lines:
-            commands.append(f"({_escape_pdf(line)}) Tj")
-            commands.append("T*")
-        commands.append("ET")
-        stream = "\n".join(commands).encode("ascii")
+    for stream in streams:
         content_id = builder.add(
             f"<< /Length {len(stream)} >>\nstream\n".encode("ascii")
             + stream

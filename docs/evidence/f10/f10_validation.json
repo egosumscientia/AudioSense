@@ -1,9 +1,15 @@
 {
   "f10": "validation",
-  "baseline": "9d87e29",
+  "baseline": "46a78c5",
   "checks": {
     "all_wave_evidence_passes": true,
     "six_waves_present": true,
+    "postgresql_persistence": true,
+    "pdf_fidelity": true,
+    "frontend_build": true,
+    "browser_six_flows": true,
+    "browser_no_console_errors": true,
+    "browser_no_failed_requests": true,
     "wave_plan_tests_33": true,
     "dashboard_4_assets": true,
     "history_144": true,
@@ -32,7 +38,10 @@
     "readings": 144,
     "active_alarms": 11,
     "reports": 1,
-    "tests": 36
+    "tests": 37,
+    "persistence_backend": "postgresql",
+    "frontend_build": "ok",
+    "browser_flows": 6
   },
   "integrated_flow": {
     "dashboard": {
@@ -60,16 +69,16 @@
       "conclusion": "sin diferencia concluyente en esta muestra"
     },
     "report": {
-      "report_id": "RPT-d144c5b43146",
-      "content_sha256": "d144c5b43146b2d4a4334a9302f37c7609874fa17d49f1bb1e5c3567626fdffb",
+      "report_id": "RPT-7cd664c7370d",
+      "content_sha256": "7cd664c7370d7fee6641741bfe3ba59e10daeef308398581fab130677e8b6001",
       "scope_readings": 24,
       "evidence_digest": "28d2581b0ef2b0c42a2eac386223fa994a465250aa2f64b9d74c40b8019ecb72"
     },
     "exports": {
-      "csv_bytes": 1892,
-      "csv_sha256": "4a1451d13d5007ba0ee3919bf94afe96ec4237fbc9df1674aeff91e8f30d32bd",
-      "pdf_bytes": 2740,
-      "pdf_sha256": "9bde0abb7ab61728e0bc7ae27cb63a11441a9a324e550a28b35660cf81be41a7"
+      "csv_bytes": 2452,
+      "csv_sha256": "ac8525a58dc8f1c47f80ffb6de9c60d51bab4f968079dbf5e98506a2ca8d1b9f",
+      "pdf_bytes": 29977,
+      "pdf_sha256": "f8218ba1a011e0f2f1c3cadb6547f9c14883d838aea05a68b6f933480ccac52c"
     },
     "plan": {
       "assets": 4,
@@ -87,39 +96,39 @@
   "timings": {
     "dashboard": {
       "repeats": 20,
-      "p50_ms": 0.345,
-      "p95_ms": 0.364,
-      "max_ms": 0.398
+      "p50_ms": 1.639,
+      "p95_ms": 1.806,
+      "max_ms": 2.398
     },
     "history": {
       "repeats": 20,
-      "p50_ms": 6.374,
-      "p95_ms": 6.784,
-      "max_ms": 15.167
+      "p50_ms": 6.814,
+      "p95_ms": 7.231,
+      "max_ms": 20.213
     },
     "report": {
       "repeats": 20,
-      "p50_ms": 2.156,
-      "p95_ms": 2.212,
-      "max_ms": 2.442
+      "p50_ms": 3.984,
+      "p95_ms": 4.265,
+      "max_ms": 4.874
     },
     "csv": {
       "repeats": 20,
-      "p50_ms": 0.032,
-      "p95_ms": 0.037,
-      "max_ms": 0.05
+      "p50_ms": 0.041,
+      "p95_ms": 0.049,
+      "max_ms": 0.064
     },
     "pdf": {
       "repeats": 20,
-      "p50_ms": 0.175,
-      "p95_ms": 0.2,
-      "max_ms": 0.226
+      "p50_ms": 1.123,
+      "p95_ms": 1.194,
+      "max_ms": 1.232
     },
     "plan": {
       "repeats": 20,
-      "p50_ms": 0.355,
-      "p95_ms": 0.371,
-      "max_ms": 0.422
+      "p50_ms": 1.747,
+      "p95_ms": 1.808,
+      "max_ms": 2.109
     }
   },
   "scientific_sources": [
@@ -144,41 +153,55 @@
     "Sensores simulados sin calibracion metrologica.",
     "Sin validacion instrumental ni de campo.",
     "Las alarmas indican cambios medibles, no diagnosticos.",
-    "Sin compilador TypeScript ni auditor de accesibilidad automatizado.",
+    "PostgreSQL local; sin alta disponibilidad ni replicacion.",
+    "Navegador verificado en Chromium headless; sin auditor axe/WAVE.",
+    "npm audit reporta 1 vulnerabilidad alta y 1 critica en dependencias declaradas.",
     "Sin Docker, hardware ni dependencias entre repositorios."
   ],
   "manifest": {
-    "baseline": "9d87e29",
+    "baseline": "46a78c5",
     "evidence_files": {
       "f10_1_dashboard.json": {
-        "sha256": "9f5527f945f25cc1d1f5eb046efac826cbe0767ee5006d509c079b1e27aa3ae4",
+        "sha256": "c0327bb1a6838d2aa8ed2babb905b4ead174dd2366ada12c4b38bb7dca6e79fb",
         "all_checks_pass": true
       },
       "f10_2_histories.json": {
-        "sha256": "8653a3ddb085c4d9d0b5beb4a768b16ff4e6865fc85fb6e20d186464496a01a7",
+        "sha256": "772976f84aac8d2845584a854bf9af8d709aac67d6b550c7a5ca937f415acea4",
         "all_checks_pass": true
       },
       "f10_3_analysis.json": {
-        "sha256": "adab0a00e8776fd1adc4b6f990789f37a6b09183dad4e4b7a42c853cbef32676",
+        "sha256": "10a60daad0089dd7cfd1cf87998d79a036c48ed0e50556c507ffcff006b989a7",
         "all_checks_pass": true
       },
       "f10_4_reports.json": {
-        "sha256": "42b18a9c29c6fe44d082ab94324fe0cad431023268b6a2af06da66ab90759a08",
+        "sha256": "a420c4152236faa7bdbf581a0e2176342c12eec475417e652fefcea976cc1d5d",
         "all_checks_pass": true
       },
       "f10_5_export.json": {
-        "sha256": "188d10792a4b8eb8406f82abca5fda6df18c11696318280a82e144b091e53069",
+        "sha256": "b1d65672562e8aeac576ec0d6d987bfc3492b988cb2d7591f55c7344ad980e25",
         "all_checks_pass": true
       },
       "f10_6_plan.json": {
-        "sha256": "7940de750c96d047546e0da3c125d293115fd8447836353afe95f0ad39e86000",
+        "sha256": "548fd578f5d38e600e68da492239a44e18efd558f1e634d3b9c5223909cfd229",
+        "all_checks_pass": true
+      },
+      "f10_persistence.json": {
+        "sha256": "602924d0735d839119539bac5f9a5261d1e6c3893392330d0cbdb8a446c71236",
+        "all_checks_pass": true
+      },
+      "f10_pdf_fidelity.json": {
+        "sha256": "a06b8fb235f70346a9101cc65af91007fcfe0cafca3dd694f96cca9bddca12da",
+        "all_checks_pass": true
+      },
+      "f10_frontend_build.json": {
+        "sha256": "7462a569b052975eb83826c8b981e5f00d795d60e9fce85be140bca4c4c4e082",
         "all_checks_pass": true
       }
     },
     "storage_root": "/Volumes/ADATA-1TB/audiosense/f10",
     "tests": {
-      "command": "pytest tests/test_f10_platform.py -q",
-      "focused": 36,
+      "command": "pytest tests/test_f10_platform.py tests/test_f10_postgres.py -q",
+      "focused": 37,
       "passed": true
     },
     "commits": [

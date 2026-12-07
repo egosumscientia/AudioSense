@@ -21,8 +21,8 @@
   },
   "all_checks_pass": true,
   "report": {
-    "report_id": "RPT-a124b3d8bc67",
-    "content_sha256": "a124b3d8bc67a16a058b5096615e4ef53532f63d5def15cbd5f0374e0d532c18",
+    "report_id": "RPT-4c9deb01ef47",
+    "content_sha256": "4c9deb01ef470bd4975b8f63b5859cef3430368ba1d972836c9ba99458964f60",
     "scope": {
       "asset_ids": [
         "fan-01",
@@ -147,9 +147,9 @@
   "timings": {
     "build_report": {
       "repeats": 20,
-      "p50_ms": 2.16,
-      "p95_ms": 2.272,
-      "max_ms": 2.278
+      "p50_ms": 3.911,
+      "p95_ms": 4.204,
+      "max_ms": 4.508
     }
   },
   "tests": {

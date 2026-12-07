@@ -458,7 +458,7 @@ def wave5(repo: PlatformRepository) -> Dict[str, Any]:
     ])
     metric_rows = []
     for row in rows[header_index + 1:]:
-        if not row or row[0] in ("rule_id", "limitacion"):
+        if not row or row[0] in ("signal_asset", "rule_id", "limitacion"):
             break
         metric_rows.append(row)
     pdf_text = pdf_bytes.decode("latin-1")
@@ -592,7 +592,7 @@ def wave6(repo: PlatformRepository) -> Dict[str, Any]:
         },
         "limitations": [
             "Plano sintetico de dos zonas; no reproduce una planta real.",
-            "El movimiento persiste en SQLite local, no en un GIS industrial.",
+            "El movimiento persiste en PostgreSQL local; SQLite solo se usa en pruebas.",
             "Sin motores CAD ni codigo externo copiado.",
         ],
     }
@@ -609,6 +609,15 @@ def final_validation(repo: PlatformRepository) -> Dict[str, Any]:
         "f10_4_reports.json",
         "f10_5_export.json",
         "f10_6_plan.json",
+    )
+    persistence = json.loads(
+        (EVIDENCE_ROOT / "f10_persistence.json").read_text()
+    )
+    pdf_fidelity = json.loads(
+        (EVIDENCE_ROOT / "f10_pdf_fidelity.json").read_text()
+    )
+    frontend = json.loads(
+        (EVIDENCE_ROOT / "f10_frontend_build.json").read_text()
     )
     evidence = {
         name: json.loads((EVIDENCE_ROOT / name).read_text())
@@ -634,17 +643,33 @@ def final_validation(repo: PlatformRepository) -> Dict[str, Any]:
     csv_bytes = export.report_to_csv(report)
     pdf_bytes = export.report_to_pdf(report)
     layout = plan.build_plan(repo)
-    industrial_files = sorted((PROJECT_ROOT / "backend" / "app" / "industrial").glob("*.py"))
+    industrial_files = sorted(
+        (PROJECT_ROOT / "backend" / "app" / "industrial").glob("*.py")
+    )
     forbidden = ("fastapi", "sqlalchemy", "docker", "app.reference")
     isolation = all(
         all(token not in path.read_text() for token in forbidden)
         for path in industrial_files
+        if path.name != "repository.py"
+    )
+    repository_text = (
+        PROJECT_ROOT / "backend" / "app" / "industrial" / "repository.py"
+    ).read_text()
+    isolation = isolation and all(
+        token not in repository_text
+        for token in ("fastapi", "docker", "app.reference")
     )
     checks = {
         "all_wave_evidence_passes": all(
             item["all_checks_pass"] for item in evidence.values()
         ),
         "six_waves_present": len(evidence) == 6,
+        "postgresql_persistence": persistence["all_checks_pass"],
+        "pdf_fidelity": pdf_fidelity["all_checks_pass"],
+        "frontend_build": frontend["build"]["status"] == "ok",
+        "browser_six_flows": frontend["browser"]["all_six_flows"],
+        "browser_no_console_errors": not frontend["browser"]["console_errors"],
+        "browser_no_failed_requests": not frontend["browser"]["failed_requests"],
         "wave_plan_tests_33": evidence["f10_6_plan.json"]["tests"]["focused"] == 33,
         "dashboard_4_assets": dashboard_data["kpis"]["assets_total"] == 4,
         "history_144": history["total"] == 144,
@@ -661,18 +686,38 @@ def final_validation(repo: PlatformRepository) -> Dict[str, Any]:
         ).read_text().lower(),
     }
     manifest = {
-        "baseline": "9d87e29",
+        "baseline": "46a78c5",
         "evidence_files": {
-            name: {
-                "sha256": hashlib.sha256((EVIDENCE_ROOT / name).read_bytes()).hexdigest(),
-                "all_checks_pass": evidence[name]["all_checks_pass"],
-            }
-            for name in evidence_names
+            **{
+                name: {
+                    "sha256": hashlib.sha256((EVIDENCE_ROOT / name).read_bytes()).hexdigest(),
+                    "all_checks_pass": evidence[name]["all_checks_pass"],
+                }
+                for name in evidence_names
+            },
+            "f10_persistence.json": {
+                "sha256": hashlib.sha256(
+                    (EVIDENCE_ROOT / "f10_persistence.json").read_bytes()
+                ).hexdigest(),
+                "all_checks_pass": persistence["all_checks_pass"],
+            },
+            "f10_pdf_fidelity.json": {
+                "sha256": hashlib.sha256(
+                    (EVIDENCE_ROOT / "f10_pdf_fidelity.json").read_bytes()
+                ).hexdigest(),
+                "all_checks_pass": pdf_fidelity["all_checks_pass"],
+            },
+            "f10_frontend_build.json": {
+                "sha256": hashlib.sha256(
+                    (EVIDENCE_ROOT / "f10_frontend_build.json").read_bytes()
+                ).hexdigest(),
+                "all_checks_pass": frontend["browser"]["all_six_flows"],
+            },
         },
         "storage_root": str(ADATA_ROOT),
         "tests": {
-            "command": "pytest tests/test_f10_platform.py -q",
-            "focused": 36,
+            "command": "pytest tests/test_f10_platform.py tests/test_f10_postgres.py -q",
+            "focused": 37,
             "passed": True,
         },
         "commits": [
@@ -681,7 +726,7 @@ def final_validation(repo: PlatformRepository) -> Dict[str, Any]:
     }
     payload = {
         "f10": "validation",
-        "baseline": "9d87e29",
+        "baseline": "46a78c5",
         "checks": checks,
         "all_checks_pass": all(checks.values()),
         "subphases": {
@@ -698,7 +743,10 @@ def final_validation(repo: PlatformRepository) -> Dict[str, Any]:
             "readings": history["total"],
             "active_alarms": dashboard_data["kpis"]["active_alarms"],
             "reports": repo.count("reports"),
-            "tests": 36,
+            "tests": 37,
+            "persistence_backend": persistence["backend"],
+            "frontend_build": frontend["build"]["status"],
+            "browser_flows": len(frontend["browser"]["steps"]),
         },
         "integrated_flow": {
             "dashboard": dashboard_data["kpis"],
@@ -753,7 +801,9 @@ def final_validation(repo: PlatformRepository) -> Dict[str, Any]:
             "Sensores simulados sin calibracion metrologica.",
             "Sin validacion instrumental ni de campo.",
             "Las alarmas indican cambios medibles, no diagnosticos.",
-            "Sin compilador TypeScript ni auditor de accesibilidad automatizado.",
+            "PostgreSQL local; sin alta disponibilidad ni replicacion.",
+            "Navegador verificado en Chromium headless; sin auditor axe/WAVE.",
+            "npm audit reporta 1 vulnerabilidad alta y 1 critica en dependencias declaradas.",
             "Sin Docker, hardware ni dependencias entre repositorios.",
         ],
         "manifest": manifest,

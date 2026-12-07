@@ -409,6 +409,9 @@ def test_informe_reproducible_con_evidencias_y_unidades(repo):
     assert first["units"]["rms_dbfs"]["unit"] == "dBFS"
     assert first["provenance"]["counts"]["synthetic"] == 24
     assert first["evidence"]["signal_sha256_digest"]
+    assert len(first["signals"]) == 2
+    assert all(item["waveform"]["amplitude"] for item in first["signals"])
+    assert all(item["spectrum"]["peak_hz"] > 0 for item in first["signals"])
     assert len(first["evidence"]["signal_hashes"]) == 24
     assert first["scope"]["readings"] == 24
     assert first["limitations"] and first["scientific_sources"]
@@ -525,6 +528,8 @@ def test_csv_conserva_unidades_procedencia_y_valores(repo):
     metadata = {tuple(row[:2]): row[2] for row in rows if len(row) == 3 and row[0]}
     assert metadata[("informe", "content_sha256")] == report["content_sha256"]
     assert metadata[("informe", "data_version")] == report["data_version"]
+    assert metadata[("evidencia", "signal_sha256_digest")] == report["evidence"]["signal_sha256_digest"]
+    assert metadata[("senales", "representativas")] == str(len(report["signals"]))
     assert metadata[("alcance", "conditions")] == "nominal,carga_alta"
     assert metadata[("procedencia", "statement")] == report["provenance"]["statement"]
     header_index = rows.index(
@@ -536,7 +541,7 @@ def test_csv_conserva_unidades_procedencia_y_valores(repo):
     )
     metric_rows = []
     for row in rows[header_index + 1 :]:
-        if not row or row[0] == "rule_id" or row[0] == "limitacion":
+        if not row or row[0] in ("signal_asset", "rule_id", "limitacion"):
             break
         metric_rows.append(row)
     assert len(metric_rows) == len(report["metrics"])
@@ -574,6 +579,11 @@ def test_pdf_estructura_xref_y_contenido(repo):
     assert "Informe de exportacion" in text
     assert "LIMITACIONES" in text
     assert "FUENTES CIENTIFICAS" in text
+    assert "Senales y espectros" in text
+    assert "FORMA DE ONDA" in text
+    assert report["evidence"]["signal_sha256_digest"] in text
+    assert report["signals"][0]["signal_sha256"] in text
+    assert report["content_sha256"] in text
     assert report_to_pdf(report) == raw
 
 
@@ -779,8 +789,14 @@ def test_aislamiento_de_la_plataforma_y_sin_dependencias_externas():
     industrial_root = ROOT / "backend" / "app" / "industrial"
     forbidden = ("fastapi", "sqlalchemy", "docker", "app.lab.safety", "app.reference")
     for path in industrial_root.glob("*.py"):
+        if path.name == "repository.py":
+            continue
         text = path.read_text()
         assert all(name not in text for name in forbidden), path.name
+    repository = (industrial_root / "repository.py").read_text()
+    assert "fastapi" not in repository and "docker" not in repository
+    assert "app.lab.safety" not in repository and "app.reference" not in repository
+    assert "sqlalchemy" in repository
     package = json.loads((ROOT / "frontend" / "package.json").read_text())
     dependencies = set(package["dependencies"]) | set(package["devDependencies"])
     assert {"next", "react", "react-dom", "recharts"} <= dependencies

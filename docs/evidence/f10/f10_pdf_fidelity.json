@@ -1,0 +1,55 @@
+{
+  "f10": "pdf_fidelity",
+  "report_id": "RPT-455dffc6e151",
+  "checks": {
+    "csv_content_sha": true,
+    "csv_evidence_digest": true,
+    "csv_units": true,
+    "csv_signal_rows": true,
+    "csv_signal_hashes": true,
+    "csv_deterministic": true,
+    "pdf_content_sha": true,
+    "pdf_evidence_digest": true,
+    "pdf_signal_hashes": true,
+    "pdf_units": true,
+    "pdf_metric_values": true,
+    "pdf_provenance": true,
+    "pdf_limitations": true,
+    "pdf_sources": true,
+    "pdf_comparisons": true,
+    "pdf_waveform_chart": true,
+    "pdf_spectrum_chart": true,
+    "pdf_chart_pages": true,
+    "pdf_deterministic": true
+  },
+  "all_checks_pass": true,
+  "report": {
+    "content_sha256": "455dffc6e151c1e6352a5dfd5d2fb7b57518b607440034d7eed65b810ddce02f",
+    "scope_readings": 24,
+    "metrics": 4,
+    "comparisons": 2,
+    "signals": 2,
+    "evidence_digest": "28d2581b0ef2b0c42a2eac386223fa994a465250aa2f64b9d74c40b8019ecb72"
+  },
+  "files": {
+    "csv": {
+      "bytes": 2448,
+      "sha256": "be1dc3b72e2c5b39eb1d4c0b455aa00acb1810d29d548aa2ef19f6f085786166"
+    },
+    "pdf": {
+      "bytes": 29973,
+      "sha256": "a15c5e4c39df1107c3bb83a2220f36a524270c4150f5411045eaa7e883bacbc8",
+      "pages": 4
+    }
+  },
+  "charts": {
+    "rationale": "F10.4 exige enlazar la senal fuente; se anaden forma de onda y espectro por activo para que el PDF sea fiel al informe y no solo una tabla.",
+    "waveform_pages": 2,
+    "spectrum_per_page": 1
+  },
+  "limitations": [
+    "Graficos vectoriales descriptivos, sin calibracion fisica.",
+    "Un activo por pagina de senal; no se grafican todas las ventanas del alcance.",
+    "PDF con Helvetica estandar y texto ASCII."
+  ]
+}

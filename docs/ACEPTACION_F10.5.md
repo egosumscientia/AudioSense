@@ -6,7 +6,7 @@
 | Línea base | `ce4384e` |
 | Dependencia | F10.2 y F10.4 aceptadas |
 | Evidencia | `docs/evidence/f10/f10_5_export.json` |
-| Pruebas | 29/29 acumuladas |
+| Pruebas | 29/29 acumuladas; verificación posterior 37/37 |
 | Decisión | **Aceptada en alcance software** |
 
 ## Criterios verificados
@@ -25,7 +25,7 @@
 
 ## Limitaciones
 
-PDF con Helvetica estándar y texto ASCII, sin gráficos ni firma digital. Los datos son sintéticos. La integridad se declara mediante SHA-256.
+PDF con Helvetica estándar, texto ASCII y gráficos vectoriales de señal; sin firma digital. Los datos son sintéticos. La integridad se declara mediante SHA-256. La verificación posterior de fidelidad está en `docs/evidence/f10/f10_pdf_fidelity.json`.
 
 ## Decisión
 

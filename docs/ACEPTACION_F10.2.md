@@ -25,7 +25,7 @@
 
 ## Limitaciones
 
-Histórico sintético de 34 horas; SQLite local; sin validación de campo. La paginación no usa cursor, por lo que inserciones concurrentes podrían alterar páginas futuras; no aplica al conjunto estático actual.
+Histórico sintético de 34 horas. La aceptación original usó SQLite; la verificación posterior migró el runtime a PostgreSQL. Sin validación de campo. La paginación no usa cursor, por lo que inserciones concurrentes podrían alterar páginas futuras; no aplica al conjunto estático actual.
 
 ## Decisión
 

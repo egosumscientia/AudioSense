@@ -18,34 +18,34 @@
     "pdf_deterministic": true
   },
   "all_checks_pass": true,
-  "report_id": "RPT-ae26d3369a67",
-  "content_sha256": "ae26d3369a67d78ae940b0530148f8f7a6442e8587e098dad45e27b4dbaef449",
+  "report_id": "RPT-01fb9ad830b6",
+  "content_sha256": "01fb9ad830b69d7d295a60f9c90e4ff4aaf2de261e17a74f4b88c7d5bc92e50a",
   "exports": {
     "csv": {
-      "bytes": 1995,
-      "sha256": "b4380acc493a8401606c50e2755db5302da958bbc8553a71c9e5279764dacfb7",
+      "bytes": 2561,
+      "sha256": "820635439bbff3184ce182b2aecfaff78fe9d99eb0d7fc69b64d280ee6c78cfa",
       "media_type": "text/csv; charset=utf-8",
       "metric_rows": 4
     },
     "pdf": {
-      "bytes": 2837,
-      "sha256": "ff21b752494d388881e69adae4ea29a0db44395f3b56fe1dccf0b4d6efcf5fdf",
+      "bytes": 30085,
+      "sha256": "38a7c934dad0e05bbe3e25f97a90f577390e62333a7d81959e8e48ebd9879505",
       "media_type": "application/pdf",
-      "pages": 1
+      "pages": 4
     }
   },
   "timings": {
     "csv": {
       "repeats": 20,
-      "p50_ms": 0.035,
-      "p95_ms": 0.041,
-      "max_ms": 0.095
+      "p50_ms": 0.04,
+      "p95_ms": 0.055,
+      "max_ms": 0.1
     },
     "pdf": {
       "repeats": 20,
-      "p50_ms": 0.186,
-      "p95_ms": 0.203,
-      "max_ms": 0.252
+      "p50_ms": 1.049,
+      "p95_ms": 1.163,
+      "max_ms": 1.177
     }
   },
   "tests": {

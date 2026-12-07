@@ -111,15 +111,15 @@
   "timings": {
     "dashboard": {
       "repeats": 20,
-      "p50_ms": 0.398,
-      "p95_ms": 0.715,
-      "max_ms": 0.852
+      "p50_ms": 1.612,
+      "p95_ms": 1.783,
+      "max_ms": 2.026
     },
     "signal": {
       "repeats": 20,
-      "p50_ms": 0.718,
-      "p95_ms": 0.794,
-      "max_ms": 0.83
+      "p50_ms": 0.864,
+      "p95_ms": 0.914,
+      "max_ms": 0.963
     }
   },
   "tests": {

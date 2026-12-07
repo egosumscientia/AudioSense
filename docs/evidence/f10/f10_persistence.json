@@ -1,0 +1,26 @@
+{
+  "f10": "persistence",
+  "backend": "postgresql",
+  "database": "postgresql://localhost:5432/aiaudiosense",
+  "checks": {
+    "backend_postgresql": true,
+    "assets_4": true,
+    "readings_144": true,
+    "query_deterministic": true,
+    "report_idempotent": true,
+    "data_persisted_after_reopen": true,
+    "plan_persisted_after_reopen": true,
+    "report_persisted_after_reopen": true
+  },
+  "all_checks_pass": true,
+  "elapsed_s": 0.1906,
+  "tests": {
+    "command": "F10_TEST_POSTGRES_URL=$F10_TEST_POSTGRES_URL pytest tests/test_f10_postgres.py -q",
+    "focused": 1,
+    "passed": true
+  },
+  "limitations": [
+    "PostgreSQL local; no se prueba alta disponibilidad ni replicacion.",
+    "Sin Docker ni Colima; el servicio se verifico en la instancia local."
+  ]
+}
