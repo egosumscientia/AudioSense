@@ -5,10 +5,15 @@ from app.acquisition.adapters.simulated import (
     SimulatedMultisensorAdapter,
     simulated_factory,
 )
+from app.acquisition.adapters.tcp import TcpFrameAdapter
+from app.acquisition.adapters.mqtt import MqttAdapter, MqttPublisher
 
 __all__ = [
     "AcquisitionAdapter",
     "ReadOnlyAdapterMixin",
     "SimulatedMultisensorAdapter",
     "simulated_factory",
+    "TcpFrameAdapter",
+    "MqttAdapter",
+    "MqttPublisher",
 ]

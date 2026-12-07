@@ -143,3 +143,16 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 - **F11:** aplicacion Android nativa compilada y ejecutada en emulador API 35; seis flujos, adquisicion simulada y microfono, almacen F09 con recuperacion idempotente y 16 pruebas. No se introducen estimadores; integridad SHA-256/CRC32/IEEE 754/F09 trazada. **Aceptada** en alcance software.
 - **F12:** no aceptada; bloqueo de entorno por ausencia de Xcode y SDK de simulador iOS. No se declara paridad Android/iOS.
 - **No conformidad normativa:** THD no reproduce IEEE 519 completo; dBFS legado no es AES17.
+
+### F09 ampliada — adquisición, transporte e ingesta
+
+| Fuente | Ecuación / sección | Implementación | Prueba / evidencia | Resultado |
+|---|---|---|---|---|
+| [rfc5905], [rfc3550], [rfc9110], [mohan1992aries] | Sincronización, jitter, idempotencia y recuperación F09.0 | `edge/clock.py`, `edge/storage.py`, `edge/service.py` | `test_f09_edge.py` | 15/15; pérdida no contabilizada 0 |
+| [ieee754_2019], [peterson1961crc], [nist_fips180_4] | Payload float64, CRC32 y SHA-256 | `edge/contracts.py`, `edge/storage.py` | `test_f09_edge.py`; inventario | Vectores CRC/SHA correctos |
+| [rfc9110] | Idempotencia por `block_id` | `acquisition/ingestion.py`, `stores.py` | `test_f09x_acquisition.py` | Duplicados rechazados; 0 pérdida |
+| [rfc3550] | Intervalos de secuencia y continuidad temporal | `acquisition/ingestion.py`; `edge/clock.py` | `test_f09x_acquisition.py` | 4 flujos, 100 bloques, 0 no contabilizado |
+| [oasis_mqtt_311] | CONNECT, SUBSCRIBE, PUBLISH QoS 1, PUBACK | `acquisition/adapters/mqtt.py` | `test_f09x_transports.py` | 3 bloques recibidos; duplicado descartado; 7/7 transportes |
+| [rfc8446] | TLS 1.2+ con verificación de certificado | `acquisition/adapters/mqtt.py`, `tcp.py` | `test_f09x_transports.py` | TLS TCP y MQTT con CA local; autenticación rechaza credenciales inválidas |
+| [rfc9293] | Transporte fiable y reconexión | `acquisition/adapters/tcp.py` | `test_f09x_transports.py` | Reconexión conserva secuencia; límite de marco rechazado |
+| [oasis_mqtt_311], [rfc9110] | Contrapresión y no confirmación de QoS 1 | `acquisition/adapters/mqtt.py` | `test_f09x_transports.py` | Cola acotada; ACK solo tras aceptación |

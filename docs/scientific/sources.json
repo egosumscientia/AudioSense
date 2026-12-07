@@ -52,7 +52,8 @@
         "conversion de muestras normalizadas a PCM16"
       ],
       "year": 2024
-    },    {
+    },
+    {
       "authors": [
         "Welch, P. D."
       ],
@@ -1149,6 +1150,67 @@
       ],
       "venue": "Lawrence Erlbaum Associates (2.a ed.)",
       "year": 1988
+    },
+    {
+      "id": "oasis_mqtt_311",
+      "authors": [
+        "OASIS"
+      ],
+      "title": "MQTT Version 3.1.1",
+      "year": 2014,
+      "type": "institutional_standard",
+      "venue": "OASIS Standard",
+      "url": "https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html",
+      "doi": null,
+      "license": "OASIS copyright; especificacion publica",
+      "redistribution": "reference_only",
+      "local_document": null,
+      "sha256": null,
+      "provenance": "OASIS official specification",
+      "used_for": [
+        "CONNECT, SUBSCRIBE, PUBLISH QoS 0/1, PUBACK y PINGREQ",
+        "contrato de bloques MQTT F09.4"
+      ]
+    },
+    {
+      "id": "rfc8446",
+      "authors": [
+        "Rescorla, E."
+      ],
+      "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+      "year": 2018,
+      "type": "institutional_standard",
+      "venue": "RFC 8446",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446",
+      "doi": null,
+      "license": "IETF Trust; RFC publico",
+      "redistribution": "reference_only",
+      "local_document": null,
+      "sha256": null,
+      "provenance": "IETF RFC Editor",
+      "used_for": [
+        "cifrado en transito TLS 1.2+ en adaptadores F09.4"
+      ]
+    },
+    {
+      "id": "rfc9293",
+      "authors": [
+        "Eddy, W."
+      ],
+      "title": "Transmission Control Protocol (TCP)",
+      "year": 2022,
+      "type": "institutional_standard",
+      "venue": "RFC 9293",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293",
+      "doi": null,
+      "license": "IETF Trust; RFC publico",
+      "redistribution": "reference_only",
+      "local_document": null,
+      "sha256": null,
+      "provenance": "IETF RFC Editor",
+      "used_for": [
+        "transporte fiable y reconexion TCP en F09.4"
+      ]
     }
   ],
   "updated": "2026-12-07"

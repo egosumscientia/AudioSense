@@ -1,0 +1,62 @@
+{
+  "phase": "F09.4",
+  "title": "Comunicaciones distribuidas MQTT y TCP/IP",
+  "date": "2026-12-07",
+  "line_base": "ef2638eb5bc51b5216131a7d3dac80c8c13d6443",
+  "services": {
+    "broker": "mosquitto 2.1.4 local",
+    "tcp_tls": "servidor TLS Python local",
+    "tls_min": "TLS 1.2"
+  },
+  "tests": {
+    "transports": "7/7",
+    "f09x_acquisition": "11/11",
+    "f09x_firmware": "6/6",
+    "f09x_inventory": "6/6",
+    "f09_edge_regression": "15/15"
+  },
+  "checks": {
+    "mqtt_qos1": "OK",
+    "mqtt_duplicate_rejected": true,
+    "mqtt_auth_rejected_wrong_password": true,
+    "mqtt_tls": "OK",
+    "tcp_tls": "OK",
+    "tcp_token_auth": "OK",
+    "tcp_reconnect": "OK",
+    "tcp_duplicate_rejected": true,
+    "tcp_frame_limit_rejected": true,
+    "bounded_queue": true,
+    "bounded_frame": true,
+    "idempotency_block_id": true
+  },
+  "artifacts": {
+    "backend/app/acquisition/adapters/tcp.py": {
+      "sha256": "e1a5e933cd86090807ae164ace6e6da7813c9ae289c3d197460130dc002bbc32",
+      "bytes": 9298
+    },
+    "backend/app/acquisition/adapters/mqtt.py": {
+      "sha256": "8ac0b0c2a87c5617b548a922c36ab59c29317f052c942c6db46fb084e297a6ad",
+      "bytes": 18557
+    },
+    "backend/app/acquisition/adapters/esp32_sim.py": {
+      "sha256": "3194f305f83ca44fa6686f044c9de2dd1730b47d431beec9bc4e5d25ec46699d",
+      "bytes": 5043
+    },
+    "backend/tests/test_f09x_transports.py": {
+      "sha256": "57694bdcf82cde489701fc81e658e4fb91d9288275a146a75ce4ff6f1133ed43",
+      "bytes": 13214
+    },
+    "docs/scientific/sources.json": {
+      "sha256": "cf9af6c12622a8bb996e8b4815036a41208ed25ef9e0a7a82eb9903bf7620b0f",
+      "bytes": 40460
+    }
+  },
+  "limitations": [
+    "Validado con mosquitto local y servidores simulados; no con broker, gateway o PLC industrial.",
+    "El firmware ESP32 no implementa TLS ni token; requiere gateway TLS o una version futura.",
+    "QoS 2, sesiones persistentes y clustering MQTT no estan implementados.",
+    "El contrato de bloques MQTT es propio de AudioSense; no es un estandar industrial.",
+    "No se prueba latencia, throughput ni estabilidad de red industrial."
+  ],
+  "accepted_scope": "F09.4 adaptadores MQTT/TCP con TLS, autenticacion, limites, reconexion, flujo e idempotencia; no se acepta aun F09 ampliada."
+}
