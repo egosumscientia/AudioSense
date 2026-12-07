@@ -1,0 +1,122 @@
+{
+  "stage": "F13.1",
+  "date": "2026-12-07",
+  "baseline_head": "646dc094b3f7385745434e1cf3fc6645b5a09324",
+  "frozen_preregistration": {
+    "verified": true,
+    "protocol_sha256": "9d47288637ab514fb376c22777ae736eee9af6b760bb11e4259ef1ea21484a53",
+    "freeze_file": "docs/evidence/f13/f13_0_freeze.json",
+    "verified_files": 7
+  },
+  "selection": {
+    "selection_manifest_sha256": "99b2fb76b787356d96b6ad121d136d841eea30eab299c3e00cd7921747cc8e53",
+    "signals": 960,
+    "groups": 96,
+    "n_per_group": 10,
+    "source": "MIMII original, Zenodo 3384388, CC BY-SA 4.0"
+  },
+  "extraction": {
+    "retained_dir": "/Volumes/ADATA-1TB/audiosense/f13/retained",
+    "files": 960,
+    "bytes": 2457676800,
+    "unique_sha256": 960,
+    "rehash_verified": 960,
+    "rehash_mismatches": 0,
+    "wav_metadata": "8 canales, 16000 Hz, 16 bit, 10,0 s; 960/960",
+    "reencoded": false
+  },
+  "manifests": {
+    "retained_files": {
+      "path": "/Volumes/ADATA-1TB/audiosense/f13/manifests/retained_files.json",
+      "repo_copy": "docs/evidence/f13/f13_1_retained_files.json",
+      "sha256": "054f60e3f350b576295cba4dc3d798512f123d8e83fd1bee8a9d7b815b545c4d"
+    },
+    "retained_manifest": {
+      "path": "/Volumes/ADATA-1TB/audiosense/f13/manifests/retained_manifest.json",
+      "repo_copy": "docs/evidence/f13/f13_1_retained_manifest.json",
+      "sha256": "e2ab6cc5d2c9ef38237953c7527adfdc21221c2460a2c8fb0afccaaa7e243f56"
+    },
+    "content_manifest_sha256": "1d8dd53708a2ad150efa49ec5078e1adc82ca174e1fc7722485af98b38b51f54"
+  },
+  "overlap": {
+    "used_clips": 3840,
+    "used_unique_sha256": 3840,
+    "f06_manifest": {
+      "path": "/Volumes/ADATA-1TB/audiosense/f04/mimii/manifests/f06/mimii_all_12.json",
+      "sha256": "4a13403ea8b242d1898b4d9dd019e855b0f68b2788f7cf717b22f7ac7e323662"
+    },
+    "f04_manifest": {
+      "path": "docs/evidence/f04/mimii_all_12.json",
+      "sha256": "bdd82d9b2d8537441d6687e72b5709cc0949a3e76a6e80ff405958ff8f91800c"
+    },
+    "f06_partitions_sha256": "315b8f463d5ae3337315ff0b57f37ac67c45d8d5054aa96f91d7924ca04f2853",
+    "id_overlap": 0,
+    "sha_overlap": 0
+  },
+  "archives": {
+    "count": 12,
+    "ok": 12,
+    "failed": 0,
+    "log": "docs/evidence/f13/f13_1_archives_sha256.log",
+    "log_sha256": "e9b63468fd4a5c8ee071a9cfa9dab3c2c26639ae27d37839f590eddece62dc4b",
+    "method": "shasum -a 256 -c sobre los 12 sidecars oficiales"
+  },
+  "distribution": {
+    "by_family": {
+      "fan": 240,
+      "pump": 240,
+      "slider": 240,
+      "valve": 240
+    },
+    "by_asset_label": {
+      "id_00": 240,
+      "id_02": 240,
+      "id_04": 240,
+      "id_06": 240
+    },
+    "by_family_asset_unique": 16,
+    "by_family_asset_counts": {
+      "fan/id_00": 60,
+      "fan/id_02": 60,
+      "fan/id_04": 60,
+      "fan/id_06": 60,
+      "pump/id_00": 60,
+      "pump/id_02": 60,
+      "pump/id_04": 60,
+      "pump/id_06": 60,
+      "slider/id_00": 60,
+      "slider/id_02": 60,
+      "slider/id_04": 60,
+      "slider/id_06": 60,
+      "valve/id_00": 60,
+      "valve/id_02": 60,
+      "valve/id_04": 60,
+      "valve/id_06": 60
+    },
+    "by_condition": {
+      "abnormal": 480,
+      "normal": 480
+    },
+    "groups": 96
+  },
+  "errata": {
+    "document": "docs/F13.1_ADENDA.md",
+    "sha256": "f1bf868f5a505c9ab1c46f01267e510e5f9011a7f1875d6659d9245f8d2415c6",
+    "original_protocol_sha256": "9d47288637ab514fb376c22777ae736eee9af6b760bb11e4259ef1ea21484a53",
+    "data_changed": false,
+    "correction": "240 clips por etiqueta de activo (4 etiquetas); 60 clips por par unico (familia, activo) (16 pares)"
+  },
+  "gate": {
+    "status": "pass",
+    "criteria": {
+      "960_hashes_verified": true,
+      "zero_content_overlap": true,
+      "12_archives_verified": true,
+      "manifests_frozen": true,
+      "frozen_preregistration_verified": true
+    }
+  },
+  "experiments_executed": 0,
+  "audio_analyzed": false,
+  "f13_2_started": false
+}

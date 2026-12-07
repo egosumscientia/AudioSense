@@ -1,0 +1,11 @@
+{
+  "manifest_version": "f13.1",
+  "selection_manifest_sha256": "99b2fb76b787356d96b6ad121d136d841eea30eab299c3e00cd7921747cc8e53",
+  "files_manifest": "retained_files.json",
+  "content_manifest_sha256": "1d8dd53708a2ad150efa49ec5078e1adc82ca174e1fc7722485af98b38b51f54",
+  "counts": {
+    "files": 960,
+    "bytes": 2457676800,
+    "unique_sha256": 960
+  }
+}
