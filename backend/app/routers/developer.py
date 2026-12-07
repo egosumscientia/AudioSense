@@ -6,7 +6,7 @@ from pathlib import Path
 from app.db import get_db
 from app.utils.model_loader import load_model
 from app.utils.train_if import train_and_save
-from app.utils.features import DEFAULT_WINDOW_SIZE
+from app.core.features import DEFAULT_WINDOW_SIZE
 
 router = APIRouter(prefix="/v2", tags=["Developer Mode"])
 

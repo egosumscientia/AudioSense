@@ -9,9 +9,11 @@ Demo/MVP para analisis rapido de audio industrial con IA. Incluye backend FastAP
 - Contenedores opcionales: Docker/Docker Compose (backend, frontend, Postgres).
 
 ## Estructura
-- `backend/app/main.py`: entry FastAPI, CORS, routers.
-- `backend/app/utils/audio_processing.py`: ingesta y metricas acusticas (dBFS, SNR estimado, flatness, bandas, crest, frecuencia dominante) + heuristica de tamizaje.
-- `backend/app/utils/units.py`: magnitudes/estimadores DSP puros, sin dependencias de FastAPI ni DB.
+- `backend/app/main.py`: entry FastAPI, CORS, routers (`/analyze` u otros endpoints).
+- `backend/app/core/`: nucleo independiente de FastAPI/DB (`dsp`, `features`, `heuristics`, `anomaly`, `training`, `ports`, `audio`).
+- `backend/app/adapters/`: implementaciones de infraestructura, p. ej. `SqlMeasurementSource`.
+- `backend/app/utils/audio_processing.py`: adaptador UploadFile -> nucleo acustico.
+- `backend/app/utils/units.py`, `utils/features.py`: shims de compatibilidad hacia `app.core`.
 - `backend/app/utils/data_generator.py`: datos sinteticos para mediciones y analisis.
 - `backend/app/routers/analysis.py`: `GET /analyses` (dashboard de mediciones).
 - `backend/app/routers/developer.py`: `/v2/generate|train|update|clear` para poblar/entrenar/testear.
@@ -97,7 +99,8 @@ python -m app.utils.realtime_simulator
 ## Pruebas
 - Unitarias con senales sinteticas de resultado conocido: `cd backend && pytest -q`.
 - Cubren RMS/dBFS, frecuencia dominante, flatness, SNR estimado, bandas/Nyquist, validacion de archivos y features.
-- No requieren PostgreSQL ni levantar servidores.
+- Cubren independencia del nucleo (sin FastAPI/SQLAlchemy/psycopg), entrenamiento con fuente en memoria e inferencia.
+- No requieren PostgreSQL ni levantar servidores; la app se importa sin abrir conexiones (el esquema se crea en el startup).
 
 ## Proximos pasos sugeridos
 - Tests de integracion (flujo `/v2/*` y consultas del dashboard) y CI simple.

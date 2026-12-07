@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.db import get_db
 from app.utils import model_loader
 from app.utils.train_if import train_and_save
-from app.utils.features import DEFAULT_WINDOW_SIZE
+from app.core.features import DEFAULT_WINDOW_SIZE
 
 router = APIRouter(prefix="/anomaly", tags=["Model"])
 

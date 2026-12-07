@@ -3,9 +3,10 @@ from sqlalchemy.orm import Session
 from sqlalchemy import text
 from datetime import datetime, timedelta
 import math
+from app.core.anomaly import score_window
+from app.core.features import compute_window_features
 from app.db import get_db
 from app.utils import model_loader
-from app.utils.features import compute_window_features, ensure_feature_vector
 
 router = APIRouter(prefix="/analyses", tags=["Analyses"])
 
@@ -54,9 +55,6 @@ def read_measurements(
     model_bundle = model_loader.get_model()
     have_model = bool(model_bundle and model_bundle.get("model") and model_bundle.get("scaler"))
     window_size = int(model_bundle.get("window_size", 0)) if have_model else 0
-    feature_names = model_bundle.get("feature_names", []) if have_model else []
-    scaler = model_bundle.get("scaler") if have_model else None
-    model = model_bundle.get("model") if have_model else None
     threshold = float(model_bundle.get("threshold", 0.0)) if have_model else None
 
     def geom_mean(vals: list[float]) -> float:
@@ -82,16 +80,16 @@ def read_measurements(
         gmean = geom_mean(window_vals)
         row["level_flatness_index"] = round(gmean / amean, 3) if amean > 0 else None
 
-        # Score/margen usando IsolationForest si hay datos suficientes
-        if have_model and scaler is not None and model is not None and threshold is not None and idx + 1 >= window_size:
+        # Score/margen usando IsolationForest si hay datos suficientes.
+        scored = None
+        if have_model and idx + 1 >= window_size:
             window_records = rows[idx + 1 - window_size : idx + 1]
-            feats = compute_window_features(window_records)
-            fv = ensure_feature_vector(feats, feature_names)
-            X = scaler.transform(fv)
-            score = float(model.score_samples(X)[0])
-            row["model_score"] = score
-            row["model_margin"] = score - threshold
-            row["model_threshold"] = threshold
+            scored = score_window(model_bundle, compute_window_features(window_records))
+
+        if scored is not None:
+            row["model_score"] = scored["anomaly_score"]
+            row["model_margin"] = scored["margin"]
+            row["model_threshold"] = scored["threshold"]
         else:
             row["model_score"] = None
             row["model_margin"] = None
@@ -239,9 +237,6 @@ def recent_anomalies(
     if not model_bundle:
         return [dict(r) | {"score": None, "threshold": None, "margin": None} for r in raw_rows]
 
-    feature_names = model_bundle.get("feature_names", [])
-    scaler = model_bundle.get("scaler")
-    model = model_bundle.get("model")
     threshold = float(model_bundle.get("threshold", 0.0))
     window_size = int(model_bundle.get("window_size", 0))
 
@@ -267,14 +262,11 @@ def recent_anomalies(
             .all()
         )
         window_records = list(reversed([dict(x) for x in window_rows]))
-        score = None
-        margin = None
-        if len(window_records) == window_size and scaler is not None and model is not None:
-            feats = compute_window_features(window_records)
-            fv = ensure_feature_vector(feats, feature_names)
-            X = scaler.transform(fv)
-            score = float(model.score_samples(X)[0])
-            margin = score - threshold
+        scored = None
+        if len(window_records) == window_size:
+            scored = score_window(
+                model_bundle, compute_window_features(window_records)
+            )
 
         events.append(
             {
@@ -282,9 +274,9 @@ def recent_anomalies(
                 "value": r.get("value"),
                 "frequency": r.get("frequency"),
                 "status": r.get("status"),
-                "score": score,
-                "threshold": threshold if score is not None else None,
-                "margin": margin,
+                "score": scored["anomaly_score"] if scored else None,
+                "threshold": scored["threshold"] if scored else None,
+                "margin": scored["margin"] if scored else None,
             }
         )
 

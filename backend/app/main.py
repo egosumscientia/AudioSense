@@ -1,12 +1,21 @@
 import logging
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from starlette.middleware.base import BaseHTTPMiddleware
-from app.routers import analysis, developer, anomaly
-import uvicorn
 
-app = FastAPI(title="AudioSense API")
+from app.db import init_db
+from app.routers import analysis, developer, anomaly
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # El esquema se crea al arrancar, no al importar el modulo.
+    init_db()
+    yield
+
+
+app = FastAPI(title="AudioSense API", lifespan=lifespan)
 
 origins = ["http://localhost:3000", "http://127.0.0.1:3000"]
 app.add_middleware(
@@ -44,4 +53,6 @@ async def analyze(file: UploadFile = File(...), machine_type: str = "generic"):
         )
 
 if __name__ == "__main__":
+    import uvicorn
+
     uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)

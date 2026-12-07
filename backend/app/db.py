@@ -28,5 +28,11 @@ def get_db():
 
 from app import models
 
-# Crear todas las tablas definidas en models.py
-models.Base.metadata.create_all(bind=engine)
+
+def init_db() -> None:
+    """Crea tablas de forma explicita (llamado desde el startup de FastAPI).
+
+    No se ejecuta al importar el modulo para que el nucleo y los routers
+    puedan importarse sin una base de datos disponible.
+    """
+    models.Base.metadata.create_all(bind=engine)
