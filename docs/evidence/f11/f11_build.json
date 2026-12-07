@@ -1,0 +1,49 @@
+{
+  "phase": "F11",
+  "date": "2026-12-07",
+  "baseline": "7a652d740f381ae92e94e0711d10e6e07f3f44e9",
+  "status": "accepted_software_scope",
+  "stack": {
+    "language": "Kotlin 2.0.21",
+    "ui": "Jetpack Compose BOM 2024.12.01 / Material3",
+    "gradle": "8.9",
+    "agp": "8.7.3",
+    "jdk": "17.0.21",
+    "compile_sdk": 35,
+    "target_sdk": 35,
+    "min_sdk": 26,
+    "http": "OkHttp 4.12.0",
+    "serialization": "kotlinx.serialization 1.7.3"
+  },
+  "apk": {
+    "path": "android/app/build/outputs/apk/debug/app-debug.apk",
+    "bytes": 11032704,
+    "sha256": "dbb25d7cf7a1e74742f4f6a570141b4aeae54fd00598a465299055105f10c54b",
+    "package": "com.audiosense.industrial",
+    "version": "f11-1.0"
+  },
+  "unit_tests": {
+    "total": 16,
+    "failures": 0,
+    "errors": 0,
+    "suites": [
+      "ContractTest",
+      "SegmentStoreTest",
+      "BufferAndPipelineTest"
+    ]
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 4,
+    "report": "android/app/build/reports/lint-results-debug.txt",
+    "warning_types": [
+      "GradleDependency (4)"
+    ]
+  },
+  "scientific_policy": {
+    "new_estimators": false,
+    "reused": "/v3/platform (F10) y /analyze (nucleo existente)",
+    "integrity": "SHA-256 FIPS 180-4; CRC32 ISO 3309; IEEE 754 float64 LE; idempotencia RFC 9110 9.2.2",
+    "note": "La app no implementa DSP ni estadistica; solo persiste bloques F09 y muestra resultados del backend."
+  }
+}

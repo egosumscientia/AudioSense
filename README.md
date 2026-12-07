@@ -1,11 +1,12 @@
 # AI-AudioSense
 
-Demo/MVP para analisis rapido de audio industrial con IA. Incluye backend FastAPI con procesamiento (librosa/NumPy) y frontend Next.js 14 con graficos en Recharts. Corre sobre PostgreSQL (aiaudiosense / audiouser / audiopwd) y puede orquestarse con Docker cuando haga falta.
+Demo/MVP para analisis rapido de audio industrial con IA. Incluye backend FastAPI con procesamiento (librosa/NumPy) y frontend Next.js 15.5.29 con graficos en Recharts. Corre sobre PostgreSQL (aiaudiosense / audiouser / audiopwd) y puede orquestarse con Docker cuando haga falta.
 
 ## Stack
 - Backend: Python 3.10, FastAPI, SQLAlchemy, librosa, NumPy.
 - Base de datos: Postgres (via `DATABASE_URL`), BD `aiaudiosense` usuario `audiouser` pwd `audiopwd`.
-- Frontend: Next.js 14 (React 18), TailwindCSS, Recharts.
+- Frontend: Next.js 15.5.29 (React 18), TailwindCSS, Recharts.
+- Android: Kotlin + Jetpack Compose (F11), emulador API 35; consume `/v3/platform`.
 - Contenedores opcionales: Docker/Docker Compose (backend, frontend, Postgres).
 
 ## Estructura
@@ -21,6 +22,7 @@ Demo/MVP para analisis rapido de audio industrial con IA. Incluye backend FastAP
 - `backend/app/models.py`: tablas `Analysis`, `Measurement`, `Model`, `Machine`.
 - `frontend/app/page.tsx`: landing + toggle modo dev, dashboard, charts, cards.
 - `frontend/app/components/*`: `DashboardView`, `ChartView`, `ResultCard`.
+- `android/`: aplicacion Android nativa F11 (Kotlin/Compose), pruebas y contratos F09.
 - `docker-compose.yml`: orquesta backend, frontend (3001->3000) y Postgres.
 
 ## Como correr en local (sin Docker)

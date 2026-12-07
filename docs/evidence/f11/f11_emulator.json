@@ -1,0 +1,123 @@
+{
+  "phase": "F11",
+  "date": "2026-12-07",
+  "device": "Android Emulator 37.3.10",
+  "android": "15",
+  "api": "35",
+  "abi": "arm64-v8a",
+  "model": "Android SDK built for arm64",
+  "resolution": "1080x2400",
+  "backend": {
+    "url": "http://10.0.2.2:8000",
+    "schema": "f10.1",
+    "repository": "postgresql"
+  },
+  "flows": {
+    "dashboard": {
+      "status": "pass",
+      "assets": 4,
+      "alarms": 11,
+      "readings": 144
+    },
+    "signals": {
+      "status": "pass",
+      "reading": "RD-fan-01-microphone-17",
+      "points": 500,
+      "spectrum_bins": 251,
+      "peak_hz": 240.0
+    },
+    "history": {
+      "status": "pass",
+      "total": 144,
+      "pages": 6,
+      "page2": "RD-compressor-01-microphone-06"
+    },
+    "compare": {
+      "status": "pass",
+      "metric": "rms_dbfs",
+      "welch_t": 0.03,
+      "p_value": 0.976241,
+      "cohen_d": 0.01
+    },
+    "acquisition_simulated": {
+      "status": "pass",
+      "blocks": 42,
+      "gaps": 2,
+      "sequence_last": 43,
+      "sha256_prefix": "97957447793b"
+    },
+    "acquisition_microphone": {
+      "status": "pass",
+      "blocks": 19,
+      "gaps": 0,
+      "sequence_last": 18,
+      "permission": "granted",
+      "note": "AudioRecord inicializado; sin validacion fisica"
+    },
+    "store_recovery": {
+      "status": "pass",
+      "recovered_blocks": 61,
+      "duplicates": 0,
+      "corrupt": 0,
+      "truncated_bytes": 0,
+      "sequence_gaps": 2,
+      "segments": 3,
+      "survives_force_stop": true
+    },
+    "analyze_backend": {
+      "status": "pass",
+      "result_type": "heuristic_estimate",
+      "validation": "unvalidated",
+      "rms_db": -16.58,
+      "dominant_hz": 200.0,
+      "samples": 4000
+    },
+    "offline": {
+      "status": "pass",
+      "dashboard": "cache",
+      "signal": "cache",
+      "history": "cache"
+    },
+    "settings": {
+      "status": "pass",
+      "test": "Conexion correcta · esquema f10.1 · repositorio postgresql"
+    },
+    "lifecycle": {
+      "status": "pass",
+      "on_stop_stops": true
+    },
+    "rotation": {
+      "status": "pass",
+      "landscape": "2400x1080"
+    },
+    "accessibility": {
+      "status": "pass",
+      "font_scale_1_3": true,
+      "content_descriptions": 1,
+      "text_nodes": 33,
+      "sample": [
+        "Forma de onda con 500 puntos, unidad amplitud digital (FS=1.0)"
+      ]
+    },
+    "stability": {
+      "status": "pass",
+      "android_runtime_errors": 0,
+      "pss_mb": 87,
+      "cpu_idle_pct": 100
+    },
+    "flows_passed": 6,
+    "flows_total": 6
+  },
+  "evidence": {
+    "screenshots": "/Volumes/ADATA-1TB/audiosense/f11/verification/screenshots",
+    "ui_dumps": "/Volumes/ADATA-1TB/audiosense/f11/verification/ui",
+    "logs": "/Volumes/ADATA-1TB/audiosense/f11/verification/logs"
+  },
+  "limitations": [
+    "Sin telefono fisico, calibracion ni validacion instrumental.",
+    "Microfono del emulador sin senal acustica real; solo se valido el adaptador y el ciclo de permisos.",
+    "No existe endpoint de ingesta F09/F10: la sincronizacion es local (persistencia, recuperacion, verificacion); no se sube audio.",
+    "Solo Android 15 API 35 arm64 en emulador; sin matriz de dispositivos.",
+    "dBFS no es SPL; el analisis /analyze es heuristico no validado y no es diagnostico."
+  ]
+}

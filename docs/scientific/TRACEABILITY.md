@@ -114,6 +114,19 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 | F10.4 | Informe reproducible con evidencia, unidades y limitaciones | `app/industrial/reports.py`, `reports.py: report_text_lines` | `test_informe_reproducible_con_evidencias_y_unidades` | SHA-256 estable; 24 señales; idempotente |
 | F10.5 | Exportación fiel CSV/PDF | `app/industrial/export.py` | `test_csv_conserva_unidades_procedencia_y_valores`, `test_pdf_estructura_xref_y_contenido` | Bytes deterministas; xref válido; valores 1e-12 |
 
+### F11 — aplicacion Android nativa
+
+| Fuente | Ecuacion / seccion | Implementacion | Prueba / evidencia | Resultado |
+|---|---|---|---|---|
+| [nist_fips180_4] | SHA-256 del payload (FIPS 180-4) | `android/.../acquisition/Contract.kt: Integrity.sha256Hex` | `ContractTest.sha256MatchesFips180PublishedVector` | SHA-256("abc") = `ba7816bf...f20015ad` |
+| [peterson1961crc] | CRC32 de registro (codigo ciclico) | `android/.../acquisition/SegmentStore.kt: encodeRecord/recover` | `ContractTest.crc32MatchesPublishedCheckValue` | CRC32("123456789") = 0xCBF43926 |
+| [ieee754_2019] | float64 little-endian | `Contract.kt: payloadBytes`; `SegmentStore` | `ContractTest.littleEndianPayloadIsIeee754`; `payloadHashMatchesIndependentPythonVector` | 1.0 -> `00 00 00 00 00 00 F0 3F`; hash independiente coincide |
+| [mohan1992aries], [rfc9110] | Recuperacion, registro previo e idempotencia | `SegmentStore.kt: recover, append` | `SegmentStoreTest.duplicateBlockIsRejectedAndIdempotentAfterReopen`, `recoveryTruncatesOnlyCorruptTail` | Duplicado rechazado; cola truncada; 61 bloques recuperados sin perdida ni duplicacion |
+| Contrato F09 | Formato `ASB1`, secuencia, gaps y buffer acotado | `Contract.kt`, `Pipeline.kt`, `SegmentStore.kt` | `SegmentStoreTest.writesF09RecordAndRecoversBlocks`, `BufferAndPipelineTest` | Formato compatible; gaps explicitos; politica drop/reject probada |
+| [microsoft_riff_wave], [aes17_2020] | WAV PCM16 mono y amplitud digital FS=1.0 | `Sources.kt: WavEncoder` | `ContractTest.wavHeaderIsCanonicalPcm16Mono`; POST /analyze real | Cabecera 16000 Hz, 16 bits, 200 bytes datos; analisis del backend recibido |
+| Sin fuente externa | Sincronizacion con servidor | No implementada: F09/F10 no definen ingesta | Revision de contratos | **No validada**; solo persistencia y verificacion local |
+| Politica F10 | Unidades y procedencia | Etiquetas `dBFS != SPL`, `synthetic/real`, `heuristic_estimate` | Capturas de emulador; `/analyze` | Sin presentar dBFS como SPL ni heuristica como diagnostico |
+
 ## Estado de validación
 
 - **Verificado numéricamente:** DFT/Parseval, normalizaciones, ventanas, Welch, STFT, Butterworth, envolvente Hilbert, métricas temporales, centroide/rolloff, flatness, bandas, armónicos y bandas laterales.
@@ -127,4 +140,6 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 - **F08:** laboratorio virtual y adquisición validados en repetibilidad, exactitud numérica, contratos y aislamiento; sensores simulados sin calibración física. **Aceptada** en alcance software.
 - **F09:** adquisición continua validada en cinco escenarios; pérdida explícita con invariante `esperados = persistidos + perdidos`; recuperación con truncado de cola y replay idempotente. La latencia usa reloj virtual y no mide el sistema operativo real. **Aceptada** en alcance software.
 - **F10.1–F10.6:** dashboard, históricos, comparación, informes, exportación y plano validados con 38 pruebas; unidades y procedencia declaradas; incertidumbre t de Student y Welch contrastadas numéricamente; suficiencia muestral explícita; exportación determinista; sin diagnóstico. **F10 aceptada y ratificada** en alcance software (`docs/ACEPTACION_F10.md`); verificación de frontend, PostgreSQL, seguridad y PDF Unicode en `docs/F10_VERIFICACION_CONSOLIDACION.md`. Las fuentes Noto Sans/Math se usan bajo SIL OFL 1.1 y no introducen estimadores nuevos.
+- **F11:** aplicacion Android nativa compilada y ejecutada en emulador API 35; seis flujos, adquisicion simulada y microfono, almacen F09 con recuperacion idempotente y 16 pruebas. No se introducen estimadores; integridad SHA-256/CRC32/IEEE 754/F09 trazada. **Aceptada** en alcance software.
+- **F12:** no aceptada; bloqueo de entorno por ausencia de Xcode y SDK de simulador iOS. No se declara paridad Android/iOS.
 - **No conformidad normativa:** THD no reproduce IEEE 519 completo; dBFS legado no es AES17.

@@ -15,6 +15,45 @@
   "sources": [
     {
       "authors": [
+        "IEEE"
+      ],
+      "doi": "10.1109/IEEESTD.2019.8766229",
+      "id": "ieee754_2019",
+      "license": "IEEE copyright; todos los derechos reservados",
+      "local_document": null,
+      "provenance": "IEEE Standards Association / DOI metadata",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "IEEE Standard for Floating-Point Arithmetic",
+      "type": "institutional_standard",
+      "url": "https://doi.org/10.1109/IEEESTD.2019.8766229",
+      "used_for": [
+        "representacion float64 little-endian del payload F09",
+        "vector de bytes IEEE 754 para 1.0"
+      ],
+      "venue": "IEEE Std 754-2019",
+      "year": 2019
+    },
+    {
+      "authors": [
+        "Microsoft"
+      ],
+      "id": "microsoft_riff_wave",
+      "license": "Documentacion oficial; uso referencial",
+      "local_document": null,
+      "provenance": "Microsoft Learn",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Resource Interchange File Format (RIFF) and WAVE PCM soundfile format",
+      "type": "institutional_documentation",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/xaudio2/resource-interchange-file-format--riff-",
+      "used_for": [
+        "cabecera WAV RIFF PCM16 mono para POST /analyze",
+        "conversion de muestras normalizadas a PCM16"
+      ],
+      "year": 2024
+    },    {
+      "authors": [
         "Welch, P. D."
       ],
       "doi": "10.1109/TAU.1967.1161901",

@@ -170,6 +170,17 @@ No se encontraron errores dimensionales en RMS, potencia media, integral PSD, Pa
 - **Verificación posterior:** build Next 15.5.29 y seis flujos en Chromium sin errores; persistencia PostgreSQL 8/8; PDF Unicode con señal y evidencia 23/23. No se introducen nuevos estimadores; los gráficos son visualización determinista y las fuentes Noto Sans/Math se usan bajo SIL OFL 1.1.
 - **Limitación:** datos sintéticos, sin calibración instrumental; comparaciones descriptivas, no diagnóstico.
 
-## 16. Conclusión
+## 16. F11 — aplicacion Android nativa
 
-Las capacidades DSP de F05 están numéricamente verificadas contra soluciones analíticas e implementaciones independientes. F06 tiene implementación y protocolo reproducibles, pero **no cumple los criterios pre-registrados de detección en MIMII**; el autoencoder oficial DCASE 2022 tampoco los cumple ni supera a F06.3. F08 fue aceptada en alcance software y F09 demuestra adquisición, pérdida explícita y recuperación con fuentes simuladas. F10 valida la plataforma web completa con 38 pruebas, comparaciones con incertidumbre, informes reproducibles, exportación determinista y plano accesible, sin diagnóstico. No existe validación física ni autorización para afirmar detección, diagnóstico, pronóstico o generalización industrial.
+- **Compilacion y ejecucion:** Kotlin 2.0.21, Compose BOM 2024.12.01, Gradle 8.9, AGP 8.7.3, JDK 17.0.21; APK de 11.032.704 bytes ejecutado en Android 15 API 35 arm64.
+- **Flujos:** panel, senal, historico, comparacion, adquisicion con analisis remoto y operacion offline; 6/6 verificados contra PostgreSQL con esquema f10.1.
+- **Adquisicion:** 42 bloques simulados y 19 de microfono; almacen F09 con 61 bloques recuperados, 3 segmentos, 2 gaps, 0 duplicados, 0 corruptos y 0 bytes truncados; conserva datos tras force-stop.
+- **Integridad:** SHA-256(abc) y CRC32("123456789") contra vectores publicados; payload float64 little-endian contrastado con Python; recuperacion truncada y replay idempotente probados.
+- **Pruebas:** 16/16 unitarias; lint 0 errores y 4 avisos de versiones; 0 errores AndroidRuntime; PSS 87 MB y CPU 0 % en reposo.
+- **Politica cientifica:** no se anaden estimadores; la app consume `/v3/platform` y `/analyze`. `dBFS != SPL`; el analisis heuristico se rotula `unvalidated` y no es diagnostico.
+- **F12:** no aceptada. No hay Xcode ni SDK de simulador iOS; no se declara paridad Android/iOS.
+- **Limitacion:** sin dispositivo fisico, calibracion ni senal acustica real; sin endpoint de ingesta F09/F10 para audio.
+
+## 17. Conclusión
+
+Las capacidades DSP de F05 están numéricamente verificadas contra soluciones analíticas e implementaciones independientes. F06 tiene implementación y protocolo reproducibles, pero **no cumple los criterios pre-registrados de detección en MIMII**; el autoencoder oficial DCASE 2022 tampoco los cumple ni supera a F06.3. F08 fue aceptada en alcance software y F09 demuestra adquisición, pérdida explícita y recuperación con fuentes simuladas. F10 valida la plataforma web completa con 38 pruebas, comparaciones con incertidumbre, informes reproducibles, exportación determinista y plano accesible, sin diagnóstico. F11 valida la aplicación Android nativa con 16 pruebas y seis flujos en emulador, sin nuevos estimadores. F12 no se acepta por ausencia de Xcode/iOS SDK y no se declara paridad. No existe validación física ni autorización para afirmar detección, diagnóstico, pronóstico o generalización industrial.

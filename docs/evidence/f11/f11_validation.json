@@ -1,0 +1,46 @@
+{
+  "phase": "F11",
+  "date": "2026-12-07",
+  "status": "accepted_software_scope",
+  "baseline": "7a652d740f381ae92e94e0711d10e6e07f3f44e9",
+  "checks": {
+    "compilacion_apk": true,
+    "pruebas_unitarias_16": true,
+    "lint_0_errores": true,
+    "panel_activos_sensores_salud": true,
+    "senal_onda_500": true,
+    "espectro_251_bins": true,
+    "indicadores_backend_16": true,
+    "historico_144_6_paginas": true,
+    "comparacion_welch_cohen": true,
+    "alarmas_no_diagnostico": true,
+    "adquisicion_simulada_42": true,
+    "adaptador_microfono_19": true,
+    "almacen_f09_recuperacion_61": true,
+    "persistencia_force_stop": true,
+    "offline_panel": true,
+    "offline_senal": true,
+    "offline_historico": true,
+    "analisis_backend_heuristico": true,
+    "ciclo_vida_on_stop": true,
+    "rotacion_y_fuente_130": true,
+    "sin_errores_runtime": true,
+    "backend_postgresql_f10_1": true,
+    "unidades_procedencia": true,
+    "sin_estimadores_nuevos": true
+  },
+  "checks_true": 24,
+  "checks_total": 24,
+  "artifacts": {
+    "docs/evidence/f11/f11_build.json": "1d73b91b9d8c80c333f83679d6e903d5c5b76e15da85698bf502f89ba9e5ba0b",
+    "docs/evidence/f11/f11_emulator.json": "6313a72b9c766d2fe7306fb93ef1ef1b1e8100a4f7c6c065a075620462a30aff",
+    "android/app/build/outputs/apk/debug/app-debug.apk": "dbb25d7cf7a1e74742f4f6a570141b4aeae54fd00598a465299055105f10c54b"
+  },
+  "limitations": [
+    "Sin dispositivo fisico ni validacion instrumental.",
+    "Microfono del emulador sin senal acustica real.",
+    "Sin endpoint de ingesta F09/F10 para audio; sincronizacion local.",
+    "Solo Android 15 API 35 arm64 en emulador.",
+    "dBFS no es SPL; /analyze heuristico no validado, no diagnostico."
+  ]
+}
