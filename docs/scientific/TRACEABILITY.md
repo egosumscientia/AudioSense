@@ -59,6 +59,16 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 | Protocolo F06 | Criterios originales y separación intra/entre activos | `partition_plan.json` | `asset_inventory.json` | DUE 00/01 desarrollo, 02 reservado; DG external confirmatorio |
 | Licencias | CC BY-NC-SA 4.0 / CC BY 4.0 | `LICENSES.md` | Registros oficiales de Zenodo | DUE no comercial; DG atribución |
 
+### F06.3 — detector personalizado y confirmación
+
+| Fuente | Ecuación / sección | Implementación | Prueba / evidencia | Resultado |
+|---|---|---|---|---|
+| [smith2011sasp], [smith2007dft] | STFT log-band + delta temporal | `core/timefreq.py`, `scripts/f06_3_develop.py` | `test_timefreq.py`, desarrollo | Representación finita; configuraciones evaluadas |
+| [mahalanobis1936], [ledoit2004] | Mahalanobis por activo/condición | `core/detection.py`, scripts F06.3 | Desarrollo 12 activos | 3/4 familias cumplen en desarrollo; valve no |
+| [dcase2021_baseline_ae], [dcase2022_baseline_ae], [dcase2022_task2] | Contraste AE log-mel / domain generalization | Documentación F06.3 | Revisión metodológica | Alternativa lineal eficiente; no equivalencia con AE |
+| [saito2015], [fawcett2006], [efron1979] | ROC-AUC, PR-AUC y bootstrap | `core/evaluation.py`, `scripts/f06_3_confirm.py` | Confirmación única | 0/5 familias cumplen criterios primarios |
+| Licencias F06.2 | DUE no comercial; DG CC BY 4.0 | `scripts/f06_3_*` | Revisión de datos usados | DUE no usado; DG usado solo en confirmación |
+
 ## Estado de validación
 
 - **Verificado numéricamente:** DFT/Parseval, normalizaciones, ventanas, Welch, STFT, Butterworth, envolvente Hilbert, métricas temporales, centroide/rolloff, flatness, bandas, armónicos y bandas laterales.
@@ -66,5 +76,6 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 - **No validado:** umbrales heurísticos, estimador de SNR, capacidad de detección/diagnóstico, calibración física, procesamiento de arreglo de micrófonos, dB SPL.
 - **F06 no validado:** los criterios pre-registrados de detección no se cumplen en MIMII para ninguna familia (0/4); la validación sintética solo demuestra el pipeline.
 - **F06.1:** causa demostrada de desplazamiento entre activos; la alternativa T-F intra-activo es prometedora (3/4 familias >0,75 AUC) pero la generalización entre activos falla y no hay activos no vistos para confirmación.
-- **F06.2:** banco independiente preparado y auditado; no se ha entrenado ni evaluado ningún modelo; F06 sigue no aceptada.
+- **F06.2:** banco independiente preparado y auditado; aceptado en alcance de datos.
+- **F06.3:** detector personalizado desarrollado y congelado; confirmación única en MIMII DG con 0/5 familias que cumplen criterios; F06 sigue no aceptada.
 - **No conformidad normativa:** THD no reproduce IEEE 519 completo; dBFS legado no es AES17.

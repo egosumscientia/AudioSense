@@ -1,0 +1,4213 @@
+{
+  "elapsed_s": 223.273,
+  "families": {
+    "bearing": {
+      "adapted_target": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": false,
+          "roc_auc_ok": false,
+          "sensitivity_ok": false,
+          "specificity_ok": false
+        },
+        "f1": 0.5482866043613707,
+        "fn": 62,
+        "fp": 83,
+        "pr_auc_median": 0.5433780749097206,
+        "precision": 0.5146198830409356,
+        "roc_auc_median": 0.546,
+        "sensitivity": 0.5866666666666667,
+        "specificity": 0.44666666666666666,
+        "tn": 67,
+        "tp": 88
+      },
+      "assets": {
+        "bearing/00": {
+          "adapted_target": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.5624870867768595,
+                  "upper": 0.704022950819672,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.4655773631222447,
+                  "upper": 0.6491867876958801,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.472202380952381,
+                  "upper": 0.5866666666666667,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.42596,
+                  "upper": 0.6600399999999998,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.68,
+                  "upper": 0.9,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.16,
+                  "upper": 0.4,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.54,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.6349206349206348,
+              "false_negative_rate": 0.19999999999999996,
+              "false_positive_rate": 0.72,
+              "fn": 10,
+              "fp": 36,
+              "n": 100,
+              "negative_predictive_value": 0.5833333333333334,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5433780749097206,
+              "precision": 0.5263157894736842,
+              "roc_auc": 0.546,
+              "sensitivity": 0.8,
+              "specificity": 0.28,
+              "threshold": 14.352130740578154,
+              "tn": 14,
+              "tp": 40
+            },
+            "threshold": 14.352130740578154
+          },
+          "cross_domain": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.6666666666666666,
+                  "upper": 0.6666666666666666,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.43248561813884756,
+                  "upper": 0.6058392122763256,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.5,
+                  "upper": 0.5,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.35198,
+                  "upper": 0.57685,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 1.0,
+                  "upper": 1.0,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.0,
+                  "upper": 0.0,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.5,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.6666666666666666,
+              "false_negative_rate": 0.0,
+              "false_positive_rate": 1.0,
+              "fn": 0,
+              "fp": 50,
+              "n": 100,
+              "negative_predictive_value": null,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.506538406322898,
+              "precision": 0.5,
+              "roc_auc": 0.4636,
+              "sensitivity": 1.0,
+              "specificity": 0.0,
+              "threshold": 14.104812989454633,
+              "tn": 0,
+              "tp": 50
+            },
+            "threshold": 14.104812989454633
+          },
+          "source_personalized": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.5401459854014597,
+                  "upper": 0.6394557823129251,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.4218117654028167,
+                  "upper": 0.5967851342717566,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.42528735632183906,
+                  "upper": 0.4893672429078014,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.34719,
+                  "upper": 0.57643,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.74,
+                  "upper": 0.92,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.0,
+                  "upper": 0.06,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.43,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.5957446808510639,
+              "false_negative_rate": 0.16000000000000003,
+              "false_positive_rate": 0.98,
+              "fn": 8,
+              "fp": 49,
+              "n": 100,
+              "negative_predictive_value": 0.1111111111111111,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.4808106750116572,
+              "precision": 0.46153846153846156,
+              "roc_auc": 0.46080000000000004,
+              "sensitivity": 0.84,
+              "specificity": 0.02,
+              "threshold": 14.104812989454633,
+              "tn": 1,
+              "tp": 42
+            },
+            "threshold": 14.104812989454633
+          },
+          "target_fewshot": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.6760563380281689,
+                  "upper": 0.7462686567164178,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.5107841604456711,
+                  "upper": 0.7038333963421999,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.523242600422833,
+                  "upper": 0.5952380952380952,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.5092,
+                  "upper": 0.7352399999999999,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.94,
+                  "upper": 1.0,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.12,
+                  "upper": 0.32049999999999956,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.6,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.7101449275362319,
+              "false_negative_rate": 0.020000000000000018,
+              "false_positive_rate": 0.78,
+              "fn": 1,
+              "fp": 39,
+              "n": 100,
+              "negative_predictive_value": 0.9166666666666666,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5988039057753947,
+              "precision": 0.5568181818181818,
+              "roc_auc": 0.6296,
+              "sensitivity": 0.98,
+              "specificity": 0.22,
+              "threshold": 13.640873698828983,
+              "tn": 11,
+              "tp": 49
+            },
+            "threshold": 13.640873698828983
+          }
+        },
+        "bearing/01": {
+          "adapted_target": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.4897959183673469,
+                  "upper": 0.7091206457094307,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.5412331822390383,
+                  "upper": 0.7769438338391039,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.4917963323145318,
+                  "upper": 0.6818458980044345,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.49838000000000005,
+                  "upper": 0.7352099999999999,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.48,
+                  "upper": 0.76,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.44,
+                  "upper": 0.7,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.5900000000000001,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.6019417475728155,
+              "false_negative_rate": 0.38,
+              "false_positive_rate": 0.43999999999999995,
+              "fn": 19,
+              "fp": 22,
+              "n": 100,
+              "negative_predictive_value": 0.5957446808510638,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.6329433002476395,
+              "precision": 0.5849056603773585,
+              "roc_auc": 0.6212000000000001,
+              "sensitivity": 0.62,
+              "specificity": 0.56,
+              "threshold": 13.970558595558238,
+              "tn": 28,
+              "tp": 31
+            },
+            "threshold": 13.970558595558238
+          },
+          "cross_domain": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.6666666666666666,
+                  "upper": 0.6802721088435374,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.45700757489127297,
+                  "upper": 0.6617874600211382,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.5,
+                  "upper": 0.5154639175257731,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.37438999999999995,
+                  "upper": 0.6164299999999999,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 1.0,
+                  "upper": 1.0,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.0,
+                  "upper": 0.06,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.51,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.6711409395973155,
+              "false_negative_rate": 0.0,
+              "false_positive_rate": 0.98,
+              "fn": 0,
+              "fp": 49,
+              "n": 100,
+              "negative_predictive_value": 1.0,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5377104851168549,
+              "precision": 0.5050505050505051,
+              "roc_auc": 0.4988,
+              "sensitivity": 1.0,
+              "specificity": 0.02,
+              "threshold": 13.667270223309833,
+              "tn": 1,
+              "tp": 50
+            },
+            "threshold": 13.667270223309833
+          },
+          "source_personalized": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.24444444444444446,
+                  "upper": 0.47828351449275364,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.3849497758698268,
+                  "upper": 0.5195114344457038,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.28119549418604656,
+                  "upper": 0.5116279069767442,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.2775500000000001,
+                  "upper": 0.50765,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.22,
+                  "upper": 0.48,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.34,
+                  "upper": 0.62,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.41000000000000003,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.3655913978494624,
+              "false_negative_rate": 0.6599999999999999,
+              "false_positive_rate": 0.52,
+              "fn": 33,
+              "fp": 26,
+              "n": 100,
+              "negative_predictive_value": 0.42105263157894735,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.4271514594458403,
+              "precision": 0.3953488372093023,
+              "roc_auc": 0.3936,
+              "sensitivity": 0.34,
+              "specificity": 0.48,
+              "threshold": 13.667270223309833,
+              "tn": 24,
+              "tp": 17
+            },
+            "threshold": 13.667270223309833
+          },
+          "target_fewshot": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.6306306306306306,
+                  "upper": 0.8,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.6642247921692009,
+                  "upper": 0.8851849526720234,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.5882119514472456,
+                  "upper": 0.760090909090909,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.68159,
+                  "upper": 0.86564,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.66,
+                  "upper": 0.88,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.48,
+                  "upper": 0.76,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.7,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.7222222222222223,
+              "false_negative_rate": 0.21999999999999997,
+              "false_positive_rate": 0.38,
+              "fn": 11,
+              "fp": 19,
+              "n": 100,
+              "negative_predictive_value": 0.7380952380952381,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.7685927323208557,
+              "precision": 0.6724137931034483,
+              "roc_auc": 0.7804000000000001,
+              "sensitivity": 0.78,
+              "specificity": 0.62,
+              "threshold": 13.910517625085328,
+              "tn": 31,
+              "tp": 39
+            },
+            "threshold": 13.910517625085328
+          }
+        },
+        "bearing/02": {
+          "adapted_target": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.24718407546122906,
+                  "upper": 0.4897959183673469,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.4251783740204216,
+                  "upper": 0.6037777758881308,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.28888888888888886,
+                  "upper": 0.5250328947368421,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.3207100000000001,
+                  "upper": 0.55242,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.22,
+                  "upper": 0.4604999999999996,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.36,
+                  "upper": 0.64,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.42000000000000004,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.36956521739130443,
+              "false_negative_rate": 0.6599999999999999,
+              "false_positive_rate": 0.5,
+              "fn": 33,
+              "fp": 25,
+              "n": 100,
+              "negative_predictive_value": 0.43103448275862066,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.4994828015832714,
+              "precision": 0.40476190476190477,
+              "roc_auc": 0.43320000000000003,
+              "sensitivity": 0.34,
+              "specificity": 0.5,
+              "threshold": 14.132493325483424,
+              "tn": 25,
+              "tp": 17
+            },
+            "threshold": 14.132493325483424
+          },
+          "cross_domain": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.24718407546122906,
+                  "upper": 0.4897959183673469,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.4268951277965735,
+                  "upper": 0.6060541309519436,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.28888888888888886,
+                  "upper": 0.5250328947368421,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.3254600000000001,
+                  "upper": 0.5564199999999999,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.22,
+                  "upper": 0.4604999999999996,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.36,
+                  "upper": 0.64,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.42000000000000004,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.36956521739130443,
+              "false_negative_rate": 0.6599999999999999,
+              "false_positive_rate": 0.5,
+              "fn": 33,
+              "fp": 25,
+              "n": 100,
+              "negative_predictive_value": 0.43103448275862066,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5010586844370972,
+              "precision": 0.40476190476190477,
+              "roc_auc": 0.4368,
+              "sensitivity": 0.34,
+              "specificity": 0.5,
+              "threshold": 14.120428104561352,
+              "tn": 25,
+              "tp": 17
+            },
+            "threshold": 14.120428104561352
+          },
+          "source_personalized": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.31570723684210533,
+                  "upper": 0.537037037037037,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.4070262170813857,
+                  "upper": 0.5780638008451795,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.32141172506738547,
+                  "upper": 0.5,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.31717000000000006,
+                  "upper": 0.54561,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.3,
+                  "upper": 0.58,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.24,
+                  "upper": 0.52,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.41000000000000003,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.42718446601941745,
+              "false_negative_rate": 0.56,
+              "false_positive_rate": 0.62,
+              "fn": 28,
+              "fp": 31,
+              "n": 100,
+              "negative_predictive_value": 0.40425531914893614,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.4735260773865624,
+              "precision": 0.41509433962264153,
+              "roc_auc": 0.43160000000000004,
+              "sensitivity": 0.44,
+              "specificity": 0.38,
+              "threshold": 14.120428104561352,
+              "tn": 19,
+              "tp": 22
+            },
+            "threshold": 14.120428104561352
+          },
+          "target_fewshot": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.08450704225352111,
+                  "upper": 0.32502906976744184,
+                  "valid_resamples": 999
+                },
+                "pr_auc": {
+                  "lower": 0.4094641666403517,
+                  "upper": 0.5789321426792835,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.14285714285714285,
+                  "upper": 0.43756249999999997,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.28479,
+                  "upper": 0.5072300000000001,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.06,
+                  "upper": 0.26049999999999957,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.46,
+                  "upper": 0.74,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.38,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.20512820512820512,
+              "false_negative_rate": 0.84,
+              "false_positive_rate": 0.4,
+              "fn": 42,
+              "fp": 20,
+              "n": 100,
+              "negative_predictive_value": 0.4166666666666667,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.4789743094609026,
+              "precision": 0.2857142857142857,
+              "roc_auc": 0.3908,
+              "sensitivity": 0.16,
+              "specificity": 0.6,
+              "threshold": 15.42816459243801,
+              "tn": 30,
+              "tp": 8
+            },
+            "threshold": 15.42816459243801
+          }
+        }
+      },
+      "config": {
+        "aggregation": "max",
+        "config": "max|0.89",
+        "target_specificity": 0.89
+      },
+      "cross_domain": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": false,
+          "roc_auc_ok": false,
+          "sensitivity_ok": true,
+          "specificity_ok": false
+        },
+        "f1": 0.59846547314578,
+        "fn": 33,
+        "fp": 124,
+        "pr_auc_median": 0.506538406322898,
+        "precision": 0.4854771784232365,
+        "roc_auc_median": 0.4636,
+        "sensitivity": 0.78,
+        "specificity": 0.17333333333333334,
+        "tn": 26,
+        "tp": 117
+      },
+      "source_personalized": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": false,
+          "roc_auc_ok": false,
+          "sensitivity_ok": false,
+          "specificity_ok": false
+        },
+        "f1": 0.4807121661721069,
+        "fn": 69,
+        "fp": 106,
+        "pr_auc_median": 0.4735260773865624,
+        "precision": 0.43315508021390375,
+        "roc_auc_median": 0.43160000000000004,
+        "sensitivity": 0.54,
+        "specificity": 0.29333333333333333,
+        "tn": 44,
+        "tp": 81
+      },
+      "target_fewshot": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": false,
+          "roc_auc_ok": false,
+          "sensitivity_ok": true,
+          "specificity_ok": false
+        },
+        "f1": 0.5925925925925927,
+        "fn": 54,
+        "fp": 78,
+        "pr_auc_median": 0.5988039057753947,
+        "precision": 0.5517241379310345,
+        "roc_auc_median": 0.6296,
+        "sensitivity": 0.64,
+        "specificity": 0.48,
+        "tn": 72,
+        "tp": 96
+      }
+    },
+    "fan": {
+      "adapted_target": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": false,
+          "roc_auc_ok": false,
+          "sensitivity_ok": true,
+          "specificity_ok": false
+        },
+        "f1": 0.574712643678161,
+        "fn": 50,
+        "fp": 98,
+        "pr_auc_median": 0.5830570055404127,
+        "precision": 0.5050505050505051,
+        "roc_auc_median": 0.5724,
+        "sensitivity": 0.6666666666666666,
+        "specificity": 0.3466666666666667,
+        "tn": 52,
+        "tp": 100
+      },
+      "assets": {
+        "fan/00": {
+          "adapted_target": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.6666666666666666,
+                  "upper": 0.6666666666666666,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.5562999627915723,
+                  "upper": 0.7442102702995447,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.5,
+                  "upper": 0.5,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.45396000000000003,
+                  "upper": 0.6816200000000001,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 1.0,
+                  "upper": 1.0,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.0,
+                  "upper": 0.0,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.5,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.6666666666666666,
+              "false_negative_rate": 0.0,
+              "false_positive_rate": 1.0,
+              "fn": 0,
+              "fp": 50,
+              "n": 100,
+              "negative_predictive_value": null,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.6530649264665702,
+              "precision": 0.5,
+              "roc_auc": 0.5760000000000001,
+              "sensitivity": 1.0,
+              "specificity": 0.0,
+              "threshold": 11.297772717279063,
+              "tn": 0,
+              "tp": 50
+            },
+            "threshold": 11.297772717279063
+          },
+          "cross_domain": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.6666666666666666,
+                  "upper": 0.6666666666666666,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.5444025527974063,
+                  "upper": 0.7347434808500173,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.5,
+                  "upper": 0.5,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.44995999999999997,
+                  "upper": 0.67964,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 1.0,
+                  "upper": 1.0,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.0,
+                  "upper": 0.0,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.5,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.6666666666666666,
+              "false_negative_rate": 0.0,
+              "false_positive_rate": 1.0,
+              "fn": 0,
+              "fp": 50,
+              "n": 100,
+              "negative_predictive_value": null,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.6359033384894974,
+              "precision": 0.5,
+              "roc_auc": 0.5651999999999999,
+              "sensitivity": 1.0,
+              "specificity": 0.0,
+              "threshold": 11.318623621906072,
+              "tn": 0,
+              "tp": 50
+            },
+            "threshold": 11.318623621906072
+          },
+          "source_personalized": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.522502937720329,
+                  "upper": 0.6843052631578946,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.5727530207033065,
+                  "upper": 0.7717671614897871,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.45588235294117646,
+                  "upper": 0.5890877957658779,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.4844,
+                  "upper": 0.71561,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.6,
+                  "upper": 0.84,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.2,
+                  "upper": 0.48,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.53,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.6050420168067228,
+              "false_negative_rate": 0.28,
+              "false_positive_rate": 0.6599999999999999,
+              "fn": 14,
+              "fp": 33,
+              "n": 100,
+              "negative_predictive_value": 0.5483870967741935,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.6765928698960624,
+              "precision": 0.5217391304347826,
+              "roc_auc": 0.6072000000000001,
+              "sensitivity": 0.72,
+              "specificity": 0.34,
+              "threshold": 11.318623621906072,
+              "tn": 17,
+              "tp": 36
+            },
+            "threshold": 11.318623621906072
+          },
+          "target_fewshot": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.6056338028169014,
+                  "upper": 0.6711432380251908,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.5887728150673536,
+                  "upper": 0.774892180245797,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.4673913043478261,
+                  "upper": 0.5102040816326531,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.4891400000000001,
+                  "upper": 0.71961,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.86,
+                  "upper": 1.0,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.0,
+                  "upper": 0.06,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.48,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.6438356164383562,
+              "false_negative_rate": 0.06000000000000005,
+              "false_positive_rate": 0.98,
+              "fn": 3,
+              "fp": 49,
+              "n": 100,
+              "negative_predictive_value": 0.25,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.6853997127545979,
+              "precision": 0.4895833333333333,
+              "roc_auc": 0.6124,
+              "sensitivity": 0.94,
+              "specificity": 0.02,
+              "threshold": 11.299627629786588,
+              "tn": 1,
+              "tp": 47
+            },
+            "threshold": 11.299627629786588
+          }
+        },
+        "fan/01": {
+          "adapted_target": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.23684210526315788,
+                  "upper": 0.5121951219512195,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.45392178224520235,
+                  "upper": 0.657817826046845,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.36837719298245614,
+                  "upper": 0.6666666666666666,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.38835,
+                  "upper": 0.6256099999999998,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.18,
+                  "upper": 0.44,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.6,
+                  "upper": 0.84,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.51,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.379746835443038,
+              "false_negative_rate": 0.7,
+              "false_positive_rate": 0.28,
+              "fn": 35,
+              "fp": 14,
+              "n": 100,
+              "negative_predictive_value": 0.5070422535211268,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5375341908026862,
+              "precision": 0.5172413793103449,
+              "roc_auc": 0.5152,
+              "sensitivity": 0.3,
+              "specificity": 0.72,
+              "threshold": 11.525767973953155,
+              "tn": 36,
+              "tp": 15
+            },
+            "threshold": 11.525767973953155
+          },
+          "cross_domain": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.31992682926829275,
+                  "upper": 0.5747126436781609,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.45561510621334134,
+                  "upper": 0.662011366720518,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.42101018675721563,
+                  "upper": 0.6897749042145593,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.39478,
+                  "upper": 0.63161,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.25950000000000045,
+                  "upper": 0.52,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.56,
+                  "upper": 0.82,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.54,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.4523809523809524,
+              "false_negative_rate": 0.62,
+              "false_positive_rate": 0.30000000000000004,
+              "fn": 31,
+              "fp": 15,
+              "n": 100,
+              "negative_predictive_value": 0.5303030303030303,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5410378241417644,
+              "precision": 0.5588235294117647,
+              "roc_auc": 0.5184,
+              "sensitivity": 0.38,
+              "specificity": 0.7,
+              "threshold": 11.52537118819543,
+              "tn": 35,
+              "tp": 19
+            },
+            "threshold": 11.52537118819543
+          },
+          "source_personalized": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.41850538854225755,
+                  "upper": 0.6666666666666666,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.48393542189440647,
+                  "upper": 0.6932180217625209,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.5128048780487805,
+                  "upper": 0.7575757575757576,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.46556000000000003,
+                  "upper": 0.7000299999999999,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.34,
+                  "upper": 0.62,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.6,
+                  "upper": 0.84,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.6,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.5454545454545454,
+              "false_negative_rate": 0.52,
+              "false_positive_rate": 0.28,
+              "fn": 26,
+              "fp": 14,
+              "n": 100,
+              "negative_predictive_value": 0.5806451612903226,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5623352079137781,
+              "precision": 0.631578947368421,
+              "roc_auc": 0.5828,
+              "sensitivity": 0.48,
+              "specificity": 0.72,
+              "threshold": 11.52537118819543,
+              "tn": 36,
+              "tp": 24
+            },
+            "threshold": 11.52537118819543
+          },
+          "target_fewshot": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.48647385703460466,
+                  "upper": 0.6782608695652174,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.4779738085013495,
+                  "upper": 0.6877074724051363,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.45758994944989595,
+                  "upper": 0.6274509803921569,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.42872000000000005,
+                  "upper": 0.65682,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.5,
+                  "upper": 0.76,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.32,
+                  "upper": 0.6,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.55,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.5871559633027523,
+              "false_negative_rate": 0.36,
+              "false_positive_rate": 0.54,
+              "fn": 18,
+              "fp": 27,
+              "n": 100,
+              "negative_predictive_value": 0.5609756097560976,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5759481547787654,
+              "precision": 0.5423728813559322,
+              "roc_auc": 0.5456000000000001,
+              "sensitivity": 0.64,
+              "specificity": 0.46,
+              "threshold": 11.3129387918153,
+              "tn": 23,
+              "tp": 32
+            },
+            "threshold": 11.3129387918153
+          }
+        },
+        "fan/02": {
+          "adapted_target": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.5083753244770196,
+                  "upper": 0.6666666666666667,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.4938791422724756,
+                  "upper": 0.7054163520964457,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.440645865434001,
+                  "upper": 0.5757575757575758,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.45638,
+                  "upper": 0.68402,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.56,
+                  "upper": 0.82,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.2,
+                  "upper": 0.46,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.51,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.5882352941176471,
+              "false_negative_rate": 0.30000000000000004,
+              "false_positive_rate": 0.6799999999999999,
+              "fn": 15,
+              "fp": 34,
+              "n": 100,
+              "negative_predictive_value": 0.5161290322580645,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5830570055404127,
+              "precision": 0.5072463768115942,
+              "roc_auc": 0.5724,
+              "sensitivity": 0.7,
+              "specificity": 0.32,
+              "threshold": 11.236664738644764,
+              "tn": 16,
+              "tp": 35
+            },
+            "threshold": 11.236664738644764
+          },
+          "cross_domain": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.5119192982456141,
+                  "upper": 0.6717618320610687,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.4860800960626304,
+                  "upper": 0.6918116923451856,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.44285128805620605,
+                  "upper": 0.5714810924369748,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.45080000000000003,
+                  "upper": 0.6788200000000001,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.6,
+                  "upper": 0.84,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.18,
+                  "upper": 0.44,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.51,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.5950413223140496,
+              "false_negative_rate": 0.28,
+              "false_positive_rate": 0.7,
+              "fn": 14,
+              "fp": 35,
+              "n": 100,
+              "negative_predictive_value": 0.5172413793103449,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5673909745985267,
+              "precision": 0.5070422535211268,
+              "roc_auc": 0.566,
+              "sensitivity": 0.72,
+              "specificity": 0.3,
+              "threshold": 11.234921064650573,
+              "tn": 15,
+              "tp": 36
+            },
+            "threshold": 11.234921064650573
+          },
+          "source_personalized": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.5185019841269841,
+                  "upper": 0.6973378812828354,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.6917935752169597,
+                  "upper": 0.8527777943054825,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.48333333333333334,
+                  "upper": 0.6376874062968515,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.58919,
+                  "upper": 0.7944,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.54,
+                  "upper": 0.8,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.32,
+                  "upper": 0.6,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.5700000000000001,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.6126126126126127,
+              "false_negative_rate": 0.31999999999999995,
+              "false_positive_rate": 0.54,
+              "fn": 16,
+              "fp": 27,
+              "n": 100,
+              "negative_predictive_value": 0.5897435897435898,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.7723553417259484,
+              "precision": 0.5573770491803278,
+              "roc_auc": 0.694,
+              "sensitivity": 0.68,
+              "specificity": 0.46,
+              "threshold": 11.234921064650573,
+              "tn": 23,
+              "tp": 34
+            },
+            "threshold": 11.234921064650573
+          },
+          "target_fewshot": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.4955752212389381,
+                  "upper": 0.6666666666666667,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.5396862861290863,
+                  "upper": 0.7493231237053015,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.4461111111111112,
+                  "upper": 0.5862068965517241,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.4847100000000001,
+                  "upper": 0.70561,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.54,
+                  "upper": 0.8,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.22,
+                  "upper": 0.5,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.52,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.5862068965517241,
+              "false_negative_rate": 0.31999999999999995,
+              "false_positive_rate": 0.64,
+              "fn": 16,
+              "fp": 32,
+              "n": 100,
+              "negative_predictive_value": 0.5294117647058824,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.6329349304498777,
+              "precision": 0.5151515151515151,
+              "roc_auc": 0.5972,
+              "sensitivity": 0.68,
+              "specificity": 0.36,
+              "threshold": 11.27565888358609,
+              "tn": 18,
+              "tp": 34
+            },
+            "threshold": 11.27565888358609
+          }
+        }
+      },
+      "config": {
+        "aggregation": "top10",
+        "config": "top10|0.70",
+        "target_specificity": 0.7,
+        "test": {
+          "pr_auc": 0.8933385210034828,
+          "roc_auc": 0.77,
+          "sensitivity": 0.6166666666666667,
+          "specificity": 0.8666666666666667
+        }
+      },
+      "cross_domain": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": false,
+          "roc_auc_ok": false,
+          "sensitivity_ok": true,
+          "specificity_ok": false
+        },
+        "f1": 0.5915492957746479,
+        "fn": 45,
+        "fp": 100,
+        "pr_auc_median": 0.5673909745985267,
+        "precision": 0.5121951219512195,
+        "roc_auc_median": 0.5651999999999999,
+        "sensitivity": 0.7,
+        "specificity": 0.3333333333333333,
+        "tn": 50,
+        "tp": 105
+      },
+      "source_personalized": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": true,
+          "roc_auc_ok": false,
+          "sensitivity_ok": true,
+          "specificity_ok": false
+        },
+        "f1": 0.5911949685534592,
+        "fn": 56,
+        "fp": 74,
+        "pr_auc_median": 0.6765928698960624,
+        "precision": 0.5595238095238095,
+        "roc_auc_median": 0.6072000000000001,
+        "sensitivity": 0.6266666666666667,
+        "specificity": 0.5066666666666667,
+        "tn": 76,
+        "tp": 94
+      },
+      "target_fewshot": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": false,
+          "roc_auc_ok": false,
+          "sensitivity_ok": true,
+          "specificity_ok": false
+        },
+        "f1": 0.6091644204851752,
+        "fn": 37,
+        "fp": 108,
+        "pr_auc_median": 0.6329349304498777,
+        "precision": 0.5113122171945701,
+        "roc_auc_median": 0.5972,
+        "sensitivity": 0.7533333333333333,
+        "specificity": 0.28,
+        "tn": 42,
+        "tp": 113
+      }
+    },
+    "gearbox": {
+      "adapted_target": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": false,
+          "roc_auc_ok": false,
+          "sensitivity_ok": false,
+          "specificity_ok": true
+        },
+        "f1": 0.20105820105820107,
+        "fn": 131,
+        "fp": 20,
+        "pr_auc_median": 0.538613476016452,
+        "precision": 0.48717948717948717,
+        "roc_auc_median": 0.6012,
+        "sensitivity": 0.12666666666666668,
+        "specificity": 0.8666666666666667,
+        "tn": 130,
+        "tp": 19
+      },
+      "assets": {
+        "gearbox/00": {
+          "adapted_target": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.13559322033898308,
+                  "upper": 0.417910447761194,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.5547782397358443,
+                  "upper": 0.7691951946127777,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.4,
+                  "upper": 0.8751838235294116,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.54837,
+                  "upper": 0.76521,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.08,
+                  "upper": 0.3,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.82,
+                  "upper": 0.98,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.54,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.28124999999999994,
+              "false_negative_rate": 0.8200000000000001,
+              "false_positive_rate": 0.09999999999999998,
+              "fn": 41,
+              "fp": 5,
+              "n": 100,
+              "negative_predictive_value": 0.5232558139534884,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.6540925514005183,
+              "precision": 0.6428571428571429,
+              "roc_auc": 0.6664,
+              "sensitivity": 0.18,
+              "specificity": 0.9,
+              "threshold": 14.338715614793319,
+              "tn": 45,
+              "tp": 9
+            },
+            "threshold": 14.338715614793319
+          },
+          "cross_domain": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.12693452380952389,
+                  "upper": 0.3939393939393939,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.5538139389633358,
+                  "upper": 0.7666496745549011,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.36363636363636365,
+                  "upper": 0.8668749999999998,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.54357,
+                  "upper": 0.75241,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.08,
+                  "upper": 0.26,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.82,
+                  "upper": 0.98,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.53,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.253968253968254,
+              "false_negative_rate": 0.84,
+              "false_positive_rate": 0.09999999999999998,
+              "fn": 42,
+              "fp": 5,
+              "n": 100,
+              "negative_predictive_value": 0.5172413793103449,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.6519332165537047,
+              "precision": 0.6153846153846154,
+              "roc_auc": 0.6576,
+              "sensitivity": 0.16,
+              "specificity": 0.9,
+              "threshold": 14.385545485264485,
+              "tn": 45,
+              "tp": 8
+            },
+            "threshold": 14.385545485264485
+          },
+          "source_personalized": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.19664198836594401,
+                  "upper": 0.47887323943661975,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.6084302960415666,
+                  "upper": 0.7985901891385704,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.5,
+                  "upper": 0.9230769230769231,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.5751000000000002,
+                  "upper": 0.77881,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.12,
+                  "upper": 0.34,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.84,
+                  "upper": 0.98,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.5700000000000001,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.3384615384615385,
+              "false_negative_rate": 0.78,
+              "false_positive_rate": 0.07999999999999996,
+              "fn": 39,
+              "fp": 4,
+              "n": 100,
+              "negative_predictive_value": 0.5411764705882353,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.7006825030086593,
+              "precision": 0.7333333333333333,
+              "roc_auc": 0.6796,
+              "sensitivity": 0.22,
+              "specificity": 0.92,
+              "threshold": 14.385545485264485,
+              "tn": 46,
+              "tp": 11
+            },
+            "threshold": 14.385545485264485
+          },
+          "target_fewshot": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.6619718309859155,
+                  "upper": 0.7259259259259259,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.5563122164943636,
+                  "upper": 0.7666039720728796,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.5102040816326531,
+                  "upper": 0.5747126436781609,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.5588,
+                  "upper": 0.78203,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.94,
+                  "upper": 1.0,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.06,
+                  "upper": 0.26,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.57,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.6950354609929078,
+              "false_negative_rate": 0.020000000000000018,
+              "false_positive_rate": 0.84,
+              "fn": 1,
+              "fp": 42,
+              "n": 100,
+              "negative_predictive_value": 0.8888888888888888,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.6445943033558971,
+              "precision": 0.5384615384615384,
+              "roc_auc": 0.6744,
+              "sensitivity": 0.98,
+              "specificity": 0.16,
+              "threshold": 12.784020902065928,
+              "tn": 8,
+              "tp": 49
+            },
+            "threshold": 12.784020902065928
+          }
+        },
+        "gearbox/01": {
+          "adapted_target": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.03389830508474577,
+                  "upper": 0.24788461538461512,
+                  "valid_resamples": 983
+                },
+                "pr_auc": {
+                  "lower": 0.4154746971375561,
+                  "upper": 0.5800289923293994,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.09090909090909091,
+                  "upper": 0.6666666666666666,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.34840000000000004,
+                  "upper": 0.57327,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.02,
+                  "upper": 0.16,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.76,
+                  "upper": 0.94,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.47,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.13114754098360654,
+              "false_negative_rate": 0.92,
+              "false_positive_rate": 0.14,
+              "fn": 46,
+              "fp": 7,
+              "n": 100,
+              "negative_predictive_value": 0.48314606741573035,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.47297880619908766,
+              "precision": 0.36363636363636365,
+              "roc_auc": 0.466,
+              "sensitivity": 0.08,
+              "specificity": 0.86,
+              "threshold": 14.843171804251115,
+              "tn": 43,
+              "tp": 4
+            },
+            "threshold": 14.843171804251115
+          },
+          "cross_domain": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.03389830508474577,
+                  "upper": 0.24788461538461512,
+                  "valid_resamples": 983
+                },
+                "pr_auc": {
+                  "lower": 0.4131880565292343,
+                  "upper": 0.5778854555044224,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.09090909090909091,
+                  "upper": 0.6666666666666666,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.34559999999999996,
+                  "upper": 0.572,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.02,
+                  "upper": 0.16,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.76,
+                  "upper": 0.94,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.47,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.13114754098360654,
+              "false_negative_rate": 0.92,
+              "false_positive_rate": 0.14,
+              "fn": 46,
+              "fp": 7,
+              "n": 100,
+              "negative_predictive_value": 0.48314606741573035,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.4710996599835709,
+              "precision": 0.36363636363636365,
+              "roc_auc": 0.46399999999999997,
+              "sensitivity": 0.08,
+              "specificity": 0.86,
+              "threshold": 14.997912590745385,
+              "tn": 43,
+              "tp": 4
+            },
+            "threshold": 14.997912590745385
+          },
+          "source_personalized": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.17238916256157638,
+                  "upper": 0.4473684210526316,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.4997521400275139,
+                  "upper": 0.7118905310992674,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.35,
+                  "upper": 0.75,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.506,
+                  "upper": 0.73083,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.12,
+                  "upper": 0.34,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.7,
+                  "upper": 0.92,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.52,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.3142857142857143,
+              "false_negative_rate": 0.78,
+              "false_positive_rate": 0.18000000000000005,
+              "fn": 39,
+              "fp": 9,
+              "n": 100,
+              "negative_predictive_value": 0.5125,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5879710604487289,
+              "precision": 0.55,
+              "roc_auc": 0.6236,
+              "sensitivity": 0.22,
+              "specificity": 0.82,
+              "threshold": 14.997912590745385,
+              "tn": 41,
+              "tp": 11
+            },
+            "threshold": 14.997912590745385
+          },
+          "target_fewshot": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.45614035087719296,
+                  "upper": 0.638655462184874,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.4133601201079031,
+                  "upper": 0.5775878342883133,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.4166666666666667,
+                  "upper": 0.5616652397260274,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.34999,
+                  "upper": 0.5828099999999999,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.5,
+                  "upper": 0.76,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.22,
+                  "upper": 0.48,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.49,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.5565217391304347,
+              "false_negative_rate": 0.36,
+              "false_positive_rate": 0.6599999999999999,
+              "fn": 18,
+              "fp": 33,
+              "n": 100,
+              "negative_predictive_value": 0.4857142857142857,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.47139048002046413,
+              "precision": 0.49230769230769234,
+              "roc_auc": 0.4672,
+              "sensitivity": 0.64,
+              "specificity": 0.34,
+              "threshold": 14.015441504477604,
+              "tn": 17,
+              "tp": 32
+            },
+            "threshold": 14.015441504477604
+          }
+        },
+        "gearbox/02": {
+          "adapted_target": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.06451612903225806,
+                  "upper": 0.31919224211423664,
+                  "valid_resamples": 998
+                },
+                "pr_auc": {
+                  "lower": 0.4707900279204822,
+                  "upper": 0.6576456900536081,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.16666666666666666,
+                  "upper": 0.6666666666666666,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.48357,
+                  "upper": 0.70924,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.04,
+                  "upper": 0.22,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.72,
+                  "upper": 0.94,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.48,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.1875,
+              "false_negative_rate": 0.88,
+              "false_positive_rate": 0.16000000000000003,
+              "fn": 44,
+              "fp": 8,
+              "n": 100,
+              "negative_predictive_value": 0.4883720930232558,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.538613476016452,
+              "precision": 0.42857142857142855,
+              "roc_auc": 0.6012,
+              "sensitivity": 0.12,
+              "specificity": 0.84,
+              "threshold": 14.57908145816973,
+              "tn": 42,
+              "tp": 6
+            },
+            "threshold": 14.57908145816973
+          },
+          "cross_domain": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.06557377049180327,
+                  "upper": 0.3238915715539944,
+                  "valid_resamples": 998
+                },
+                "pr_auc": {
+                  "lower": 0.4666237744414852,
+                  "upper": 0.6517777132572218,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.18181818181818182,
+                  "upper": 0.7146103896103894,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.48075999999999997,
+                  "upper": 0.70242,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.04,
+                  "upper": 0.22,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.76,
+                  "upper": 0.94,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.49,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.19047619047619047,
+              "false_negative_rate": 0.88,
+              "false_positive_rate": 0.14,
+              "fn": 44,
+              "fp": 7,
+              "n": 100,
+              "negative_predictive_value": 0.4942528735632184,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5357696535686821,
+              "precision": 0.46153846153846156,
+              "roc_auc": 0.5955999999999999,
+              "sensitivity": 0.12,
+              "specificity": 0.86,
+              "threshold": 14.619530741771753,
+              "tn": 43,
+              "tp": 6
+            },
+            "threshold": 14.619530741771753
+          },
+          "source_personalized": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.36111111111111116,
+                  "upper": 0.620727969348659,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.46671351786111764,
+                  "upper": 0.6703262746597417,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.5199310344827587,
+                  "upper": 0.8260869565217391,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.46598000000000006,
+                  "upper": 0.6916399999999999,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.26,
+                  "upper": 0.54,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.68,
+                  "upper": 0.92,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.6000000000000001,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.5,
+              "false_negative_rate": 0.6,
+              "false_positive_rate": 0.19999999999999996,
+              "fn": 30,
+              "fp": 10,
+              "n": 100,
+              "negative_predictive_value": 0.5714285714285714,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5362760261376911,
+              "precision": 0.6666666666666666,
+              "roc_auc": 0.5736,
+              "sensitivity": 0.4,
+              "specificity": 0.8,
+              "threshold": 14.619530741771753,
+              "tn": 40,
+              "tp": 20
+            },
+            "threshold": 14.619530741771753
+          },
+          "target_fewshot": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.608695652173913,
+                  "upper": 0.7586206896551725,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.46885958227196567,
+                  "upper": 0.6517474790153833,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.5277590090090091,
+                  "upper": 0.6716417910447762,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.48598,
+                  "upper": 0.7168,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.68,
+                  "upper": 0.9,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.32,
+                  "upper": 0.6,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.63,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.6837606837606838,
+              "false_negative_rate": 0.19999999999999996,
+              "false_positive_rate": 0.54,
+              "fn": 10,
+              "fp": 27,
+              "n": 100,
+              "negative_predictive_value": 0.696969696969697,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5376503006757757,
+              "precision": 0.5970149253731343,
+              "roc_auc": 0.606,
+              "sensitivity": 0.8,
+              "specificity": 0.46,
+              "threshold": 13.499126155034803,
+              "tn": 23,
+              "tp": 40
+            },
+            "threshold": 13.499126155034803
+          }
+        }
+      },
+      "config": {
+        "aggregation": "max",
+        "config": "max|0.89",
+        "target_specificity": 0.89
+      },
+      "cross_domain": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": false,
+          "roc_auc_ok": false,
+          "sensitivity_ok": false,
+          "specificity_ok": true
+        },
+        "f1": 0.1925133689839572,
+        "fn": 132,
+        "fp": 19,
+        "pr_auc_median": 0.5357696535686821,
+        "precision": 0.4864864864864865,
+        "roc_auc_median": 0.5955999999999999,
+        "sensitivity": 0.12,
+        "specificity": 0.8733333333333333,
+        "tn": 131,
+        "tp": 18
+      },
+      "source_personalized": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": false,
+          "roc_auc_ok": false,
+          "sensitivity_ok": false,
+          "specificity_ok": true
+        },
+        "f1": 0.3906976744186047,
+        "fn": 108,
+        "fp": 23,
+        "pr_auc_median": 0.5879710604487289,
+        "precision": 0.6461538461538462,
+        "roc_auc_median": 0.6236,
+        "sensitivity": 0.28,
+        "specificity": 0.8466666666666667,
+        "tn": 127,
+        "tp": 42
+      },
+      "target_fewshot": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": false,
+          "roc_auc_ok": false,
+          "sensitivity_ok": true,
+          "specificity_ok": false
+        },
+        "f1": 0.6487935656836461,
+        "fn": 29,
+        "fp": 102,
+        "pr_auc_median": 0.5376503006757757,
+        "precision": 0.5426008968609866,
+        "roc_auc_median": 0.606,
+        "sensitivity": 0.8066666666666666,
+        "specificity": 0.32,
+        "tn": 48,
+        "tp": 121
+      }
+    },
+    "slider": {
+      "adapted_target": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": false,
+          "roc_auc_ok": false,
+          "sensitivity_ok": true,
+          "specificity_ok": false
+        },
+        "f1": 0.5341246290801187,
+        "fn": 60,
+        "fp": 97,
+        "pr_auc_median": 0.5882512993787513,
+        "precision": 0.48128342245989303,
+        "roc_auc_median": 0.5168,
+        "sensitivity": 0.6,
+        "specificity": 0.35333333333333333,
+        "tn": 53,
+        "tp": 90
+      },
+      "assets": {
+        "slider/00": {
+          "adapted_target": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.40342105263157907,
+                  "upper": 0.5968121036669424,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.4963168710532192,
+                  "upper": 0.7177307145201102,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.38454545454545463,
+                  "upper": 0.5438995215311004,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.39918000000000003,
+                  "upper": 0.6264200000000001,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.42,
+                  "upper": 0.7,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.24,
+                  "upper": 0.5,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.46,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.509090909090909,
+              "false_negative_rate": 0.43999999999999995,
+              "false_positive_rate": 0.64,
+              "fn": 22,
+              "fp": 32,
+              "n": 100,
+              "negative_predictive_value": 0.45,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5882512993787513,
+              "precision": 0.4666666666666667,
+              "roc_auc": 0.5168,
+              "sensitivity": 0.56,
+              "specificity": 0.36,
+              "threshold": 10.897782818684165,
+              "tn": 18,
+              "tp": 28
+            },
+            "threshold": 10.897782818684165
+          },
+          "cross_domain": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.4150943396226415,
+                  "upper": 0.6101694915254237,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.4769083722432748,
+                  "upper": 0.6960065283431166,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.3809113300492611,
+                  "upper": 0.53125,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.38955000000000006,
+                  "upper": 0.61246,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.46,
+                  "upper": 0.72,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.18,
+                  "upper": 0.42,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.44999999999999996,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.5217391304347826,
+              "false_negative_rate": 0.4,
+              "false_positive_rate": 0.7,
+              "fn": 20,
+              "fp": 35,
+              "n": 100,
+              "negative_predictive_value": 0.42857142857142855,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5677281597914127,
+              "precision": 0.46153846153846156,
+              "roc_auc": 0.5035999999999999,
+              "sensitivity": 0.6,
+              "specificity": 0.3,
+              "threshold": 10.829258205840782,
+              "tn": 15,
+              "tp": 30
+            },
+            "threshold": 10.829258205840782
+          },
+          "source_personalized": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.4347084980237155,
+                  "upper": 0.6666666666666666,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.6381923418777596,
+                  "upper": 0.806800154616671,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.49970930232558164,
+                  "upper": 0.7317479674796747,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.50439,
+                  "upper": 0.7252200000000001,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.38,
+                  "upper": 0.66,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.52,
+                  "upper": 0.78,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.5900000000000001,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.5591397849462365,
+              "false_negative_rate": 0.48,
+              "false_positive_rate": 0.33999999999999997,
+              "fn": 24,
+              "fp": 17,
+              "n": 100,
+              "negative_predictive_value": 0.5789473684210527,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.728559663554982,
+              "precision": 0.6046511627906976,
+              "roc_auc": 0.6216,
+              "sensitivity": 0.52,
+              "specificity": 0.66,
+              "threshold": 10.829258205840782,
+              "tn": 33,
+              "tp": 26
+            },
+            "threshold": 10.829258205840782
+          },
+          "target_fewshot": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.5043478260869565,
+                  "upper": 0.671878125,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.5601621983337883,
+                  "upper": 0.7768450292768422,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.4393939393939394,
+                  "upper": 0.5694940476190475,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.49199,
+                  "upper": 0.7128,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.58,
+                  "upper": 0.84,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.18,
+                  "upper": 0.42,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.51,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.5950413223140496,
+              "false_negative_rate": 0.28,
+              "false_positive_rate": 0.7,
+              "fn": 14,
+              "fp": 35,
+              "n": 100,
+              "negative_predictive_value": 0.5172413793103449,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.6614064448121455,
+              "precision": 0.5070422535211268,
+              "roc_auc": 0.6088,
+              "sensitivity": 0.72,
+              "specificity": 0.3,
+              "threshold": 10.759561240472754,
+              "tn": 15,
+              "tp": 36
+            },
+            "threshold": 10.759561240472754
+          }
+        },
+        "slider/01": {
+          "adapted_target": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.3736263736263737,
+                  "upper": 0.6019417475728155,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.4721352914055137,
+                  "upper": 0.6560470463071619,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.40816326530612246,
+                  "upper": 0.6136800699300698,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.40160000000000007,
+                  "upper": 0.6156099999999999,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.34,
+                  "upper": 0.62,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.4,
+                  "upper": 0.68,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.51,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.49484536082474223,
+              "false_negative_rate": 0.52,
+              "false_positive_rate": 0.45999999999999996,
+              "fn": 26,
+              "fp": 23,
+              "n": 100,
+              "negative_predictive_value": 0.5094339622641509,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5496497017113128,
+              "precision": 0.5106382978723404,
+              "roc_auc": 0.5044,
+              "sensitivity": 0.48,
+              "specificity": 0.54,
+              "threshold": 10.767060856812396,
+              "tn": 27,
+              "tp": 24
+            },
+            "threshold": 10.767060856812396
+          },
+          "cross_domain": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.3736263736263737,
+                  "upper": 0.6019417475728155,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.47040276021100214,
+                  "upper": 0.6542264929901851,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.40816326530612246,
+                  "upper": 0.6136800699300698,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.40117,
+                  "upper": 0.61401,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.34,
+                  "upper": 0.62,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.4,
+                  "upper": 0.68,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.51,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.49484536082474223,
+              "false_negative_rate": 0.52,
+              "false_positive_rate": 0.45999999999999996,
+              "fn": 26,
+              "fp": 23,
+              "n": 100,
+              "negative_predictive_value": 0.5094339622641509,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.548491586693105,
+              "precision": 0.5106382978723404,
+              "roc_auc": 0.5036,
+              "sensitivity": 0.48,
+              "specificity": 0.54,
+              "threshold": 10.775996023161147,
+              "tn": 27,
+              "tp": 24
+            },
+            "threshold": 10.775996023161147
+          },
+          "source_personalized": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.3157894736842105,
+                  "upper": 0.588235294117647,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.4810212235533562,
+                  "upper": 0.6867901757107663,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.4375,
+                  "upper": 0.7354601518026564,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.3999200000000001,
+                  "upper": 0.6412299999999999,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.24,
+                  "upper": 0.52,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.62,
+                  "upper": 0.86,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.56,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.46341463414634143,
+              "false_negative_rate": 0.62,
+              "false_positive_rate": 0.26,
+              "fn": 31,
+              "fp": 13,
+              "n": 100,
+              "negative_predictive_value": 0.5441176470588235,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5744521769308651,
+              "precision": 0.59375,
+              "roc_auc": 0.5247999999999999,
+              "sensitivity": 0.38,
+              "specificity": 0.74,
+              "threshold": 10.775996023161147,
+              "tn": 37,
+              "tp": 19
+            },
+            "threshold": 10.775996023161147
+          },
+          "target_fewshot": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.5546024563671623,
+                  "upper": 0.6880000000000001,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.4657447672344429,
+                  "upper": 0.6612991639527619,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.4637592788971368,
+                  "upper": 0.5753955238278988,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.4031700000000001,
+                  "upper": 0.62683,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.66,
+                  "upper": 0.88,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.16,
+                  "upper": 0.4,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.53,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.624,
+              "false_negative_rate": 0.21999999999999997,
+              "false_positive_rate": 0.72,
+              "fn": 11,
+              "fp": 36,
+              "n": 100,
+              "negative_predictive_value": 0.56,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5435141883419964,
+              "precision": 0.52,
+              "roc_auc": 0.5092,
+              "sensitivity": 0.78,
+              "specificity": 0.28,
+              "threshold": 10.779346901522773,
+              "tn": 14,
+              "tp": 39
+            },
+            "threshold": 10.779346901522773
+          }
+        },
+        "slider/02": {
+          "adapted_target": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.5084676298971937,
+                  "upper": 0.6515151515151516,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.6073753651043838,
+                  "upper": 0.786885594308039,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.4266164383561645,
+                  "upper": 0.524390243902439,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.44397000000000003,
+                  "upper": 0.6840299999999999,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.64,
+                  "upper": 0.86,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.06,
+                  "upper": 0.26,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.46,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.5846153846153846,
+              "false_negative_rate": 0.24,
+              "false_positive_rate": 0.84,
+              "fn": 12,
+              "fp": 42,
+              "n": 100,
+              "negative_predictive_value": 0.4,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.695479383029224,
+              "precision": 0.475,
+              "roc_auc": 0.5612,
+              "sensitivity": 0.76,
+              "specificity": 0.16,
+              "threshold": 10.821129203439371,
+              "tn": 8,
+              "tp": 38
+            },
+            "threshold": 10.821129203439371
+          },
+          "cross_domain": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.5942028985507246,
+                  "upper": 0.6811674718196457,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.606556574133314,
+                  "upper": 0.7817154824238806,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.4666666666666667,
+                  "upper": 0.532608695652174,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.43639,
+                  "upper": 0.6768500000000001,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.8,
+                  "upper": 0.98,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.02,
+                  "upper": 0.18,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.5,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.6428571428571429,
+              "false_negative_rate": 0.09999999999999998,
+              "false_positive_rate": 0.9,
+              "fn": 5,
+              "fp": 45,
+              "n": 100,
+              "negative_predictive_value": 0.5,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.6954411242119722,
+              "precision": 0.5,
+              "roc_auc": 0.5564,
+              "sensitivity": 0.9,
+              "specificity": 0.1,
+              "threshold": 10.840561548682837,
+              "tn": 5,
+              "tp": 45
+            },
+            "threshold": 10.840561548682837
+          },
+          "source_personalized": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.6545369583687342,
+                  "upper": 0.8108108108108109,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.7254457703444843,
+                  "upper": 0.885525971040976,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.6,
+                  "upper": 0.7719298245614035,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.6991900000000001,
+                  "upper": 0.8712100000000002,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.68,
+                  "upper": 0.9,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.48,
+                  "upper": 0.76,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.71,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.7339449541284404,
+              "false_negative_rate": 0.19999999999999996,
+              "false_positive_rate": 0.38,
+              "fn": 10,
+              "fp": 19,
+              "n": 100,
+              "negative_predictive_value": 0.7560975609756098,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.8058332028418823,
+              "precision": 0.6779661016949152,
+              "roc_auc": 0.7896000000000001,
+              "sensitivity": 0.8,
+              "specificity": 0.62,
+              "threshold": 10.840561548682837,
+              "tn": 31,
+              "tp": 40
+            },
+            "threshold": 10.840561548682837
+          },
+          "target_fewshot": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.583941605839416,
+                  "upper": 0.681489898989899,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.6623875668800039,
+                  "upper": 0.8227625819698207,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.4615168539325843,
+                  "upper": 0.5376550868486352,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.54,
+                  "upper": 0.75761,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.78,
+                  "upper": 0.96,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.04,
+                  "upper": 0.22,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.5,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.6376811594202899,
+              "false_negative_rate": 0.12,
+              "false_positive_rate": 0.88,
+              "fn": 6,
+              "fp": 44,
+              "n": 100,
+              "negative_predictive_value": 0.5,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.7409226297917663,
+              "precision": 0.5,
+              "roc_auc": 0.6476,
+              "sensitivity": 0.88,
+              "specificity": 0.12,
+              "threshold": 10.74154367295958,
+              "tn": 6,
+              "tp": 44
+            },
+            "threshold": 10.74154367295958
+          }
+        }
+      },
+      "config": {
+        "aggregation": "q90",
+        "config": "q90|0.70",
+        "target_specificity": 0.7,
+        "test": {
+          "pr_auc": 1.0000000000000002,
+          "roc_auc": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.8
+        }
+      },
+      "cross_domain": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": false,
+          "roc_auc_ok": false,
+          "sensitivity_ok": true,
+          "specificity_ok": false
+        },
+        "f1": 0.5625,
+        "fn": 51,
+        "fp": 103,
+        "pr_auc_median": 0.5677281597914127,
+        "precision": 0.4900990099009901,
+        "roc_auc_median": 0.5036,
+        "sensitivity": 0.66,
+        "specificity": 0.31333333333333335,
+        "tn": 47,
+        "tp": 99
+      },
+      "source_personalized": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": true,
+          "roc_auc_ok": false,
+          "sensitivity_ok": false,
+          "specificity_ok": false
+        },
+        "f1": 0.5985915492957747,
+        "fn": 65,
+        "fp": 49,
+        "pr_auc_median": 0.728559663554982,
+        "precision": 0.6343283582089553,
+        "roc_auc_median": 0.6216,
+        "sensitivity": 0.5666666666666667,
+        "specificity": 0.6733333333333333,
+        "tn": 101,
+        "tp": 85
+      },
+      "target_fewshot": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": true,
+          "roc_auc_ok": false,
+          "sensitivity_ok": true,
+          "specificity_ok": false
+        },
+        "f1": 0.6197916666666665,
+        "fn": 31,
+        "fp": 115,
+        "pr_auc_median": 0.6614064448121455,
+        "precision": 0.5085470085470085,
+        "roc_auc_median": 0.6088,
+        "sensitivity": 0.7933333333333333,
+        "specificity": 0.23333333333333334,
+        "tn": 35,
+        "tp": 119
+      }
+    },
+    "valve": {
+      "adapted_target": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": false,
+          "roc_auc_ok": false,
+          "sensitivity_ok": false,
+          "specificity_ok": true
+        },
+        "f1": 0.11518324607329843,
+        "fn": 139,
+        "fp": 30,
+        "pr_auc_median": 0.3819698980750742,
+        "precision": 0.2682926829268293,
+        "roc_auc_median": 0.2724,
+        "sensitivity": 0.07333333333333333,
+        "specificity": 0.8,
+        "tn": 120,
+        "tp": 11
+      },
+      "assets": {
+        "valve/00": {
+          "adapted_target": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.03333333333333333,
+                  "upper": 0.21212121212121213,
+                  "valid_resamples": 956
+                },
+                "pr_auc": {
+                  "lower": 0.35339407317333266,
+                  "upper": 0.45974053472928034,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.0,
+                  "upper": 0.6,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.17880000000000001,
+                  "upper": 0.37643999999999994,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.0,
+                  "upper": 0.14,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.74,
+                  "upper": 0.94,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.45999999999999996,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.09999999999999999,
+              "false_negative_rate": 0.94,
+              "false_positive_rate": 0.14,
+              "fn": 47,
+              "fp": 7,
+              "n": 100,
+              "negative_predictive_value": 0.4777777777777778,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.3819698980750742,
+              "precision": 0.3,
+              "roc_auc": 0.2724,
+              "sensitivity": 0.06,
+              "specificity": 0.86,
+              "threshold": 16.152660803097028,
+              "tn": 43,
+              "tp": 3
+            },
+            "threshold": 16.152660803097028
+          },
+          "cross_domain": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.03448275862068966,
+                  "upper": 0.253968253968254,
+                  "valid_resamples": 980
+                },
+                "pr_auc": {
+                  "lower": 0.3530453820213717,
+                  "upper": 0.4618709134547408,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.09090909090909091,
+                  "upper": 0.6429621848739495,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.1798900000000001,
+                  "upper": 0.38003,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.02,
+                  "upper": 0.16,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.74,
+                  "upper": 0.94,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.47,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.13114754098360654,
+              "false_negative_rate": 0.92,
+              "false_positive_rate": 0.14,
+              "fn": 46,
+              "fp": 7,
+              "n": 100,
+              "negative_predictive_value": 0.48314606741573035,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.3827787447997762,
+              "precision": 0.36363636363636365,
+              "roc_auc": 0.27240000000000003,
+              "sensitivity": 0.08,
+              "specificity": 0.86,
+              "threshold": 16.107115070111288,
+              "tn": 43,
+              "tp": 4
+            },
+            "threshold": 16.107115070111288
+          },
+          "source_personalized": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.0967741935483871,
+                  "upper": 0.3529411764705882,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.43402089181384745,
+                  "upper": 0.6097111643102123,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.2727272727272727,
+                  "upper": 0.8,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.38757,
+                  "upper": 0.6112099999999999,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.06,
+                  "upper": 0.24,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.78,
+                  "upper": 0.96,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.51,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.2222222222222222,
+              "false_negative_rate": 0.86,
+              "false_positive_rate": 0.12,
+              "fn": 43,
+              "fp": 6,
+              "n": 100,
+              "negative_predictive_value": 0.5057471264367817,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.4953943722338152,
+              "precision": 0.5384615384615384,
+              "roc_auc": 0.49639999999999995,
+              "sensitivity": 0.14,
+              "specificity": 0.88,
+              "threshold": 16.107115070111288,
+              "tn": 44,
+              "tp": 7
+            },
+            "threshold": 16.107115070111288
+          },
+          "target_fewshot": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.17721518987341772,
+                  "upper": 0.42556777432464743,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.3748979380666611,
+                  "upper": 0.48590801558998137,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.23076923076923078,
+                  "upper": 0.4857509157509157,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.25637000000000004,
+                  "upper": 0.46721999999999997,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.14,
+                  "upper": 0.38,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.41950000000000043,
+                  "upper": 0.66,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.4,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.3023255813953488,
+              "false_negative_rate": 0.74,
+              "false_positive_rate": 0.45999999999999996,
+              "fn": 37,
+              "fp": 23,
+              "n": 100,
+              "negative_predictive_value": 0.421875,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.41069062071041074,
+              "precision": 0.3611111111111111,
+              "roc_auc": 0.3576,
+              "sensitivity": 0.26,
+              "specificity": 0.54,
+              "threshold": 16.601310360653212,
+              "tn": 27,
+              "tp": 13
+            },
+            "threshold": 16.601310360653212
+          }
+        },
+        "valve/01": {
+          "adapted_target": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.03414669783752194,
+                  "upper": 0.24615384615384614,
+                  "valid_resamples": 978
+                },
+                "pr_auc": {
+                  "lower": 0.4269139414707073,
+                  "upper": 0.5943348030779178,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.07678571428571442,
+                  "upper": 0.6365259740259739,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.35318999999999995,
+                  "upper": 0.5840399999999999,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.02,
+                  "upper": 0.16,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.74,
+                  "upper": 0.94,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.47,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.13114754098360654,
+              "false_negative_rate": 0.92,
+              "false_positive_rate": 0.14,
+              "fn": 46,
+              "fp": 7,
+              "n": 100,
+              "negative_predictive_value": 0.48314606741573035,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.48826444405215297,
+              "precision": 0.36363636363636365,
+              "roc_auc": 0.4688,
+              "sensitivity": 0.08,
+              "specificity": 0.86,
+              "threshold": 16.206640433742713,
+              "tn": 43,
+              "tp": 4
+            },
+            "threshold": 16.206640433742713
+          },
+          "cross_domain": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.03414669783752194,
+                  "upper": 0.24615384615384614,
+                  "valid_resamples": 978
+                },
+                "pr_auc": {
+                  "lower": 0.4232260895039199,
+                  "upper": 0.5936052320384356,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.07678571428571442,
+                  "upper": 0.6365259740259739,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.34519,
+                  "upper": 0.5724200000000002,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.02,
+                  "upper": 0.16,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.74,
+                  "upper": 0.94,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.47,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.13114754098360654,
+              "false_negative_rate": 0.92,
+              "false_positive_rate": 0.14,
+              "fn": 46,
+              "fp": 7,
+              "n": 100,
+              "negative_predictive_value": 0.48314606741573035,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.48496052209603313,
+              "precision": 0.36363636363636365,
+              "roc_auc": 0.45999999999999996,
+              "sensitivity": 0.08,
+              "specificity": 0.86,
+              "threshold": 16.269090088189056,
+              "tn": 43,
+              "tp": 4
+            },
+            "threshold": 16.269090088189056
+          },
+          "source_personalized": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.125,
+                  "upper": 0.4109790491539081,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.48298495551292137,
+                  "upper": 0.6867413307076624,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.2857142857142857,
+                  "upper": 0.7692307692307693,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.44598999999999994,
+                  "upper": 0.67364,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.08,
+                  "upper": 0.3,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.74,
+                  "upper": 0.94,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.51,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.26865671641791045,
+              "false_negative_rate": 0.8200000000000001,
+              "false_positive_rate": 0.16000000000000003,
+              "fn": 41,
+              "fp": 8,
+              "n": 100,
+              "negative_predictive_value": 0.5060240963855421,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5713428486917896,
+              "precision": 0.5294117647058824,
+              "roc_auc": 0.5616,
+              "sensitivity": 0.18,
+              "specificity": 0.84,
+              "threshold": 16.269090088189056,
+              "tn": 42,
+              "tp": 9
+            },
+            "threshold": 16.269090088189056
+          },
+          "target_fewshot": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.03508771929824562,
+                  "upper": 0.14035087719298248,
+                  "valid_resamples": 625
+                },
+                "pr_auc": {
+                  "lower": 0.441923743345261,
+                  "upper": 0.6269037375855713,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.0,
+                  "upper": 1.0,
+                  "valid_resamples": 990
+                },
+                "roc_auc": {
+                  "lower": 0.39598,
+                  "upper": 0.6344,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.0,
+                  "upper": 0.06,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.86,
+                  "upper": 1.0,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.48,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.037037037037037035,
+              "false_negative_rate": 0.98,
+              "false_positive_rate": 0.06000000000000005,
+              "fn": 49,
+              "fp": 3,
+              "n": 100,
+              "negative_predictive_value": 0.4895833333333333,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.5049688894695284,
+              "precision": 0.25,
+              "roc_auc": 0.5092,
+              "sensitivity": 0.02,
+              "specificity": 0.94,
+              "threshold": 17.944567979927694,
+              "tn": 47,
+              "tp": 1
+            },
+            "threshold": 17.944567979927694
+          }
+        },
+        "valve/02": {
+          "adapted_target": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.02927323103154306,
+                  "upper": 0.2191780821917808,
+                  "valid_resamples": 988
+                },
+                "pr_auc": {
+                  "lower": 0.3446744952977063,
+                  "upper": 0.4470050877630015,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.047619047619047616,
+                  "upper": 0.375,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.14679999999999999,
+                  "upper": 0.32483999999999996,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.02,
+                  "upper": 0.16,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.56,
+                  "upper": 0.8004999999999995,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.38,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.11428571428571428,
+              "false_negative_rate": 0.92,
+              "false_positive_rate": 0.31999999999999995,
+              "fn": 46,
+              "fp": 16,
+              "n": 100,
+              "negative_predictive_value": 0.425,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.379182885873602,
+              "precision": 0.2,
+              "roc_auc": 0.2292,
+              "sensitivity": 0.08,
+              "specificity": 0.68,
+              "threshold": 16.71406031504902,
+              "tn": 34,
+              "tp": 4
+            },
+            "threshold": 16.71406031504902
+          },
+          "cross_domain": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.051948051948051945,
+                  "upper": 0.24357645316549437,
+                  "valid_resamples": 997
+                },
+                "pr_auc": {
+                  "lower": 0.34366261216181554,
+                  "upper": 0.4448519991321041,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.07407407407407407,
+                  "upper": 0.3751488095238094,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.14279,
+                  "upper": 0.31801,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.03950000000000046,
+                  "upper": 0.2,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.52,
+                  "upper": 0.78,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.37,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.136986301369863,
+              "false_negative_rate": 0.9,
+              "false_positive_rate": 0.36,
+              "fn": 45,
+              "fp": 18,
+              "n": 100,
+              "negative_predictive_value": 0.4155844155844156,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.3771682902492126,
+              "precision": 0.21739130434782608,
+              "roc_auc": 0.224,
+              "sensitivity": 0.1,
+              "specificity": 0.64,
+              "threshold": 16.630510079752828,
+              "tn": 32,
+              "tp": 5
+            },
+            "threshold": 16.630510079752828
+          },
+          "source_personalized": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.03508771929824562,
+                  "upper": 0.13559322033898308,
+                  "valid_resamples": 636
+                },
+                "pr_auc": {
+                  "lower": 0.32222551623975654,
+                  "upper": 0.3933434635216598,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.0,
+                  "upper": 1.0,
+                  "valid_resamples": 988
+                },
+                "roc_auc": {
+                  "lower": 0.051190000000000006,
+                  "upper": 0.19002,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.0,
+                  "upper": 0.06,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.86,
+                  "upper": 1.0,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.48,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.037037037037037035,
+              "false_negative_rate": 0.98,
+              "false_positive_rate": 0.06000000000000005,
+              "fn": 49,
+              "fp": 3,
+              "n": 100,
+              "negative_predictive_value": 0.4895833333333333,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.33438180928185257,
+              "precision": 0.25,
+              "roc_auc": 0.11599999999999999,
+              "sensitivity": 0.02,
+              "specificity": 0.94,
+              "threshold": 16.630510079752828,
+              "tn": 47,
+              "tp": 1
+            },
+            "threshold": 16.630510079752828
+          },
+          "target_fewshot": {
+            "bootstrap_ci": {
+              "confidence": 0.95,
+              "intervals": {
+                "f1": {
+                  "lower": 0.2553191489361702,
+                  "upper": 0.4587155963302752,
+                  "valid_resamples": 1000
+                },
+                "pr_auc": {
+                  "lower": 0.3719978811531355,
+                  "upper": 0.5260490515117432,
+                  "valid_resamples": 1000
+                },
+                "precision": {
+                  "lower": 0.26409478885893983,
+                  "upper": 0.45098039215686275,
+                  "valid_resamples": 1000
+                },
+                "roc_auc": {
+                  "lower": 0.21076000000000003,
+                  "upper": 0.41281000000000007,
+                  "valid_resamples": 1000
+                },
+                "sensitivity": {
+                  "lower": 0.24,
+                  "upper": 0.5,
+                  "valid_resamples": 1000
+                },
+                "specificity": {
+                  "lower": 0.22,
+                  "upper": 0.48,
+                  "valid_resamples": 1000
+                }
+              },
+              "n_boot": 1000,
+              "seed": 42
+            },
+            "metrics": {
+              "balanced_accuracy": 0.36,
+              "brier_score": null,
+              "calibration": null,
+              "f1": 0.36,
+              "false_negative_rate": 0.64,
+              "false_positive_rate": 0.64,
+              "fn": 32,
+              "fp": 32,
+              "n": 100,
+              "negative_predictive_value": 0.36,
+              "negatives": 50,
+              "positives": 50,
+              "pr_auc": 0.4278158617730945,
+              "precision": 0.36,
+              "roc_auc": 0.30839999999999995,
+              "sensitivity": 0.36,
+              "specificity": 0.36,
+              "threshold": 15.841237655347513,
+              "tn": 18,
+              "tp": 18
+            },
+            "threshold": 15.841237655347513
+          }
+        }
+      },
+      "config": {
+        "aggregation": "max",
+        "config": "max|0.89",
+        "target_specificity": 0.89,
+        "test": {
+          "pr_auc": 0.9267909459821226,
+          "roc_auc": 0.8500000000000001,
+          "sensitivity": 0.55,
+          "specificity": 0.8333333333333334
+        }
+      },
+      "cross_domain": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": false,
+          "roc_auc_ok": false,
+          "sensitivity_ok": false,
+          "specificity_ok": false
+        },
+        "f1": 0.13333333333333333,
+        "fn": 137,
+        "fp": 32,
+        "pr_auc_median": 0.3827787447997762,
+        "precision": 0.28888888888888886,
+        "roc_auc_median": 0.27240000000000003,
+        "sensitivity": 0.08666666666666667,
+        "specificity": 0.7866666666666666,
+        "tn": 118,
+        "tp": 13
+      },
+      "source_personalized": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": false,
+          "roc_auc_ok": false,
+          "sensitivity_ok": false,
+          "specificity_ok": true
+        },
+        "f1": 0.1847826086956522,
+        "fn": 133,
+        "fp": 17,
+        "pr_auc_median": 0.4953943722338152,
+        "precision": 0.5,
+        "roc_auc_median": 0.49639999999999995,
+        "sensitivity": 0.11333333333333333,
+        "specificity": 0.8866666666666667,
+        "tn": 133,
+        "tp": 17
+      },
+      "target_fewshot": {
+        "criteria": {
+          "met": false,
+          "pr_auc_ok": false,
+          "roc_auc_ok": false,
+          "sensitivity_ok": false,
+          "specificity_ok": false
+        },
+        "f1": 0.2666666666666667,
+        "fn": 118,
+        "fp": 58,
+        "pr_auc_median": 0.4278158617730945,
+        "precision": 0.35555555555555557,
+        "roc_auc_median": 0.3576,
+        "sensitivity": 0.21333333333333335,
+        "specificity": 0.6133333333333333,
+        "tn": 92,
+        "tp": 32
+      }
+    }
+  },
+  "primary_families_met": [],
+  "protocol": {
+    "bootstrap_n": 1000,
+    "bootstrap_seed": 42,
+    "datasets_used": "MIMII DG test y referencias normales de train; MIMII DUE no usado",
+    "evaluation": "unica evaluacion confirmatoria",
+    "primary_scenario": "source_personalized (misma seccion y dominio)",
+    "reference_cap_source": 200,
+    "secondary_scenarios": [
+      "target_fewshot",
+      "cross_domain",
+      "adapted_target"
+    ],
+    "target_labels_used_for_fit": false
+  }
+}

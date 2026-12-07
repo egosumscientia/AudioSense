@@ -107,6 +107,17 @@ No se encontraron errores dimensionales en RMS, potencia media, integral PSD, Pa
 - **Licencias:** DUE CC BY-NC-SA 4.0 (no comercial); DG CC BY 4.0 según registro oficial.
 - **Limitación:** identidad física de secciones aproximada; SHA señal a señal de DG se difiere para preservar el conjunto confirmatorio.
 
-## 10. Conclusión
+## 10. F06.3 — detección personalizada y confirmación independiente
+
+- **Desarrollo:** MIMII original train+validation, 12 activos, 4 familias; 60 normales de ajuste, 30 de calibración y 30 de test por activo; sin usar la evaluación previa. Configuración congelada antes de DG.
+- **Método:** STFT 512/256 + 64 bandas log + 64 deltas (128 dims), canal 0; Mahalanobis Ledoit-Wolf por activo/SNR; agregación y cuantil de referencia congelados.
+- **Desarrollo (ROC-AUC / PR-AUC / sens. / espec.):** fan 0,770/0,893/0,617/0,867 (cumple); pump 0,965/0,980/0,683/0,833 (cumple); slider 1,000/1,000/1,000/0,800 (cumple); valve 0,850/0,927/0,550/0,833 (falla sensibilidad).
+- **Confirmación MIMII DG, escenario primario personalizado mismo dominio (ROC-AUC / PR-AUC / sens. / espec.):** bearing 0,432/0,474/0,540/0,293; fan 0,607/0,677/0,627/0,507; gearbox 0,624/0,588/0,280/0,847; slider 0,622/0,729/0,567/0,673; valve 0,496/0,495/0,113/0,887.
+- **Criterios:** 0/5 familias cumplen; escenarios target few-shot, cross-domain y adapted tampoco cumplen. No se declara detección.
+- **Costo:** 223,3 s en CPU; 5 familias × 3 secciones × 4 escenarios; lectura directa desde ZIP.
+- **Licencias:** MIMII DUE no usado; MIMII DG CC BY 4.0 usado solo en confirmación.
+- **Pruebas:** componentes reutilizados cubiertos por 22 pruebas focalizadas (T-F, detección, evaluación e independencia).
+
+## 11. Conclusión
 
 Las capacidades DSP de F05 están numéricamente verificadas contra soluciones analíticas e implementaciones independientes. F06 tiene implementación y protocolo reproducibles, pero **no cumple los criterios pre-registrados de detección en MIMII**. No existe validación física ni autorización para afirmar detección, diagnóstico, pronóstico o generalización industrial.

@@ -1,0 +1,28 @@
+{
+  "confirmatory_metrics": {
+    "path": "confirmatory_metrics.json",
+    "sha256": "fe2161a2508b2a58372509e0b20ffd35cf5c120eedd21ee491f03e52ede53cfe"
+  },
+  "development_metrics": {
+    "path": "development_metrics.json",
+    "sha256": "04af2d4974ad3b60bcc44972a283a1f7a65ae18417f3f1627696b77ab654c318"
+  },
+  "dg_record": {
+    "doi": "10.5281/zenodo.6529888",
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "record_id": 6529888,
+    "version": "1.0"
+  },
+  "frozen_config": {
+    "path": "frozen_config.json",
+    "sha256": "73b9a3a2aa620ddf5b42a1673cdc1dd1ce606e1628d527f2385067c2dd1a950a"
+  },
+  "protocol": {
+    "mimii_due_used": false,
+    "primary": "source_personalized",
+    "single_confirmatory_evaluation": true,
+    "test_labels_used_for_fit": false
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "by_family": {
+    "fan": {
+      "aggregation": "top10",
+      "config": "top10|0.70",
+      "target_specificity": 0.7,
+      "test": {
+        "pr_auc": 0.8933385210034828,
+        "roc_auc": 0.77,
+        "sensitivity": 0.6166666666666667,
+        "specificity": 0.8666666666666667
+      }
+    },
+    "pump": {
+      "aggregation": "q95",
+      "config": "q95|0.80",
+      "target_specificity": 0.8,
+      "test": {
+        "pr_auc": 0.9803101810899801,
+        "roc_auc": 0.9650000000000001,
+        "sensitivity": 0.6833333333333333,
+        "specificity": 0.8333333333333334
+      }
+    },
+    "slide_rail": {
+      "aggregation": "q90",
+      "config": "q90|0.70",
+      "target_specificity": 0.7,
+      "test": {
+        "pr_auc": 1.0000000000000002,
+        "roc_auc": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 0.8
+      }
+    },
+    "slider": {
+      "aggregation": "q90",
+      "config": "q90|0.70",
+      "target_specificity": 0.7,
+      "test": {
+        "pr_auc": 1.0000000000000002,
+        "roc_auc": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 0.8
+      }
+    },
+    "valve": {
+      "aggregation": "max",
+      "config": "max|0.89",
+      "target_specificity": 0.89,
+      "test": {
+        "pr_auc": 0.9267909459821226,
+        "roc_auc": 0.8500000000000001,
+        "sensitivity": 0.55,
+        "specificity": 0.8333333333333334
+      }
+    }
+  },
+  "criteria": {
+    "bootstrap_n": 1000,
+    "bootstrap_seed": 42,
+    "pr_auc_min": 0.65,
+    "roc_auc_min": 0.75,
+    "sensitivity_min": 0.6,
+    "specificity_min": 0.8
+  },
+  "default": {
+    "aggregation": "max",
+    "config": "max|0.89",
+    "target_specificity": 0.89
+  },
+  "detector": {
+    "covariance": "Ledoit-Wolf",
+    "method": "mahalanobis"
+  },
+  "development": {
+    "assets": 12,
+    "dataset": "MIMII original train+validation (evaluation excluida)",
+    "default_config": "max|0.89",
+    "families": [
+      "fan",
+      "pump",
+      "slider",
+      "valve"
+    ],
+    "selected_by_family": {
+      "fan": {
+        "aggregation": "top10",
+        "config": "top10|0.70",
+        "target_specificity": 0.7,
+        "test": {
+          "pr_auc": 0.8933385210034828,
+          "roc_auc": 0.77,
+          "sensitivity": 0.6166666666666667,
+          "specificity": 0.8666666666666667
+        }
+      },
+      "pump": {
+        "aggregation": "q95",
+        "config": "q95|0.80",
+        "target_specificity": 0.8,
+        "test": {
+          "pr_auc": 0.9803101810899801,
+          "roc_auc": 0.9650000000000001,
+          "sensitivity": 0.6833333333333333,
+          "specificity": 0.8333333333333334
+        }
+      },
+      "slider": {
+        "aggregation": "q90",
+        "config": "q90|0.70",
+        "target_specificity": 0.7,
+        "test": {
+          "pr_auc": 1.0000000000000002,
+          "roc_auc": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.8
+        }
+      },
+      "valve": {
+        "aggregation": "max",
+        "config": "max|0.89",
+        "target_specificity": 0.89,
+        "test": {
+          "pr_auc": 0.9267909459821226,
+          "roc_auc": 0.8500000000000001,
+          "sensitivity": 0.55,
+          "specificity": 0.8333333333333334
+        }
+      }
+    }
+  },
+  "no_training_data": [
+    "MIMII DUE",
+    "MIMII DG"
+  ],
+  "reference_policy": "solo normales del mismo activo/seccion/dominio; sin etiquetas de test",
+  "representation": {
+    "channel": 0,
+    "hop_length": 256,
+    "n_bands": 64,
+    "n_fft": 512,
+    "sample_rate_hz": 16000,
+    "type": "log10(potencia media por 64 bandas log de STFT) + delta temporal"
+  },
+  "threshold_rule": "cuantil de puntuaciones de clips normales de referencia del mismo activo/SNR o dominio"
+}
