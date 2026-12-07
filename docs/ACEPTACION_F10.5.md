@@ -25,7 +25,7 @@
 
 ## Limitaciones
 
-PDF con Helvetica estándar, texto ASCII y gráficos vectoriales de señal; sin firma digital. Los datos son sintéticos. La integridad se declara mediante SHA-256. La verificación posterior de fidelidad está en `docs/evidence/f10/f10_pdf_fidelity.json`.
+PDF con Noto Sans/Math, Unicode y gráficos vectoriales de señal; sin firma digital. Los datos son sintéticos. La integridad se declara mediante SHA-256. La verificación posterior de fidelidad está en `docs/evidence/f10/f10_pdf_fidelity.json`.
 
 ## Decisión
 

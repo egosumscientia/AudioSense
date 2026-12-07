@@ -20,6 +20,7 @@ BACKEND = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND))
 
 from app.industrial import dashboard, export, plan  # noqa: E402
+from app.industrial.export import extract_pdf_text  # noqa: E402
 from app.industrial.compare import compare_metric, compare_signals
 from app.industrial.repository import PlatformRepository
 from app.industrial.reports import build_report
@@ -461,8 +462,9 @@ def wave5(repo: PlatformRepository) -> Dict[str, Any]:
         if not row or row[0] in ("signal_asset", "rule_id", "limitacion"):
             break
         metric_rows.append(row)
-    pdf_text = pdf_bytes.decode("latin-1")
-    startxref = int(pdf_text.rsplit("startxref", 1)[1].split()[0])
+    pdf_raw = pdf_bytes.decode("latin-1")
+    pdf_text = extract_pdf_text(pdf_bytes)
+    startxref = int(pdf_raw.rsplit("startxref", 1)[1].split()[0])
     checks = {
         "csv_has_metadata": metadata.get(("informe", "content_sha256")) == report["content_sha256"],
         "csv_has_units": all(row[2] == item["indicator"]["unit"] for row, item in zip(metric_rows, report["metrics"])),
@@ -474,7 +476,7 @@ def wave5(repo: PlatformRepository) -> Dict[str, Any]:
         "csv_has_config": metadata.get(("alcance", "conditions")) == "nominal,carga_alta",
         "csv_deterministic": export.report_to_csv(report) == csv_bytes,
         "pdf_header": pdf_bytes.startswith(b"%PDF-1.4"),
-        "pdf_xref": pdf_text[startxref:].startswith("xref"),
+        "pdf_xref": pdf_raw[startxref:].startswith("xref"),
         "pdf_trailer": pdf_bytes.rstrip().endswith(b"%%EOF"),
         "pdf_title": "Informe de exportacion" in pdf_text,
         "pdf_limitations": "LIMITACIONES" in pdf_text,
@@ -504,7 +506,7 @@ def wave5(repo: PlatformRepository) -> Dict[str, Any]:
                 "bytes": len(pdf_bytes),
                 "sha256": hashlib.sha256(pdf_bytes).hexdigest(),
                 "media_type": export.PDF_MEDIA_TYPE,
-                "pages": pdf_text.count("/Type /Page "),
+                "pages": pdf_raw.count("/Type /Page "),
             },
         },
         "timings": {
@@ -619,6 +621,9 @@ def final_validation(repo: PlatformRepository) -> Dict[str, Any]:
     frontend = json.loads(
         (EVIDENCE_ROOT / "f10_frontend_build.json").read_text()
     )
+    security = json.loads(
+        (EVIDENCE_ROOT / "f10_security.json").read_text()
+    )
     evidence = {
         name: json.loads((EVIDENCE_ROOT / name).read_text())
         for name in evidence_names
@@ -670,6 +675,9 @@ def final_validation(repo: PlatformRepository) -> Dict[str, Any]:
         "browser_six_flows": frontend["browser"]["all_six_flows"],
         "browser_no_console_errors": not frontend["browser"]["console_errors"],
         "browser_no_failed_requests": not frontend["browser"]["failed_requests"],
+        "security_high_resolved": security["final"]["vulnerabilities"]["high"] == 0,
+        "security_no_force": security["applied"]["audit_fix_force_used"] is False,
+        "security_residual_documented": security["final"]["vulnerabilities"]["critical"] == 1,
         "wave_plan_tests_33": evidence["f10_6_plan.json"]["tests"]["focused"] == 33,
         "dashboard_4_assets": dashboard_data["kpis"]["assets_total"] == 4,
         "history_144": history["total"] == 144,
@@ -686,7 +694,7 @@ def final_validation(repo: PlatformRepository) -> Dict[str, Any]:
         ).read_text().lower(),
     }
     manifest = {
-        "baseline": "46a78c5",
+        "baseline": "f0fbf76",
         "evidence_files": {
             **{
                 name: {
@@ -713,11 +721,17 @@ def final_validation(repo: PlatformRepository) -> Dict[str, Any]:
                 ).hexdigest(),
                 "all_checks_pass": frontend["browser"]["all_six_flows"],
             },
+            "f10_security.json": {
+                "sha256": hashlib.sha256(
+                    (EVIDENCE_ROOT / "f10_security.json").read_bytes()
+                ).hexdigest(),
+                "all_checks_pass": security["final"]["vulnerabilities"]["high"] == 0,
+            },
         },
         "storage_root": str(ADATA_ROOT),
         "tests": {
             "command": "pytest tests/test_f10_platform.py tests/test_f10_postgres.py -q",
-            "focused": 37,
+            "focused": 38,
             "passed": True,
         },
         "commits": [
@@ -726,7 +740,7 @@ def final_validation(repo: PlatformRepository) -> Dict[str, Any]:
     }
     payload = {
         "f10": "validation",
-        "baseline": "46a78c5",
+        "baseline": "f0fbf76",
         "checks": checks,
         "all_checks_pass": all(checks.values()),
         "subphases": {
@@ -743,10 +757,12 @@ def final_validation(repo: PlatformRepository) -> Dict[str, Any]:
             "readings": history["total"],
             "active_alarms": dashboard_data["kpis"]["active_alarms"],
             "reports": repo.count("reports"),
-            "tests": 37,
+            "tests": 38,
             "persistence_backend": persistence["backend"],
             "frontend_build": frontend["build"]["status"],
             "browser_flows": len(frontend["browser"]["steps"]),
+            "security_high": security["final"]["vulnerabilities"]["high"],
+            "security_critical": security["final"]["vulnerabilities"]["critical"],
         },
         "integrated_flow": {
             "dashboard": dashboard_data["kpis"],
@@ -803,7 +819,8 @@ def final_validation(repo: PlatformRepository) -> Dict[str, Any]:
             "Las alarmas indican cambios medibles, no diagnosticos.",
             "PostgreSQL local; sin alta disponibilidad ni replicacion.",
             "Navegador verificado en Chromium headless; sin auditor axe/WAVE.",
-            "npm audit reporta 1 vulnerabilidad alta y 1 critica en dependencias declaradas.",
+            "npm audit mantiene 1 vulnerabilidad critica en next@14.2.35; la correccion exige next@16.5.1 (migracion mayor no autorizada).",
+            "Impacto residual de la critica: DoS/cache en despliegues autoalojados expuestos; no se usan image optimizer, middleware, Server Actions, rewrites ni i18n.",
             "Sin Docker, hardware ni dependencias entre repositorios.",
         ],
         "manifest": manifest,

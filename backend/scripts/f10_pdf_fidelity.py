@@ -14,7 +14,9 @@ from pathlib import Path
 BACKEND = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND))
 
-from app.industrial.export import _wrap, report_to_csv, report_to_pdf  # noqa: E402
+from app.industrial.export import (  # noqa: E402
+    _wrap, extract_pdf_text, report_to_csv, report_to_pdf,
+)
 from app.industrial.repository import PlatformRepository  # noqa: E402
 from app.industrial.reports import build_report, report_text_lines  # noqa: E402
 
@@ -27,7 +29,8 @@ def main() -> int:
     repo = PlatformRepository(":memory:")
     try:
         report = build_report(
-            repo, title="Fidelidad PDF F10", author="Verificacion",
+            repo, title="Fidelidad PDF: presión ≤ 2,5 µPa ± Δ ≈ 3 — operación",
+            author="Verificación técnica",
             asset_ids=["fan-01", "pump-01"], conditions=["nominal"],
             metrics=["rms_dbfs", "crest_factor"],
         )
@@ -46,11 +49,12 @@ def main() -> int:
         if not row or row[0] == "rule_id":
             break
         signal_rows.append(row)
-    pdf_text = pdf_bytes.decode("latin-1")
+    pdf_text = extract_pdf_text(pdf_bytes)
+    pdf_raw = pdf_bytes.decode("latin-1")
     metric_text = [
         f"{item['mean']:.6g}" for item in report["metrics"]
     ]
-    page_count = pdf_text.count("/Type /Page ")
+    page_count = pdf_raw.count("/Type /Page ")
     text_pages = max(1, math.ceil(len(_wrap(report_text_lines(report))) / 52))
     checks = {
         "csv_content_sha": metadata.get(("informe", "content_sha256")) == report["content_sha256"],
@@ -88,6 +92,14 @@ def main() -> int:
         "pdf_spectrum_chart": "ESPECTRO DE AMPLITUD" in pdf_text,
         "pdf_chart_pages": page_count == text_pages + len(report["signals"]),
         "pdf_deterministic": report_to_pdf(report) == pdf_bytes,
+        "pdf_unicode_spanish": all(
+            token in pdf_text for token in ("presión", "operación", "Verificación")
+        ),
+        "pdf_unicode_math_units": all(
+            token in pdf_text for token in ("≤", "µPa", "±", "Δ", "≈", "—")
+        ),
+        "pdf_embedded_font": "/ToUnicode" in pdf_raw and "/FontFile2" in pdf_raw,
+        "pdf_title_fidelity": report["title"] in pdf_text,
     }
     exports = ADATA / "exports"
     exports.mkdir(parents=True, exist_ok=True)
@@ -109,6 +121,17 @@ def main() -> int:
         "files": {
             "csv": {"bytes": len(csv_bytes), "sha256": hashlib.sha256(csv_bytes).hexdigest()},
             "pdf": {"bytes": len(pdf_bytes), "sha256": hashlib.sha256(pdf_bytes).hexdigest(), "pages": page_count},
+        },
+        "font": {
+            "name": "Noto Sans / Noto Sans Math",
+            "license": "SIL Open Font License 1.1",
+            "license_file": "backend/app/industrial/fonts/OFL.txt",
+            "primary_sha256": hashlib.sha256(
+                (PROJECT / "backend" / "app" / "industrial" / "fonts" / "NotoSans-Regular.ttf").read_bytes()
+            ).hexdigest(),
+            "math_sha256": hashlib.sha256(
+                (PROJECT / "backend" / "app" / "industrial" / "fonts" / "NotoSansMath-Regular.ttf").read_bytes()
+            ).hexdigest(),
         },
         "charts": {
             "rationale": "F10.4 exige enlazar la senal fuente; se anaden forma de onda y espectro por activo para que el PDF sea fiel al informe y no solo una tabla.",

@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 from app.industrial import alarms, dashboard, fixtures, plan, statistics
 from app.industrial.compare import compare_metric, compare_signals
 from app.industrial.domain import INDICATOR_SPECS
-from app.industrial.export import report_to_csv, report_to_pdf
+from app.industrial.export import extract_pdf_text, report_to_csv, report_to_pdf
 from app.industrial.repository import PlatformRepository
 from app.industrial.reports import build_report
 from app.routers import industrial
@@ -564,18 +564,19 @@ def test_pdf_estructura_xref_y_contenido(repo):
     raw = report_to_pdf(report)
     assert raw.startswith(b"%PDF-1.4")
     assert raw.rstrip().endswith(b"%%EOF")
-    text = raw.decode("latin-1")
-    startxref = int(text.rsplit("startxref", 1)[1].split()[0])
-    assert text[startxref:].startswith("xref")
-    size_line = text.rsplit("trailer", 1)[1].split("/Size", 1)[1].split()[0]
+    raw_text = raw.decode("latin-1")
+    text = extract_pdf_text(raw)
+    startxref = int(raw_text.rsplit("startxref", 1)[1].split()[0])
+    assert raw_text[startxref:].startswith("xref")
+    size_line = raw_text.rsplit("trailer", 1)[1].split("/Size", 1)[1].split()[0]
     size = int(size_line)
     assert size >= 5
     for object_id in range(1, size):
         marker = f"{object_id} 0 obj"
-        assert marker in text
-        offset_line = text[startxref:].splitlines()[object_id + 2]
+        assert marker in raw_text
+        offset_line = raw_text[startxref:].splitlines()[object_id + 2]
         offset = int(offset_line.split()[0])
-        assert text[offset:].startswith(marker)
+        assert raw_text[offset:].startswith(marker)
     assert "Informe de exportacion" in text
     assert "LIMITACIONES" in text
     assert "FUENTES CIENTIFICAS" in text
@@ -584,6 +585,20 @@ def test_pdf_estructura_xref_y_contenido(repo):
     assert report["evidence"]["signal_sha256_digest"] in text
     assert report["signals"][0]["signal_sha256"] in text
     assert report["content_sha256"] in text
+    assert report_to_pdf(report) == raw
+
+
+def test_pdf_unicode_espanol_matematicas_y_unidades(repo):
+    report = build_report(
+        repo, title="Presión ≤ 2,5 µPa ± Δ ≈ 3 — operación",
+        author="Operación técnica", asset_ids=["fan-01"], metrics=["rms_dbfs"],
+    )
+    raw = report_to_pdf(report)
+    text = extract_pdf_text(raw)
+    for token in ("Presión", "≤", "µPa", "±", "Δ", "≈", "—", "Operación"):
+        assert token in text
+    assert "/ToUnicode" in raw.decode("latin-1")
+    assert raw.decode("latin-1").count("/FontFile2") == 2
     assert report_to_pdf(report) == raw
 
 

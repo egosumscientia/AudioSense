@@ -4,27 +4,29 @@
   "manifest": "frontend/package.json",
   "lockfile": "frontend/package-lock.json",
   "lockfile_created_in_verification": true,
-  "lockfile_sha256": "1fd389e88b4ec2815df3867c102c1beb41e01dff78536293424bfcac918f1251",
+  "lockfile_sha256": "76d829d7c3f575e80f0d5b46f8aaf86d1181b31aa5638147ef1f55fea9521c7e",
   "declared_dependencies": {
     "autoprefixer": "^10.4.21",
-    "next": "14.0.0",
-    "postcss": "^8.5.6",
+    "next": "14.2.35",
+    "postcss": "8.5.34",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "recharts": "^2.7.2",
     "tailwindcss": "^3.4.18"
   },
+  "overrides": {
+    "postcss": "8.5.34"
+  },
   "install": {
     "command": "npm install",
-    "packages": 142,
     "status": "ok"
   },
   "build": {
     "command": "npm run build",
     "status": "ok",
-    "next": "14.0.0",
+    "next": "14.2.35",
     "route": "/",
-    "first_load_js_kb": 215
+    "first_load_js_kb": 206
   },
   "browser": {
     "engine": "Chromium (Playwright)",
@@ -59,14 +61,14 @@
         "step": "F10.5 exportacion",
         "ok": true,
         "csvBytes": 1942,
-        "pdfBytes": 15914
+        "pdfBytes": 595782
       },
       {
         "step": "F10.6 plano",
         "ok": true,
         "svg": 1,
-        "live": "pump-01 movido a (340, 56)",
-        "before": "Activos, zona, posición y estadoActivoZonaXYEstadoHistóricoBomba centrifugaZona A33056Sin conexiónAbrirVentilador de tiroZona A4856En líneaAbrirCompresor de tornilloZona B48268DegradadoAbrirMotor de lineaZona B320268En líneaAbrir"
+        "live": "pump-01 movido a (350, 56)",
+        "before": "Activos, zona, posición y estadoActivoZonaXYEstadoHistóricoBomba centrifugaZona A34056Sin conexiónAbrirVentilador de tiroZona A4856En líneaAbrirCompresor de tornilloZona B67280DegradadoAbrirMotor de lineaZona B270272En líneaAbrir"
       }
     ],
     "console_errors": [],
@@ -80,10 +82,16 @@
     "/Volumes/ADATA-1TB/audiosense/f10/verification/f10_4_informes.png",
     "/Volumes/ADATA-1TB/audiosense/f10/verification/f10_6_plano.png"
   ],
-  "residual_audit": {
-    "high": 1,
-    "critical": 1,
-    "note": "Next 14.0.0 y postcss reportados por npm audit; no se actualizan dependencias fuera del alcance para no alterar contratos."
+  "audit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 1,
+      "total": 1
+    },
+    "evidence": "docs/evidence/f10/f10_security.json"
   },
   "limitations": [
     "Verificacion headless en Chromium; no incluye Safari/Firefox ni movil.",

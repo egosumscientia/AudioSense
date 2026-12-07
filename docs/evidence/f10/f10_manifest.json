@@ -1,5 +1,5 @@
 {
-  "baseline": "46a78c5",
+  "baseline": "f0fbf76",
   "evidence_files": {
     "f10_1_dashboard.json": {
       "sha256": "c0327bb1a6838d2aa8ed2babb905b4ead174dd2366ada12c4b38bb7dca6e79fb",
@@ -18,7 +18,7 @@
       "all_checks_pass": true
     },
     "f10_5_export.json": {
-      "sha256": "b1d65672562e8aeac576ec0d6d987bfc3492b988cb2d7591f55c7344ad980e25",
+      "sha256": "76fc314dd53b07b02c72c17aca60c2c31d73e3110804d154b5222d62a92800db",
       "all_checks_pass": true
     },
     "f10_6_plan.json": {
@@ -30,18 +30,22 @@
       "all_checks_pass": true
     },
     "f10_pdf_fidelity.json": {
-      "sha256": "a06b8fb235f70346a9101cc65af91007fcfe0cafca3dd694f96cca9bddca12da",
+      "sha256": "45040e186a1d1d2c26557c71578422447c9e9ab113c98c3032c942c8b7e4168f",
       "all_checks_pass": true
     },
     "f10_frontend_build.json": {
-      "sha256": "7462a569b052975eb83826c8b981e5f00d795d60e9fce85be140bca4c4c4e082",
+      "sha256": "f1a79112a78adcc39ff7fa5eca5b35dd8f5ddfddfaf430f81968d7813906656d",
+      "all_checks_pass": true
+    },
+    "f10_security.json": {
+      "sha256": "dfa2e3729b0437f1360f191d91817aa944a7644a02b49bbe69481d55c2128e13",
       "all_checks_pass": true
     }
   },
   "storage_root": "/Volumes/ADATA-1TB/audiosense/f10",
   "tests": {
     "command": "pytest tests/test_f10_platform.py tests/test_f10_postgres.py -q",
-    "focused": 37,
+    "focused": 38,
     "passed": true
   },
   "commits": [

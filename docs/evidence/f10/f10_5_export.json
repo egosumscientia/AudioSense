@@ -28,8 +28,8 @@
       "metric_rows": 4
     },
     "pdf": {
-      "bytes": 30085,
-      "sha256": "38a7c934dad0e05bbe3e25f97a90f577390e62333a7d81959e8e48ebd9879505",
+      "bytes": 613253,
+      "sha256": "53a21120bcec8c400cce837b951d8079cce2cb0f3a18a425e7504542fb2d3668",
       "media_type": "application/pdf",
       "pages": 4
     }
@@ -38,14 +38,14 @@
     "csv": {
       "repeats": 20,
       "p50_ms": 0.04,
-      "p95_ms": 0.055,
-      "max_ms": 0.1
+      "p95_ms": 0.047,
+      "max_ms": 0.111
     },
     "pdf": {
       "repeats": 20,
-      "p50_ms": 1.049,
-      "p95_ms": 1.163,
-      "max_ms": 1.177
+      "p50_ms": 2.949,
+      "p95_ms": 3.058,
+      "max_ms": 3.454
     }
   },
   "tests": {

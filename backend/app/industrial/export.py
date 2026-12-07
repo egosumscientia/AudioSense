@@ -1,17 +1,19 @@
 """Exportacion CSV y PDF de informes F10.5, sin dependencias nuevas.
 
-El PDF se construye con los objetos basicos de PDF 1.4 y la fuente estandar
-Helvetica. No se copia codigo externo ni se incorpora un motor de informes.
+El PDF se construye con objetos PDF 1.4 y una fuente TrueType Unicode
+embebida (Noto Sans, SIL OFL 1.1). La lectura de tablas TrueType y la
+generacion Type0/Identity-H son propias; no se copia codigo externo.
 """
 
 from __future__ import annotations
 
 import csv
 import io
+import re
 import textwrap
-import unicodedata
 from typing import Any, Dict, List
 
+from app.industrial.pdf_font import CompositeFont, TrueTypeFont
 from app.industrial.reports import report_text_lines
 
 CSV_MEDIA_TYPE = "text/csv; charset=utf-8"
@@ -102,15 +104,6 @@ def report_to_csv(report: Dict[str, Any]) -> bytes:
     return buffer.getvalue().encode("utf-8")
 
 
-def _ascii(text: str) -> str:
-    normalized = unicodedata.normalize("NFKD", str(text))
-    return normalized.encode("ascii", "ignore").decode("ascii")
-
-
-def _escape_pdf(text: str) -> str:
-    return text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
-
-
 def _wrap(lines: List[str], width: int = 92) -> List[str]:
     wrapped: List[str] = []
     for line in lines:
@@ -118,7 +111,7 @@ def _wrap(lines: List[str], width: int = 92) -> List[str]:
             wrapped.append("")
             continue
         parts = textwrap.wrap(
-            _ascii(line), width=width, break_long_words=True, break_on_hyphens=False
+            str(line), width=width, break_long_words=True, break_on_hyphens=False
         )
         wrapped.extend(parts or [""])
     return wrapped
@@ -155,11 +148,16 @@ class _PdfBuilder:
         return bytes(output)
 
 
-def _pdf_text(x: float, y: float, text: str, size: float = 8) -> str:
-    return (
-        f"BT /F1 {size} Tf {x:.2f} {y:.2f} Td "
-        f"({_escape_pdf(_ascii(text))}) Tj ET"
-    )
+def _pdf_text(font: CompositeFont, x: float, y: float, text: str, size: float = 8) -> str:
+    runs = font.encode_runs(text)
+    if not runs:
+        return ""
+    commands = ["BT", f"{x:.2f} {y:.2f} Td"]
+    for resource, encoded in runs:
+        commands.append(f"/{resource} {size} Tf")
+        commands.append(f"<{encoded}> Tj")
+    commands.append("ET")
+    return " ".join(commands)
 
 
 def _plot_commands(
@@ -185,46 +183,50 @@ def _plot_commands(
     return "\n".join(commands)
 
 
-def _chart_stream(signal: Dict[str, Any]) -> bytes:
+def _chart_stream(font: CompositeFont, signal: Dict[str, Any]) -> bytes:
     commands: List[str] = [
-        _pdf_text(40, 802, "AudioSense - Senales y espectros", 14),
+        _pdf_text(font, 40, 802, "AudioSense - Senales y espectros", 14),
         _pdf_text(
+            font,
             40, 785,
             f"Activo {signal.get('asset_id')} | lectura {signal.get('reading_id')} | "
             f"condicion {signal.get('condition')} | procedencia {signal.get('provenance')}",
         ),
         _pdf_text(
+            font,
             40, 770,
             f"Frecuencia de muestreo {signal.get('sample_rate_hz')} Hz | "
             f"muestras {signal.get('samples')} | SHA-256 {signal.get('signal_sha256')}",
         ),
-        _pdf_text(40, 735, "FORMA DE ONDA", 10),
+        _pdf_text(font, 40, 735, "FORMA DE ONDA", 10),
         "0.4 G\n0.5 w\n40 555 515 160 re S",
     ]
     waveform = signal.get("waveform", {}).get("amplitude", [])
     commands.append(_plot_commands(waveform, 40, 555, 515, 160, "0.1 0.7 0.9"))
     if waveform:
-        commands.append(_pdf_text(40, 540, f"min {min(waveform):.6g}", 7))
-        commands.append(_pdf_text(470, 540, f"max {max(waveform):.6g}", 7))
+        commands.append(_pdf_text(font, 40, 540, f"min {min(waveform):.6g}", 7))
+        commands.append(_pdf_text(font, 470, 540, f"max {max(waveform):.6g}", 7))
     commands.append(
         _pdf_text(
+            font,
             40, 522,
             f"Unidad: {signal.get('waveform', {}).get('unit', 'amplitud digital')}",
         )
     )
 
     commands.extend([
-        _pdf_text(40, 485, "ESPECTRO DE AMPLITUD", 10),
+        _pdf_text(font, 40, 485, "ESPECTRO DE AMPLITUD", 10),
         "0.4 G\n0.5 w\n40 305 515 160 re S",
     ])
     spectrum = signal.get("spectrum", {})
     amplitude = spectrum.get("amplitude", [])
     commands.append(_plot_commands(amplitude, 40, 305, 515, 160, "0.9 0.55 0.1"))
     if amplitude:
-        commands.append(_pdf_text(40, 290, f"min {min(amplitude):.6g}", 7))
-        commands.append(_pdf_text(470, 290, f"max {max(amplitude):.6g}", 7))
+        commands.append(_pdf_text(font, 40, 290, f"min {min(amplitude):.6g}", 7))
+        commands.append(_pdf_text(font, 470, 290, f"max {max(amplitude):.6g}", 7))
     commands.append(
         _pdf_text(
+            font,
             40, 272,
             f"Ventana {spectrum.get('window')} | pico {spectrum.get('peak_hz')} Hz | "
             f"unidad: {spectrum.get('unit')}",
@@ -232,6 +234,7 @@ def _chart_stream(signal: Dict[str, Any]) -> bytes:
     )
     commands.append(
         _pdf_text(
+            font,
             40, 245,
             "dBFS no es SPL. Grafico descriptivo; no es diagnostico ni medicion calibrada.",
         )
@@ -239,45 +242,98 @@ def _chart_stream(signal: Dict[str, Any]) -> bytes:
     return "\n".join(commands).encode("ascii")
 
 
-def _text_stream(page_lines: List[str]) -> bytes:
-    commands = ["BT", "/F1 9 Tf", "40 802 Td", "14 TL"]
-    for line in page_lines:
-        commands.append(f"({_escape_pdf(line)}) Tj")
-        commands.append("T*")
-    commands.append("ET")
+def _text_stream(font: CompositeFont, page_lines: List[str]) -> bytes:
+    commands = [
+        _pdf_text(font, 40, 790 - index * 14, line, 9)
+        for index, line in enumerate(page_lines)
+    ]
     return "\n".join(commands).encode("ascii")
 
 
+def extract_pdf_text(pdf: bytes) -> str:
+    """Recupera el texto de los operadores Tj (suficiente para fidelidad)."""
+    text = pdf.decode("latin-1")
+    chunks = re.findall(r"<([0-9A-Fa-f]+)>\s*Tj", text)
+    output = []
+    for chunk in chunks:
+        if len(chunk) % 4:
+            continue
+        output.append(
+            "".join(chr(int(chunk[index:index + 4], 16))
+                    for index in range(0, len(chunk), 4))
+        )
+    return "".join(output)
+
+
+def _stream(data: bytes, extra: str = "") -> bytes:
+    return (
+        f"<< /Length {len(data)}{extra} >>\nstream\n".encode("ascii")
+        + data
+        + b"\nendstream"
+    )
+
+
+def _font_objects(builder: "_PdfBuilder", font: TrueTypeFont) -> int:
+    """Agrega Type0, CIDFont, descriptor, FontFile2, ToUnicode y CIDToGIDMap."""
+    font_id = builder.add(b"")
+    cid_id = builder.add(b"")
+    descriptor_id = builder.add(b"")
+    fontfile_id = builder.add(
+        _stream(font.data, f" /Length1 {len(font.data)}")
+    )
+    tounicode_id = builder.add(_stream(font.to_unicode_stream()))
+    cidmap_id = builder.add(_stream(font.cid_to_gid_stream()))
+    bbox = font.font_descriptor_bbox()
+    builder.objects[descriptor_id - 1] = (
+        f"<< /Type /FontDescriptor /FontName /{font.path.stem} "
+        f"/Flags 32 /FontBBox [{bbox[0]} {bbox[1]} {bbox[2]} {bbox[3]}] "
+        f"/ItalicAngle 0 /Ascent {font.ascent_1000()} "
+        f"/Descent {font.descent_1000()} /CapHeight {font.ascent_1000()} "
+        f"/StemV 80 /FontFile2 {fontfile_id} 0 R >>"
+    ).encode("ascii")
+    builder.objects[cid_id - 1] = (
+        f"<< /Type /Font /Subtype /CIDFontType2 /BaseFont /{font.path.stem} "
+        "/CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) "
+        f"/Supplement 0 >> /FontDescriptor {descriptor_id} 0 R "
+        f"/DW 1000 /W {font.widths_array()} "
+        f"/CIDToGIDMap {cidmap_id} 0 R >>"
+    ).encode("ascii")
+    builder.objects[font_id - 1] = (
+        f"<< /Type /Font /Subtype /Type0 /BaseFont /{font.path.stem} "
+        f"/Encoding /Identity-H /DescendantFonts [{cid_id} 0 R] "
+        f"/ToUnicode {tounicode_id} 0 R >>"
+    ).encode("ascii")
+    return font_id
+
+
 def report_to_pdf(report: Dict[str, Any]) -> bytes:
+    font = CompositeFont()
     lines = _wrap(report_text_lines(report))
     per_page = 52
     pages = [lines[i : i + per_page] for i in range(0, len(lines), per_page)]
     if not pages:
         pages = [["Sin contenido"]]
-    streams = [_text_stream(page_lines) for page_lines in pages]
+    streams = [_text_stream(font, page_lines) for page_lines in pages]
     streams.extend(
-        _chart_stream(signal) for signal in report.get("signals", [])
+        _chart_stream(font, signal) for signal in report.get("signals", [])
     )
 
     builder = _PdfBuilder()
     catalog_id = builder.add(b"<< /Type /Catalog /Pages 2 0 R >>")
     pages_id = builder.add(b"")  # se completa al final
-    font_id = builder.add(
-        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica "
-        b"/Encoding /WinAnsiEncoding >>"
-    )
+    font_id = _font_objects(builder, font.primary)
+    resources = f"/F1 {font_id} 0 R"
+    if font.needs_math:
+        math_id = _font_objects(builder, font.math)
+        resources += f" /F2 {math_id} 0 R"
     page_ids: List[int] = []
     for stream in streams:
-        content_id = builder.add(
-            f"<< /Length {len(stream)} >>\nstream\n".encode("ascii")
-            + stream
-            + b"\nendstream"
-        )
+        content_id = builder.add(_stream(stream))
         page_id = builder.add(
             (
                 f"<< /Type /Page /Parent {pages_id} 0 R "
                 f"/MediaBox [0 0 595 842] "
-                f"/Resources << /Font << /F1 {font_id} 0 R >> >> "
+                f"/Resources << /Font << {resources} >> >> "
                 f"/Contents {content_id} 0 R >>"
             ).encode("ascii")
         )
@@ -288,7 +344,6 @@ def report_to_pdf(report: Dict[str, Any]) -> bytes:
     ).encode("ascii")
     assert catalog_id == 1
     return builder.build()
-
 
 def content_disposition(filename: str) -> str:
     safe = "".join(

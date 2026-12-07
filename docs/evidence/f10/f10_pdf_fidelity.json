@@ -1,6 +1,6 @@
 {
   "f10": "pdf_fidelity",
-  "report_id": "RPT-455dffc6e151",
+  "report_id": "RPT-2008cc32e249",
   "checks": {
     "csv_content_sha": true,
     "csv_evidence_digest": true,
@@ -20,11 +20,15 @@
     "pdf_waveform_chart": true,
     "pdf_spectrum_chart": true,
     "pdf_chart_pages": true,
-    "pdf_deterministic": true
+    "pdf_deterministic": true,
+    "pdf_unicode_spanish": true,
+    "pdf_unicode_math_units": true,
+    "pdf_embedded_font": true,
+    "pdf_title_fidelity": true
   },
   "all_checks_pass": true,
   "report": {
-    "content_sha256": "455dffc6e151c1e6352a5dfd5d2fb7b57518b607440034d7eed65b810ddce02f",
+    "content_sha256": "2008cc32e2495a2c21d0f9b38edf762e47d59cb6ad76cb017c2c3159a3faced1",
     "scope_readings": 24,
     "metrics": 4,
     "comparisons": 2,
@@ -33,14 +37,21 @@
   },
   "files": {
     "csv": {
-      "bytes": 2448,
-      "sha256": "be1dc3b72e2c5b39eb1d4c0b455aa00acb1810d29d548aa2ef19f6f085786166"
+      "bytes": 2506,
+      "sha256": "482d17674aa19ce424ac0b5bcfb1cf8615b6ef8f80cfecd6a6697b47c4cd25b2"
     },
     "pdf": {
-      "bytes": 29973,
-      "sha256": "a15c5e4c39df1107c3bb83a2220f36a524270c4150f5411045eaa7e883bacbc8",
+      "bytes": 1239160,
+      "sha256": "1e250bc494d9d9abbac730aa21e3a6fca1923bf5693575d5143b3765a2ed371c",
       "pages": 4
     }
+  },
+  "font": {
+    "name": "Noto Sans / Noto Sans Math",
+    "license": "SIL Open Font License 1.1",
+    "license_file": "backend/app/industrial/fonts/OFL.txt",
+    "primary_sha256": "b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5",
+    "math_sha256": "80b61fd613d3519197e64fff6f7e71fdc7f3e6526440ea4115b554ef7fd59af7"
   },
   "charts": {
     "rationale": "F10.4 exige enlazar la senal fuente; se anaden forma de onda y espectro por activo para que el PDF sea fiel al informe y no solo una tabla.",
