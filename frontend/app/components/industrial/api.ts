@@ -22,6 +22,7 @@ export async function getJson(path: string, params?: Record<string, any>): Promi
     : "";
   const response = await fetch(`${apiBase}${path}${query}`, {
     cache: "no-store",
+    credentials: "include",
     signal: requestSignal(),
   });
   if (!response.ok) {
@@ -42,6 +43,7 @@ export async function postJson(path: string, body: Json): Promise<any> {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
+    credentials: "include",
     signal: requestSignal(),
   });
   if (!response.ok) {
@@ -62,6 +64,7 @@ export async function patchJson(path: string, body: Json): Promise<any> {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
+    credentials: "include",
     signal: requestSignal(),
   });
   if (!response.ok) {
@@ -78,7 +81,7 @@ export async function patchJson(path: string, body: Json): Promise<any> {
 }
 
 export async function downloadFile(path: string, filename: string): Promise<void> {
-  const response = await fetch(`${apiBase}${path}`, { signal: requestSignal() });
+  const response = await fetch(`${apiBase}${path}`, { credentials: "include", signal: requestSignal() });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const blob = await response.blob();
   const url = URL.createObjectURL(blob);

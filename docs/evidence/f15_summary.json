@@ -1,0 +1,85 @@
+{
+  "stage": "F15",
+  "date": "2026-12-07",
+  "decision": "ACEPTADA EN ALCANCE SOFTWARE DE SEGURIDAD BÁSICA CON RIESGOS RESIDUALES",
+  "tests": {
+    "postgresql_security": {
+      "passed": 8,
+      "failed": 0
+    },
+    "backend_suite": {
+      "passed": 320,
+      "skipped": 10,
+      "failed": 0
+    },
+    "frontend_build": {
+      "exit": 0
+    },
+    "pip_audit": "sin vulnerabilidades conocidas",
+    "npm_audit": "0 vulnerabilidades"
+  },
+  "migrations": [
+    "0001_security",
+    "0002_seed_security"
+  ],
+  "controls": [
+    "Argon2id",
+    "SHA-256 token hashes",
+    "users/roles/permissions",
+    "sessions",
+    "revocations",
+    "locks",
+    "audit chain",
+    "authorization middleware",
+    "CSRF origin",
+    "secrets env",
+    "TLS guard",
+    "non-root containers",
+    "pinned direct deps"
+  ],
+  "residual_risks": [
+    "sin penetracion externa",
+    "sin MFA/recuperacion",
+    "sin binding IP/UA",
+    "transitivas Python no bloqueadas",
+    "Docker no ejecutado",
+    "Android cleartext suspendido",
+    "TLS opt-in en simuladores F09",
+    "seguridad fisica/operativa pendiente",
+    "Argon2id sin ficha bibliografica"
+  ],
+  "hashes": {
+    "backend/app/security/models.py": "8f064d5f816f353e6ee32d2c289142e502413dfd2e454a488edff156334b0ff5",
+    "backend/app/security/service.py": "fbe6cf5f21ff9be9b62e4c10ba7e6db520221691c03b00bc438e928fc731aa97",
+    "backend/app/security/router.py": "de39d442f7ac6509bb80ad54b1a4310c715b209f65285c267b6bdb2f5514fc08",
+    "backend/app/security/middleware.py": "b9a93529d23f251b0a2cbdbb41a5ba03085f5f548f792711a1f977afe6f584a7",
+    "backend/alembic.ini": "c718fc6048dd0b155288b3efdf4da6a0537aaf046684a0c5b77de184d61ae0e6",
+    "backend/migrations/env.py": "a93c7e40e2a6b471a119e4b8cbf7b2105112b253d668ba6789e0ab020fcec75d",
+    "backend/migrations/versions/0001_security.py": "59f46d1539b0a94da58e457c3c45f5e30dff61c71a8d427177c043eebc644e39",
+    "backend/migrations/versions/0002_seed_security.py": "e79981c6401948675895a789acfebecc80960a080b6c90a09057e5e254280acd",
+    "backend/tests/test_f15_security_pg.py": "a464dc8d2963fdc3df94aeba5dfaf0e2fd349ccb3aa7667e3f4d670c1730f817",
+    "backend/requirements.txt": "4fabe9611a2759ed04f746108a6b6a6b9ba7d921c9b5b8751c994279ba6ecad3",
+    "backend/Dockerfile": "3fccfaff98797d3af03e80ac5f4af8c38a8e21a253d6ceec5df3b65185551689",
+    "backend/docker-entrypoint.sh": "97fe4039a71422dd208e09722c67fff5fde755db2c1e5c3aa87bd07294f0f137",
+    "frontend/Dockerfile": "280177070eaf1fd6a7a7a0e0c023bce156567257a288b7441003573b9857176f",
+    "frontend/app/components/AuthGate.tsx": "8ba868ba9aed8204bce5c2684d207fa642c5c0c1176614e184e6ba4c0b48eb86",
+    "frontend/app/page.tsx": "c13b3f79ca36b407f28d4e5092f088ef93cdc5d32dc0a3495f2491ea17ab7379",
+    "frontend/app/components/industrial/api.ts": "b693b381d9d2d0457af86f3608f29a59fe88128a02462f3325b00e35a0e039e1",
+    "docker-compose.yml": "52188a7d6f1dc7df4b29fd080b4178e970f296d23e222c9141f7ad20abe38c0c",
+    ".env.example": "d763bce4635811b93f7a3b00950af6804e4edbaf9ac4898d38605a321c73b7c9",
+    "docs/F15_MODELO_AMENAZAS.md": "0def0090bad7f70a9900b41b51ed74d79df84ee635143989db14fc55547a7da3",
+    "docs/F15_AUTORIZACION_AUTH.md": "f8353d733deeaeacea5d71203a7f1450a9ebeaf82d428b4734eeed0fdf1a1a10",
+    "docs/ACEPTACION_F15.md": "8ed8e7235911eba691c32305e42dcd04002bd43e6d03539f253f423d6baeb2e1",
+    "docs/evidence/f15_pg_tests.log": "87b3f3f504dac58ca24ee2d944c1edb597ff3cdcffe1131f7c879b0a3feddc3c",
+    "docs/evidence/f15_pytest_final.log": "5e422c1ad9b41c7a9dc1a934ca3392aad3aa366721786fcf18bee67fbda618a5",
+    "docs/evidence/f15_pip_audit.log": "15950a68a7ed99c59779717acefdceb3f69cfd31bde67d2c954f2a3cea4d7955",
+    "docs/evidence/f15_npm_audit.log": "6d8c5c8f3d7684adb070417bd608d01ae90aa3dc26a65af03ffda4955f38d9a3",
+    "docs/evidence/f15_frontend_build_final.log": "670ef4361a7835f0b9733ae4d2b70e41076a3defed6867105ba8a83c522a525a"
+  },
+  "f13": {
+    "closure_commit": "d330989",
+    "acceptance": "docs/ACEPTACION_F13.md"
+  },
+  "f13_5_started": false,
+  "f14_started": false
+}

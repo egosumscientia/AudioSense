@@ -43,9 +43,7 @@ from app.industrial.domain import (
 )
 
 ORDERINGS = ("asc", "desc")
-DEFAULT_DATABASE_URL = (
-    "postgresql+psycopg://audiouser:audiopwd@localhost:5432/aiaudiosense"
-)
+DEFAULT_DATABASE_URL = os.getenv("AUDIOSENSE_F10_DB") or os.getenv("DATABASE_URL")
 
 metadata = MetaData()
 
@@ -154,6 +152,11 @@ class PlatformRepository:
             or os.getenv("DATABASE_URL")
             or DEFAULT_DATABASE_URL
         )
+        if not self.database_url:
+            raise ValueError(
+                "DATABASE_URL o AUDIOSENSE_F10_DB es obligatoria; no hay "
+                "credenciales por defecto"
+            )
         self._lock = threading.RLock()
         self.engine = _make_engine(str(self.database_url))
         self._create_schema()

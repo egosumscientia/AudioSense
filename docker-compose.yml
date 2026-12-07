@@ -5,21 +5,24 @@ services:
     build: ./backend
     container_name: ai-audiosense-backend
     environment:
-      DATABASE_URL: postgresql+psycopg://audiouser:audiopwd@db:5432/aiaudiosense
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:?POSTGRES_USER requerido}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD requerido}@db:5432/${POSTGRES_DB:?POSTGRES_DB requerido}
+      AUDIOSENSE_BOOTSTRAP_ADMIN_USERNAME: ${AUDIOSENSE_BOOTSTRAP_ADMIN_USERNAME:-}
+      AUDIOSENSE_BOOTSTRAP_ADMIN_PASSWORD: ${AUDIOSENSE_BOOTSTRAP_ADMIN_PASSWORD:-}
+      AUDIOSENSE_SESSION_TTL_MINUTES: ${AUDIOSENSE_SESSION_TTL_MINUTES:-480}
+      AUDIOSENSE_SESSION_IDLE_MINUTES: ${AUDIOSENSE_SESSION_IDLE_MINUTES:-30}
+      AUDIOSENSE_REQUIRE_TLS: ${AUDIOSENSE_REQUIRE_TLS:-0}
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
       - db
     networks:
       - ai-audiosense-net
-    volumes:
-    - ./backend:/app
 
   frontend:
     build:
       context: ./frontend
       args:
-        NEXT_PUBLIC_API_URL: http://localhost:8000
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
     container_name: ai-audiosense-frontend
     ports:
       - "127.0.0.1:3001:3000"
@@ -33,16 +36,16 @@ services:
     container_name: ai-audiosense-db
     restart: unless-stopped
     environment:
-      POSTGRES_USER: audiouser
-      POSTGRES_PASSWORD: audiopwd
-      POSTGRES_DB: aiaudiosense
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER requerido}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD requerido}
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB requerido}
       PGDATA: /var/lib/postgresql/data/pgdata
     networks:
       - ai-audiosense-net
     volumes:
       - pgdata-ai-audiosense:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U audiouser -d aiaudiosense"]
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
       timeout: 3s
       retries: 20

@@ -5,14 +5,28 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.db import init_db
+from app.db import engine, init_db
 from app.routers import analysis, developer, anomaly, industrial, f09x
+from app.security import router as security_router
+from app.security.middleware import install_security_middleware
+from app.security.service import SecurityService
+
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     # El esquema se crea al arrancar, no al importar el modulo.
     init_db()
+    service = SecurityService(engine)
+    service.ensure_seed_roles()
+    admin_user = os.getenv("AUDIOSENSE_BOOTSTRAP_ADMIN_USERNAME")
+    admin_password = os.getenv("AUDIOSENSE_BOOTSTRAP_ADMIN_PASSWORD")
+    if admin_user and admin_password:
+        try:
+            service.bootstrap_admin(admin_user, admin_password)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("No se pudo crear el admin inicial: %s", type(exc).__name__)
     yield
 
 
@@ -27,6 +41,7 @@ origins = [
     for item in os.getenv("AUDIOSENSE_CORS_ORIGINS", _DEFAULT_ORIGINS).split(",")
     if item.strip()
 ]
+install_security_middleware(app)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -35,6 +50,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(security_router.router)
 app.include_router(analysis.router)
 app.include_router(developer.router)
 app.include_router(anomaly.router)
@@ -44,9 +60,6 @@ app.include_router(f09x.router)
 @app.get("/")
 def health():
     return {"status": "ok"}
-
-logger = logging.getLogger(__name__)
-
 
 @app.post("/analyze")
 async def analyze(file: UploadFile = File(...), machine_type: str = "generic"):
@@ -66,10 +79,19 @@ async def analyze(file: UploadFile = File(...), machine_type: str = "generic"):
 if __name__ == "__main__":
     import uvicorn
 
-    # Aislamiento local por defecto mientras no exista autenticacion.
+    host = os.getenv("AUDIOSENSE_HOST", "127.0.0.1")
+    certfile = os.getenv("AUDIOSENSE_TLS_CERTFILE")
+    keyfile = os.getenv("AUDIOSENSE_TLS_KEYFILE")
+    if host not in {"127.0.0.1", "localhost", "::1"} and not (certfile and keyfile):
+        raise SystemExit(
+            "TLS requerido para host no local: define AUDIOSENSE_TLS_CERTFILE y "
+            "AUDIOSENSE_TLS_KEYFILE"
+        )
     uvicorn.run(
         "app.main:app",
-        host=os.getenv("AUDIOSENSE_HOST", "127.0.0.1"),
+        host=host,
         port=int(os.getenv("AUDIOSENSE_PORT", "8000")),
         reload=True,
+        ssl_certfile=certfile,
+        ssl_keyfile=keyfile,
     )

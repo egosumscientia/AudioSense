@@ -127,3 +127,6 @@ firmware/esp32/.cache/
 
 # F13: evidencia reproducible (logs pequenos)
 !docs/evidence/f13/*.log
+
+# F15: evidencia reproducible (logs pequenos)
+!docs/evidence/f15_*.log

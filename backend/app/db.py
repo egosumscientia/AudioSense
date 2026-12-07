@@ -11,11 +11,12 @@ class Base(DeclarativeBase):
 
 load_dotenv()  # lee las variables del archivo .env
 
-# Default a Postgres local si no se define DATABASE_URL en entorno
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "postgresql+psycopg://audiouser:audiopwd@localhost:5432/aiaudiosense",
-)
+# Sin credenciales por defecto: la URL debe provenir del entorno o de .env.
+DATABASE_URL = os.getenv("DATABASE_URL")
+if not DATABASE_URL:
+    raise RuntimeError(
+        "DATABASE_URL es obligatoria; no se permiten credenciales por defecto"
+    )
 
 engine_kwargs = {"pool_pre_ping": True}
 
@@ -30,6 +31,7 @@ def get_db():
         db.close()
 
 from app import models
+from app.security import models as _security_models  # noqa: F401  (create_all)
 
 
 def _ensure_measurement_source_column(bind=None) -> None:

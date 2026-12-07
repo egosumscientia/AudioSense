@@ -9,6 +9,12 @@
 | Código modificado | Ninguno |
 | Despliegue público/AWS | No autorizado; no ejecutado |
 
+> **Adenda 2026-12-07.** La instrucción directa del usuario autorizó Argon2id y
+> la persistencia de autenticación/autorización; este bloqueo se supera para ese
+> mecanismo (`docs/F15_AUTORIZACION_AUTH.md`). No se incorporaron fuentes nuevas.
+> El resto de riesgos y la falta de fuentes generales de sesiones/autorización
+> se conservan declarados.
+
 ## 1. Verificación de la biblioteca autorizada
 
 Se consultó únicamente el índice de `docs/scientific/sources.json` y sus
