@@ -1,0 +1,315 @@
+# Plan Maestro AudioSense Industrial
+
+| Campo | Valor |
+|---|---|
+| Versión | 0.1.1 (v0.1 + adenda de desarrollo exclusivamente software) |
+| Fecha | 2026-12-07 |
+| Línea base | `19143ac` (rama `main`) |
+| Estado | Documento rector vigente |
+| Alcance | AudioSense Industrial, todas las fases C01–C03 y F04–F15, exclusivamente software |
+| Autoridad | Este documento prevalece sobre planes parciales; los cambios requieren control de versiones |
+
+> **Adenda prevalente — desarrollo exclusivamente software.** Todo el desarrollo actual es de software. No se dispone de sensores físicos ni de maquinaria de ensayo; ninguna fase puede exigirlos como condición de ejecución o aceptación. Las limitaciones de validación física se registran y comunican, pero no bloquean el desarrollo.
+
+---
+
+## 1. Visión
+
+AudioSense Industrial será una plataforma modular de **inteligencia acústica y vibratoria** para la adquisición, el procesamiento, la detección de anomalías, el diagnóstico y la predicción de fallos en maquinaria industrial, sustentada en evidencia verificable.
+
+Principios rectores:
+
+1. **Evidencia antes que afirmación.** Ninguna capacidad diagnóstica o predictiva se declara disponible sin validación científica documentada.
+2. **Separación de magnitudes y resultados.** Se distinguen datos reales, datos sintéticos, mediciones físicas, inferencias de modelos y predicciones.
+3. **Núcleo independiente.** El procesamiento acústico y vibratorio no depende del framework web, de la base de datos ni de la interfaz.
+4. **Monolito modular.** Se conserva una arquitectura de monolito modular mientras sea técnicamente suficiente; no se introducen microservicios sin justificación medida.
+5. **Autonomía del producto.** AudioSense no depende de otros repositorios ni incorpora referencias, identificadores, paquetes o rutas de otros productos.
+6. **Trazabilidad.** Cada dato, modelo, resultado e informe conserva su procedencia, versión y condiciones de obtención.
+7. **Implementación propia.** Los componentes de interfaz y visualización industrial se desarrollan dentro de AudioSense, sin copiar código externo ni incorporar motores CAD innecesarios.
+8. **Desarrollo exclusivamente software.** En la etapa actual no existen sensores físicos ni banco de ensayo. El producto se desarrolla y valida con simulaciones, señales sintéticas, grabaciones industriales públicas y conjuntos de datos reproducibles.
+9. **Jerarquía de validación.** Se distinguen expresamente la validación algorítmica, la validación con grabaciones reales y la validación física instrumental; ninguna se presenta como si fuera otra.
+
+### 1.1 Alcance inicial
+
+- Adquisición multisensor de audio y vibración en entorno industrial, con fuentes simuladas y adaptadores desacoplados.
+- Procesamiento DSP, extracción de características y firmas acústicas.
+- Detección de anomalías y diagnóstico por familias de maquinaria, condicionados a validación.
+- Plataforma web industrial y aplicaciones nativas Android/iOS.
+- Operación Edge con fuentes simuladas y preparación para hardware futuro.
+- Validación algorítmica independiente; ensayos instrumentales e industriales quedan pendientes.
+- Pronóstico de degradación solo con evidencia longitudinal suficiente.
+
+### 1.2 Metodología de validación
+
+| Nivel | Qué demuestra | Evidencia | Estado actual |
+|---|---|---|---|
+| Validación algorítmica | Correctitud del software y de los estimadores con verdad conocida | Señales sintéticas, datos reproducibles, pruebas focalizadas | Disponible |
+| Validación con grabaciones reales | Comportamiento con señales industriales no sintéticas | Grabaciones públicas y conjuntos reproducibles con procedencia | Disponible sin verdad instrumental |
+| Validación física instrumental | Correspondencia con magnitudes calibradas y maquinaria real | Sensores calibrados, banco de ensayo, protocolo de campo | Pendiente; no bloqueante |
+
+La validación algorítmica no sustituye a la validación física. Las afirmaciones del producto deben indicar el nivel de validación alcanzado.
+
+### 1.3 Fuera del alcance inicial
+
+- Análisis estructural y ambiental avanzados (reservados como extensión futura, sección 6).
+- Funcionalidades comerciales no sustentadas por evidencia.
+- Motores CAD o dependencias de visualización externas.
+- Cualquier integración con productos de terceros no aprobada formalmente.
+
+---
+
+## 2. Arquitectura
+
+### 2.1 Vista general
+
+```text
+Sensores (audio, vibración, otros)
+        |
+        v
+[Adquisición multisensor] -> [Edge: buffer, sincronización, salud]
+        |                              |
+        v                              v
+[Núcleo DSP independiente]      [Backend / API]
+        |                              |
+        v                              v
+[Extracción de características]  [PostgreSQL + almacenamiento de señales]
+        |                              |
+        v                              v
+[Modelos especializados]  <---->  [Plataforma web industrial]
+        |                              |
+        v                              v
+[Inferencia / diagnóstico / pronóstico]  [Android nativo] [iOS nativo]
+```
+
+### 2.2 Componentes
+
+| Componente | Responsabilidad | Restricción |
+|---|---|---|
+| Adquisición multisensor | Simuladores e interfaces para audio, vibración y señales auxiliares; metadatos de sensor, canal y calibración | Soporte extensible sin hardware obligatorio; no mezclar canales ni unidades sin declararlo |
+| Núcleo DSP independiente | Filtrado, niveles, espectros, estimadores y validación de magnitudes y límites | Sin dependencia de framework web, base de datos o interfaz |
+| Extracción de características | Features de ventana, bandas, firmas y estadísticos | Unidades y ventanas documentadas; sin features fabricadas |
+| Modelos especializados | Detección de anomalías, diagnóstico por familia y pronóstico | Registro versionado; sin afirmaciones fuera de validación |
+| Backend / API | Contratos, orquestación, validación de entrada, autorización | Actúa como adaptador del núcleo, no como sede de la lógica DSP |
+| PostgreSQL | Persistencia de mediciones, activos, eventos, modelos y trazabilidad | Procedencia explícita por registro |
+| Almacenamiento de señales | Señales crudas y procesadas de volumen industrial | Fuera del repositorio; referencias y manifiestos versionados |
+| Edge | Fuentes simuladas, buffering, sincronización horaria, operación degradada y adaptadores para dispositivos futuros | Sin pérdida silenciosa de datos; sin hardware obligatorio |
+| Plataforma web industrial | Dashboard, históricos, reportes, informes, exportación y plano 2D | Contratos estables y accesibilidad |
+| Aplicaciones nativas | Android e iOS para operación y consulta | Paridad funcional con los flujos aprobados |
+| Laboratorio aislado | Simulación, generación sintética y herramientas de desarrollo | Solo datos sintéticos; nunca altera producción |
+
+### 2.3 Invariantes arquitectónicas
+
+1. **Núcleo autónomo.** Los módulos de DSP, características, heurísticas, inferencia y entrenamiento deben importarse y probarse sin framework web ni base de datos.
+2. **Adaptadores en los bordes.** La API, la persistencia y la lectura de archivos son adaptadores sustituibles.
+3. **Procedencia explícita.** Todo registro declara `real`, `synthetic` o `unknown`; los resultados declaran `heuristic_estimate`, `model_estimate` o `prediction`. Las predicciones no se almacenan como mediciones.
+4. **Datos fuera del repositorio.** No se incorporan volúmenes industriales al repositorio; se usan manifiestos, huellas y referencias controladas.
+5. **Laboratorio aislado.** Las operaciones experimentales requieren habilitación explícita y solo pueden borrar o modificar datos sintéticos.
+6. **Compatibilidad contractual.** Los endpoints válidos y los contratos de interfaz se conservan o se versionan con migración documentada.
+7. **Sin dependencias entre repositorios.** Todo el código necesario para AudioSense reside y se versiona en su propio repositorio.
+8. **Hardware opcional.** El soporte para micrófonos, acelerómetros, transductores externos y dispositivos Edge es extensible y desacoplado; ninguna dependencia de hardware es obligatoria para desarrollar, probar o aceptar una fase.
+9. **Realidad de validación declarada.** Donde no exista validación física instrumental, la interfaz, la API y la documentación deben indicarlo sin ambigüedad.
+
+### 2.4 Mapa con la línea base actual
+
+| Elemento actual | Rol en el plan |
+|---|---|
+| `backend/app/core/` | Núcleo independiente: DSP, features, heurísticas, inferencia, entrenamiento, puertos y procedencia |
+| `backend/app/adapters/` | Implementaciones de infraestructura, incluida la fuente SQL de mediciones |
+| `backend/app/routers/` | Adaptadores de API; conservan los endpoints válidos |
+| `backend/app/lab/` | Simulación, generación sintética y guardas de laboratorio |
+| `measurements.source` | Distinción `real` / `synthetic` / `unknown` |
+| `result_type` | Distinción entre estimación heurística, estimación de modelo y futura predicción |
+
+---
+
+## 3. Roadmap y dependencias
+
+### 3.1 Estados
+
+- **Completado técnico:** implementación y pruebas focalizadas verificadas; falta aceptación formal.
+- **Planificado:** alcance definido, sin implementación iniciada.
+- **Aceptado:** evidencia revisada y acta de aceptación registrada.
+
+C01–C03 están **completados técnicamente y pendientes de aceptación formal**. F04–F15 están planificados.
+
+### 3.2 Fases
+
+| ID | Fase | Objetivo | Depende de |
+|---|---|---|---|
+| C01 | Saneamiento científico | Corregir magnitudes, unidades, estimadores y validaciones; eliminar afirmaciones sin respaldo | — |
+| C02 | Desacoplamiento del núcleo | Separar DSP, features, detección e inferencia; entrenamiento independiente de la fuente | C01 técnicamente completado |
+| C03 | Aislamiento del laboratorio | Separar simulación y herramientas; impedir afectación de datos de producción | C02 técnicamente completado |
+| F04 | Banco de señales industriales reales y sintéticas | Dataset gobernado, trazable y reproducible para desarrollo y validación | C03 aceptado formalmente |
+| F05 | Procesamiento DSP avanzado | Filtrado, espectros, demodulación, características robustas y validación de magnitudes | F04 aceptado |
+| F06 | Firmas acústicas y detección de anomalías | Firmas por condición y detección con métricas calibradas | F05 aceptado |
+| F07 | Diagnóstico por familias de maquinaria | Clasificación de fallos por familia, solo con validación independiente | F06 aceptado |
+| F08 | Laboratorio virtual e interfaces de adquisición | Simulación, modelos de sensor y diseño de interfaces para hardware futuro | F04 aceptado |
+| F09 | AudioSense Edge con fuentes simuladas | Adquisición simulada, buffering, sincronización, salud y adaptadores desacoplados | F08 aceptado |
+| F10 | Plataforma web industrial | Dashboard, históricos, reportes, informes, exportación y plano 2D | F06, F07 y F09 aceptados |
+| F11 | Aplicación Android nativa | Operación y consulta con pruebas software; adquisición física cuando existan dispositivos | F10 aceptado |
+| F12 | Aplicación iOS nativa | Operación y consulta con pruebas software; adquisición física cuando existan dispositivos | F10 aceptado |
+| F13 | Validación algorítmica independiente | Validación del software con conjuntos retenidos y grabaciones reales; ensayos instrumentales e industriales pendientes | F07, F09 y F10 aceptados |
+| F14 | Pronóstico de degradación (software) | Capacidad predictiva condicionada a evidencia longitudinal suficiente, sin afirmar validación física inexistente | F13 aceptado y datos longitudinales suficientes |
+| F15 | Seguridad y preparación comercial del software | Endurecimiento, recuperación, privacidad y preparación de despliegue; sin afirmar validación física | F13 aceptado; integra resultados de F11, F12 y F14 |
+
+### 3.3 Grafo de dependencias
+
+```text
+C01 -> C02 -> C03 -> F04
+F04 -> F05 -> F06 -> F07
+F04 -> F08 -> F09
+F06 + F07 + F09 -> F10
+F10 -> F11
+F10 -> F12
+F07 + F09 + F10 -> F13
+F13 + evidencia longitudinal -> F14
+F13 + F11 + F12 + F14 -> F15
+```
+
+Reglas de secuencia:
+
+1. La aceptación formal de C01–C03 habilita F04.
+2. F05 y F08 pueden avanzar en paralelo tras F04; F06 requiere F05; F09 requiere F08.
+3. F10 no inicia desarrollo funcional sin contratos estables de F06, F07 y F09.
+4. F11 y F12 pueden avanzar en paralelo tras F10.
+5. F13 requiere que el software completo esté operativo y que exista un protocolo de validación algorítmica independiente; los ensayos instrumentales e industriales quedan registrados como pendientes.
+6. F14 no puede declararse iniciada solo por concluir F13: requiere datos longitudinales suficientes y diseño prospectivo; sus resultados son software y no implican validación física.
+7. F15 integra todo; no sustituye validaciones científicas pendientes ni puede afirmar validación física inexistente.
+8. Ninguna fase se bloquea por ausencia de sensores, banco de ensayo o maquinaria. La falta de validación física se registra como limitación, no como impedimento de ejecución o aceptación.
+
+### 3.4 Hitos verificables
+
+Cada fase se cierra con un **acto de aceptación** que registra: alcance entregado, evidencia, métricas, pruebas, riesgos residuales y decisión. No se fijan cronogramas arbitrarios; los hitos se definen por condiciones verificables.
+
+---
+
+## 4. Descomposición obligatoria de F10
+
+F10 se ejecuta como una secuencia de subfases con contratos estables y pruebas focalizadas.
+
+| ID | Subfase | Objetivo | Depende de |
+|---|---|---|---|
+| F10.1 | Dashboard industrial | Estado operativo, KPIs, salud de activos, alarmas y procedencia de datos | F06, F09 |
+| F10.2 | Históricos y consultas cronológicas | Consulta filtrable por activo, sensor, rango temporal y procedencia | F10.1 |
+| F10.3 | Reportes y análisis comparativos | Comparación entre periodos, activos y condiciones, con criterios explícitos | F10.2 |
+| F10.4 | Informes técnicos con evidencias y trazabilidad | Informe reproducible con señales, métricas, modelo, versión y limitaciones | F10.3 |
+| F10.5 | Exportación CSV y PDF | Exportación verificable, con metadatos de procedencia y unidades | F10.2, F10.4 |
+| F10.6 | Plano industrial 2D interactivo | Ubicación, movimiento, selección, estados y navegación a activos | F10.1, F10.2 |
+
+### 4.1 Criterios específicos de F10
+
+- **F10.1:** cada tarjeta y serie declara procedencia y unidad; no se presentan inferencias como mediciones.
+- **F10.2:** consultas paginadas y validadas; resultados deterministas para el mismo filtro y versión de datos.
+- **F10.3:** comparaciones con base explícita, intervalos o incertidumbre cuando corresponda; sin conclusiones sin muestra suficiente.
+- **F10.4:** todo informe enlaza activo, ventana temporal, señal fuente, versión de modelo y limitaciones conocidas.
+- **F10.5:** CSV conserva unidades y procedencia; PDF reproduce el informe aprobado.
+- **F10.6:** implementación propia, sin copiar código externo ni motores CAD; el plano admite ubicación, movimiento, selección, estados y navegación a activos; accesible por teclado y con alternativa textual.
+
+---
+
+## 5. Criterios de aceptación
+
+### 5.1 Modelo general
+
+Una fase se acepta solo si cumple simultáneamente:
+
+1. **Entregables completos:** alcance definido, código y documentación correspondientes.
+2. **Evidencias verificables:** pruebas, reportes, manifiestos, actas o registros de campo según la fase.
+3. **Métricas apropiadas:** definidas antes de la validación y adecuadas al problema.
+4. **Pruebas focalizadas:** cubren los riesgos propios de la fase, sin sustituir la validación científica.
+5. **Condiciones de cierre:** sin defectos críticos abiertos; riesgos residuales declarados; documentación operativa actualizada.
+6. **Trazabilidad:** cada resultado puede vincularse a datos, código, configuración y versión de modelo.
+
+Tipos de evidencia admitidos: commit y revisión, reporte de pruebas, manifiesto de dataset, informe de validación algorítmica o con grabaciones reales, análisis de seguridad o acta de aceptación. La evidencia física instrumental es bienvenida cuando exista, pero no es requisito de aceptación en la etapa actual.
+
+**Regla de verificabilidad software:** cada fase debe tener entregables y evidencias verificables exclusivamente mediante software, sin exigir sensores, banco de ensayo ni maquinaria.
+
+### 5.2 Criterios por fase
+
+| Fase | Evidencia mínima | Métricas apropiadas | Condición de cierre |
+|---|---|---|---|
+| C01 | Pruebas con señales sintéticas de resultado conocido; documentación de unidades | Error de magnitudes dentro de tolerancia declarada; cobertura de validaciones | Sin porcentajes de confianza arbitrarios; revisión técnica aprobada |
+| C02 | Pruebas de independencia del núcleo y de contratos de API | Núcleo importable sin framework web ni base de datos; endpoints válidos conservados | Sin dependencias nuevas injustificadas; revisión aprobada |
+| C03 | Pruebas de aislamiento y seguridad de datos; trazas de procedencia | Cero afectación de datos reales por operaciones de laboratorio; procedencia completa | Operaciones sintéticas aisladas; contratos de interfaz preservados |
+| F04 | Manifiesto de dataset, procedencia, licencias/consentimientos, política de partición | Cobertura por familia y condición; reproducibilidad; calidad y etiquetado | Dataset versionado y reproducible; datos sensibles fuera del repositorio |
+| F05 | Señales de referencia, comparación con definiciones físicas, pruebas de rendimiento | Error de nivel/frecuencia/banda dentro de tolerancia; latencia; cobertura | Unidades y ventanas documentadas; sin features sin sustento |
+| F06 | Detección sobre conjunto retenido; línea base; calibración | ROC-AUC/PR-AUC, sensibilidad/especificidad, tasa de falsos positivos en punto operativo, calibración | Reproducible en datos no usados en ajuste; limitaciones declaradas |
+| F07 | Validación independiente por familia; revisión de expertos | Matriz de confusión, sensibilidad/especificidad por familia, cobertura | Diagnóstico solo para familias validadas; sin extrapolación |
+| F08 | Laboratorio virtual, modelos de sensor, pruebas de simulación e interfaces documentadas | Cobertura de escenarios simulados, repetibilidad, contratos de interfaz | Interfaces extensibles documentadas; sin certificados físicos requeridos |
+| F09 | Pruebas con fuentes simuladas, adaptadores, buffer, sincronización y caída | Completitud, latencia (percentiles), pérdida, recuperación offline | Sin pérdida silenciosa; adaptadores desacoplados; hardware no requerido |
+| F10 | Pruebas por subfase y contratos de interfaz | Exactitud de consultas, tiempos de respuesta, exportación íntegra, accesibilidad | F10.1–F10.6 aceptadas con evidencias y trazabilidad |
+| F11 | Pruebas software en emulador y dispositivos disponibles; paridad de flujos | Cobertura funcional, estabilidad, accesibilidad, operación offline | Pruebas software aprobadas; adquisición física cuando existan dispositivos |
+| F12 | Pruebas software en emulador y dispositivos disponibles; paridad de flujos | Cobertura funcional, estabilidad, accesibilidad, operación offline | Pruebas software aprobadas; adquisición física cuando existan dispositivos |
+| F13 | Protocolo de validación algorítmica independiente; conjuntos retenidos y grabaciones reales | Métricas estadísticas y de modelo según el problema; reproducibilidad | Resultados reproducibles; ensayos instrumentales e industriales registrados como pendientes |
+| F14 | Datos longitudinales suficientes; validación prospectiva de software | Error de pronóstico, incertidumbre, anticipación, deriva | Solo si la evidencia longitudinal lo sustenta; sin afirmar validación física |
+| F15 | Modelo de amenazas, análisis de seguridad, recuperación y privacidad del software | Cobertura de controles, recuperación verificada, dependencias revisadas | Riesgos críticos mitigados; limitaciones físicas declaradas; preparación comercial documentada |
+
+### 5.3 Reglas de afirmación pública
+
+1. Una capacidad de **detección** puede anunciarse cuando F06 esté aceptada.
+2. Una capacidad de **diagnóstico** puede anunciarse solo para las familias y condiciones aceptadas en F07.
+3. Una capacidad de **pronóstico** puede anunciarse solo tras F14 aceptada con validación prospectiva.
+4. Los resultados heurísticos o de modelo deben rotularse como estimaciones, nunca como mediciones ni diagnósticos.
+5. Las métricas deben declarar conjunto de evaluación, partición, versión de modelo y condiciones de operación.
+6. No se afirmará validación física instrumental mientras no existan sensores calibrados, banco de ensayo o registros de campo con trazabilidad metrológica. Las afirmaciones actuales se limitan a validación algorítmica y, cuando corresponda, con grabaciones reales.
+
+### 5.4 Condiciones de no-regresión
+
+- No se acepta una fase que degrade una capacidad previamente aceptada sin análisis y aprobación explícita.
+- Toda migración de datos debe ser no destructiva o contar con respaldo y reversión verificados.
+- Los contratos de interfaz solo cambian con versionado y periodo de compatibilidad documentado.
+- La ausencia de hardware no autoriza a omitir trazabilidad ni a presentar simulaciones como mediciones.
+
+### 5.5 Registro de limitaciones de validación física
+
+| Limitación | Estado | Efecto |
+|---|---|---|
+| Sin sensores físicos ni banco de ensayo | Vigente | La validación es algorítmica y con grabaciones reales; no instrumental |
+| Sin calibración metrológica | Vigente | Los niveles son relativos (dBFS), no dB SPL calibrados |
+| Sin ensayos industriales en campo | Vigente | No se afirman capacidades diagnósticas o predictivas validadas en planta |
+| Hardware Edge no disponible | Vigente | F09 se valida con fuentes simuladas y adaptadores desacoplados |
+
+Estas limitaciones se documentan en cada entrega y no bloquean la ejecución o aceptación software. Se actualizarán cuando exista evidencia física verificable.
+
+---
+
+## 6. Extensibilidad futura
+
+Se reservan puntos de extensión, sin implementarlos en el alcance industrial inicial:
+
+1. **Análisis estructural:** extensión del modelo de activos, sensores y firmas para vibración estructural, con validación propia.
+2. **Análisis ambiental:** ruido ambiental, condiciones de proceso y contexto operativo, con gobernanza de datos específica.
+3. **Nuevos tipos de sensores:** la adquisición y el núcleo deben admitir canales adicionales mediante interfaces declaradas.
+4. **Nuevos modelos:** registro versionado de modelos con procedencia, métricas y condiciones de uso.
+5. **Nuevos informes y exportaciones:** contratos de reporte reutilizables.
+
+Estas extensiones no forman parte de F04–F15 y no deben introducir dependencias externas ni ampliar el alcance sin una fase formalmente aprobada.
+
+---
+
+## 7. Gobernanza y control de cambios
+
+- **Prevalencia de la adenda software:** el desarrollo es exclusivamente software; ninguna condición de hardware puede impedir ejecutar o aceptar una fase.
+- **Versión del plan:** incremento documentado ante cambios de alcance, dependencias o criterios de aceptación.
+- **Aceptación formal:** acta por fase con evidencia enlazada y riesgos residuales.
+- **Trazabilidad:** datos, código, configuración, modelo y resultados vinculados por identificadores versionados.
+- **Datos:** separación obligatoria entre reales, sintéticos, mediciones físicas, inferencias y predicciones; sin mezcla silenciosa en entrenamiento o reportes.
+- **Seguridad y privacidad:** controles proporcionales al despliegue; datos industriales sensibles fuera del repositorio.
+- **Limitaciones de validación:** se registran de forma explícita y se actualizan solo con evidencia física verificable; no se convierten en bloqueos del desarrollo software.
+- **Eficiencia de ejecución:** se exigen diagnósticos focalizados, causas demostradas y cambios mínimos. Se prohíben exploraciones indiscriminadas, inspecciones masivas de logs, operaciones repetitivas, pruebas redundantes, regresiones generales, refactorizaciones innecesarias, ampliaciones de alcance, correcciones especulativas y ciclos reiterativos de diagnóstico.
+- **Detención por bloqueo:** si una fase requiere ampliar alcance, cambiar dependencias o asumir capacidades no validadas, el trabajo se detiene y se escala para decisión formal.
+
+---
+
+## 8. Estado del plan
+
+| Fase | Estado técnico | Aceptación formal | Observación |
+|---|---|---|---|
+| C01 | Completado | Pendiente | Saneamiento científico y pruebas sintéticas |
+| C02 | Completado | Pendiente | Núcleo independiente y adaptadores |
+| C03 | Completado | Pendiente | Laboratorio aislado y procedencia |
+| F04–F15 | Planificado | No iniciada | Sujeto a aceptación de C01–C03 y a las dependencias de la sección 3 |
+
+La aceptación formal de C01–C03 es la puerta de entrada a F04. Ninguna fase posterior puede declararse iniciada por conveniencia de calendario; solo por cumplimiento de dependencias y criterios verificables.
+
+Todas las fases se ejecutan en modalidad **exclusivamente software**. Las limitaciones de validación física de la sección 5.5 se mantienen vigentes y no bloquean la ejecución ni la aceptación. La validación instrumental e industrial podrá incorporarse cuando existan sensores, banco de ensayo o dispositivos disponibles, sin alterar las dependencias ni los criterios de aceptación software aquí definidos.
