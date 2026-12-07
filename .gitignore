@@ -86,3 +86,20 @@ tmp/
 *.log
 *.sqlite3
 *.db
+
+# =======================================
+# Datasets / senales (F04)
+# =======================================
+# Las senales y archivos comprimidos quedan fuera de Git; solo se versionan
+# catalogo, manifiestos, particiones, metricas y documentacion.
+/data/
+backend/data/
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.aiff
+*.aif
+*.zip
+*.tar.gz

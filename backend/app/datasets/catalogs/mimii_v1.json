@@ -1,0 +1,163 @@
+{
+  "catalog_version": "1.0.0",
+  "generated_from": "API oficial de Zenodo, registro 3384388",
+  "datasets": [
+    {
+      "dataset_id": "mimii",
+      "title": "MIMII Dataset: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection",
+      "version": "1.0",
+      "publication_date": "2019-09-20",
+      "creators": [
+        "Purohit, Harsh",
+        "Tanabe, Ryo",
+        "Ichige, Kenji",
+        "Endo, Takashi",
+        "Nikaido, Yuki",
+        "Suefusa, Kaori",
+        "Kawaguchi, Yohei"
+      ],
+      "source": {
+        "repository": "Zenodo",
+        "record_id": "3384388",
+        "doi": "10.5281/zenodo.3384388",
+        "record_url": "https://zenodo.org/records/3384388",
+        "api_url": "https://zenodo.org/api/records/3384388"
+      },
+      "license": {
+        "id": "CC-BY-SA-4.0",
+        "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "redistribution": "Permitida con atribucion; conservar el aviso de licencia y compartir adaptaciones bajo la misma licencia."
+      },
+      "provenance": "real",
+      "sample_rate_hz": 16000,
+      "channels": 1,
+      "duration_s": 10.0,
+      "machine_families": ["fan", "pump", "slider", "valve"],
+      "conditions": ["normal", "abnormal"],
+      "notes": "Grabaciones industriales reales de maquinas en funcionamiento normal y con fallo inyectado. Cada archivo ZIP corresponde a una familia y una condicion de ruido de fondo.",
+      "resources": [
+        {
+          "resource_id": "mimii-fan-minus6db",
+          "machine_family": "fan",
+          "noise_condition_db": -6,
+          "filename": "-6_dB_fan.zip",
+          "size_bytes": 10878096548,
+          "official_md5": "f02ae808a58d84b6815b7ec38ff30879",
+          "sha256": null,
+          "url": "https://zenodo.org/api/records/3384388/files/-6_dB_fan.zip/content"
+        },
+        {
+          "resource_id": "mimii-pump-minus6db",
+          "machine_family": "pump",
+          "noise_condition_db": -6,
+          "filename": "-6_dB_pump.zip",
+          "size_bytes": 8236951723,
+          "official_md5": "d20b783a0ff9c93d58f452f98c37b112",
+          "sha256": null,
+          "url": "https://zenodo.org/api/records/3384388/files/-6_dB_pump.zip/content"
+        },
+        {
+          "resource_id": "mimii-slider-minus6db",
+          "machine_family": "slider",
+          "noise_condition_db": -6,
+          "filename": "-6_dB_slider.zip",
+          "size_bytes": 7951254230,
+          "official_md5": "49913eda7d37f182cbf8ed5c984140e0",
+          "sha256": null,
+          "url": "https://zenodo.org/api/records/3384388/files/-6_dB_slider.zip/content"
+        },
+        {
+          "resource_id": "mimii-valve-minus6db",
+          "machine_family": "valve",
+          "noise_condition_db": -6,
+          "filename": "-6_dB_valve.zip",
+          "size_bytes": 8037536346,
+          "official_md5": "fdfaf185fea61b21e11952a070a4ada7",
+          "sha256": null,
+          "url": "https://zenodo.org/api/records/3384388/files/-6_dB_valve.zip/content"
+        },
+        {
+          "resource_id": "mimii-fan-0db",
+          "machine_family": "fan",
+          "noise_condition_db": 0,
+          "filename": "0_dB_fan.zip",
+          "size_bytes": 10411902283,
+          "official_md5": "6354d1cc2165c52168f9ef1bcd9c7c52",
+          "sha256": null,
+          "url": "https://zenodo.org/api/records/3384388/files/0_dB_fan.zip/content"
+        },
+        {
+          "resource_id": "mimii-pump-0db",
+          "machine_family": "pump",
+          "noise_condition_db": 0,
+          "filename": "0_dB_pump.zip",
+          "size_bytes": 7869431302,
+          "official_md5": "488748295c3f60b25de07b58fe75b049",
+          "sha256": null,
+          "url": "https://zenodo.org/api/records/3384388/files/0_dB_pump.zip/content"
+        },
+        {
+          "resource_id": "mimii-slider-0db",
+          "machine_family": "slider",
+          "noise_condition_db": 0,
+          "filename": "0_dB_slider.zip",
+          "size_bytes": 7508958315,
+          "official_md5": "4d674c21474f0646ecd75546db6c0c4e",
+          "sha256": null,
+          "url": "https://zenodo.org/api/records/3384388/files/0_dB_slider.zip/content"
+        },
+        {
+          "resource_id": "mimii-valve-0db",
+          "machine_family": "valve",
+          "noise_condition_db": 0,
+          "filename": "0_dB_valve.zip",
+          "size_bytes": 7486536802,
+          "official_md5": "178478eb0d11c79080a35562bfdeee71",
+          "sha256": null,
+          "url": "https://zenodo.org/api/records/3384388/files/0_dB_valve.zip/content"
+        },
+        {
+          "resource_id": "mimii-fan-6db",
+          "machine_family": "fan",
+          "noise_condition_db": 6,
+          "filename": "6_dB_fan.zip",
+          "size_bytes": 10158673161,
+          "official_md5": "0890f7d3c2fd8448634e69ff1d66dd47",
+          "sha256": null,
+          "url": "https://zenodo.org/api/records/3384388/files/6_dB_fan.zip/content"
+        },
+        {
+          "resource_id": "mimii-pump-6db",
+          "machine_family": "pump",
+          "noise_condition_db": 6,
+          "filename": "6_dB_pump.zip",
+          "size_bytes": 7659077508,
+          "official_md5": "a09ba6060c10fc09cd4c8770213b0b9f",
+          "sha256": null,
+          "url": "https://zenodo.org/api/records/3384388/files/6_dB_pump.zip/content"
+        },
+        {
+          "resource_id": "mimii-slider-6db",
+          "machine_family": "slider",
+          "noise_condition_db": 6,
+          "filename": "6_dB_slider.zip",
+          "size_bytes": 7129464289,
+          "official_md5": "838c2b3441858359c4704ef13a1b27ff",
+          "sha256": null,
+          "url": "https://zenodo.org/api/records/3384388/files/6_dB_slider.zip/content"
+        },
+        {
+          "resource_id": "mimii-valve-6db",
+          "machine_family": "valve",
+          "noise_condition_db": 6,
+          "filename": "6_dB_valve.zip",
+          "size_bytes": 6915951837,
+          "official_md5": "fe5fb7c337cd701b1d31dc641e621892",
+          "sha256": null,
+          "url": "https://zenodo.org/api/records/3384388/files/6_dB_valve.zip/content"
+        }
+      ]
+    }
+  ]
+}

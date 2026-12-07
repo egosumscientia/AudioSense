@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.1.1 (v0.1 + adenda de desarrollo exclusivamente software) |
+| Versión | 0.1.2 (v0.1.1 + aceptación C01–C03 y estado F04) |
 | Fecha | 2026-12-07 |
-| Línea base | `19143ac` (rama `main`) |
+| Línea base | `38d58ce` (rama `main`) |
 | Estado | Documento rector vigente |
 | Alcance | AudioSense Industrial, todas las fases C01–C03 y F04–F15, exclusivamente software |
 | Autoridad | Este documento prevalece sobre planes parciales; los cambios requieren control de versiones |
@@ -130,7 +130,7 @@ Sensores (audio, vibración, otros)
 - **Planificado:** alcance definido, sin implementación iniciada.
 - **Aceptado:** evidencia revisada y acta de aceptación registrada.
 
-C01–C03 están **completados técnicamente y pendientes de aceptación formal**. F04–F15 están planificados.
+C01–C03 están **aceptados formalmente** (`docs/ACEPTACION_C01_C03.md`). F04 está **completado técnicamente y pendiente de aceptación formal**. F05–F15 están planificados.
 
 ### 3.2 Fases
 
@@ -305,10 +305,11 @@ Estas extensiones no forman parte de F04–F15 y no deben introducir dependencia
 
 | Fase | Estado técnico | Aceptación formal | Observación |
 |---|---|---|---|
-| C01 | Completado | Pendiente | Saneamiento científico y pruebas sintéticas |
-| C02 | Completado | Pendiente | Núcleo independiente y adaptadores |
-| C03 | Completado | Pendiente | Laboratorio aislado y procedencia |
-| F04–F15 | Planificado | No iniciada | Sujeto a aceptación de C01–C03 y a las dependencias de la sección 3 |
+| C01 | Completado | Aceptado | Saneamiento científico y pruebas sintéticas (`docs/ACEPTACION_C01_C03.md`) |
+| C02 | Completado | Aceptado | Núcleo independiente y adaptadores (`docs/ACEPTACION_C01_C03.md`) |
+| C03 | Completado | Aceptado | Laboratorio aislado y procedencia (`docs/ACEPTACION_C01_C03.md`) |
+| F04 | Completado | Pendiente | Banco de señales, manifiestos, particiones y métricas (`docs/F04_BANCO_SENALES.md`) |
+| F05–F15 | Planificado | No iniciada | Sujetas a la aceptación de F04 y a las dependencias de la sección 3 |
 
 La aceptación formal de C01–C03 es la puerta de entrada a F04. Ninguna fase posterior puede declararse iniciada por conveniencia de calendario; solo por cumplimiento de dependencias y criterios verificables.
 

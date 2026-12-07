@@ -20,3 +20,17 @@ class MeasurementSource(Protocol):
     def fetch_recent(self, limit: int) -> List[Dict]:
         """Ultimas ``limit`` mediciones, en orden cronologico ascendente."""
         ...
+
+
+@runtime_checkable
+class SignalSource(Protocol):
+    """Fuente de senales acusticas descritas por metadatos y huella digital.
+
+    La implementacion vive en los adaptadores (por ejemplo, el banco de
+    datasets). El nucleo solo consume la lista de entradas y no conoce el
+    almacenamiento concreto.
+    """
+
+    def fetch_signals(self) -> List[Dict]:
+        """Entradas del banco, cada una con procedencia, licencia y sha256."""
+        ...
