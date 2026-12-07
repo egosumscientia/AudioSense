@@ -1,6 +1,6 @@
-# Informe de validación científica y discrepancias (F05)
+# Informe de validación científica y discrepancias (F05–F06)
 
-Fecha: 2026-12-07. Alcance: núcleo DSP de AudioSense y nuevas capacidades F05. No se declara validación física, diagnóstica ni predictiva.
+Fecha: 2026-12-07. Alcance: núcleo DSP y detección de anomalías. No se declara validación física, diagnóstica ni predictiva.
 
 ## 1. Método
 
@@ -74,6 +74,19 @@ No se encontraron errores dimensionales en RMS, potencia media, integral PSD, Pa
 - SciPy: BSD 3-Clause; documentación usada como contraste, no como autoridad primaria.
 - NIST Handbook 151: referencia institucional; no se incluye copia.
 
-## 7. Conclusión
+## 7. F06 — Detección de anomalías
 
-Las nuevas capacidades DSP están numéricamente verificadas contra soluciones analíticas e implementaciones independientes, con discrepancias corregidas o declaradas. La evidencia real cubre las cuatro familias y tres SNR de MIMII en la partición `train`. No existe validación física ni autorización para afirmar detección, diagnóstico o pronóstico.
+- **Datos:** 3.840 clips MIMII (1.920 normal/1.920 anormal), 16 activos, 4 familias × 3 SNR; particiones 1.920/960/960; 8/4/4 grupos; validación de importación correcta.
+- **Métodos:** Mahalanobis con covarianza Ledoit-Wolf e Isolation Forest, seleccionados por PR-AUC de validación; umbral a especificidad 0,90; calibración Platt.
+- **Sin fuga:** ajuste solo con normales de `train`; selección/umbral/calibración en `validation`; `evaluation` solo para medición final.
+- **Resultado MIMII (ROC-AUC / PR-AUC / sens. / espec.):** fan 0,318/0,435/0,058/0,975; pump 0,339/0,411/0,175/0,575; slider 0,603/0,658/0,200/0,967; valve 0,296/0,378/0,175/0,592.
+- **Criterios:** 0/4 familias cumplen detección; solo fan cumple calibración secundaria. No se declara detección validada.
+- **Desglose SNR:** ninguna combinación familia × SNR cumple los cuatro criterios; el mejor punto aislado es slider +6 dB (ROC-AUC 0,767, sensibilidad 0,45).
+- **Sintético:** ROC-AUC 0,998 [0,994–1,000], PR-AUC 0,998, sensibilidad 1,0, especificidad 0,907, Brier 0,0083, ECE 0,0084. Confirma el pipeline, no el dominio MIMII.
+- **Interpretación:** el desplazamiento entre activos domina; más clips del mismo activo no sustituyen activos independientes. No se corrigió usando evaluación. La detección cross-asset no queda validada con estas firmas y métodos.
+- **Rendimiento:** extracción de 3.840 firmas en 116 s; recálculo con caché 32,9 s; evaluación con 1.000 remuestras bootstrap por grupo.
+- **Pruebas:** 21 F06 aprobadas; 24 focalizadas (F06 + independencia del núcleo).
+
+## 8. Conclusión
+
+Las capacidades DSP de F05 están numéricamente verificadas contra soluciones analíticas e implementaciones independientes. F06 tiene implementación y protocolo reproducibles, pero **no cumple los criterios pre-registrados de detección en MIMII**. No existe validación física ni autorización para afirmar detección, diagnóstico, pronóstico o generalización industrial.

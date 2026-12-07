@@ -1,0 +1,12 @@
+{
+  "cached_rerun_total_s": 32.901,
+  "cached_signals": 3840,
+  "initial_feature_extraction_s": 116.04,
+  "note": "Reejecucion con cache de firmas; los resultados fueron identicos. Tiempos indicativos del equipo de desarrollo.",
+  "signals": 3840,
+  "versions": {
+    "numpy": "2.5.5",
+    "scikit_learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

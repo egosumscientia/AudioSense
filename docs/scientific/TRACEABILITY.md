@@ -24,9 +24,24 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 | MIMII F04 + AudioSense Core | Validación real | `features_advanced`, `filters`, `spectral`, `envelope` | `docs/evidence/f05/mimii_dsp_validation.json` | 24 archivos, 192 análisis de canal, todo finito; partición train, 0 usos de evaluation |
 | Benchmark local | Rendimiento indicativo | FFT/Welch/STFT/filtro/envelope/8 canales | `scripts/f05_benchmark.py`; `docs/evidence/f05/benchmark.json` | FFT 2,6 ms; Welch 4,6 ms; STFT 1,4 ms; filtro 3,2 ms; 8 canales 86,9 ms (10 s, 16 kHz; mejor de 3) |
 
+### F06 — detección de anomalías
+
+| Fuente | Ecuación / sección | Implementación | Prueba / evidencia | Resultado |
+|---|---|---|---|---|
+| [mimii2019] | Dataset, condiciones y familias | `scripts/f06_train_eval.py`; manifiestos F06 | `docs/evidence/f06/f06_import_summary.json` | 3.840 clips, 16 activos, 12 recursos; validación de importación correcta |
+| [mahalanobis1936], [ledoit2004] | Distancia y covarianza regularizada, `DETECTION_FOUNDATIONS.md` §3 | `core/detection.py: MahalanobisModel` | `test_mahalanobis_manual_identity`, pipeline F06 | Distancia manual correcta; detección MIMII no cumple criterios |
+| [liu2008] | Isolation Forest, §4 | `core/detection.py: IsolationForest` | `test_isolation_forest_es_reproducible`, pipeline F06 | Reproducible; detección MIMII no cumple criterios |
+| [saito2015], [fawcett2006] | ROC-AUC y PR-AUC, §8 | `core/evaluation.py: binary_metrics` | `test_metricas_perfectas_e_invertidas` | Perfecto 1,0; invertido 0,0 |
+| [efron1979] | Bootstrap, §8 | `core/evaluation.py: bootstrap_ci` | `test_bootstrap_reproducible_y_ordenado` | Reproducible; intervalos ordenados |
+| [niculescu2005] | Calibración y Brier, §9 | `core/detection.py: fit_probability_calibration`; `evaluation.calibration_bins` | `test_calibracion_de_probabilidades_es_monotona`, `test_calibracion_y_brier` | Probabilidades monótonas; Brier/ECE calculados |
+| [chandola2009] | Separación detección/diagnóstico/pronóstico | Salida `detection_output: anomaly_detection`; documentación | Revisión de contratos | No se emite diagnóstico ni pronóstico |
+| MIMII F06 | Evaluación cross-asset retenida | `scripts/f06_train_eval.py`; `docs/evidence/f06/` | 4 familias × 3 SNR, 1.000 bootstrap | **0/4 familias cumplen detección; no se declara detección validada** |
+| Sintético F06 | Verdad conocida | Mismos detectores y métricas | `docs/evidence/f06/f06_synthetic_validation.json` | ROC-AUC 0,998; PR-AUC 0,998; pipeline correcto |
+
 ## Estado de validación
 
 - **Verificado numéricamente:** DFT/Parseval, normalizaciones, ventanas, Welch, STFT, Butterworth, envolvente Hilbert, métricas temporales, centroide/rolloff, flatness, bandas, armónicos y bandas laterales.
 - **Verificado con grabaciones reales:** procesamiento de 24 muestras MIMII (4 familias × 3 SNR × 2 condiciones), 8 canales por archivo; no se usó la partición de evaluación.
 - **No validado:** umbrales heurísticos, estimador de SNR, capacidad de detección/diagnóstico, calibración física, procesamiento de arreglo de micrófonos, dB SPL.
+- **F06 no validado:** los criterios pre-registrados de detección no se cumplen en MIMII para ninguna familia (0/4); la validación sintética solo demuestra el pipeline.
 - **No conformidad normativa:** THD no reproduce IEEE 519 completo; dBFS legado no es AES17.

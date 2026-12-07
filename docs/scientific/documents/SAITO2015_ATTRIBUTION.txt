@@ -1,0 +1,10 @@
+Saito & Rehmsmeier (2015)
+T. Saito, M. Rehmsmeier, "The Precision-Recall Plot Is More Informative than the
+ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets", PLOS ONE
+10(3): e0118432, 2015.
+DOI: 10.1371/journal.pone.0118432
+Source: https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0118432&type=printable
+SHA-256: 8ae56333b46ffae705ec463b6a3dd1d81bc4fe5934e5e13a635e4bbf401d1a97
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+Included unmodified with attribution.

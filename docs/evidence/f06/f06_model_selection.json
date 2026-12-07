@@ -1,0 +1,159 @@
+{
+  "criteria": {
+    "bootstrap_n": 1000,
+    "bootstrap_seed": 42,
+    "brier_max": 0.25,
+    "ece_max": 0.1,
+    "pr_auc_min": 0.65,
+    "roc_auc_min": 0.75,
+    "sensitivity_min": 0.6,
+    "specificity_min": 0.8,
+    "target_specificity": 0.9
+  },
+  "families": {
+    "fan": {
+      "calibration": {
+        "coef": -5.050797202709589,
+        "intercept": 2.3238738446677716,
+        "method": "platt_logistic"
+      },
+      "counts": {
+        "evaluation": 240,
+        "evaluation_anomalous": 120,
+        "evaluation_normal": 120,
+        "train_normal": 240,
+        "validation": 240,
+        "validation_anomalous": 120,
+        "validation_normal": 120
+      },
+      "selected_method": "isolation_forest",
+      "selection_basis": "PR-AUC de validacion; desempate ROC-AUC; desempate Mahalanobis",
+      "threshold": {
+        "target_specificity": 0.9,
+        "threshold": 0.5376069795055753,
+        "validation_anomalous": 120,
+        "validation_normal": 120,
+        "validation_sensitivity": 0.10833333333333334,
+        "validation_specificity": 0.9083333333333333
+      },
+      "validation": {
+        "isolation_forest": {
+          "pr_auc": 0.4907388209609195,
+          "roc_auc": 0.3755555555555556
+        },
+        "mahalanobis": {
+          "pr_auc": 0.42724030076791697,
+          "roc_auc": 0.3186805555555555
+        }
+      }
+    },
+    "pump": {
+      "calibration": {
+        "coef": 0.4378608204919688,
+        "intercept": -2.1195224989701043,
+        "method": "platt_logistic"
+      },
+      "counts": {
+        "evaluation": 240,
+        "evaluation_anomalous": 120,
+        "evaluation_normal": 120,
+        "train_normal": 240,
+        "validation": 240,
+        "validation_anomalous": 120,
+        "validation_normal": 120
+      },
+      "selected_method": "mahalanobis",
+      "selection_basis": "PR-AUC de validacion; desempate ROC-AUC; desempate Mahalanobis",
+      "threshold": {
+        "target_specificity": 0.9,
+        "threshold": 6.6324165987887955,
+        "validation_anomalous": 120,
+        "validation_normal": 120,
+        "validation_sensitivity": 0.6166666666666667,
+        "validation_specificity": 0.9083333333333333
+      },
+      "validation": {
+        "isolation_forest": {
+          "pr_auc": 0.7009076806331969,
+          "roc_auc": 0.7130555555555556
+        },
+        "mahalanobis": {
+          "pr_auc": 0.7445198426984511,
+          "roc_auc": 0.768888888888889
+        }
+      }
+    },
+    "slider": {
+      "calibration": {
+        "coef": -0.2588713705602471,
+        "intercept": 0.7724678632416321,
+        "method": "platt_logistic"
+      },
+      "counts": {
+        "evaluation": 240,
+        "evaluation_anomalous": 120,
+        "evaluation_normal": 120,
+        "train_normal": 240,
+        "validation": 240,
+        "validation_anomalous": 120,
+        "validation_normal": 120
+      },
+      "selected_method": "mahalanobis",
+      "selection_basis": "PR-AUC de validacion; desempate ROC-AUC; desempate Mahalanobis",
+      "threshold": {
+        "target_specificity": 0.9,
+        "threshold": 5.566762968964839,
+        "validation_anomalous": 120,
+        "validation_normal": 120,
+        "validation_sensitivity": 0.041666666666666664,
+        "validation_specificity": 0.9083333333333333
+      },
+      "validation": {
+        "isolation_forest": {
+          "pr_auc": 0.40194968189350533,
+          "roc_auc": 0.32875
+        },
+        "mahalanobis": {
+          "pr_auc": 0.4201727254682534,
+          "roc_auc": 0.37243055555555554
+        }
+      }
+    },
+    "valve": {
+      "calibration": {
+        "coef": 0.5569337589345568,
+        "intercept": -2.822621596150381,
+        "method": "platt_logistic"
+      },
+      "counts": {
+        "evaluation": 240,
+        "evaluation_anomalous": 120,
+        "evaluation_normal": 120,
+        "train_normal": 240,
+        "validation": 240,
+        "validation_anomalous": 120,
+        "validation_normal": 120
+      },
+      "selected_method": "mahalanobis",
+      "selection_basis": "PR-AUC de validacion; desempate ROC-AUC; desempate Mahalanobis",
+      "threshold": {
+        "target_specificity": 0.9,
+        "threshold": 6.7285650734290146,
+        "validation_anomalous": 120,
+        "validation_normal": 120,
+        "validation_sensitivity": 0.16666666666666666,
+        "validation_specificity": 0.9083333333333333
+      },
+      "validation": {
+        "isolation_forest": {
+          "pr_auc": 0.6499777170935753,
+          "roc_auc": 0.6980555555555555
+        },
+        "mahalanobis": {
+          "pr_auc": 0.6758682724880178,
+          "roc_auc": 0.718125
+        }
+      }
+    }
+  }
+}

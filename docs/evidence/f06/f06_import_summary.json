@@ -1,0 +1,271 @@
+{
+  "_merged": {
+    "entries": 3840,
+    "manifest": "mimii_all_12.json",
+    "resources": [
+      "mimii-fan-0db",
+      "mimii-fan-6db",
+      "mimii-fan-minus6db",
+      "mimii-pump-0db",
+      "mimii-pump-6db",
+      "mimii-pump-minus6db",
+      "mimii-slider-0db",
+      "mimii-slider-6db",
+      "mimii-slider-minus6db",
+      "mimii-valve-0db",
+      "mimii-valve-6db",
+      "mimii-valve-minus6db"
+    ],
+    "validation": {
+      "counts": {
+        "duration_s": 38400.0,
+        "entries": 3840,
+        "unique_sha256": 3840,
+        "unique_signal_ids": 3840
+      },
+      "errors": [],
+      "valid": true,
+      "warnings": []
+    }
+  },
+  "mimii-fan-0db": {
+    "accepted": 320,
+    "archive_bytes": 10411902283,
+    "archive_sha256": "445384bc17713188d0a212ef4f71d4975a63110e2b28686987d6230f046a6936",
+    "groups": {
+      "id_00/abnormal": 407,
+      "id_00/normal": 1011,
+      "id_02/abnormal": 359,
+      "id_02/normal": 1016,
+      "id_04/abnormal": 348,
+      "id_04/normal": 1033,
+      "id_06/abnormal": 361,
+      "id_06/normal": 1015
+    },
+    "manifest": "mimii-fan-0db.json",
+    "manifest_sha256": "c7944e0b900cc882cda97868d5df0fe121057c69ba61e77dbb276a4ff828952a",
+    "newly_extracted": 304,
+    "rejected": 0,
+    "selected_members": 320
+  },
+  "mimii-fan-6db": {
+    "accepted": 320,
+    "archive_bytes": 10158673161,
+    "archive_sha256": "7d274e8e1615b4ec9a8c8417d663a42d179ac38494d368af4d278a70de8ecbe4",
+    "groups": {
+      "id_00/abnormal": 407,
+      "id_00/normal": 1011,
+      "id_02/abnormal": 359,
+      "id_02/normal": 1016,
+      "id_04/abnormal": 348,
+      "id_04/normal": 1033,
+      "id_06/abnormal": 361,
+      "id_06/normal": 1015
+    },
+    "manifest": "mimii-fan-6db.json",
+    "manifest_sha256": "df85ebb8c1fa17775fa45930e077345e6c4f9556091782f738c8444f32526211",
+    "newly_extracted": 304,
+    "rejected": 0,
+    "selected_members": 320
+  },
+  "mimii-fan-minus6db": {
+    "accepted": 320,
+    "archive_bytes": 10878096548,
+    "archive_sha256": "301b021d7cf3d3d7cb31da53214efd84ff9f9b317eb8fec559b6029a72efe17b",
+    "groups": {
+      "id_00/abnormal": 407,
+      "id_00/normal": 1011,
+      "id_02/abnormal": 359,
+      "id_02/normal": 1016,
+      "id_04/abnormal": 348,
+      "id_04/normal": 1033,
+      "id_06/abnormal": 361,
+      "id_06/normal": 1015
+    },
+    "manifest": "mimii-fan-minus6db.json",
+    "manifest_sha256": "696cfe046f4fa904692701f3b2acf650f50df8576a0e363208030a64199dbf0a",
+    "newly_extracted": 304,
+    "rejected": 0,
+    "selected_members": 320
+  },
+  "mimii-pump-0db": {
+    "accepted": 320,
+    "archive_bytes": 7869431302,
+    "archive_sha256": "1a2d416d2ad9d72f9ed3613ba78c623e170141d563c40db28322bcb9e56f8d91",
+    "groups": {
+      "id_00/abnormal": 143,
+      "id_00/normal": 1006,
+      "id_02/abnormal": 111,
+      "id_02/normal": 1005,
+      "id_04/abnormal": 100,
+      "id_04/normal": 702,
+      "id_06/abnormal": 102,
+      "id_06/normal": 1036
+    },
+    "manifest": "mimii-pump-0db.json",
+    "manifest_sha256": "0546d55d14d2dee58558d233f1950c0502996674f774bf352673a70ea2a7155f",
+    "newly_extracted": 304,
+    "rejected": 0,
+    "selected_members": 320
+  },
+  "mimii-pump-6db": {
+    "accepted": 320,
+    "archive_bytes": 7659077508,
+    "archive_sha256": "2e17955bca7c7f9054da09d99ab9f24d18a4dd252d6d863878b525285a3f2a4e",
+    "groups": {
+      "id_00/abnormal": 143,
+      "id_00/normal": 1006,
+      "id_02/abnormal": 111,
+      "id_02/normal": 1005,
+      "id_04/abnormal": 100,
+      "id_04/normal": 702,
+      "id_06/abnormal": 102,
+      "id_06/normal": 1036
+    },
+    "manifest": "mimii-pump-6db.json",
+    "manifest_sha256": "a85e7465622d2ae9e9d62a06d2fd7df1ab3048dcdd2afec1649685b3db8d796b",
+    "newly_extracted": 304,
+    "rejected": 0,
+    "selected_members": 320
+  },
+  "mimii-pump-minus6db": {
+    "accepted": 320,
+    "archive_bytes": 8236951723,
+    "archive_sha256": "b118241a24075e3b7817bef5556d5f5315dfd828e23c8ca9056a6a9e8c98d9c8",
+    "groups": {
+      "id_00/abnormal": 143,
+      "id_00/normal": 1006,
+      "id_02/abnormal": 111,
+      "id_02/normal": 1005,
+      "id_04/abnormal": 100,
+      "id_04/normal": 702,
+      "id_06/abnormal": 102,
+      "id_06/normal": 1036
+    },
+    "manifest": "mimii-pump-minus6db.json",
+    "manifest_sha256": "5f2963b58d47621a38b72577f46d38213db48b483f44cf25d07e47f3604bf01d",
+    "newly_extracted": 304,
+    "rejected": 0,
+    "selected_members": 320
+  },
+  "mimii-slider-0db": {
+    "accepted": 320,
+    "archive_bytes": 7508958315,
+    "archive_sha256": "cf89a2f07bd95191a7a00494ea8ecb103966062a5ecda2b2252a6bffe6a03e4e",
+    "groups": {
+      "id_00/abnormal": 356,
+      "id_00/normal": 1068,
+      "id_02/abnormal": 267,
+      "id_02/normal": 1068,
+      "id_04/abnormal": 178,
+      "id_04/normal": 534,
+      "id_06/abnormal": 89,
+      "id_06/normal": 534
+    },
+    "manifest": "mimii-slider-0db.json",
+    "manifest_sha256": "530b0c465a033e799e9e200ed6a2bb720793723783f3433d3e8e1c73ef11a2c3",
+    "newly_extracted": 304,
+    "rejected": 0,
+    "selected_members": 320
+  },
+  "mimii-slider-6db": {
+    "accepted": 320,
+    "archive_bytes": 7129464289,
+    "archive_sha256": "756533390591aeb7749cd730902dc1b1155a9a3aa436f2a1b4a8e881460232e1",
+    "groups": {
+      "id_00/abnormal": 356,
+      "id_00/normal": 1068,
+      "id_02/abnormal": 267,
+      "id_02/normal": 1068,
+      "id_04/abnormal": 178,
+      "id_04/normal": 534,
+      "id_06/abnormal": 89,
+      "id_06/normal": 534
+    },
+    "manifest": "mimii-slider-6db.json",
+    "manifest_sha256": "de24a661303326b98ca12bc907689cf536a17a66d9e168e75b8e2cfdb2af24b7",
+    "newly_extracted": 304,
+    "rejected": 0,
+    "selected_members": 320
+  },
+  "mimii-slider-minus6db": {
+    "accepted": 320,
+    "archive_bytes": 7951254230,
+    "archive_sha256": "a43ae374683f2b0016776fe278005e316e776e55beca99d8fd746457f045c040",
+    "groups": {
+      "id_00/abnormal": 356,
+      "id_00/normal": 1068,
+      "id_02/abnormal": 267,
+      "id_02/normal": 1068,
+      "id_04/abnormal": 178,
+      "id_04/normal": 534,
+      "id_06/abnormal": 89,
+      "id_06/normal": 534
+    },
+    "manifest": "mimii-slider-minus6db.json",
+    "manifest_sha256": "c405f914a9ee6e9f0529af6d958e10c667c6890dc56c4560c1647f1f030a2015",
+    "newly_extracted": 304,
+    "rejected": 0,
+    "selected_members": 320
+  },
+  "mimii-valve-0db": {
+    "accepted": 320,
+    "archive_bytes": 7486536802,
+    "archive_sha256": "7ced99c4df1135dd1d33526f58d7d9a489d1ab6c35bf567400f6b89312c41216",
+    "groups": {
+      "id_00/abnormal": 119,
+      "id_00/normal": 991,
+      "id_02/abnormal": 120,
+      "id_02/normal": 708,
+      "id_04/abnormal": 120,
+      "id_04/normal": 1000,
+      "id_06/abnormal": 120,
+      "id_06/normal": 992
+    },
+    "manifest": "mimii-valve-0db.json",
+    "manifest_sha256": "3e21b242471bd0431819d284ccc089b361769d553ecfb4b4af1fd166dd194659",
+    "newly_extracted": 304,
+    "rejected": 0,
+    "selected_members": 320
+  },
+  "mimii-valve-6db": {
+    "accepted": 320,
+    "archive_bytes": 6915951837,
+    "archive_sha256": "075bad1aa7bacb51a58e2e36ee16d3180b43365317188a90340028bcb8a56f6d",
+    "groups": {
+      "id_00/abnormal": 119,
+      "id_00/normal": 991,
+      "id_02/abnormal": 120,
+      "id_02/normal": 708,
+      "id_04/abnormal": 120,
+      "id_04/normal": 1000,
+      "id_06/abnormal": 120,
+      "id_06/normal": 992
+    },
+    "manifest": "mimii-valve-6db.json",
+    "manifest_sha256": "c1a0e8e2526b73681c217e8596bdf85f5c3a0d1d87ddc9b54710994dbfbdf811",
+    "newly_extracted": 304,
+    "rejected": 0,
+    "selected_members": 320
+  },
+  "mimii-valve-minus6db": {
+    "accepted": 320,
+    "archive_bytes": 8037536346,
+    "archive_sha256": "d1126961c95101e7947184b1a93aabd6fafda2e67143534de846265475be8e6c",
+    "groups": {
+      "id_00/abnormal": 119,
+      "id_00/normal": 991,
+      "id_02/abnormal": 120,
+      "id_02/normal": 708,
+      "id_04/abnormal": 120,
+      "id_04/normal": 1000,
+      "id_06/abnormal": 120,
+      "id_06/normal": 992
+    },
+    "manifest": "mimii-valve-minus6db.json",
+    "manifest_sha256": "8e38e34396692ed363f114490a1756f92ade7698bdbc6657b4bf488c06690874",
+    "newly_extracted": 304,
+    "rejected": 0,
+    "selected_members": 320
+  }
+}

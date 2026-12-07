@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado técnico | Completado; aceptación formal pendiente |
+| Estado técnico | Completado; aceptación formal registrada (`docs/ACEPTACION_F05.md`) |
 | Fecha | 2026-12-07 |
 | Línea base | `1571b9b` (`main`) |
 | Dependencia | F04 aceptada (`docs/ACEPTACION_F04.md`) |

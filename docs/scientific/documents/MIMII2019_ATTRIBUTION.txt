@@ -1,0 +1,11 @@
+MIMII Dataset paper
+H. Purohit, R. Tanabe, K. Ichige, T. Endo, Y. Nikaido, K. Suefusa, Y. Kawaguchi,
+"MIMII Dataset: Sound Dataset for Malfunctioning Industrial Machine Investigation
+and Inspection", Proceedings of the DCASE 2019 Workshop, pp. 209-213, 2019.
+DOI: 10.33682/m76f-d618
+Source: https://dcase.community/documents/workshop2019/proceedings/DCASE2019Workshop_Purohit_21.pdf
+SHA-256: 43f0777e1413cac901120a9f04268a55cb7473ef572aa2fb592f264709e7f139
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), per the
+NYU archive record for this paper. Included unmodified with attribution.
+The MIMII audio dataset itself is CC BY-SA 4.0 (Zenodo DOI 10.5281/zenodo.3384388).

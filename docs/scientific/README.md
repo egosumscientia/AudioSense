@@ -28,7 +28,8 @@ Una fuente externa respalda un método; no certifica esta implementación. La co
 | `bibliography.bib` | Bibliografía BibTeX |
 | `cards/` | Fichas de cada fuente; obligatorias para documentos protegidos |
 | `documents/` | Copias completas solo si la licencia lo autoriza, con sidecar SHA-256 |
-| `FOUNDATIONS.md` | Ecuaciones, unidades, supuestos y límites numéricos |
+| `FOUNDATIONS.md` | Ecuaciones, unidades, supuestos y límites numéricos del DSP |
+| `DETECTION_FOUNDATIONS.md` | Firmas, detectores, umbrales, métricas y calibración F06 |
 | `TRACEABILITY.md` | Matriz fuente → ecuación → implementación → prueba → resultado |
 | `VALIDATION_REPORT.md` | Contraste numérico, discrepancias, correcciones y capacidades no validadas |
 
@@ -36,10 +37,16 @@ Una fuente externa respalda un método; no certifica esta implementación. La co
 
 ```bash
 cd docs/scientific/documents
-shasum -a 256 -c nist_sp811e2008.pdf.sha256
+shasum -a 256 -c nist_sp811e2008.pdf.sha256 saito2015_plos_one.pdf.sha256 mimii2019_dcase.pdf.sha256
 ```
 
-La copia incluida es **NIST SP 811e2008**, obra del Gobierno de EE. UU. en dominio público en EE. UU., con derecho no exclusivo de reimpresión concedido por NIST. Se reproduce con atribución y sin alteraciones.
+Copias incluidas con licencia de redistribución verificada:
+
+- **NIST SP 811e2008**: obra del Gobierno de EE. UU. en dominio público en EE. UU., con derecho no exclusivo de reimpresión concedido por NIST.
+- **MIMII (DCASE 2019)**: CC BY 4.0.
+- **Saito & Rehmsmeier (2015)**: CC BY 4.0.
+
+Todas se reproducen con atribución y sin alteraciones; sus sidecars SHA-256 están en `documents/`.
 
 ## Mantenimiento
 

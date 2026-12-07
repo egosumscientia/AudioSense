@@ -23,14 +23,17 @@ def test_nucleo_importa_sin_frameworks_ni_db():
 import sys
 import app.core.audio
 import app.core.anomaly
+import app.core.detection
 import app.core.dsp
 import app.core.envelope
+import app.core.evaluation
 import app.core.features
 import app.core.features_advanced
 import app.core.filters
 import app.core.heuristics
 import app.core.ports
 import app.core.provenance
+import app.core.signatures
 import app.core.spectral
 import app.core.synthetic
 import app.core.training

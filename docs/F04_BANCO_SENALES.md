@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Fase | F04 |
-| Estado técnico | Completado; validación experimental con MIMII completo registrada; aceptación formal pendiente |
+| Estado técnico | Completado; validación experimental con MIMII completo; aceptación formal registrada (`docs/ACEPTACION_F04.md`) |
 | Fecha | 2026-12-07 |
 | Dependencia | C01–C03 aceptadas (`docs/ACEPTACION_C01_C03.md`) |
 | Alcance | Adquisición, manifiestos, validación, particiones, métricas e integración DSP |

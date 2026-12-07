@@ -1,0 +1,83 @@
+{
+  "assets": 16,
+  "channel_policy": "channel 0 explicit",
+  "conditions": {
+    "abnormal": 1920,
+    "normal": 1920
+  },
+  "criteria_preregistered": {
+    "bootstrap_n": 1000,
+    "bootstrap_seed": 42,
+    "brier_max": 0.25,
+    "ece_max": 0.1,
+    "pr_auc_min": 0.65,
+    "roc_auc_min": 0.75,
+    "sensitivity_min": 0.6,
+    "specificity_min": 0.8,
+    "target_specificity": 0.9
+  },
+  "families": [
+    "fan",
+    "pump",
+    "slider",
+    "valve"
+  ],
+  "feature_extraction": {
+    "cached_signals": 3840,
+    "feature_extraction_s": 0.001,
+    "new_signals": 0
+  },
+  "feature_names": [
+    "log_rms_amplitude",
+    "crest_factor",
+    "kurtosis_excess",
+    "skewness",
+    "zero_crossing_rate",
+    "dominant_norm",
+    "centroid_norm",
+    "bandwidth_norm",
+    "rolloff85_norm",
+    "flatness",
+    "band_rel_0_500",
+    "band_rel_500_1000",
+    "band_rel_1000_2000",
+    "band_rel_2000_4000",
+    "band_rel_4000_8000",
+    "log_envelope_mean",
+    "envelope_cv"
+  ],
+  "integrity_reference": "F06 import validation: verify_files + verify_audio",
+  "noise_conditions_db": [
+    -6,
+    0,
+    6
+  ],
+  "partition_group_counts": {
+    "evaluation": 4,
+    "train": 8,
+    "validation": 4
+  },
+  "partition_stratify_by": "machine_family",
+  "signals": 3840,
+  "signature_version": "1.0.0",
+  "split_counts_by_family": {
+    "evaluation": {
+      "fan": 240,
+      "pump": 240,
+      "slider": 240,
+      "valve": 240
+    },
+    "train": {
+      "fan": 480,
+      "pump": 480,
+      "slider": 480,
+      "valve": 480
+    },
+    "validation": {
+      "fan": 240,
+      "pump": 240,
+      "slider": 240,
+      "valve": 240
+    }
+  }
+}

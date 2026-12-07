@@ -1,0 +1,135 @@
+{
+  "bootstrap_ci": {
+    "confidence": 0.95,
+    "intervals": {
+      "brier_score": {
+        "lower": 0.0022618555274658103,
+        "upper": 0.017492667707680005,
+        "valid_resamples": 1000
+      },
+      "f1": {
+        "lower": 0.9316770186335404,
+        "upper": 0.9771986970684039,
+        "valid_resamples": 1000
+      },
+      "pr_auc": {
+        "lower": 0.9936291419206961,
+        "upper": 1.0000000000000002,
+        "valid_resamples": 1000
+      },
+      "precision": {
+        "lower": 0.872093023255814,
+        "upper": 0.9554140127388535,
+        "valid_resamples": 1000
+      },
+      "roc_auc": {
+        "lower": 0.9942633333333333,
+        "upper": 1.0,
+        "valid_resamples": 1000
+      },
+      "sensitivity": {
+        "lower": 1.0,
+        "upper": 1.0,
+        "valid_resamples": 1000
+      },
+      "specificity": {
+        "lower": 0.8533333333333334,
+        "upper": 0.9533333333333334,
+        "valid_resamples": 1000
+      }
+    },
+    "n_boot": 1000,
+    "seed": 42
+  },
+  "calibration": {
+    "coef": 106.8178456455871,
+    "intercept": -66.2229046186226,
+    "method": "platt_logistic"
+  },
+  "evaluation": {
+    "balanced_accuracy": 0.9533333333333334,
+    "brier_score": 0.008282501557068264,
+    "calibration": {
+      "bins": [
+        {
+          "count": 147,
+          "lower": 0.0,
+          "mean_probability": 0.0024234389669152818,
+          "observed_rate": 0.0,
+          "upper": 0.2
+        },
+        {
+          "count": 1,
+          "lower": 0.2,
+          "mean_probability": 0.3510917703486542,
+          "observed_rate": 0.0,
+          "upper": 0.4
+        },
+        {
+          "count": 1,
+          "lower": 0.4,
+          "mean_probability": 0.5935031003175566,
+          "observed_rate": 1.0,
+          "upper": 0.6000000000000001
+        },
+        {
+          "count": 4,
+          "lower": 0.6000000000000001,
+          "mean_probability": 0.7394598148395879,
+          "observed_rate": 1.0,
+          "upper": 0.8
+        },
+        {
+          "count": 147,
+          "lower": 0.8,
+          "mean_probability": 0.9839113056892091,
+          "observed_rate": 0.9863945578231292,
+          "upper": 1.0
+        }
+      ],
+      "ece": 0.008403443341651818,
+      "n_bins": 5
+    },
+    "f1": 0.9554140127388536,
+    "false_negative_rate": 0.0,
+    "false_positive_rate": 0.09333333333333338,
+    "fn": 0,
+    "fp": 14,
+    "n": 300,
+    "negative_predictive_value": 1.0,
+    "negatives": 150,
+    "positives": 150,
+    "pr_auc": 0.9979704912665195,
+    "precision": 0.9146341463414634,
+    "roc_auc": 0.9981777777777778,
+    "sensitivity": 1.0,
+    "specificity": 0.9066666666666666,
+    "threshold": 0.5364068163482935,
+    "tn": 136,
+    "tp": 150
+  },
+  "generators": [
+    "tono armonico + ruido",
+    "impulsos",
+    "resonancia amortiguada",
+    "AM",
+    "ruido de banda ancha"
+  ],
+  "selected_method": "isolation_forest",
+  "signals": {
+    "evaluation": 300,
+    "train_normal": 300,
+    "validation": 300
+  },
+  "threshold": 0.5364068163482935,
+  "validation": {
+    "isolation_forest": {
+      "pr_auc": 0.9981715460495931,
+      "roc_auc": 0.9982666666666667
+    },
+    "mahalanobis": {
+      "pr_auc": 0.9970285067423,
+      "roc_auc": 0.9965333333333333
+    }
+  }
+}
