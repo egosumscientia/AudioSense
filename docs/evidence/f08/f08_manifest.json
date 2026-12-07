@@ -1,0 +1,347 @@
+{
+  "scenarios": [
+    {
+      "channels": 1,
+      "duration_s": 5.0,
+      "metadata": {
+        "calibration_status": "uncalibrated_simulation",
+        "channels": 1,
+        "description": "tono fundamental y armonicos",
+        "duration_s": 5.0,
+        "not_a_fault_diagnosis": true,
+        "provenance": "synthetic",
+        "sample_rate_hz": 16000.0,
+        "scenario_id": "acoustic_nominal",
+        "seed": 101,
+        "sensor_id": "mic-sim-16k",
+        "source_id": "fan-nominal",
+        "units": {
+          "sensor_output": "amplitud digital (FS=1.0)",
+          "source_input": "amplitud lineal sintetica"
+        }
+      },
+      "provenance": "synthetic",
+      "sample_rate_hz": 16000.0,
+      "samples": 80000,
+      "scenario_id": "acoustic_nominal",
+      "seed": 101,
+      "sensor": {
+        "bandwidth_hz": 7000.0,
+        "bit_depth": 16,
+        "calibration_status": "uncalibrated_simulation",
+        "channels": 1,
+        "full_scale": 1.0,
+        "gain": 1.0,
+        "input_unit": "amplitud lineal sintetica",
+        "kind": "microphone",
+        "noise_rms": 0.002,
+        "output_unit": "amplitud digital (FS=1.0)",
+        "provenance": "synthetic",
+        "quantization_step": 3.0517578125e-05,
+        "sample_rate_hz": 16000.0,
+        "sensor_id": "mic-sim-16k"
+      },
+      "sha256": "f9bcbfc06ace6eca77a127550193021c52a04e24938e3bf7f0171bd55b9bafcb",
+      "source_truth": {
+        "amplitude": 0.4,
+        "channels": 1,
+        "condition": "nominal",
+        "duration_s": 5.0,
+        "effective_fundamental_hz": 1000.0,
+        "family": "fan",
+        "frequency_shift_hz": 0.0,
+        "fundamental_hz": 1000.0,
+        "harmonics": [
+          [
+            2,
+            0.1
+          ],
+          [
+            3,
+            0.05
+          ]
+        ],
+        "impulse_rate_hz": 0.0,
+        "modulation_depth": 0.0,
+        "modulation_hz": 0.0,
+        "noise_rms": 0.001,
+        "not_a_fault_diagnosis": true,
+        "phase_rad": 0.0,
+        "provenance": "synthetic",
+        "resonance_hz": 0.0,
+        "sample_rate_hz": 16000.0,
+        "source_id": "fan-nominal"
+      }
+    },
+    {
+      "channels": 1,
+      "duration_s": 5.0,
+      "metadata": {
+        "calibration_status": "uncalibrated_simulation",
+        "channels": 1,
+        "description": "armonicos conocidos",
+        "duration_s": 5.0,
+        "not_a_fault_diagnosis": true,
+        "provenance": "synthetic",
+        "sample_rate_hz": 16000.0,
+        "scenario_id": "acoustic_harmonic",
+        "seed": 102,
+        "sensor_id": "mic-sim-16k",
+        "source_id": "pump-harmonic",
+        "units": {
+          "sensor_output": "amplitud digital (FS=1.0)",
+          "source_input": "amplitud lineal sintetica"
+        }
+      },
+      "provenance": "synthetic",
+      "sample_rate_hz": 16000.0,
+      "samples": 80000,
+      "scenario_id": "acoustic_harmonic",
+      "seed": 102,
+      "sensor": {
+        "bandwidth_hz": 7000.0,
+        "bit_depth": 16,
+        "calibration_status": "uncalibrated_simulation",
+        "channels": 1,
+        "full_scale": 1.0,
+        "gain": 1.0,
+        "input_unit": "amplitud lineal sintetica",
+        "kind": "microphone",
+        "noise_rms": 0.002,
+        "output_unit": "amplitud digital (FS=1.0)",
+        "provenance": "synthetic",
+        "quantization_step": 3.0517578125e-05,
+        "sample_rate_hz": 16000.0,
+        "sensor_id": "mic-sim-16k"
+      },
+      "sha256": "73daefeb7ec9d9a683adaa2f1f9c01f14bb960bdb164ad3277b37d4aa24c570a",
+      "source_truth": {
+        "amplitude": 0.3,
+        "channels": 1,
+        "condition": "change",
+        "duration_s": 5.0,
+        "effective_fundamental_hz": 500.0,
+        "family": "pump",
+        "frequency_shift_hz": 0.0,
+        "fundamental_hz": 500.0,
+        "harmonics": [
+          [
+            2,
+            0.2
+          ],
+          [
+            3,
+            0.1
+          ]
+        ],
+        "impulse_rate_hz": 0.0,
+        "modulation_depth": 0.0,
+        "modulation_hz": 0.0,
+        "noise_rms": 0.001,
+        "not_a_fault_diagnosis": true,
+        "phase_rad": 0.0,
+        "provenance": "synthetic",
+        "resonance_hz": 0.0,
+        "sample_rate_hz": 16000.0,
+        "source_id": "pump-harmonic"
+      }
+    },
+    {
+      "channels": 1,
+      "duration_s": 5.0,
+      "metadata": {
+        "calibration_status": "uncalibrated_simulation",
+        "channels": 1,
+        "description": "modulacion AM conocida",
+        "duration_s": 5.0,
+        "not_a_fault_diagnosis": true,
+        "provenance": "synthetic",
+        "sample_rate_hz": 16000.0,
+        "scenario_id": "acoustic_modulated",
+        "seed": 103,
+        "sensor_id": "mic-sim-16k",
+        "source_id": "fan-modulated",
+        "units": {
+          "sensor_output": "amplitud digital (FS=1.0)",
+          "source_input": "amplitud lineal sintetica"
+        }
+      },
+      "provenance": "synthetic",
+      "sample_rate_hz": 16000.0,
+      "samples": 80000,
+      "scenario_id": "acoustic_modulated",
+      "seed": 103,
+      "sensor": {
+        "bandwidth_hz": 7000.0,
+        "bit_depth": 16,
+        "calibration_status": "uncalibrated_simulation",
+        "channels": 1,
+        "full_scale": 1.0,
+        "gain": 1.0,
+        "input_unit": "amplitud lineal sintetica",
+        "kind": "microphone",
+        "noise_rms": 0.002,
+        "output_unit": "amplitud digital (FS=1.0)",
+        "provenance": "synthetic",
+        "quantization_step": 3.0517578125e-05,
+        "sample_rate_hz": 16000.0,
+        "sensor_id": "mic-sim-16k"
+      },
+      "sha256": "7ea3b502f8f0e22befccf7eda767cb012866ebda3703fb98f3cb5b4af7dcff86",
+      "source_truth": {
+        "amplitude": 0.3,
+        "channels": 1,
+        "condition": "change",
+        "duration_s": 5.0,
+        "effective_fundamental_hz": 2000.0,
+        "family": "fan",
+        "frequency_shift_hz": 0.0,
+        "fundamental_hz": 2000.0,
+        "harmonics": [],
+        "impulse_rate_hz": 0.0,
+        "modulation_depth": 0.5,
+        "modulation_hz": 50.0,
+        "noise_rms": 0.001,
+        "not_a_fault_diagnosis": true,
+        "phase_rad": 0.0,
+        "provenance": "synthetic",
+        "resonance_hz": 0.0,
+        "sample_rate_hz": 16000.0,
+        "source_id": "fan-modulated"
+      }
+    },
+    {
+      "channels": 1,
+      "duration_s": 5.0,
+      "metadata": {
+        "calibration_status": "uncalibrated_simulation",
+        "channels": 1,
+        "description": "impulsos y resonancia",
+        "duration_s": 5.0,
+        "not_a_fault_diagnosis": true,
+        "provenance": "synthetic",
+        "sample_rate_hz": 16000.0,
+        "scenario_id": "acoustic_transient",
+        "seed": 104,
+        "sensor_id": "mic-sim-16k",
+        "source_id": "slider-transient",
+        "units": {
+          "sensor_output": "amplitud digital (FS=1.0)",
+          "source_input": "amplitud lineal sintetica"
+        }
+      },
+      "provenance": "synthetic",
+      "sample_rate_hz": 16000.0,
+      "samples": 80000,
+      "scenario_id": "acoustic_transient",
+      "seed": 104,
+      "sensor": {
+        "bandwidth_hz": 7000.0,
+        "bit_depth": 16,
+        "calibration_status": "uncalibrated_simulation",
+        "channels": 1,
+        "full_scale": 1.0,
+        "gain": 1.0,
+        "input_unit": "amplitud lineal sintetica",
+        "kind": "microphone",
+        "noise_rms": 0.002,
+        "output_unit": "amplitud digital (FS=1.0)",
+        "provenance": "synthetic",
+        "quantization_step": 3.0517578125e-05,
+        "sample_rate_hz": 16000.0,
+        "sensor_id": "mic-sim-16k"
+      },
+      "sha256": "ef3b3ce057ddcb86b4d07910e7edbb78480b198414a981879a76d48cc0775005",
+      "source_truth": {
+        "amplitude": 0.2,
+        "channels": 1,
+        "condition": "change",
+        "duration_s": 5.0,
+        "effective_fundamental_hz": 300.0,
+        "family": "slider",
+        "frequency_shift_hz": 0.0,
+        "fundamental_hz": 300.0,
+        "harmonics": [],
+        "impulse_rate_hz": 20.0,
+        "modulation_depth": 0.0,
+        "modulation_hz": 0.0,
+        "noise_rms": 0.001,
+        "not_a_fault_diagnosis": true,
+        "phase_rad": 0.0,
+        "provenance": "synthetic",
+        "resonance_hz": 1200.0,
+        "sample_rate_hz": 16000.0,
+        "source_id": "slider-transient"
+      }
+    },
+    {
+      "channels": 2,
+      "duration_s": 5.0,
+      "metadata": {
+        "calibration_status": "uncalibrated_simulation",
+        "channels": 2,
+        "description": "vibracion sintetica 2 canales",
+        "duration_s": 5.0,
+        "not_a_fault_diagnosis": true,
+        "provenance": "synthetic",
+        "sample_rate_hz": 25600.0,
+        "scenario_id": "vibration_2ch",
+        "seed": 105,
+        "sensor_id": "accel-sim-25k6",
+        "source_id": "gearbox-vibration",
+        "units": {
+          "sensor_output": "amplitud digital (FS=1.0)",
+          "source_input": "m/s^2 (sintetico)"
+        }
+      },
+      "provenance": "synthetic",
+      "sample_rate_hz": 25600.0,
+      "samples": 128000,
+      "scenario_id": "vibration_2ch",
+      "seed": 105,
+      "sensor": {
+        "bandwidth_hz": 10000.0,
+        "bit_depth": 24,
+        "calibration_status": "uncalibrated_simulation",
+        "channels": 2,
+        "full_scale": 1.0,
+        "gain": 1.0,
+        "input_unit": "m/s^2 (sintetico)",
+        "kind": "accelerometer",
+        "noise_rms": 0.0005,
+        "output_unit": "amplitud digital (FS=1.0)",
+        "provenance": "synthetic",
+        "quantization_step": 1.1920928955078125e-07,
+        "sample_rate_hz": 25600.0,
+        "sensor_id": "accel-sim-25k6"
+      },
+      "sha256": "ed3c77c0e32530b6eddeec90847cf20c205ac7db07cda635543a004a5f13f304",
+      "source_truth": {
+        "amplitude": 0.2,
+        "channels": 2,
+        "condition": "nominal",
+        "duration_s": 5.0,
+        "effective_fundamental_hz": 120.0,
+        "family": "gearbox",
+        "frequency_shift_hz": 0.0,
+        "fundamental_hz": 120.0,
+        "harmonics": [
+          [
+            2,
+            0.1
+          ]
+        ],
+        "impulse_rate_hz": 0.0,
+        "modulation_depth": 0.0,
+        "modulation_hz": 0.0,
+        "noise_rms": 0.002,
+        "not_a_fault_diagnosis": true,
+        "phase_rad": 0.0,
+        "provenance": "synthetic",
+        "resonance_hz": 0.0,
+        "sample_rate_hz": 25600.0,
+        "source_id": "gearbox-vibration"
+      }
+    }
+  ]
+}

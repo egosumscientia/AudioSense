@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.1.8 (v0.1.7 + F06.4: autoencoder DCASE 2022 sin criterios cumplidos) |
+| Versión | 0.2.0 (reorganización en línea tecnológica-comercial y línea permanente de investigación; F08) |
 | Fecha | 2026-12-07 |
-| Línea base | `a3a268e` (rama `main`) |
+| Línea base | `493079a` (rama `main`) |
 | Estado | Documento rector vigente |
 | Alcance | AudioSense Industrial, todas las fases C01–C03 y F04–F15, exclusivamente software |
 | Autoridad | Este documento prevalece sobre planes parciales; los cambios requieren control de versiones |
@@ -49,7 +49,20 @@ Principios rectores:
 
 La validación algorítmica no sustituye a la validación física. Las afirmaciones del producto deben indicar el nivel de validación alcanzado.
 
-### 1.3 Fuera del alcance inicial
+### 1.3 Dos líneas complementarias
+
+AudioSense se organiza en dos líneas que comparten núcleo DSP, datos gobernados y trazabilidad, pero tienen criterios de aceptación distintos:
+
+| Línea | Alcance | Estado |
+|---|---|---|
+| **Tecnológica y comercial** | Adquisición, DSP, instrumentación, laboratorio virtual, monitorización, históricos, comparación de firmas, **alarmas deterministas configurables**, plataforma web y aplicaciones móviles | Desarrollo independiente de F06/F07/F14; aceptación por fase técnica |
+| **Investigación científica permanente** | F06 detección inteligente, F07 diagnóstico por familia, F14 pronóstico de degradación | Línea de I+D de makeAutomatic; F06 **no aceptada**; sin bloquear la línea comercial |
+
+La línea comercial no presenta alarmas deterministas como diagnóstico. Una alarma determinista indica un **cambio medible** respecto a un umbral configurable; no identifica causa, fallo ni gravedad. Las capacidades de detección/diagnóstico/pronóstico solo se anuncian si la línea científica las acepta con evidencia suficiente.
+
+La línea permanente de investigación se documenta en `docs/F06_LINEA_INVESTIGACION.md`; conserva resultados negativos, datasets, modelos, referencias y evidencias sin reentrenamientos.
+
+### 1.4 Fuera del alcance inicial
 
 - Análisis estructural y ambiental avanzados (reservados como extensión futura, sección 6).
 - Funcionalidades comerciales no sustentadas por evidencia.
@@ -88,7 +101,8 @@ Sensores (audio, vibración, otros)
 | Adquisición multisensor | Simuladores e interfaces para audio, vibración y señales auxiliares; metadatos de sensor, canal y calibración | Soporte extensible sin hardware obligatorio; no mezclar canales ni unidades sin declararlo |
 | Núcleo DSP independiente | Filtrado, niveles, espectros, estimadores y validación de magnitudes y límites | Sin dependencia de framework web, base de datos o interfaz |
 | Extracción de características | Features de ventana, bandas, firmas y estadísticos | Unidades y ventanas documentadas; sin features fabricadas |
-| Modelos especializados | Detección de anomalías, diagnóstico por familia y pronóstico | Registro versionado; sin afirmaciones fuera de validación |
+| Modelos especializados (investigación) | Detección inteligente, diagnóstico por familia y pronóstico | Línea científica; registro versionado; sin afirmaciones fuera de validación |
+| Alarmas deterministas (comercial) | Comparación configurable de magnitudes/features medidas contra umbrales | Resultado `measurement_change`; nunca diagnóstico ni probabilidad de fallo |
 | Backend / API | Contratos, orquestación, validación de entrada, autorización | Actúa como adaptador del núcleo, no como sede de la lógica DSP |
 | PostgreSQL | Persistencia de mediciones, activos, eventos, modelos y trazabilidad | Procedencia explícita por registro |
 | Almacenamiento de señales | Señales crudas y procesadas de volumen industrial | Fuera del repositorio; referencias y manifiestos versionados |
@@ -108,6 +122,8 @@ Sensores (audio, vibración, otros)
 7. **Sin dependencias entre repositorios.** Todo el código necesario para AudioSense reside y se versiona en su propio repositorio.
 8. **Hardware opcional.** El soporte para micrófonos, acelerómetros, transductores externos y dispositivos Edge es extensible y desacoplado; ninguna dependencia de hardware es obligatoria para desarrollar, probar o aceptar una fase.
 9. **Realidad de validación declarada.** Donde no exista validación física instrumental, la interfaz, la API y la documentación deben indicarlo sin ambigüedad.
+10. **Independencia de la línea comercial.** F10, F13 y F15 no dependen de la aceptación de F06, F07 o F14; las alarmas deterministas y la monitorización son funcionalidades técnicas, no diagnósticos.
+11. **Línea científica permanente.** F06, F07 y F14 conservan criterios científicos, evidencia y resultados negativos; su falta de aceptación no bloquea la línea comercial ni autoriza a presentar sus resultados como validados.
 
 ### 2.4 Mapa con la línea base actual
 
@@ -130,7 +146,7 @@ Sensores (audio, vibración, otros)
 - **Planificado:** alcance definido, sin implementación iniciada.
 - **Aceptado:** evidencia revisada y acta de aceptación registrada.
 
-C01–C03 están **aceptados formalmente** (`docs/ACEPTACION_C01_C03.md`), F04 está **aceptada** (`docs/ACEPTACION_F04.md`) y F05 está **aceptada** (`docs/ACEPTACION_F05.md`). F06 está **completado técnicamente**, pero sus criterios pre-registrados de detección no se cumplen y **no se declara aceptada**. F06.1 completó la investigación de causas y la alternativa tiempo-frecuencia. F06.2 amplió el banco con MIMII DUE/MIMII DG y preparó un protocolo confirmatorio con conjuntos reservados; su alcance de datos fue aceptado (`docs/ACEPTACION_F06.2.md`). F06.3 desarrolló y congeló un detector personalizado y ejecutó una única confirmación en MIMII DG: **0/5 familias cumplen los criterios**, por lo que F06 sigue no aceptada (`docs/F06.3_DETECCION_PERSONALIZADA.md`). F06.4 ejecutó una única comparación con el autoencoder oficial DCASE 2022: **0/4 familias cumplen** y no supera a F06.3 (`docs/F06.4_EVALUACION_AUTOENCODER_DCASE.md`). F07–F15 están planificados y no iniciados.
+C01–C03 están **aceptados formalmente** (`docs/ACEPTACION_C01_C03.md`), F04 está **aceptada** (`docs/ACEPTACION_F04.md`) y F05 está **aceptada** (`docs/ACEPTACION_F05.md`). F06 está **completado técnicamente**, pero sus criterios pre-registrados de detección no se cumplen y **no se declara aceptada**. F06.1 completó la investigación de causas y la alternativa tiempo-frecuencia. F06.2 amplió el banco con MIMII DUE/MIMII DG y preparó un protocolo confirmatorio con conjuntos reservados; su alcance de datos fue aceptado (`docs/ACEPTACION_F06.2.md`). F06.3 desarrolló y congeló un detector personalizado y ejecutó una única confirmación en MIMII DG: **0/5 familias cumplen los criterios**, por lo que F06 sigue no aceptada (`docs/F06.3_DETECCION_PERSONALIZADA.md`). F06.4 ejecutó una única comparación con el autoencoder oficial DCASE 2022: **0/4 familias cumplen** y no supera a F06.3 (`docs/F06.4_EVALUACION_AUTOENCODER_DCASE.md`). F08 está **completado técnicamente** (`docs/F08_LABORATORIO_VIRTUAL.md`); F09–F15 están planificadas y no iniciadas. La línea científica F06/F07/F14 no bloquea la línea comercial.
 
 ### 3.2 Fases
 
@@ -146,38 +162,43 @@ C01–C03 están **aceptados formalmente** (`docs/ACEPTACION_C01_C03.md`), F04 e
 | F06.2 | Ampliación del banco experimental independiente | Datos MIMII DUE/DG, integridad, independencia y particiones reservadas | F06.1 completado |
 | F06.3 | Detección personalizada y validación independiente | Referencias normales del activo, configuración congelada y confirmación única | F06.2 aceptada en datos |
 | F06.4 | Evaluación acotada del autoencoder DCASE | Baseline oficial DCASE 2022, una ejecución y comparación con F06.3 | F06.3 completado |
-| F07 | Diagnóstico por familias de maquinaria | Clasificación de fallos por familia, solo con validación independiente | F06 aceptado |
-| F08 | Laboratorio virtual e interfaces de adquisición | Simulación, modelos de sensor y diseño de interfaces para hardware futuro | F04 aceptado |
+| F07 | Diagnóstico por familias de maquinaria | Clasificación de fallos por familia, solo con validación independiente | F06 aceptado (línea científica) |
+| F08 | Laboratorio virtual e interfaces de adquisición | Simulación, modelos de sensor y diseño de interfaces para hardware futuro | F05 aceptado (línea comercial) |
 | F09 | AudioSense Edge con fuentes simuladas | Adquisición simulada, buffering, sincronización, salud y adaptadores desacoplados | F08 aceptado |
-| F10 | Plataforma web industrial | Dashboard, históricos, reportes, informes, exportación y plano 2D | F06, F07 y F09 aceptados |
+| F10 | Plataforma web industrial | Dashboard, históricos, reportes, informes, exportación, comparación de firmas, alarmas deterministas y plano 2D | F08 y F09 aceptados |
 | F11 | Aplicación Android nativa | Operación y consulta con pruebas software; adquisición física cuando existan dispositivos | F10 aceptado |
 | F12 | Aplicación iOS nativa | Operación y consulta con pruebas software; adquisición física cuando existan dispositivos | F10 aceptado |
-| F13 | Validación algorítmica independiente | Validación del software con conjuntos retenidos y grabaciones reales; ensayos instrumentales e industriales pendientes | F07, F09 y F10 aceptados |
-| F14 | Pronóstico de degradación (software) | Capacidad predictiva condicionada a evidencia longitudinal suficiente, sin afirmar validación física inexistente | F13 aceptado y datos longitudinales suficientes |
-| F15 | Seguridad y preparación comercial del software | Endurecimiento, recuperación, privacidad y preparación de despliegue; sin afirmar validación física | F13 aceptado; integra resultados de F11, F12 y F14 |
+| F13 | Validación algorítmica independiente (comercial) | Validación del software con conjuntos retenidos y grabaciones reales; ensayos instrumentales e industriales pendientes | F09 y F10 aceptados |
+| F14 | Pronóstico de degradación (investigación) | Capacidad predictiva condicionada a evidencia longitudinal suficiente, sin afirmar validación física inexistente | F13 completado y datos longitudinales suficientes |
+| F15 | Seguridad y preparación comercial del software | Endurecimiento, recuperación, privacidad y preparación de despliegue; sin afirmar validación física | F13 aceptado; integra resultados de F11 y F12 |
 
 ### 3.3 Grafo de dependencias
 
 ```text
-C01 -> C02 -> C03 -> F04
-F04 -> F05 -> F06 -> F07
-F04 -> F08 -> F09
-F06 + F07 + F09 -> F10
+LINEA COMERCIAL
+C01 -> C02 -> C03 -> F04 -> F05
+F05 -> F08 -> F09
+F08 + F09 -> F10
 F10 -> F11
 F10 -> F12
-F07 + F09 + F10 -> F13
+F09 + F10 -> F13
+F13 + F11 + F12 -> F15
+
+LINEA DE INVESTIGACION (no bloquea la comercial)
+F05 -> F06 -> F07
 F13 + evidencia longitudinal -> F14
-F13 + F11 + F12 + F14 -> F15
 ```
 
 Reglas de secuencia:
 
 1. La aceptación formal de C01–C03 habilita F04.
-2. F05 y F08 pueden avanzar en paralelo tras F04; F06 requiere F05; F09 requiere F08.
-3. F10 no inicia desarrollo funcional sin contratos estables de F06, F07 y F09.
+2. F05 y F08 pueden avanzar en paralelo tras F04; F09 requiere F08.
+3. F10 no inicia desarrollo funcional sin contratos estables de F08 y F09; **no requiere F06 ni F07**.
 4. F11 y F12 pueden avanzar en paralelo tras F10.
-5. F13 requiere que el software completo esté operativo y que exista un protocolo de validación algorítmica independiente; los ensayos instrumentales e industriales quedan registrados como pendientes.
-6. F14 no puede declararse iniciada solo por concluir F13: requiere datos longitudinales suficientes y diseño prospectivo; sus resultados son software y no implican validación física.
+5. F13 requiere F09 y F10, y un protocolo de validación algorítmica independiente; **no requiere F07**. Los ensayos instrumentales e industriales quedan pendientes.
+6. F14 es línea de investigación: requiere F13 completado y datos longitudinales suficientes; **no es requisito de F15**.
+7. F15 requiere F13, F11 y F12; no requiere F14. La seguridad y preparación comercial no dependen de la aceptación científica de F06/F07/F14.
+8. F06/F07/F14 conservan sus criterios y evidencias; su avance o aceptación no bloquea F10, F13 ni F15.
 7. F15 integra todo; no sustituye validaciones científicas pendientes ni puede afirmar validación física inexistente.
 8. Ninguna fase se bloquea por ausencia de sensores, banco de ensayo o maquinaria. La falta de validación física se registra como limitación, no como impedimento de ejecución o aceptación.
 
@@ -186,6 +207,16 @@ Reglas de secuencia:
 Cada fase se cierra con un **acto de aceptación** que registra: alcance entregado, evidencia, métricas, pruebas, riesgos residuales y decisión. No se fijan cronogramas arbitrarios; los hitos se definen por condiciones verificables.
 
 ---
+
+### 3.4 Línea permanente de investigación científica
+
+F06 (detección inteligente), F07 (diagnóstico) y F14 (pronóstico) forman la línea permanente de I+D de makeAutomatic. Su pregunta central es cómo distinguir anomalías mecánicas de variaciones acústicas normales bajo distintas condiciones operativas y ambientales.
+
+- F06 **no está aceptada**; se conservan íntegramente algoritmos, modelos, datasets, referencias y resultados negativos.
+- F07 y F14 no se inician mientras F06/F13 no aporten la evidencia requerida.
+- La línea científica no bloquea la línea comercial F08–F13/F15.
+- Los criterios científicos no se flexibilizan; cualquier aceptación requiere validación independiente y trazabilidad de la sección 5.6.
+- El estado, hipótesis, resultados F06–F06.4, patrimonio y protocolos se documentan en `docs/F06_LINEA_INVESTIGACION.md`.
 
 ## 4. Descomposición obligatoria de F10
 
@@ -242,12 +273,12 @@ Tipos de evidencia admitidos: commit y revisión, reporte de pruebas, manifiesto
 | F07 | Validación independiente por familia; revisión de expertos | Matriz de confusión, sensibilidad/especificidad por familia, cobertura | Diagnóstico solo para familias validadas; sin extrapolación |
 | F08 | Laboratorio virtual, modelos de sensor, pruebas de simulación e interfaces documentadas | Cobertura de escenarios simulados, repetibilidad, contratos de interfaz | Interfaces extensibles documentadas; sin certificados físicos requeridos |
 | F09 | Pruebas con fuentes simuladas, adaptadores, buffer, sincronización y caída | Completitud, latencia (percentiles), pérdida, recuperación offline | Sin pérdida silenciosa; adaptadores desacoplados; hardware no requerido |
-| F10 | Pruebas por subfase y contratos de interfaz | Exactitud de consultas, tiempos de respuesta, exportación íntegra, accesibilidad | F10.1–F10.6 aceptadas con evidencias y trazabilidad |
+| F10 | Pruebas por subfase y contratos de interfaz; alarmas deterministas rotuladas | Exactitud de consultas, tiempos de respuesta, exportación íntegra, accesibilidad, alarma como cambio medible | F10.1–F10.6 aceptadas con evidencias y trazabilidad; sin diagnóstico implícito |
 | F11 | Pruebas software en emulador y dispositivos disponibles; paridad de flujos | Cobertura funcional, estabilidad, accesibilidad, operación offline | Pruebas software aprobadas; adquisición física cuando existan dispositivos |
 | F12 | Pruebas software en emulador y dispositivos disponibles; paridad de flujos | Cobertura funcional, estabilidad, accesibilidad, operación offline | Pruebas software aprobadas; adquisición física cuando existan dispositivos |
-| F13 | Protocolo de validación algorítmica independiente; conjuntos retenidos y grabaciones reales | Métricas estadísticas y de modelo según el problema; reproducibilidad | Resultados reproducibles; ensayos instrumentales e industriales registrados como pendientes |
+| F13 | Protocolo de validación algorítmica independiente (línea comercial); conjuntos retenidos y grabaciones reales | Métricas estadísticas y de software; reproducibilidad | Resultados reproducibles; ensayos instrumentales e industriales registrados como pendientes; no requiere F07 |
 | F14 | Datos longitudinales suficientes; validación prospectiva de software | Error de pronóstico, incertidumbre, anticipación, deriva | Solo si la evidencia longitudinal lo sustenta; sin afirmar validación física |
-| F15 | Modelo de amenazas, análisis de seguridad, recuperación y privacidad del software | Cobertura de controles, recuperación verificada, dependencias revisadas | Riesgos críticos mitigados; limitaciones físicas declaradas; preparación comercial documentada |
+| F15 | Modelo de amenazas, análisis de seguridad, recuperación y privacidad del software | Cobertura de controles, recuperación verificada, dependencias revisadas | Riesgos críticos mitigados; limitaciones físicas declaradas; preparación comercial documentada; no requiere F14 |
 
 ### 5.3 Reglas de afirmación pública
 
@@ -255,8 +286,10 @@ Tipos de evidencia admitidos: commit y revisión, reporte de pruebas, manifiesto
 2. Una capacidad de **diagnóstico** puede anunciarse solo para las familias y condiciones aceptadas en F07.
 3. Una capacidad de **pronóstico** puede anunciarse solo tras F14 aceptada con validación prospectiva.
 4. Los resultados heurísticos o de modelo deben rotularse como estimaciones, nunca como mediciones ni diagnósticos.
-5. Las métricas deben declarar conjunto de evaluación, partición, versión de modelo y condiciones de operación.
-6. No se afirmará validación física instrumental mientras no existan sensores calibrados, banco de ensayo o registros de campo con trazabilidad metrológica. Las afirmaciones actuales se limitan a validación algorítmica y, cuando corresponda, con grabaciones reales.
+5. Las **alarmas deterministas comerciales** se rotulan `measurement_change`: indican que una magnitud medida superó un umbral configurable. No identifican causa, fallo, gravedad ni probabilidad; no sustituyen F06/F07/F14.
+6. Las métricas deben declarar conjunto de evaluación, partición, versión de modelo y condiciones de operación.
+7. No se afirmará validación física instrumental mientras no existan sensores calibrados, banco de ensayo o registros de campo con trazabilidad metrológica. Las afirmaciones actuales se limitan a validación algorítmica y, cuando corresponda, con grabaciones reales.
+8. La línea comercial puede anunciar monitorización, históricos, comparación de firmas y alarmas deterministas con las limitaciones declaradas, sin presentarlas como detección inteligente, diagnóstico o pronóstico validado.
 
 ### 5.4 Condiciones de no-regresión
 
@@ -264,6 +297,8 @@ Tipos de evidencia admitidos: commit y revisión, reporte de pruebas, manifiesto
 - Toda migración de datos debe ser no destructiva o contar con respaldo y reversión verificados.
 - Los contratos de interfaz solo cambian con versionado y periodo de compatibilidad documentado.
 - La ausencia de hardware no autoriza a omitir trazabilidad ni a presentar simulaciones como mediciones.
+- Las alarmas deterministas no se presentan como detección inteligente, diagnóstico ni pronóstico; su salida es `measurement_change`.
+- La línea comercial no puede usar resultados negativos de F06 como si fueran validación, ni omitir las limitaciones de la línea científica.
 
 ### 5.5 Registro de limitaciones de validación física
 
@@ -333,8 +368,15 @@ Estas extensiones no forman parte de F04–F15 y no deben introducir dependencia
 | F06.2 | Completado | Aceptada (datos) | Banco independiente MIMII DUE/DG, integridad y protocolo confirmatorio reservado (`docs/ACEPTACION_F06.2.md`) |
 | F06.3 | Completado | No declarada | Detector personalizado congelado; confirmación única en MIMII DG: 0/5 familias cumplen criterios; F06 no aceptada (`docs/F06.3_DETECCION_PERSONALIZADA.md`) |
 | F06.4 | Completado | No aplica | Autoencoder oficial DCASE 2022: 0/4 familias cumplen; no supera a F06.3 (`docs/F06.4_EVALUACION_AUTOENCODER_DCASE.md`) |
-| F07–F15 | Planificado | No iniciada | Sujetas a la aceptación de F06 y a las dependencias de la sección 3 |
+| F08 | Completado | Pendiente | Laboratorio virtual, sensores simulados, adquisición y alarmas deterministas (`docs/F08_LABORATORIO_VIRTUAL.md`) |
+| F09–F13 | Planificado | No iniciada | Línea comercial: dependencias F08/F09/F10, sin requisito F06/F07 |
+| F14 | Planificado (investigación) | No iniciada | Línea científica; requiere F13 y evidencia longitudinal; no bloquea F15 |
+| F15 | Planificado | No iniciada | Línea comercial: F13 + F11 + F12; no requiere F14 |
 
-La aceptación formal de C01–C03 habilitó F04, la de F04 habilitó F05 y la de F05 habilitó F06. F06 no se declara aceptada porque sus criterios pre-registrados de detección no se cumplieron; F06.1 documenta causas, F06.2 aporta un banco independiente, F06.3 ejecuta la confirmación personalizada y F06.4 compara el AE oficial, sin que ninguna alcance los criterios. F07 no se inicia. Ninguna fase posterior puede declararse iniciada por conveniencia de calendario; solo por cumplimiento de dependencias y criterios verificables, incluida la trazabilidad científica de la sección 5.6.
+**Línea comercial:** F08 completado técnicamente; F09–F13 y F15 planificadas sin depender de F06/F07/F14. F10 podrá implementar monitorización, históricos, comparación de firmas y alarmas deterministas rotuladas como cambio medible.
+
+**Línea de investigación:** F06 no aceptada; F07 y F14 permanecen planificadas como I+D. La pregunta, resultados negativos, hipótesis y patrimonio se conservan en `docs/F06_LINEA_INVESTIGACION.md`. Su aceptación no bloquea la línea comercial.
+
+La aceptación formal de C01–C03 habilitó F04, la de F04 habilitó F05 y F05 habilitó F08 y F06. F06 no se declara aceptada porque sus criterios pre-registrados de detección no se cumplieron; F06.1 documenta causas, F06.2 aporta un banco independiente, F06.3 ejecuta la confirmación personalizada y F06.4 compara el AE oficial, sin que ninguna alcance los criterios. F07 no se inicia. Ninguna fase posterior puede declararse iniciada por conveniencia de calendario; solo por cumplimiento de dependencias y criterios verificables, incluida la trazabilidad científica de la sección 5.6.
 
 Todas las fases se ejecutan en modalidad **exclusivamente software**. Las limitaciones de validación física de la sección 5.5 se mantienen vigentes y no bloquean la ejecución ni la aceptación. La validación instrumental e industrial podrá incorporarse cuando existan sensores, banco de ensayo o dispositivos disponibles, sin alterar las dependencias ni los criterios de aceptación software aquí definidos. La fundamentación científica externa y la trazabilidad bibliográfica de la sección 5.6 son requisitos permanentes de aceptación.

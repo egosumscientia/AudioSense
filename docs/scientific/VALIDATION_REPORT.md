@@ -127,6 +127,14 @@ No se encontraron errores dimensionales en RMS, potencia media, integral PSD, Pa
 - **Costo:** 326,1 s de pared; 219,1 s de entrenamiento; 11,7 s de inferencia; modelos 3,2 MB; sin GPU.
 - **Pruebas:** 4 focalizadas de features, arquitectura, umbral y entradas inválidas.
 
-## 12. Conclusión
+## 12. F08 — laboratorio virtual y adquisición
+
+- **Modelos:** sensor con ganancia, ancho de banda causal, ruido gaussiano, cuantización y saturación; fuentes con tono, armónicos, AM, impulsos, resonancia y ruido; contratos de adquisición por bloques y alarmas deterministas.
+- **Validación:** 5 escenarios; frecuencia dominante dentro de 2 bins (error 0 en los cinco); armónicos dentro del 10 %; modulación 0 Hz de error; ruido del sensor 0,43 % de error; repetibilidad 5/5; reconstrucción de adquisición 5/5; alarmas `measurement_change` sin diagnóstico.
+- **Unidades y aislamiento:** procedencia `synthetic`, unidades y sensores declarados, calibración física pendiente; sin DB, framework web, Docker, hardware ni nuevas descargas.
+- **Pruebas:** 10 focalizadas.
+- **Limitación:** sensores simulados no calibrados; no sustituyen instrumentación física.
+
+## 13. Conclusión
 
 Las capacidades DSP de F05 están numéricamente verificadas contra soluciones analíticas e implementaciones independientes. F06 tiene implementación y protocolo reproducibles, pero **no cumple los criterios pre-registrados de detección en MIMII**; el autoencoder oficial DCASE 2022 tampoco los cumple ni supera a F06.3. No existe validación física ni autorización para afirmar detección, diagnóstico, pronóstico o generalización industrial.

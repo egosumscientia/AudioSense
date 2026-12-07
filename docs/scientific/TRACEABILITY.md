@@ -78,6 +78,15 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 | [saito2015], [fawcett2006], [efron1979] | ROC/PR/bootstrap | `core/evaluation.py` | `ae_metrics.json` | 0/4 familias cumplen criterios |
 | MIMII original F04 | Misma partición de test que F06.3 | `scripts/f06_4_ae.py` | `docs/evidence/f06_4/` | AE 326,1 s; sin superar a F06.3 |
 
+### F08 — laboratorio virtual y sensores
+
+| Fuente | Ecuación / sección | Implementación | Prueba / evidencia | Resultado |
+|---|---|---|---|---|
+| [nist_sp811e2008], [smith2007filters] | Ganancia, ancho de banda, cuantización y muestreo | `app/lab/sensors.py` | `test_f08_lab.py` | Ganancia exacta; ruido 0,43 % error; cuantización declarada |
+| [iso16063_1], [ieee21451_4] | Sensibilidad y metadatos de transductor | `SensorSpec`, metadatos TEDS-like | Evidencia F08 | Sensores sintéticos, calibración pendiente |
+| [smith2007dft], [smith2011sasp], [harris1978] | Tono, armónicos, AM, impulsos, resonancia | `app/lab/sources.py`, `scenarios.py` | Tests y `f08_validation.json` | Frecuencia 0 Hz error; armónicos <10 %; modulación 0 Hz error |
+| Contratos F08 | Adquisición por bloques y alarmas deterministas | `acquisition.py`, `alarms.py` | `test_f08_lab.py` | 5/5 reconstrucción; alarmas `measurement_change`, no diagnóstico |
+
 ## Estado de validación
 
 - **Verificado numéricamente:** DFT/Parseval, normalizaciones, ventanas, Welch, STFT, Butterworth, envolvente Hilbert, métricas temporales, centroide/rolloff, flatness, bandas, armónicos y bandas laterales.
@@ -88,4 +97,5 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 - **F06.2:** banco independiente preparado y auditado; aceptado en alcance de datos.
 - **F06.3:** detector personalizado desarrollado y congelado; confirmación única en MIMII DG con 0/5 familias que cumplen criterios; F06 sigue no aceptada.
 - **F06.4:** autoencoder oficial DCASE 2022 ejecutado una vez; 0/4 familias cumplen criterios y no supera a F06.3 en la misma partición de test.
+- **F08:** laboratorio virtual y adquisición validados en repetibilidad, exactitud numérica, contratos y aislamiento; sensores simulados sin calibración física.
 - **No conformidad normativa:** THD no reproduce IEEE 519 completo; dBFS legado no es AES17.

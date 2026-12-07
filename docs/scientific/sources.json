@@ -1,577 +1,876 @@
 {
-  "schema_version": "1.0.0",
-  "updated": "2026-12-07",
   "policy": {
+    "agent_generated_documents": "No se aceptan documentos generados por agentes como autoridad cientifica independiente.",
     "authority_order": [
       "peer_reviewed",
       "standards_and_institutional",
       "technical_books",
       "software_documentation_complementary"
     ],
-    "software_documentation": "SciPy se usa solo como contraste numerico y referencia de implementacion; no sustituye la fundamentacion cientifica.",
-    "agent_generated_documents": "No se aceptan documentos generados por agentes como autoridad cientifica independiente.",
     "redistribution": "Solo se incluyen documentos completos cuando la licencia autoriza su redistribucion; el resto se registra como ficha y referencia.",
+    "software_documentation": "SciPy se usa solo como contraste numerico y referencia de implementacion; no sustituye la fundamentacion cientifica.",
     "verification": "Metadatos verificados contra fuentes oficiales o indices academicos el 2026-12-07."
   },
+  "schema_version": "1.0.0",
   "sources": [
     {
+      "authors": [
+        "Welch, P. D."
+      ],
+      "doi": "10.1109/TAU.1967.1161901",
       "id": "welch1967",
-      "type": "peer_reviewed_article",
-      "authors": ["Welch, P. D."],
+      "issue": "2",
+      "license": "IEEE copyright; todos los derechos reservados",
+      "local_document": null,
+      "pages": "70-73",
+      "provenance": "IEEE Xplore / DOI metadata",
+      "redistribution": "reference_only",
+      "sha256": null,
       "title": "The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms",
-      "year": 1967,
+      "type": "peer_reviewed_article",
+      "url": "https://doi.org/10.1109/TAU.1967.1161901",
+      "used_for": [
+        "Welch PSD",
+        "segmentacion",
+        "promediado",
+        "resolucion espectral"
+      ],
       "venue": "IEEE Transactions on Audio and Electroacoustics",
       "volume": "15",
-      "issue": "2",
-      "pages": "70-73",
-      "doi": "10.1109/TAU.1967.1161901",
-      "url": "https://doi.org/10.1109/TAU.1967.1161901",
-      "provenance": "IEEE Xplore / DOI metadata",
-      "license": "IEEE copyright; todos los derechos reservados",
-      "redistribution": "reference_only",
-      "local_document": null,
-      "sha256": null,
-      "used_for": ["Welch PSD", "segmentacion", "promediado", "resolucion espectral"]
+      "year": 1967
     },
     {
+      "authors": [
+        "Harris, F. J."
+      ],
+      "doi": "10.1109/PROC.1978.10837",
       "id": "harris1978",
-      "type": "peer_reviewed_article",
-      "authors": ["Harris, F. J."],
+      "issue": "1",
+      "license": "IEEE copyright; todos los derechos reservados",
+      "local_document": null,
+      "pages": "51-83",
+      "provenance": "IEEE Xplore / DOI metadata",
+      "redistribution": "reference_only",
+      "sha256": null,
       "title": "On the use of windows for harmonic analysis with the discrete Fourier transform",
-      "year": 1978,
+      "type": "peer_reviewed_article",
+      "url": "https://doi.org/10.1109/PROC.1978.10837",
+      "used_for": [
+        "ventanas Hann/Hamming/Blackman",
+        "fuga espectral",
+        "analisis armonico"
+      ],
       "venue": "Proceedings of the IEEE",
       "volume": "66",
-      "issue": "1",
-      "pages": "51-83",
-      "doi": "10.1109/PROC.1978.10837",
-      "url": "https://doi.org/10.1109/PROC.1978.10837",
-      "provenance": "IEEE Xplore / DOI metadata",
-      "license": "IEEE copyright; todos los derechos reservados",
-      "redistribution": "reference_only",
-      "local_document": null,
-      "sha256": null,
-      "used_for": ["ventanas Hann/Hamming/Blackman", "fuga espectral", "analisis armonico"]
+      "year": 1978
     },
     {
-      "id": "smith2007dft",
-      "type": "technical_book_online",
-      "authors": ["Smith, J. O., III"],
-      "title": "Mathematics of the Discrete Fourier Transform (DFT), with Audio Applications",
+      "authors": [
+        "Smith, J. O., III"
+      ],
+      "doi": null,
       "edition": "Second Edition",
-      "year": 2007,
-      "publisher": "W3K Publishing / CCRMA, Stanford University",
+      "id": "smith2007dft",
       "isbn": "978-0-9745607-4-8",
-      "doi": null,
+      "license": "Copyright Julius O. Smith III; permiso limitado a copias electronicas privadas no comerciales",
+      "local_document": null,
+      "provenance": "CCRMA, Stanford University",
+      "publisher": "W3K Publishing / CCRMA, Stanford University",
+      "redistribution": "reference_only_no_public_redistribution",
+      "sha256": null,
+      "title": "Mathematics of the Discrete Fourier Transform (DFT), with Audio Applications",
+      "type": "technical_book_online",
       "url": "https://ccrma.stanford.edu/~jos/mdft/",
-      "provenance": "CCRMA, Stanford University",
-      "license": "Copyright Julius O. Smith III; permiso limitado a copias electronicas privadas no comerciales",
-      "redistribution": "reference_only_no_public_redistribution",
-      "local_document": null,
-      "sha256": null,
-      "used_for": ["DFT", "Parseval", "senal analitica y Hilbert", "metricas de senal", "normalizacion"]
+      "used_for": [
+        "DFT",
+        "Parseval",
+        "senal analitica y Hilbert",
+        "metricas de senal",
+        "normalizacion"
+      ],
+      "year": 2007
     },
     {
-      "id": "smith2011sasp",
-      "type": "technical_book_online",
-      "authors": ["Smith, J. O., III"],
-      "title": "Spectral Audio Signal Processing",
+      "authors": [
+        "Smith, J. O., III"
+      ],
+      "doi": null,
       "edition": "2011 online edition",
-      "year": 2011,
-      "publisher": "W3K Publishing / CCRMA, Stanford University",
+      "id": "smith2011sasp",
       "isbn": "978-0-9745607-3-1",
-      "doi": null,
-      "url": "https://ccrma.stanford.edu/~jos/sasp/",
-      "provenance": "CCRMA, Stanford University",
       "license": "Copyright Julius O. Smith III; permiso limitado a copias electronicas privadas no comerciales",
-      "redistribution": "reference_only_no_public_redistribution",
       "local_document": null,
-      "sha256": null,
-      "used_for": ["STFT", "espectrograma", "modulacion", "bandas laterales", "ventanas"]
-    },
-    {
-      "id": "smith2007filters",
-      "type": "technical_book_online",
-      "authors": ["Smith, J. O., III"],
-      "title": "Introduction to Digital Filters with Audio Applications",
-      "year": 2007,
+      "provenance": "CCRMA, Stanford University",
       "publisher": "W3K Publishing / CCRMA, Stanford University",
-      "isbn": "978-0-9745607-1-7",
-      "doi": null,
-      "url": "https://ccrma.stanford.edu/~jos/filters/",
-      "provenance": "CCRMA, Stanford University",
-      "license": "Copyright Julius O. Smith III; permiso limitado a copias electronicas privadas no comerciales",
       "redistribution": "reference_only_no_public_redistribution",
-      "local_document": null,
       "sha256": null,
-      "used_for": ["filtros Butterworth", "transformada bilineal", "SOS", "fase cero"]
+      "title": "Spectral Audio Signal Processing",
+      "type": "technical_book_online",
+      "url": "https://ccrma.stanford.edu/~jos/sasp/",
+      "used_for": [
+        "STFT",
+        "espectrograma",
+        "modulacion",
+        "bandas laterales",
+        "ventanas"
+      ],
+      "year": 2011
     },
     {
+      "authors": [
+        "Smith, J. O., III"
+      ],
+      "doi": null,
+      "id": "smith2007filters",
+      "isbn": "978-0-9745607-1-7",
+      "license": "Copyright Julius O. Smith III; permiso limitado a copias electronicas privadas no comerciales",
+      "local_document": null,
+      "provenance": "CCRMA, Stanford University",
+      "publisher": "W3K Publishing / CCRMA, Stanford University",
+      "redistribution": "reference_only_no_public_redistribution",
+      "sha256": null,
+      "title": "Introduction to Digital Filters with Audio Applications",
+      "type": "technical_book_online",
+      "url": "https://ccrma.stanford.edu/~jos/filters/",
+      "used_for": [
+        "filtros Butterworth",
+        "transformada bilineal",
+        "SOS",
+        "fase cero"
+      ],
+      "year": 2007
+    },
+    {
+      "authors": [
+        "Butterworth, S."
+      ],
+      "doi": null,
       "id": "butterworth1930",
-      "type": "historical_journal_article",
-      "authors": ["Butterworth, S."],
+      "license": "Estado de derechos no verificado; no se redistribuye",
+      "local_document": null,
+      "pages": "536-541",
+      "provenance": "Referencia bibliografica historica; sin DOI verificado",
+      "redistribution": "reference_only",
+      "sha256": null,
       "title": "On the Theory of Filter Amplifiers",
-      "year": 1930,
+      "type": "historical_journal_article",
+      "url": null,
+      "used_for": [
+        "respuesta Butterworth de orden N"
+      ],
       "venue": "Experimental Wireless and the Wireless Engineer",
       "volume": "7",
-      "pages": "536-541",
-      "doi": null,
-      "url": null,
-      "provenance": "Referencia bibliografica historica; sin DOI verificado",
-      "license": "Estado de derechos no verificado; no se redistribuye",
-      "redistribution": "reference_only",
-      "local_document": null,
-      "sha256": null,
-      "used_for": ["respuesta Butterworth de orden N"]
+      "year": 1930
     },
     {
-      "id": "nist_sp811e2008",
-      "type": "institutional_standard",
-      "authors": ["Thompson, A.", "Taylor, B. N."],
-      "title": "Guide for the Use of the International System of Units (SI)",
-      "year": 2008,
-      "venue": "NIST Special Publication 811",
-      "edition": "2008 edition",
+      "authors": [
+        "Thompson, A.",
+        "Taylor, B. N."
+      ],
       "doi": "10.6028/NIST.SP.811e2008",
-      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
-      "provenance": "National Institute of Standards and Technology (NIST)",
+      "edition": "2008 edition",
+      "id": "nist_sp811e2008",
       "license": "Obra del Gobierno de EE. UU.; dominio publico en EE. UU.; NIST concede derecho no exclusivo de reimpresion, con atribucion",
-      "redistribution": "authorized_with_attribution",
       "local_document": "documents/nist_sp811e2008.pdf",
+      "provenance": "National Institute of Standards and Technology (NIST)",
+      "redistribution": "authorized_with_attribution",
       "sha256": "788dd8f0bcb0ec06e40c300690266742532a7e760a93be57764b77ed0ef3482f",
       "size_bytes": 2027518,
-      "used_for": ["unidades SI", "analisis dimensional", "convenciones de magnitud"]
+      "title": "Guide for the Use of the International System of Units (SI)",
+      "type": "institutional_standard",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+      "used_for": [
+        "unidades SI",
+        "analisis dimensional",
+        "convenciones de magnitud"
+      ],
+      "venue": "NIST Special Publication 811",
+      "year": 2008
     },
     {
-      "id": "nist_handbook151",
-      "type": "institutional_handbook",
-      "authors": ["NIST", "SEMATECH"],
-      "title": "NIST/SEMATECH e-Handbook of Statistical Methods (NIST Handbook 151)",
-      "year": 2012,
-      "venue": "National Institute of Standards and Technology",
-      "section": "1.3.5.11 Measures of Skewness and Kurtosis",
+      "authors": [
+        "NIST",
+        "SEMATECH"
+      ],
       "doi": "10.18434/M32189",
-      "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm",
-      "provenance": "NIST Information Technology Laboratory",
+      "id": "nist_handbook151",
       "license": "Publicacion institucional NIST; consultar terminos del sitio; no se redistribuye",
-      "redistribution": "reference_only",
       "local_document": null,
+      "provenance": "NIST Information Technology Laboratory",
+      "redistribution": "reference_only",
+      "section": "1.3.5.11 Measures of Skewness and Kurtosis",
       "sha256": null,
-      "used_for": ["asimetria", "curtosis", "convencion de exceso"]
+      "title": "NIST/SEMATECH e-Handbook of Statistical Methods (NIST Handbook 151)",
+      "type": "institutional_handbook",
+      "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm",
+      "used_for": [
+        "asimetria",
+        "curtosis",
+        "convencion de exceso"
+      ],
+      "venue": "National Institute of Standards and Technology",
+      "year": 2012
     },
     {
+      "authors": [
+        "The SciPy community"
+      ],
+      "doi": null,
       "id": "scipy_signal_1_18_1",
-      "type": "software_documentation_complementary",
-      "authors": ["The SciPy community"],
-      "title": "SciPy Reference Guide: scipy.signal (v1.18.x; paquete instalado 1.18.1)",
-      "year": 2026,
-      "venue": "SciPy",
-      "doi": null,
-      "url": "https://docs.scipy.org/doc/scipy/reference/signal.html",
-      "provenance": "Documentacion oficial de SciPy",
       "license": "BSD 3-Clause",
-      "redistribution": "reference_only",
       "local_document": null,
+      "provenance": "Documentacion oficial de SciPy",
+      "redistribution": "reference_only",
       "sha256": null,
-      "used_for": ["contraste numerico de welch/stft/hilbert/butter/get_window", "no autoridad cientifica primaria"]
+      "title": "SciPy Reference Guide: scipy.signal (v1.18.x; paquete instalado 1.18.1)",
+      "type": "software_documentation_complementary",
+      "url": "https://docs.scipy.org/doc/scipy/reference/signal.html",
+      "used_for": [
+        "contraste numerico de welch/stft/hilbert/butter/get_window",
+        "no autoridad cientifica primaria"
+      ],
+      "venue": "SciPy",
+      "year": 2026
     },
     {
+      "authors": [
+        "Audio Engineering Society"
+      ],
+      "doi": null,
       "id": "aes17_2020",
-      "type": "technical_standard",
-      "authors": ["Audio Engineering Society"],
-      "title": "AES17-2020: AES standard method for digital audio engineering - Measurement of digital audio equipment",
-      "year": 2020,
-      "venue": "Audio Engineering Society",
-      "doi": null,
-      "url": "https://www.aes.org/publications/standards/search.cfm?docID=21",
-      "provenance": "AES Standards Store",
       "license": "Copyright AES; documento protegido",
-      "redistribution": "reference_only",
       "local_document": null,
+      "provenance": "AES Standards Store",
+      "redistribution": "reference_only",
       "sha256": null,
-      "used_for": ["definicion dBFS relativa a sinusoide a escala completa", "nivel digital"]
-    },
-    {
-      "id": "ieee519_2022",
+      "title": "AES17-2020: AES standard method for digital audio engineering - Measurement of digital audio equipment",
       "type": "technical_standard",
-      "authors": ["IEEE"],
-      "title": "IEEE Std 519-2022: IEEE Standard for Harmonic Control in Electric Power Systems",
-      "year": 2022,
-      "venue": "IEEE Standards Association",
-      "doi": null,
-      "url": "https://standards.ieee.org/ieee/519/11811/",
-      "provenance": "IEEE SA official page; DOI no verificado",
-      "license": "Copyright IEEE; documento protegido",
-      "redistribution": "reference_only",
-      "local_document": null,
-      "sha256": null,
-      "used_for": ["definicion conceptual de THD", "armonicos hasta orden configurable"]
+      "url": "https://www.aes.org/publications/standards/search.cfm?docID=21",
+      "used_for": [
+        "definicion dBFS relativa a sinusoide a escala completa",
+        "nivel digital"
+      ],
+      "venue": "Audio Engineering Society",
+      "year": 2020
     },
     {
+      "authors": [
+        "IEEE"
+      ],
+      "doi": null,
+      "id": "ieee519_2022",
+      "license": "Copyright IEEE; documento protegido",
+      "local_document": null,
+      "provenance": "IEEE SA official page; DOI no verificado",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "IEEE Std 519-2022: IEEE Standard for Harmonic Control in Electric Power Systems",
+      "type": "technical_standard",
+      "url": "https://standards.ieee.org/ieee/519/11811/",
+      "used_for": [
+        "definicion conceptual de THD",
+        "armonicos hasta orden configurable"
+      ],
+      "venue": "IEEE Standards Association",
+      "year": 2022
+    },
+    {
+      "authors": [
+        "Tzanetakis, G.",
+        "Cook, P."
+      ],
+      "doi": "10.1109/TSA.2002.800560",
       "id": "tzanetakis2002",
-      "type": "peer_reviewed_article",
-      "authors": ["Tzanetakis, G.", "Cook, P."],
+      "issue": "5",
+      "license": "IEEE copyright; todos los derechos reservados",
+      "local_document": null,
+      "pages": "293-302",
+      "provenance": "IEEE Xplore / DOI metadata",
+      "redistribution": "reference_only",
+      "sha256": null,
       "title": "Musical Genre Classification of Audio Signals",
-      "year": 2002,
+      "type": "peer_reviewed_article",
+      "url": "https://doi.org/10.1109/TSA.2002.800560",
+      "used_for": [
+        "centroide espectral ponderado por magnitud",
+        "rolloff 85%",
+        "tasa de cruces por cero"
+      ],
       "venue": "IEEE Transactions on Speech and Audio Processing",
       "volume": "10",
-      "issue": "5",
-      "pages": "293-302",
-      "doi": "10.1109/TSA.2002.800560",
-      "url": "https://doi.org/10.1109/TSA.2002.800560",
-      "provenance": "IEEE Xplore / DOI metadata",
-      "license": "IEEE copyright; todos los derechos reservados",
-      "redistribution": "reference_only",
-      "local_document": null,
-      "sha256": null,
-      "used_for": ["centroide espectral ponderado por magnitud", "rolloff 85%", "tasa de cruces por cero"]
+      "year": 2002
     },
     {
+      "authors": [
+        "Johnston, J. D."
+      ],
+      "doi": "10.1109/49.608",
       "id": "johnston1988",
-      "type": "peer_reviewed_article",
-      "authors": ["Johnston, J. D."],
+      "issue": "2",
+      "license": "IEEE copyright; todos los derechos reservados",
+      "local_document": null,
+      "pages": "314-332",
+      "provenance": "IEEE Xplore / DOI metadata",
+      "redistribution": "reference_only",
+      "sha256": null,
       "title": "Transform Coding of Audio Signals Using Perceptual Noise Criteria",
-      "year": 1988,
+      "type": "peer_reviewed_article",
+      "url": "https://doi.org/10.1109/49.608",
+      "used_for": [
+        "spectral flatness como razon media geometrica/aritmetica de potencia",
+        "tonalidad"
+      ],
       "venue": "IEEE Journal on Selected Areas in Communications",
       "volume": "6",
-      "issue": "2",
-      "pages": "314-332",
-      "doi": "10.1109/49.608",
-      "url": "https://doi.org/10.1109/49.608",
-      "provenance": "IEEE Xplore / DOI metadata",
-      "license": "IEEE copyright; todos los derechos reservados",
-      "redistribution": "reference_only",
-      "local_document": null,
-      "sha256": null,
-      "used_for": ["spectral flatness como razon media geometrica/aritmetica de potencia", "tonalidad"]
+      "year": 1988
     },
     {
-      "id": "mimii2019",
-      "type": "workshop_paper",
-      "authors": ["Purohit, H.", "Tanabe, R.", "Ichige, K.", "Endo, T.", "Nikaido, Y.", "Suefusa, K.", "Kawaguchi, Y."],
-      "title": "MIMII Dataset: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection",
-      "year": 2019,
-      "venue": "Proceedings of the DCASE 2019 Workshop",
-      "pages": "209-213",
+      "authors": [
+        "Purohit, H.",
+        "Tanabe, R.",
+        "Ichige, K.",
+        "Endo, T.",
+        "Nikaido, Y.",
+        "Suefusa, K.",
+        "Kawaguchi, Y."
+      ],
       "doi": "10.33682/m76f-d618",
-      "url": "https://dcase.community/documents/workshop2019/proceedings/DCASE2019Workshop_Purohit_21.pdf",
-      "provenance": "DCASE / NYU archive; metadatos y licencia verificados",
+      "id": "mimii2019",
       "license": "CC BY 4.0",
-      "redistribution": "authorized_with_attribution",
       "local_document": "documents/mimii2019_dcase.pdf",
+      "pages": "209-213",
+      "provenance": "DCASE / NYU archive; metadatos y licencia verificados",
+      "redistribution": "authorized_with_attribution",
       "sha256": "43f0777e1413cac901120a9f04268a55cb7473ef572aa2fb592f264709e7f139",
       "size_bytes": 858783,
-      "used_for": ["definicion del dataset MIMII", "condiciones normal/anormal", "familias y SNR", "limitaciones de representatividad"]
+      "title": "MIMII Dataset: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection",
+      "type": "workshop_paper",
+      "url": "https://dcase.community/documents/workshop2019/proceedings/DCASE2019Workshop_Purohit_21.pdf",
+      "used_for": [
+        "definicion del dataset MIMII",
+        "condiciones normal/anormal",
+        "familias y SNR",
+        "limitaciones de representatividad"
+      ],
+      "venue": "Proceedings of the DCASE 2019 Workshop",
+      "year": 2019
     },
     {
-      "id": "liu2008",
-      "type": "peer_reviewed_conference",
-      "authors": ["Liu, F. T.", "Ting, K. M.", "Zhou, Z.-H."],
-      "title": "Isolation Forest",
-      "year": 2008,
-      "venue": "2008 Eighth IEEE International Conference on Data Mining (ICDM)",
-      "pages": "413-422",
+      "authors": [
+        "Liu, F. T.",
+        "Ting, K. M.",
+        "Zhou, Z.-H."
+      ],
       "doi": "10.1109/ICDM.2008.17",
-      "url": "https://doi.org/10.1109/ICDM.2008.17",
-      "provenance": "IEEE Xplore / DOI metadata",
+      "id": "liu2008",
       "license": "IEEE copyright; todos los derechos reservados",
-      "redistribution": "reference_only",
       "local_document": null,
+      "pages": "413-422",
+      "provenance": "IEEE Xplore / DOI metadata",
+      "redistribution": "reference_only",
       "sha256": null,
-      "used_for": ["Isolation Forest", "submuestreo", "puntuacion por aislamiento", "deteccion no supervisada"]
+      "title": "Isolation Forest",
+      "type": "peer_reviewed_conference",
+      "url": "https://doi.org/10.1109/ICDM.2008.17",
+      "used_for": [
+        "Isolation Forest",
+        "submuestreo",
+        "puntuacion por aislamiento",
+        "deteccion no supervisada"
+      ],
+      "venue": "2008 Eighth IEEE International Conference on Data Mining (ICDM)",
+      "year": 2008
     },
     {
+      "authors": [
+        "Ledoit, O.",
+        "Wolf, M."
+      ],
+      "doi": "10.1016/S0047-259X(03)00096-4",
       "id": "ledoit2004",
-      "type": "peer_reviewed_article",
-      "authors": ["Ledoit, O.", "Wolf, M."],
+      "issue": "2",
+      "license": "Elsevier copyright; todos los derechos reservados",
+      "local_document": null,
+      "pages": "365-411",
+      "provenance": "Elsevier / DOI metadata",
+      "redistribution": "reference_only",
+      "sha256": null,
       "title": "A well-conditioned estimator for large-dimensional covariance matrices",
-      "year": 2004,
+      "type": "peer_reviewed_article",
+      "url": "https://doi.org/10.1016/S0047-259X(03)00096-4",
+      "used_for": [
+        "covarianza regularizada",
+        "Mahalanobis estable en alta dimension"
+      ],
       "venue": "Journal of Multivariate Analysis",
       "volume": "88",
-      "issue": "2",
-      "pages": "365-411",
-      "doi": "10.1016/S0047-259X(03)00096-4",
-      "url": "https://doi.org/10.1016/S0047-259X(03)00096-4",
-      "provenance": "Elsevier / DOI metadata",
-      "license": "Elsevier copyright; todos los derechos reservados",
-      "redistribution": "reference_only",
-      "local_document": null,
-      "sha256": null,
-      "used_for": ["covarianza regularizada", "Mahalanobis estable en alta dimension"]
+      "year": 2004
     },
     {
+      "authors": [
+        "Fawcett, T."
+      ],
+      "doi": "10.1016/j.patrec.2005.10.010",
       "id": "fawcett2006",
-      "type": "peer_reviewed_article",
-      "authors": ["Fawcett, T."],
+      "issue": "8",
+      "license": "Elsevier copyright; todos los derechos reservados",
+      "local_document": null,
+      "pages": "861-874",
+      "provenance": "Elsevier / DOI metadata",
+      "redistribution": "reference_only",
+      "sha256": null,
       "title": "An introduction to ROC analysis",
-      "year": 2006,
+      "type": "peer_reviewed_article",
+      "url": "https://doi.org/10.1016/j.patrec.2005.10.010",
+      "used_for": [
+        "ROC-AUC",
+        "interpretacion de umbrales",
+        "sensibilidad/especificidad"
+      ],
       "venue": "Pattern Recognition Letters",
       "volume": "27",
-      "issue": "8",
-      "pages": "861-874",
-      "doi": "10.1016/j.patrec.2005.10.010",
-      "url": "https://doi.org/10.1016/j.patrec.2005.10.010",
-      "provenance": "Elsevier / DOI metadata",
-      "license": "Elsevier copyright; todos los derechos reservados",
-      "redistribution": "reference_only",
-      "local_document": null,
-      "sha256": null,
-      "used_for": ["ROC-AUC", "interpretacion de umbrales", "sensibilidad/especificidad"]
+      "year": 2006
     },
     {
-      "id": "saito2015",
-      "type": "peer_reviewed_article",
-      "authors": ["Saito, T.", "Rehmsmeier, M."],
-      "title": "The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets",
-      "year": 2015,
-      "venue": "PLOS ONE",
-      "volume": "10",
-      "issue": "3",
-      "pages": "e0118432",
+      "authors": [
+        "Saito, T.",
+        "Rehmsmeier, M."
+      ],
       "doi": "10.1371/journal.pone.0118432",
-      "url": "https://doi.org/10.1371/journal.pone.0118432",
-      "provenance": "PLOS / DOI metadata; acceso abierto verificado",
+      "id": "saito2015",
+      "issue": "3",
       "license": "CC BY 4.0",
-      "redistribution": "authorized_with_attribution",
       "local_document": "documents/saito2015_plos_one.pdf",
+      "pages": "e0118432",
+      "provenance": "PLOS / DOI metadata; acceso abierto verificado",
+      "redistribution": "authorized_with_attribution",
       "sha256": "8ae56333b46ffae705ec463b6a3dd1d81bc4fe5934e5e13a635e4bbf401d1a97",
       "size_bytes": 1233476,
-      "used_for": ["PR-AUC", "evaluacion con desbalance", "precision/recall"]
+      "title": "The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets",
+      "type": "peer_reviewed_article",
+      "url": "https://doi.org/10.1371/journal.pone.0118432",
+      "used_for": [
+        "PR-AUC",
+        "evaluacion con desbalance",
+        "precision/recall"
+      ],
+      "venue": "PLOS ONE",
+      "volume": "10",
+      "year": 2015
     },
     {
+      "authors": [
+        "Chandola, V.",
+        "Banerjee, A.",
+        "Kumar, V."
+      ],
+      "doi": "10.1145/1541880.1541882",
       "id": "chandola2009",
-      "type": "peer_reviewed_article",
-      "authors": ["Chandola, V.", "Banerjee, A.", "Kumar, V."],
+      "issue": "3",
+      "license": "ACM copyright; todos los derechos reservados",
+      "local_document": null,
+      "pages": "15:1-15:58",
+      "provenance": "ACM Digital Library / DOI metadata",
+      "redistribution": "reference_only",
+      "sha256": null,
       "title": "Anomaly detection: A survey",
-      "year": 2009,
+      "type": "peer_reviewed_article",
+      "url": "https://doi.org/10.1145/1541880.1541882",
+      "used_for": [
+        "taxonomia de deteccion de anomalias",
+        "supuestos",
+        "limitaciones"
+      ],
       "venue": "ACM Computing Surveys",
       "volume": "41",
-      "issue": "3",
-      "pages": "15:1-15:58",
-      "doi": "10.1145/1541880.1541882",
-      "url": "https://doi.org/10.1145/1541880.1541882",
-      "provenance": "ACM Digital Library / DOI metadata",
-      "license": "ACM copyright; todos los derechos reservados",
-      "redistribution": "reference_only",
-      "local_document": null,
-      "sha256": null,
-      "used_for": ["taxonomia de deteccion de anomalias", "supuestos", "limitaciones"]
+      "year": 2009
     },
     {
-      "id": "niculescu2005",
-      "type": "peer_reviewed_conference",
-      "authors": ["Niculescu-Mizil, A.", "Caruana, R."],
-      "title": "Predicting good probabilities with supervised learning",
-      "year": 2005,
-      "venue": "Proceedings of the 22nd International Conference on Machine Learning (ICML)",
-      "pages": "625-632",
+      "authors": [
+        "Niculescu-Mizil, A.",
+        "Caruana, R."
+      ],
       "doi": "10.1145/1102351.1102430",
-      "url": "https://doi.org/10.1145/1102351.1102430",
-      "provenance": "ACM Digital Library / DOI metadata",
+      "id": "niculescu2005",
       "license": "ACM copyright; todos los derechos reservados",
-      "redistribution": "reference_only",
       "local_document": null,
+      "pages": "625-632",
+      "provenance": "ACM Digital Library / DOI metadata",
+      "redistribution": "reference_only",
       "sha256": null,
-      "used_for": ["calibracion Platt", "Brier score", "probabilidades calibradas"]
+      "title": "Predicting good probabilities with supervised learning",
+      "type": "peer_reviewed_conference",
+      "url": "https://doi.org/10.1145/1102351.1102430",
+      "used_for": [
+        "calibracion Platt",
+        "Brier score",
+        "probabilidades calibradas"
+      ],
+      "venue": "Proceedings of the 22nd International Conference on Machine Learning (ICML)",
+      "year": 2005
     },
     {
+      "authors": [
+        "Efron, B."
+      ],
+      "doi": "10.1214/aos/1176344552",
       "id": "efron1979",
-      "type": "peer_reviewed_article",
-      "authors": ["Efron, B."],
+      "issue": "1",
+      "license": "Institute of Mathematical Statistics copyright",
+      "local_document": null,
+      "pages": "1-26",
+      "provenance": "Project Euclid / DOI metadata",
+      "redistribution": "reference_only",
+      "sha256": null,
       "title": "Bootstrap Methods: Another Look at the Jackknife",
-      "year": 1979,
+      "type": "peer_reviewed_article",
+      "url": "https://doi.org/10.1214/aos/1176344552",
+      "used_for": [
+        "intervalos de confianza bootstrap",
+        "incertidumbre estadistica"
+      ],
       "venue": "The Annals of Statistics",
       "volume": "7",
-      "issue": "1",
-      "pages": "1-26",
-      "doi": "10.1214/aos/1176344552",
-      "url": "https://doi.org/10.1214/aos/1176344552",
-      "provenance": "Project Euclid / DOI metadata",
-      "license": "Institute of Mathematical Statistics copyright",
-      "redistribution": "reference_only",
-      "local_document": null,
-      "sha256": null,
-      "used_for": ["intervalos de confianza bootstrap", "incertidumbre estadistica"]
+      "year": 1979
     },
     {
+      "authors": [
+        "Mahalanobis, P. C."
+      ],
+      "doi": null,
       "id": "mahalanobis1936",
-      "type": "historical_journal_article",
-      "authors": ["Mahalanobis, P. C."],
+      "issue": "1",
+      "license": "Estado de derechos del original no verificado; no se redistribuye",
+      "local_document": null,
+      "pages": "49-55",
+      "provenance": "Referencia historica; sin DOI original; reimpresion 2018 Sankhya A DOI 10.1007/s13171-019-00164-5",
+      "redistribution": "reference_only",
+      "sha256": null,
       "title": "On the generalised distance in statistics",
-      "year": 1936,
+      "type": "historical_journal_article",
+      "url": null,
+      "used_for": [
+        "distancia de Mahalanobis"
+      ],
       "venue": "Proceedings of the National Institute of Sciences of India",
       "volume": "2",
-      "issue": "1",
-      "pages": "49-55",
-      "doi": null,
-      "url": null,
-      "provenance": "Referencia historica; sin DOI original; reimpresion 2018 Sankhya A DOI 10.1007/s13171-019-00164-5",
-      "license": "Estado de derechos del original no verificado; no se redistribuye",
-      "redistribution": "reference_only",
-      "local_document": null,
-      "sha256": null,
-      "used_for": ["distancia de Mahalanobis"]
+      "year": 1936
     },
     {
-      "id": "dcase2020_task2",
-      "type": "workshop_paper",
-      "authors": ["Koizumi, Y.", "Kawaguchi, Y.", "Imoto, K.", "Nakamura, T.", "Nikaido, Y.", "Tanabe, R.", "Purohit, H.", "Suefusa, K.", "Endo, T.", "Yasuda, M.", "Harada, N."],
-      "title": "Description and Discussion on DCASE2020 Challenge Task2: Unsupervised Anomalous Sound Detection for Machine Condition Monitoring",
-      "year": 2020,
-      "venue": "Proceedings of the DCASE 2020 Workshop",
-      "pages": "81-85",
+      "authors": [
+        "Koizumi, Y.",
+        "Kawaguchi, Y.",
+        "Imoto, K.",
+        "Nakamura, T.",
+        "Nikaido, Y.",
+        "Tanabe, R.",
+        "Purohit, H.",
+        "Suefusa, K.",
+        "Endo, T.",
+        "Yasuda, M.",
+        "Harada, N."
+      ],
       "doi": "10.48550/arXiv.2006.05822",
+      "id": "dcase2020_task2",
+      "license": "Licencia no verificada; no se redistribuye",
+      "local_document": null,
+      "pages": "81-85",
+      "provenance": "DCASE / arXiv metadata",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Description and Discussion on DCASE2020 Challenge Task2: Unsupervised Anomalous Sound Detection for Machine Condition Monitoring",
+      "type": "workshop_paper",
       "url": "https://arxiv.org/abs/2006.05822",
-      "provenance": "DCASE / arXiv metadata",
-      "license": "Licencia no verificada; no se redistribuye",
-      "redistribution": "reference_only",
-      "local_document": null,
-      "sha256": null,
-      "used_for": ["protocolo ASD con solo sonidos normales", "linea base DCASE", "desplazamiento de dominio"]
+      "used_for": [
+        "protocolo ASD con solo sonidos normales",
+        "linea base DCASE",
+        "desplazamiento de dominio"
+      ],
+      "venue": "Proceedings of the DCASE 2020 Workshop",
+      "year": 2020
     },
     {
-      "id": "dcase2021_task2",
-      "type": "workshop_paper",
-      "authors": ["Kawaguchi, Y.", "Imoto, K.", "Koizumi, Y.", "Harada, N.", "Niizumi, D.", "Dohi, K.", "Tanabe, R.", "Purohit, H.", "Endo, T."],
-      "title": "Description and Discussion on DCASE 2021 Challenge Task 2: Unsupervised Anomalous Sound Detection for Machine Condition Monitoring under Domain Shifted Conditions",
-      "year": 2021,
-      "venue": "Proceedings of the DCASE 2021 Workshop",
-      "pages": "186-190",
+      "authors": [
+        "Kawaguchi, Y.",
+        "Imoto, K.",
+        "Koizumi, Y.",
+        "Harada, N.",
+        "Niizumi, D.",
+        "Dohi, K.",
+        "Tanabe, R.",
+        "Purohit, H.",
+        "Endo, T."
+      ],
       "doi": "10.48550/arXiv.2106.04492",
-      "url": "https://arxiv.org/abs/2106.04492",
-      "provenance": "DCASE / arXiv metadata",
+      "id": "dcase2021_task2",
       "license": "Licencia no verificada; no se redistribuye",
-      "redistribution": "reference_only",
       "local_document": null,
+      "pages": "186-190",
+      "provenance": "DCASE / arXiv metadata",
+      "redistribution": "reference_only",
       "sha256": null,
-      "used_for": ["desplazamiento de dominio en ASD", "condiciones operativas", "protocolo agrupado"]
+      "title": "Description and Discussion on DCASE 2021 Challenge Task 2: Unsupervised Anomalous Sound Detection for Machine Condition Monitoring under Domain Shifted Conditions",
+      "type": "workshop_paper",
+      "url": "https://arxiv.org/abs/2106.04492",
+      "used_for": [
+        "desplazamiento de dominio en ASD",
+        "condiciones operativas",
+        "protocolo agrupado"
+      ],
+      "venue": "Proceedings of the DCASE 2021 Workshop",
+      "year": 2021
     },
     {
-      "id": "mimiidue2021",
-      "type": "peer_reviewed_conference",
-      "authors": ["Tanabe, R.", "Purohit, H.", "Dohi, K.", "Endo, T.", "Nikaido, Y.", "Nakamura, T.", "Kawaguchi, Y."],
-      "title": "MIMII DUE: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection with Domain Shifts due to Changes in Operational and Environmental Conditions",
-      "year": 2021,
-      "venue": "IEEE Workshop on Applications of Signal Processing to Audio and Acoustics (WASPAA)",
-      "pages": "21-25",
+      "authors": [
+        "Tanabe, R.",
+        "Purohit, H.",
+        "Dohi, K.",
+        "Endo, T.",
+        "Nikaido, Y.",
+        "Nakamura, T.",
+        "Kawaguchi, Y."
+      ],
       "doi": "10.1109/WASPAA52581.2021.9632802",
-      "url": "https://doi.org/10.1109/WASPAA52581.2021.9632802",
-      "provenance": "IEEE Xplore / DOI metadata",
+      "id": "mimiidue2021",
       "license": "IEEE copyright; todos los derechos reservados",
-      "redistribution": "reference_only",
       "local_document": null,
-      "sha256": null,
-      "used_for": ["desplazamiento de dominio por condiciones operativas", "referencias normales por activo"]
-    },
-    {
-      "id": "hosmer2013",
-      "type": "technical_book",
-      "authors": ["Hosmer, D. W.", "Lemeshow, S.", "Sturdivant, R. X."],
-      "title": "Applied Logistic Regression",
-      "edition": "3rd",
-      "year": 2013,
-      "publisher": "Wiley",
-      "isbn": "978-0-470-58247-3",
-      "doi": "10.1002/9781118548387",
-      "url": "https://doi.org/10.1002/9781118548387",
-      "provenance": "Wiley / DOI metadata",
-      "license": "Wiley copyright; todos los derechos reservados",
+      "pages": "21-25",
+      "provenance": "IEEE Xplore / DOI metadata",
       "redistribution": "reference_only",
-      "local_document": null,
       "sha256": null,
-      "used_for": ["regresion logistica para clasificadores de dominio/SNR y calibracion"]
-    },
-    {
-      "id": "mimiidue_dataset",
-      "type": "dataset",
-      "authors": ["Tanabe, R.", "Purohit, H.", "Dohi, K.", "Endo, T.", "Nikaido, Y.", "Nakamura, T.", "Kawaguchi, Y."],
       "title": "MIMII DUE: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection with Domain Shifts due to Changes in Operational and Environmental Conditions",
-      "year": 2021,
-      "version": "1.01",
+      "type": "peer_reviewed_conference",
+      "url": "https://doi.org/10.1109/WASPAA52581.2021.9632802",
+      "used_for": [
+        "desplazamiento de dominio por condiciones operativas",
+        "referencias normales por activo"
+      ],
+      "venue": "IEEE Workshop on Applications of Signal Processing to Audio and Acoustics (WASPAA)",
+      "year": 2021
+    },
+    {
+      "authors": [
+        "Hosmer, D. W.",
+        "Lemeshow, S.",
+        "Sturdivant, R. X."
+      ],
+      "doi": "10.1002/9781118548387",
+      "edition": "3rd",
+      "id": "hosmer2013",
+      "isbn": "978-0-470-58247-3",
+      "license": "Wiley copyright; todos los derechos reservados",
+      "local_document": null,
+      "provenance": "Wiley / DOI metadata",
+      "publisher": "Wiley",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Applied Logistic Regression",
+      "type": "technical_book",
+      "url": "https://doi.org/10.1002/9781118548387",
+      "used_for": [
+        "regresion logistica para clasificadores de dominio/SNR y calibracion"
+      ],
+      "year": 2013
+    },
+    {
+      "authors": [
+        "Tanabe, R.",
+        "Purohit, H.",
+        "Dohi, K.",
+        "Endo, T.",
+        "Nikaido, Y.",
+        "Nakamura, T.",
+        "Kawaguchi, Y."
+      ],
       "doi": "10.5281/zenodo.4740355",
-      "url": "https://zenodo.org/records/4740355",
-      "provenance": "Zenodo official record; API metadata verified 2026-12-07",
+      "id": "mimiidue_dataset",
       "license": "CC BY-NC-SA 4.0 (no comercial, atribucion, compartir igual)",
-      "redistribution": "reference_only_no_audio_redistribution",
       "local_document": null,
-      "sha256": null,
-      "used_for": ["activos independientes con desplazamiento de dominio", "protocolo intra-activo y entre activos"]
-    },
-    {
-      "id": "mimiidg_dataset",
-      "type": "dataset",
-      "authors": ["Dohi, K.", "Nishida, T.", "Purohit, H.", "Tanabe, R.", "Endo, T.", "Yamamoto, M.", "Nikaido, Y.", "Kawaguchi, Y."],
-      "title": "MIMII DG: Sound Dataset for Malfunctioning Industrial Machine Investigation for Domain Generalization Task",
-      "year": 2022,
-      "version": "1.0",
-      "doi": "10.5281/zenodo.6529888",
-      "url": "https://zenodo.org/records/6529888",
       "provenance": "Zenodo official record; API metadata verified 2026-12-07",
-      "license": "CC BY 4.0 (atribucion)",
       "redistribution": "reference_only_no_audio_redistribution",
-      "local_document": null,
       "sha256": null,
-      "used_for": ["activos independientes para generalizacion de dominio", "confirmacion de deteccion"]
+      "title": "MIMII DUE: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection with Domain Shifts due to Changes in Operational and Environmental Conditions",
+      "type": "dataset",
+      "url": "https://zenodo.org/records/4740355",
+      "used_for": [
+        "activos independientes con desplazamiento de dominio",
+        "protocolo intra-activo y entre activos"
+      ],
+      "version": "1.01",
+      "year": 2021
     },
     {
-      "id": "mimiidg2022",
-      "type": "workshop_paper",
-      "authors": ["Dohi, K.", "Nishida, T.", "Purohit, H.", "Tanabe, R.", "Endo, T.", "Yamamoto, M.", "Nikaido, Y.", "Kawaguchi, Y."],
-      "title": "MIMII DG: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection for Domain Generalization Task",
-      "year": 2022,
-      "venue": "Proceedings of the DCASE 2022 Workshop",
-      "pages": "31-35",
+      "authors": [
+        "Dohi, K.",
+        "Nishida, T.",
+        "Purohit, H.",
+        "Tanabe, R.",
+        "Endo, T.",
+        "Yamamoto, M.",
+        "Nikaido, Y.",
+        "Kawaguchi, Y."
+      ],
+      "doi": "10.5281/zenodo.6529888",
+      "id": "mimiidg_dataset",
+      "license": "CC BY 4.0 (atribucion)",
+      "local_document": null,
+      "provenance": "Zenodo official record; API metadata verified 2026-12-07",
+      "redistribution": "reference_only_no_audio_redistribution",
+      "sha256": null,
+      "title": "MIMII DG: Sound Dataset for Malfunctioning Industrial Machine Investigation for Domain Generalization Task",
+      "type": "dataset",
+      "url": "https://zenodo.org/records/6529888",
+      "used_for": [
+        "activos independientes para generalizacion de dominio",
+        "confirmacion de deteccion"
+      ],
+      "version": "1.0",
+      "year": 2022
+    },
+    {
+      "authors": [
+        "Dohi, K.",
+        "Nishida, T.",
+        "Purohit, H.",
+        "Tanabe, R.",
+        "Endo, T.",
+        "Yamamoto, M.",
+        "Nikaido, Y.",
+        "Kawaguchi, Y."
+      ],
       "doi": "10.48550/arXiv.2205.13879",
-      "url": "https://arxiv.org/abs/2205.13879",
-      "provenance": "DCASE / arXiv metadata",
+      "id": "mimiidg2022",
       "license": "Licencia del preprint no verificada; no se redistribuye",
-      "redistribution": "reference_only",
       "local_document": null,
+      "pages": "31-35",
+      "provenance": "DCASE / arXiv metadata",
+      "redistribution": "reference_only",
       "sha256": null,
-      "used_for": ["definicion de MIMII DG", "secciones y escenarios de domain generalization"]
-    },
-    {
-      "id": "dcase2022_task2",
+      "title": "MIMII DG: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection for Domain Generalization Task",
       "type": "workshop_paper",
-      "authors": ["Dohi, K.", "Imoto, K.", "Harada, N.", "Niizumi, D.", "Koizumi, Y.", "Nishida, T.", "Purohit, H.", "Endo, T.", "Yamamoto, M.", "Kawaguchi, Y."],
-      "title": "Description and Discussion on DCASE 2022 Challenge Task 2: Unsupervised Anomalous Sound Detection for Machine Condition Monitoring Applying Domain Generalization Techniques",
-      "year": 2022,
+      "url": "https://arxiv.org/abs/2205.13879",
+      "used_for": [
+        "definicion de MIMII DG",
+        "secciones y escenarios de domain generalization"
+      ],
       "venue": "Proceedings of the DCASE 2022 Workshop",
+      "year": 2022
+    },
+    {
+      "authors": [
+        "Dohi, K.",
+        "Imoto, K.",
+        "Harada, N.",
+        "Niizumi, D.",
+        "Koizumi, Y.",
+        "Nishida, T.",
+        "Purohit, H.",
+        "Endo, T.",
+        "Yamamoto, M.",
+        "Kawaguchi, Y."
+      ],
       "doi": "10.48550/arXiv.2206.05876",
-      "url": "https://arxiv.org/abs/2206.05876",
-      "provenance": "DCASE / arXiv metadata",
+      "id": "dcase2022_task2",
       "license": "Licencia del preprint no verificada; no se redistribuye",
-      "redistribution": "reference_only",
       "local_document": null,
+      "provenance": "DCASE / arXiv metadata",
+      "redistribution": "reference_only",
       "sha256": null,
-      "used_for": ["domain generalization", "protocolo y metricas DCASE 2022", "contraste con baseline AE"]
+      "title": "Description and Discussion on DCASE 2022 Challenge Task 2: Unsupervised Anomalous Sound Detection for Machine Condition Monitoring Applying Domain Generalization Techniques",
+      "type": "workshop_paper",
+      "url": "https://arxiv.org/abs/2206.05876",
+      "used_for": [
+        "domain generalization",
+        "protocolo y metricas DCASE 2022",
+        "contraste con baseline AE"
+      ],
+      "venue": "Proceedings of the DCASE 2022 Workshop",
+      "year": 2022
     },
     {
+      "authors": [
+        "Kawaguchi, Y."
+      ],
       "id": "dcase2021_baseline_ae",
-      "type": "official_software_repository",
-      "authors": ["Kawaguchi, Y."],
-      "title": "dcase2021_task2_baseline_ae: Autoencoder-based baseline system for DCASE2021 Challenge Task 2",
-      "year": 2021,
-      "url": "https://github.com/y-kawagu/dcase2021_task2_baseline_ae",
-      "provenance": "Repositorio oficial citado por MIMII DUE/DCASE 2021",
       "license": "No verificada; no se copia",
-      "redistribution": "reference_only",
       "local_document": null,
+      "provenance": "Repositorio oficial citado por MIMII DUE/DCASE 2021",
+      "redistribution": "reference_only",
       "sha256": null,
-      "used_for": ["contraste de arquitectura AE log-mel", "algoritmo de referencia; no implementado"]
+      "title": "dcase2021_task2_baseline_ae: Autoencoder-based baseline system for DCASE2021 Challenge Task 2",
+      "type": "official_software_repository",
+      "url": "https://github.com/y-kawagu/dcase2021_task2_baseline_ae",
+      "used_for": [
+        "contraste de arquitectura AE log-mel",
+        "algoritmo de referencia; no implementado"
+      ],
+      "year": 2021
     },
     {
+      "authors": [
+        "Dohi, K."
+      ],
       "id": "dcase2022_baseline_ae",
-      "type": "official_software_repository",
-      "authors": ["Dohi, K."],
-      "title": "dcase2022_task2_baseline_ae: Autoencoder-based baseline system for DCASE2022 Challenge Task 2",
-      "year": 2022,
-      "url": "https://github.com/Kota-Dohi/dcase2022_task2_baseline_ae",
-      "provenance": "Repositorio oficial citado por DCASE 2022/MIMII DG",
       "license": "No verificada; no se copia",
-      "redistribution": "reference_only",
       "local_document": null,
+      "provenance": "Repositorio oficial citado por DCASE 2022/MIMII DG",
+      "redistribution": "reference_only",
       "sha256": null,
-      "used_for": ["contraste de arquitectura AE log-mel", "algoritmo de referencia; no implementado"]
+      "title": "dcase2022_task2_baseline_ae: Autoencoder-based baseline system for DCASE2022 Challenge Task 2",
+      "type": "official_software_repository",
+      "url": "https://github.com/Kota-Dohi/dcase2022_task2_baseline_ae",
+      "used_for": [
+        "contraste de arquitectura AE log-mel",
+        "algoritmo de referencia; no implementado"
+      ],
+      "year": 2022
+    },
+    {
+      "authors": [
+        "ISO/TC 108"
+      ],
+      "doi": null,
+      "id": "iso16063_1",
+      "license": "ISO copyright; documento protegido",
+      "local_document": null,
+      "provenance": "ISO/TC 108 metadata; edicion 1998 + Amendments 1:2016 y 2:2025",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "ISO 16063-1: Methods for the calibration of vibration and shock transducers — Part 1: Basic concepts",
+      "type": "technical_standard",
+      "url": null,
+      "used_for": [
+        "modelo de transductor de vibracion",
+        "sensibilidad",
+        "calibracion pendiente"
+      ],
+      "venue": "International Organization for Standardization",
+      "year": 1998
+    },
+    {
+      "authors": [
+        "IEEE",
+        "ISO",
+        "IEC"
+      ],
+      "doi": "10.1109/IEEESTD.2010.5668460",
+      "id": "ieee21451_4",
+      "license": "IEEE copyright; documento protegido",
+      "local_document": null,
+      "provenance": "IEEE Xplore / DOI metadata",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "ISO/IEC/IEEE 21451-4: Smart transducer interface for sensors and actuators — Part 4: Mixed-mode communication protocols and TEDS formats",
+      "type": "technical_standard",
+      "url": "https://doi.org/10.1109/IEEESTD.2010.5668460",
+      "used_for": [
+        "metadatos de transductor",
+        "identificacion y trazabilidad de sensores",
+        "interfaces extensibles"
+      ],
+      "venue": "ISO/IEC/IEEE",
+      "year": 2010
     }
-  ]
+  ],
+  "updated": "2026-12-07"
 }
