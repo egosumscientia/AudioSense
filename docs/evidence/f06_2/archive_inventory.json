@@ -1,0 +1,86 @@
+{
+  "datasets": {
+    "mimii_dg": {
+      "archives": 5,
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "domains": [
+        "source",
+        "target"
+      ],
+      "families": [
+        "bearing",
+        "fan",
+        "gearbox",
+        "slide_rail",
+        "valve"
+      ],
+      "sections": [
+        "00",
+        "01",
+        "02"
+      ],
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_members": 17999
+    },
+    "mimii_due": {
+      "archives": 10,
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "domains": [
+        "source",
+        "target"
+      ],
+      "families": [
+        "fan",
+        "gearbox",
+        "pump",
+        "slide_rail",
+        "valve"
+      ],
+      "sections": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_members": 36433
+    }
+  },
+  "independence": {
+    "crc_candidates": {
+      "mimii_dg_vs_mimii_original": {
+        "candidate_count": 0,
+        "examples": []
+      },
+      "mimii_due_vs_mimii_dg": {
+        "candidate_count": 0,
+        "examples": []
+      },
+      "mimii_due_vs_mimii_original": {
+        "candidate_count": 0,
+        "examples": []
+      }
+    },
+    "method": "CRC32+size sobre directorios centrales; DG no se extrae. La coincidencia CRC es candidata, no prueba de duplicidad.",
+    "sample_sha256_overlap_with_original_f06": []
+  },
+  "samples": {
+    "count": 40,
+    "groups": 40,
+    "parse_rate": 1.0
+  }
+}

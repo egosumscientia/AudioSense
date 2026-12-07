@@ -1,0 +1,102 @@
+{
+  "doi": "10.5281/zenodo.4740355",
+  "files": [
+    {
+      "checksum": "md5:ddf7513b752946acd07c75ad8fce7dc4",
+      "id": "508807b3-779b-4552-a681-1f7ba543b396",
+      "key": "eval_data_valve_train.zip",
+      "links": {
+        "self": "https://zenodo.org/api/records/4740355/files/eval_data_valve_train.zip/content"
+      },
+      "size": 758251874
+    },
+    {
+      "checksum": "md5:a1fad9e61ba0d1fde48aefd02aa2c1fa",
+      "id": "3986ab70-bf47-4ed4-98bc-925c35efb850",
+      "key": "eval_data_pump_train.zip",
+      "links": {
+        "self": "https://zenodo.org/api/records/4740355/files/eval_data_pump_train.zip/content"
+      },
+      "size": 762916640
+    },
+    {
+      "checksum": "md5:16a22870056194a1da6ace2f1f5b42b5",
+      "id": "7cadd00f-4740-47bc-bb5f-85d80689317b",
+      "key": "dev_data_gearbox.zip",
+      "links": {
+        "self": "https://zenodo.org/api/records/4740355/files/dev_data_gearbox.zip/content"
+      },
+      "size": 1200236895
+    },
+    {
+      "checksum": "md5:a3ce10fd1d8a7ce668dd0171ddf3d21f",
+      "id": "58891308-6beb-4333-9dee-99a38851329b",
+      "key": "eval_data_gearbox_train.zip",
+      "links": {
+        "self": "https://zenodo.org/api/records/4740355/files/eval_data_gearbox_train.zip/content"
+      },
+      "size": 847594100
+    },
+    {
+      "checksum": "md5:57afe982988072fa2c96faefd5516a73",
+      "id": "8c82ee18-a04c-4284-88b0-7172ef380adf",
+      "key": "eval_data_fan_train.zip",
+      "links": {
+        "self": "https://zenodo.org/api/records/4740355/files/eval_data_fan_train.zip/content"
+      },
+      "size": 759752515
+    },
+    {
+      "checksum": "md5:3b1ff6887aceb50d51f901704dc63e33",
+      "id": "7fe9eedd-0fb5-4499-80a2-132465202357",
+      "key": "eval_data_slider_train.zip",
+      "links": {
+        "self": "https://zenodo.org/api/records/4740355/files/eval_data_slider_train.zip/content"
+      },
+      "size": 791961571
+    },
+    {
+      "checksum": "md5:bc456bef6bc28decc1f9e74ca11480c3",
+      "id": "2b7c6923-ec14-4461-a81b-a96cb0922393",
+      "key": "dev_data_valve.zip",
+      "links": {
+        "self": "https://zenodo.org/api/records/4740355/files/dev_data_valve.zip/content"
+      },
+      "size": 1070937861
+    },
+    {
+      "checksum": "md5:788d8942aae1f8da4e851d16946b05ab",
+      "id": "e2cb0aae-66db-4f50-bcff-f3f2723dbeec",
+      "key": "dev_data_slider.zip",
+      "links": {
+        "self": "https://zenodo.org/api/records/4740355/files/dev_data_slider.zip/content"
+      },
+      "size": 1086886830
+    },
+    {
+      "checksum": "md5:8c7090f0974336404070315a1e1445f4",
+      "id": "75d091f8-d0a1-46dd-ae26-585c52e4f635",
+      "key": "dev_data_pump.zip",
+      "links": {
+        "self": "https://zenodo.org/api/records/4740355/files/dev_data_pump.zip/content"
+      },
+      "size": 1077021452
+    },
+    {
+      "checksum": "md5:2fd8c081d1adf559372763f204fd154f",
+      "id": "b35a5615-e46d-47bd-a6d5-0e1c6665ad05",
+      "key": "dev_data_fan.zip",
+      "links": {
+        "self": "https://zenodo.org/api/records/4740355/files/dev_data_fan.zip/content"
+      },
+      "size": 1072486301
+    }
+  ],
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
+  "publication_date": "2021-05-05",
+  "record_id": 4740355,
+  "title": "MIMII DUE: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection with Domain Shifts due to Changes in Operational and Environmental Conditions",
+  "version": "1.01"
+}

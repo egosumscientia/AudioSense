@@ -98,6 +98,15 @@ No se encontraron errores dimensionales en RMS, potencia media, integral PSD, Pa
 - **Decisión:** F06 sigue no aceptada; no hay activos no vistos para confirmación. Bloqueo documentado; no se inicia F07.
 - **Pruebas:** 3 nuevas pruebas de representación T-F; 6 focalizadas con independencia.
 
-## 9. Conclusión
+## 9. F06.2 — banco independiente
+
+- **Adquisición:** MIMII DUE 10 archivos (9.428.046.039 bytes) y MIMII DG 5 archivos (4.386.241.602 bytes); 13,81 GB totales; 15/15 con tamaño oficial, MD5 verificado y SHA-256.
+- **Cobertura:** 36.433 WAV DUE (5 familias, secciones 00–05, source/target), 17.999 WAV DG (5 familias, secciones 00–02, source/target); 45 activos; familias nuevas gearbox y bearing.
+- **Independencia:** 0 candidatos CRC32+tamaño frente a MIMII original y entre DUE/DG; 0 solapamientos SHA-256 de 40 muestras DUE frente al banco F06 de 3.840 hashes. DG no se extrae.
+- **Particiones:** DUE 00 fit, 01 validation, 02 y DG confirmatorios reservados; criterios F06 sin relajación; sin entrenamiento.
+- **Licencias:** DUE CC BY-NC-SA 4.0 (no comercial); DG CC BY 4.0 según registro oficial.
+- **Limitación:** identidad física de secciones aproximada; SHA señal a señal de DG se difiere para preservar el conjunto confirmatorio.
+
+## 10. Conclusión
 
 Las capacidades DSP de F05 están numéricamente verificadas contra soluciones analíticas e implementaciones independientes. F06 tiene implementación y protocolo reproducibles, pero **no cumple los criterios pre-registrados de detección en MIMII**. No existe validación física ni autorización para afirmar detección, diagnóstico, pronóstico o generalización industrial.

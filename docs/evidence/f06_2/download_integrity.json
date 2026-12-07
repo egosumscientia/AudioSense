@@ -1,0 +1,159 @@
+{
+  "mimii_dg": {
+    "all_present": true,
+    "doi": "10.5281/zenodo.6529888",
+    "files": [
+      {
+        "key": "bearing.zip",
+        "official_md5": "6381a00f9efc0ced779c8ad847e4ff59",
+        "official_size": 772253369,
+        "present": true,
+        "sha256": "690b110946a1f65386d1b2a6fea48c9ce0a82933393380b52fc0372b80e0c053",
+        "sha256_sidecar": true,
+        "size_ok": true
+      },
+      {
+        "key": "fan.zip",
+        "official_md5": "a1a9b488934a82426bacc933d87aacde",
+        "official_size": 928511244,
+        "present": true,
+        "sha256": "b71479b52712883ea643bced68be63fcf70f53025a3679c47c053a80dc2d467b",
+        "sha256_sidecar": true,
+        "size_ok": true
+      },
+      {
+        "key": "gearbox.zip",
+        "official_md5": "c165dfef8c404256bd719c6fe1f7036f",
+        "official_size": 946394433,
+        "present": true,
+        "sha256": "73b24bb4f6c1823aa35ef09d6470b680f57b32d88faa1fe16460e9f4cb3b48f8",
+        "sha256_sidecar": true,
+        "size_ok": true
+      },
+      {
+        "key": "valve.zip",
+        "official_md5": "1da37b2e82942dfba720984541e2ef60",
+        "official_size": 825381222,
+        "present": true,
+        "sha256": "c2b4ca51073c723cd21095dfd552eb59728fcf358f038e29cf019b1c39694047",
+        "sha256_sidecar": true,
+        "size_ok": true
+      },
+      {
+        "key": "slider.zip",
+        "official_md5": "8c3a5466cf53e54872fd94998a67bfac",
+        "official_size": 913701334,
+        "present": true,
+        "sha256": "1685a0b17e70f403dc5f26bd2c88ad2f096a4e907c165f59c089e2b28d73e2c3",
+        "sha256_sidecar": true,
+        "size_ok": true
+      }
+    ],
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "record_id": 6529888,
+    "version": "1.0"
+  },
+  "mimii_due": {
+    "all_present": true,
+    "doi": "10.5281/zenodo.4740355",
+    "files": [
+      {
+        "key": "eval_data_valve_train.zip",
+        "official_md5": "ddf7513b752946acd07c75ad8fce7dc4",
+        "official_size": 758251874,
+        "present": true,
+        "sha256": "499be93681aafc86ffdbdc1e629452b058f3e19eb2d85200021f5f540be6fd13",
+        "sha256_sidecar": true,
+        "size_ok": true
+      },
+      {
+        "key": "eval_data_pump_train.zip",
+        "official_md5": "a1fad9e61ba0d1fde48aefd02aa2c1fa",
+        "official_size": 762916640,
+        "present": true,
+        "sha256": "b9ed7ad02f84d736caf400d213728de84d00f2f64c19489f17052d9c42598663",
+        "sha256_sidecar": true,
+        "size_ok": true
+      },
+      {
+        "key": "dev_data_gearbox.zip",
+        "official_md5": "16a22870056194a1da6ace2f1f5b42b5",
+        "official_size": 1200236895,
+        "present": true,
+        "sha256": "6124480641c20bede341ecf4508ce2bbfdcbad3f4aed7ad0139d074c0a8956dc",
+        "sha256_sidecar": true,
+        "size_ok": true
+      },
+      {
+        "key": "eval_data_gearbox_train.zip",
+        "official_md5": "a3ce10fd1d8a7ce668dd0171ddf3d21f",
+        "official_size": 847594100,
+        "present": true,
+        "sha256": "795a3c16be16665da6127fe9eebc7dd947e6f7fa2fd47e4a1aa20fc6880de14d",
+        "sha256_sidecar": true,
+        "size_ok": true
+      },
+      {
+        "key": "eval_data_fan_train.zip",
+        "official_md5": "57afe982988072fa2c96faefd5516a73",
+        "official_size": 759752515,
+        "present": true,
+        "sha256": "d8ba5bc03c852a3e026f0140e7db27d79f27c9632bc74cb5577788261d71d9c2",
+        "sha256_sidecar": true,
+        "size_ok": true
+      },
+      {
+        "key": "eval_data_slider_train.zip",
+        "official_md5": "3b1ff6887aceb50d51f901704dc63e33",
+        "official_size": 791961571,
+        "present": true,
+        "sha256": "c3943027eeba9224386b894964ba627b4cb42d7c4c3b30a2b31a8ad840e8021f",
+        "sha256_sidecar": true,
+        "size_ok": true
+      },
+      {
+        "key": "dev_data_valve.zip",
+        "official_md5": "bc456bef6bc28decc1f9e74ca11480c3",
+        "official_size": 1070937861,
+        "present": true,
+        "sha256": "69c142c0675ed0ba223e6f3d1655b79eba8fb4af7fbfff93528cce0314fca0fe",
+        "sha256_sidecar": true,
+        "size_ok": true
+      },
+      {
+        "key": "dev_data_slider.zip",
+        "official_md5": "788d8942aae1f8da4e851d16946b05ab",
+        "official_size": 1086886830,
+        "present": true,
+        "sha256": "0ea08315f5db059b81e49f41a5e5d9efe4b115b00d71872c19257f11680210ef",
+        "sha256_sidecar": true,
+        "size_ok": true
+      },
+      {
+        "key": "dev_data_pump.zip",
+        "official_md5": "8c7090f0974336404070315a1e1445f4",
+        "official_size": 1077021452,
+        "present": true,
+        "sha256": "2f542dbd32e4ee046a73255e7783c40c7cdf6dc7db0af39505db0c1543367177",
+        "sha256_sidecar": true,
+        "size_ok": true
+      },
+      {
+        "key": "dev_data_fan.zip",
+        "official_md5": "2fd8c081d1adf559372763f204fd154f",
+        "official_size": 1072486301,
+        "present": true,
+        "sha256": "6206d6bc5a43b5e405f2341b2687526d078ecf39079c482ef6c2cf38b17a32c2",
+        "sha256_sidecar": true,
+        "size_ok": true
+      }
+    ],
+    "license": {
+      "id": "cc-by-nc-sa-4.0"
+    },
+    "record_id": 4740355,
+    "version": "1.01"
+  }
+}

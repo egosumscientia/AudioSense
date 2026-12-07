@@ -50,6 +50,15 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 | [mahalanobis1936], [ledoit2004] | Mahalanobis sobre fotogramas T-F, §3 | `scripts/f06_1_tf_experiment.py` | Evidencia T-F | Entre activos: AUC media 0,539; alternativa no resuelve dominio |
 | Protocolo de F06.1 | Confirmación con activos no vistos | Documento F06.1 | Revisión de particiones | **Bloqueo:** no quedan activos no vistos; no se declara detección |
 
+### F06.2 — banco independiente
+
+| Fuente | Ecuación / sección | Implementación | Evidencia | Resultado |
+|---|---|---|---|---|
+| [mimiidue_dataset], [mimiidg_dataset] | Registros, licencias y estructura de datos | `scripts/f06_2_download.py`, `scripts/f06_2_inventory.py` | `docs/evidence/f06_2/` | 15/15 archivos, 54.432 WAV inventariados, 45 activos |
+| [mimii2019] | Independencia respecto del banco original | Auditoría CRC32+tamaño y SHA-256 de muestras | `archive_inventory.json`, `sample_manifest.json` | 0 candidatos CRC y 0 solapamientos SHA |
+| Protocolo F06 | Criterios originales y separación intra/entre activos | `partition_plan.json` | `asset_inventory.json` | DUE 00/01 desarrollo, 02 reservado; DG external confirmatorio |
+| Licencias | CC BY-NC-SA 4.0 / CC BY 4.0 | `LICENSES.md` | Registros oficiales de Zenodo | DUE no comercial; DG atribución |
+
 ## Estado de validación
 
 - **Verificado numéricamente:** DFT/Parseval, normalizaciones, ventanas, Welch, STFT, Butterworth, envolvente Hilbert, métricas temporales, centroide/rolloff, flatness, bandas, armónicos y bandas laterales.
@@ -57,4 +66,5 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 - **No validado:** umbrales heurísticos, estimador de SNR, capacidad de detección/diagnóstico, calibración física, procesamiento de arreglo de micrófonos, dB SPL.
 - **F06 no validado:** los criterios pre-registrados de detección no se cumplen en MIMII para ninguna familia (0/4); la validación sintética solo demuestra el pipeline.
 - **F06.1:** causa demostrada de desplazamiento entre activos; la alternativa T-F intra-activo es prometedora (3/4 familias >0,75 AUC) pero la generalización entre activos falla y no hay activos no vistos para confirmación.
+- **F06.2:** banco independiente preparado y auditado; no se ha entrenado ni evaluado ningún modelo; F06 sigue no aceptada.
 - **No conformidad normativa:** THD no reproduce IEEE 519 completo; dBFS legado no es AES17.

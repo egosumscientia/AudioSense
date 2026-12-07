@@ -1,0 +1,57 @@
+{
+  "doi": "10.5281/zenodo.6529888",
+  "files": [
+    {
+      "checksum": "md5:6381a00f9efc0ced779c8ad847e4ff59",
+      "id": "ad6f81a9-7bcc-4230-8bc3-6c983b804768",
+      "key": "bearing.zip",
+      "links": {
+        "self": "https://zenodo.org/api/records/6529888/files/bearing.zip/content"
+      },
+      "size": 772253369
+    },
+    {
+      "checksum": "md5:a1a9b488934a82426bacc933d87aacde",
+      "id": "42891cd5-b315-415b-9fc6-5f7ead589303",
+      "key": "fan.zip",
+      "links": {
+        "self": "https://zenodo.org/api/records/6529888/files/fan.zip/content"
+      },
+      "size": 928511244
+    },
+    {
+      "checksum": "md5:c165dfef8c404256bd719c6fe1f7036f",
+      "id": "ef05284d-27db-47e2-b532-ba3260023f06",
+      "key": "gearbox.zip",
+      "links": {
+        "self": "https://zenodo.org/api/records/6529888/files/gearbox.zip/content"
+      },
+      "size": 946394433
+    },
+    {
+      "checksum": "md5:1da37b2e82942dfba720984541e2ef60",
+      "id": "c4b85dc2-8754-435a-845f-7908b1da0f76",
+      "key": "valve.zip",
+      "links": {
+        "self": "https://zenodo.org/api/records/6529888/files/valve.zip/content"
+      },
+      "size": 825381222
+    },
+    {
+      "checksum": "md5:8c3a5466cf53e54872fd94998a67bfac",
+      "id": "11cbc10a-0f49-4800-93a9-a67669133ac1",
+      "key": "slider.zip",
+      "links": {
+        "self": "https://zenodo.org/api/records/6529888/files/slider.zip/content"
+      },
+      "size": 913701334
+    }
+  ],
+  "license": {
+    "id": "cc-by-4.0"
+  },
+  "publication_date": "2022-05-09",
+  "record_id": 6529888,
+  "title": "MIMII DG: Sound Dataset for Malfunctioning Industrial Machine Investigation for Domain Generalization Task",
+  "version": "1.0"
+}

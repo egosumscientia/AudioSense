@@ -1,0 +1,24 @@
+{
+  "additional_training_reserved": "MIMII DUE eval_data_*_train, secciones 03-05, solo normales de entrenamiento; no contienen test etiquetado.",
+  "confirmatory_reserved": {
+    "mimii_dg": "todos los archivos y secciones; sin acceso de audio en F06.2",
+    "mimii_due_section": "02",
+    "rule": "No se usan para ajuste, seleccion, umbral ni calibracion; medicion unica al cerrar el protocolo."
+  },
+  "criteria": {
+    "bootstrap_n": 1000,
+    "bootstrap_seed": 42,
+    "pr_auc_min": 0.65,
+    "roc_auc_min": 0.75,
+    "sensitivity_min": 0.6,
+    "specificity_min": 0.8,
+    "target_specificity": 0.9
+  },
+  "development": {
+    "fit": "MIMII DUE dev sections 00 (normal references; source/target)",
+    "scenario_cross_asset": "dejar fuera activo/seccion; sin referencia normal del objetivo",
+    "scenario_intra_asset": "referencia normal del mismo activo/seccion; test en dominio source/target",
+    "validation": "MIMII DUE dev section 01"
+  },
+  "no_training_in_f06_2": true
+}

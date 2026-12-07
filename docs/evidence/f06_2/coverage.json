@@ -1,0 +1,1966 @@
+{
+  "counts": [
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "bearing",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "bearing",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "bearing",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 990
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "bearing",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "bearing",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "bearing",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 10
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "bearing",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "bearing",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "bearing",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 990
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "bearing",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "bearing",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "bearing",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 9
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "bearing",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "bearing",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "bearing",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 990
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "bearing",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "bearing",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "bearing",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 10
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "fan",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "fan",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "fan",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 990
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "fan",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "fan",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "fan",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 10
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "fan",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "fan",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "fan",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 990
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "fan",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "fan",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "fan",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 10
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "fan",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "fan",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "fan",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 990
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "fan",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "fan",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "fan",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 10
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 990
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 10
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 990
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 10
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 990
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 10
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 990
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 10
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 990
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 10
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 990
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 10
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "valve",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "valve",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "valve",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 990
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "valve",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "valve",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "valve",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 10
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "valve",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "valve",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "valve",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 990
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "valve",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "valve",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "valve",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 10
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "valve",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "valve",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "source",
+      "family": "valve",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 990
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "valve",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "valve",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 50
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_dg",
+      "domain": "target",
+      "family": "valve",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 10
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "fan",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "fan",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "fan",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "fan",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "fan",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "fan",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "fan",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "fan",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "fan",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "fan",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "fan",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "fan",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "fan",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "fan",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "fan",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "fan",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "fan",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "fan",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "fan",
+      "section": "03",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "fan",
+      "section": "03",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "fan",
+      "section": "04",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "fan",
+      "section": "04",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "fan",
+      "section": "05",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "fan",
+      "section": "05",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 105
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 195
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 1001
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 108
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 96
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 108
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 108
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 1008
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 108
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 108
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 138
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 108
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 1008
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 120
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 105
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "03",
+      "subset": "train",
+      "wav_files": 1005
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "03",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "04",
+      "subset": "train",
+      "wav_files": 1092
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "04",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "gearbox",
+      "section": "05",
+      "subset": "train",
+      "wav_files": 1008
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "gearbox",
+      "section": "05",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "pump",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "pump",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "pump",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "pump",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "pump",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "pump",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "pump",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "pump",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "pump",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "pump",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "pump",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "pump",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "pump",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "pump",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "pump",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "pump",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "pump",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "pump",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "pump",
+      "section": "03",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "pump",
+      "section": "03",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "pump",
+      "section": "04",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "pump",
+      "section": "04",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "pump",
+      "section": "05",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "pump",
+      "section": "05",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 98
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 102
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 110
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 102
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 102
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "03",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "03",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "04",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "04",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "slide_rail",
+      "section": "05",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "slide_rail",
+      "section": "05",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "valve",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "valve",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "valve",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "valve",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "valve",
+      "section": "00",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "valve",
+      "section": "00",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "valve",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "valve",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "valve",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "valve",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "valve",
+      "section": "01",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "valve",
+      "section": "01",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "valve",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "valve",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "valve",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "valve",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "valve",
+      "section": "02",
+      "subset": "test",
+      "wav_files": 100
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "valve",
+      "section": "02",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "valve",
+      "section": "03",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "valve",
+      "section": "03",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "valve",
+      "section": "04",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "valve",
+      "section": "04",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "source",
+      "family": "valve",
+      "section": "05",
+      "subset": "train",
+      "wav_files": 1000
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_due",
+      "domain": "target",
+      "family": "valve",
+      "section": "05",
+      "subset": "train",
+      "wav_files": 3
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_original",
+      "domain": "unknown",
+      "family": "fan",
+      "section": "unknown",
+      "subset": "unknown",
+      "wav_files": 4425
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_original",
+      "domain": "unknown",
+      "family": "fan",
+      "section": "unknown",
+      "subset": "unknown",
+      "wav_files": 12225
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_original",
+      "domain": "unknown",
+      "family": "pump",
+      "section": "unknown",
+      "subset": "unknown",
+      "wav_files": 1368
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_original",
+      "domain": "unknown",
+      "family": "pump",
+      "section": "unknown",
+      "subset": "unknown",
+      "wav_files": 11247
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_original",
+      "domain": "unknown",
+      "family": "slide_rail",
+      "section": "unknown",
+      "subset": "unknown",
+      "wav_files": 2670
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_original",
+      "domain": "unknown",
+      "family": "slide_rail",
+      "section": "unknown",
+      "subset": "unknown",
+      "wav_files": 9612
+    },
+    {
+      "condition": "anomaly",
+      "dataset": "mimii_original",
+      "domain": "unknown",
+      "family": "valve",
+      "section": "unknown",
+      "subset": "unknown",
+      "wav_files": 1437
+    },
+    {
+      "condition": "normal",
+      "dataset": "mimii_original",
+      "domain": "unknown",
+      "family": "valve",
+      "section": "unknown",
+      "subset": "unknown",
+      "wav_files": 11073
+    }
+  ]
+}

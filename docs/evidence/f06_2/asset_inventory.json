@@ -1,0 +1,829 @@
+{
+  "assets": {
+    "mimii_dg/bearing/00": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_dg",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "bearing",
+      "role": "external_confirmatory_reserved",
+      "section": "00",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1200
+    },
+    "mimii_dg/bearing/01": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_dg",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "bearing",
+      "role": "external_confirmatory_reserved",
+      "section": "01",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1199
+    },
+    "mimii_dg/bearing/02": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_dg",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "bearing",
+      "role": "external_confirmatory_reserved",
+      "section": "02",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1200
+    },
+    "mimii_dg/fan/00": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_dg",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "fan",
+      "role": "external_confirmatory_reserved",
+      "section": "00",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1200
+    },
+    "mimii_dg/fan/01": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_dg",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "fan",
+      "role": "external_confirmatory_reserved",
+      "section": "01",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1200
+    },
+    "mimii_dg/fan/02": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_dg",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "fan",
+      "role": "external_confirmatory_reserved",
+      "section": "02",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1200
+    },
+    "mimii_dg/gearbox/00": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_dg",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "gearbox",
+      "role": "external_confirmatory_reserved",
+      "section": "00",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1200
+    },
+    "mimii_dg/gearbox/01": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_dg",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "gearbox",
+      "role": "external_confirmatory_reserved",
+      "section": "01",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1200
+    },
+    "mimii_dg/gearbox/02": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_dg",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "gearbox",
+      "role": "external_confirmatory_reserved",
+      "section": "02",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1200
+    },
+    "mimii_dg/slide_rail/00": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_dg",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "slide_rail",
+      "role": "external_confirmatory_reserved",
+      "section": "00",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1200
+    },
+    "mimii_dg/slide_rail/01": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_dg",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "slide_rail",
+      "role": "external_confirmatory_reserved",
+      "section": "01",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1200
+    },
+    "mimii_dg/slide_rail/02": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_dg",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "slide_rail",
+      "role": "external_confirmatory_reserved",
+      "section": "02",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1200
+    },
+    "mimii_dg/valve/00": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_dg",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "valve",
+      "role": "external_confirmatory_reserved",
+      "section": "00",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1200
+    },
+    "mimii_dg/valve/01": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_dg",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "valve",
+      "role": "external_confirmatory_reserved",
+      "section": "01",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1200
+    },
+    "mimii_dg/valve/02": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_dg",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "valve",
+      "role": "external_confirmatory_reserved",
+      "section": "02",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1200
+    },
+    "mimii_due/fan/00": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "fan",
+      "role": "development_fit",
+      "section": "00",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1403
+    },
+    "mimii_due/fan/01": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "fan",
+      "role": "development_validation",
+      "section": "01",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1403
+    },
+    "mimii_due/fan/02": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "fan",
+      "role": "confirmatory_reserved",
+      "section": "02",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1403
+    },
+    "mimii_due/fan/03": {
+      "conditions": [
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "fan",
+      "role": "additional_training_reserved",
+      "section": "03",
+      "subsets": [
+        "train"
+      ],
+      "wav_files": 1003
+    },
+    "mimii_due/fan/04": {
+      "conditions": [
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "fan",
+      "role": "additional_training_reserved",
+      "section": "04",
+      "subsets": [
+        "train"
+      ],
+      "wav_files": 1003
+    },
+    "mimii_due/fan/05": {
+      "conditions": [
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "fan",
+      "role": "additional_training_reserved",
+      "section": "05",
+      "subsets": [
+        "train"
+      ],
+      "wav_files": 1003
+    },
+    "mimii_due/gearbox/00": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "gearbox",
+      "role": "development_fit",
+      "section": "00",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1508
+    },
+    "mimii_due/gearbox/01": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "gearbox",
+      "role": "development_validation",
+      "section": "01",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1443
+    },
+    "mimii_due/gearbox/02": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "gearbox",
+      "role": "confirmatory_reserved",
+      "section": "02",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1482
+    },
+    "mimii_due/gearbox/03": {
+      "conditions": [
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "gearbox",
+      "role": "additional_training_reserved",
+      "section": "03",
+      "subsets": [
+        "train"
+      ],
+      "wav_files": 1008
+    },
+    "mimii_due/gearbox/04": {
+      "conditions": [
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "gearbox",
+      "role": "additional_training_reserved",
+      "section": "04",
+      "subsets": [
+        "train"
+      ],
+      "wav_files": 1095
+    },
+    "mimii_due/gearbox/05": {
+      "conditions": [
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "gearbox",
+      "role": "additional_training_reserved",
+      "section": "05",
+      "subsets": [
+        "train"
+      ],
+      "wav_files": 1011
+    },
+    "mimii_due/pump/00": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "pump",
+      "role": "development_fit",
+      "section": "00",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1403
+    },
+    "mimii_due/pump/01": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "pump",
+      "role": "development_validation",
+      "section": "01",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1403
+    },
+    "mimii_due/pump/02": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "pump",
+      "role": "confirmatory_reserved",
+      "section": "02",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1403
+    },
+    "mimii_due/pump/03": {
+      "conditions": [
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "pump",
+      "role": "additional_training_reserved",
+      "section": "03",
+      "subsets": [
+        "train"
+      ],
+      "wav_files": 1003
+    },
+    "mimii_due/pump/04": {
+      "conditions": [
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "pump",
+      "role": "additional_training_reserved",
+      "section": "04",
+      "subsets": [
+        "train"
+      ],
+      "wav_files": 1003
+    },
+    "mimii_due/pump/05": {
+      "conditions": [
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "pump",
+      "role": "additional_training_reserved",
+      "section": "05",
+      "subsets": [
+        "train"
+      ],
+      "wav_files": 1003
+    },
+    "mimii_due/slide_rail/00": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "slide_rail",
+      "role": "development_fit",
+      "section": "00",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1403
+    },
+    "mimii_due/slide_rail/01": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "slide_rail",
+      "role": "development_validation",
+      "section": "01",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1401
+    },
+    "mimii_due/slide_rail/02": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "slide_rail",
+      "role": "confirmatory_reserved",
+      "section": "02",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1419
+    },
+    "mimii_due/slide_rail/03": {
+      "conditions": [
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "slide_rail",
+      "role": "additional_training_reserved",
+      "section": "03",
+      "subsets": [
+        "train"
+      ],
+      "wav_files": 1003
+    },
+    "mimii_due/slide_rail/04": {
+      "conditions": [
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "slide_rail",
+      "role": "additional_training_reserved",
+      "section": "04",
+      "subsets": [
+        "train"
+      ],
+      "wav_files": 1003
+    },
+    "mimii_due/slide_rail/05": {
+      "conditions": [
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "slide_rail",
+      "role": "additional_training_reserved",
+      "section": "05",
+      "subsets": [
+        "train"
+      ],
+      "wav_files": 1003
+    },
+    "mimii_due/valve/00": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "valve",
+      "role": "development_fit",
+      "section": "00",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1403
+    },
+    "mimii_due/valve/01": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "valve",
+      "role": "development_validation",
+      "section": "01",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1403
+    },
+    "mimii_due/valve/02": {
+      "conditions": [
+        "anomaly",
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "valve",
+      "role": "confirmatory_reserved",
+      "section": "02",
+      "subsets": [
+        "test",
+        "train"
+      ],
+      "wav_files": 1403
+    },
+    "mimii_due/valve/03": {
+      "conditions": [
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "valve",
+      "role": "additional_training_reserved",
+      "section": "03",
+      "subsets": [
+        "train"
+      ],
+      "wav_files": 1003
+    },
+    "mimii_due/valve/04": {
+      "conditions": [
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "valve",
+      "role": "additional_training_reserved",
+      "section": "04",
+      "subsets": [
+        "train"
+      ],
+      "wav_files": 1003
+    },
+    "mimii_due/valve/05": {
+      "conditions": [
+        "normal"
+      ],
+      "dataset": "mimii_due",
+      "domains": [
+        "source",
+        "target"
+      ],
+      "family": "valve",
+      "role": "additional_training_reserved",
+      "section": "05",
+      "subsets": [
+        "train"
+      ],
+      "wav_files": 1003
+    }
+  }
+}
