@@ -1,0 +1,98 @@
+{
+  "stage": "R01.3",
+  "date": "2026-12-07",
+  "baseline_head": "3e3ae8eb9b3d079677f035afb0e6e0c13a000172",
+  "decision": "ACEPTADA",
+  "matrix": {
+    "rows": 69,
+    "pass": 51,
+    "partial": 18,
+    "fail": 0,
+    "not_applicable": 0
+  },
+  "pillars": {
+    "I": "CUMPLE",
+    "II": "CUMPLE CON RIESGOS",
+    "III": "CUMPLE",
+    "IV": "CUMPLE",
+    "V": "CUMPLE CON RIESGOS",
+    "VI": "CUMPLE CON RIESGOS (F15)"
+  },
+  "tests": {
+    "backend": {
+      "passed": 310,
+      "skipped": 1,
+      "failed": 0,
+      "seconds": 21.63
+    },
+    "postgresql": {
+      "passed": 1,
+      "failed": 0
+    },
+    "regressions_r01": {
+      "passed": 6,
+      "failed": 0
+    },
+    "scientific_reference": {
+      "passed": 9,
+      "failed": 0
+    },
+    "android": {
+      "build": "SUCCESSFUL",
+      "methods": 16
+    },
+    "firmware_host": {
+      "passed": 6,
+      "failed": 0
+    },
+    "frontend_build": {
+      "exit": 0
+    }
+  },
+  "metrics": {
+    "f09x_all_criteria_met": {
+      "concurrent_streams_ge_6": true,
+      "no_errors": true,
+      "sampled_persisted_ge_40": true,
+      "variables_persisted_ge_20": true,
+      "unaccounted_loss_zero": true,
+      "expected_eq_persisted_plus_gaps": true,
+      "duplicate_rejected": true,
+      "recovery_samples_match": true,
+      "recovery_sidecar_mismatch_zero": true,
+      "p95_ingest_lt_100ms": true,
+      "peak_memory_lt_256mb": true,
+      "cpu_lt_60s": true,
+      "bytes_written_lt_50mb": true,
+      "f10_devices_ge_3": true,
+      "f10_signal_units_and_no_diagnosis": true,
+      "f10_variables_read_only": true
+    },
+    "unaccounted_loss": 0,
+    "ingest_p95_ms": 31.09,
+    "peak_memory_bytes": 628833,
+    "api_p95_max_ms": 10.08,
+    "http_routes": 32,
+    "scientific_sources": 55,
+    "scientific_cards": 55
+  },
+  "evidence_sha256": {
+    "docs/R01_PREREGISTRO.md": "014fc20b33c144b5bc25999c77db2c8508d507d89dbbc9706656754f6d98a6e5",
+    "docs/R01_MATRIZ.csv": "0a8f1028aeb1f6d58252a3eea7d746c6facce41397186b59a3f5ccca7bf000fd",
+    "docs/R01_BACKUP_RESTORE.md": "fc3707552334010d0ef7a8ee2e5cdbeec114305d1019616ca4d3911e7818cc9d",
+    "docs/ACEPTACION_R01.md": "d74da3461df52b58d935a35558af814ac36a306657262e71432210aad3776dbe",
+    "docs/evidence/r01/pytest_final.log": "e0abab9a0bfb9929433a9117a0e54a18136d489a96e0637df49af9fea7be45a2",
+    "docs/evidence/r01/f09x_validate_final.json": "991f924cdc2a4fd18f18db80920ae79c9912aeb2871a6c32de6e9f393297d7f2",
+    "docs/evidence/r01/api_latency.json": "e44867e95a33ac5a4b689eb2dceb3da066868e38c299d37c06f94fdb376a0025",
+    "docs/evidence/r01/frontend_build_final.log": "264c0587bcd20aa1468e6d15be3e3ac0f6e52632c941bbc6924d135f57564811",
+    "docs/evidence/r01/android_test.log": "ed5fab302e8eb52fb0c00085aa94ea126a4734724de4ec8eaff8a72ac072fa1f",
+    "docs/evidence/r01/firmware_test.log": "56d51356012836df0badb1b9e765079509160d119c85a9c23909ab1908b10f4f",
+    "docs/evidence/r01/postgres_test_final.log": "320418a142dbb681dcc95cf0e2eab02616c1e2706712b2586cfb6de4b81dfb5b",
+    "docs/evidence/r01/deps_audit.log": "afcb8101d190725760a88adf41f6559af7c2dd5e5062f6140cd20b03e3413d2c",
+    "docs/evidence/r01/security_audit.md": "7d4fd79d54e9f43c6390460d890c4259938e2f524ce53579d59537ee23b14984",
+    "docs/evidence/r01/science_audit.md": "8248ce69bfd687869608fdb2b879e6ad3dc2fe623b803afb7e088cd9d0b36f74",
+    "docs/evidence/r01/routes_after.txt": "b9a88509e3854918504fa14f294dd0e0756511e70908065c690daf46fa4b48a7",
+    "docs/evidence/r01/git_diff.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/r01/science_tests_after.log": "fb2807863c84f1b79bfb5296847f09dfd562984392c1765db7142beaae456e4b"
+  }
+}

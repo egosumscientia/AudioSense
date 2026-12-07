@@ -127,3 +127,6 @@ Campos obligatorios:
 La revisión integral R01 es independiente y obligatoria. Se ejecuta después de aceptar F09 ampliada y antes de iniciar F13. Evalúa todo el software y produce la matriz consolidada, las correcciones mínimas y la verificación de su resolución. Su plan está en `docs/REVISION_INTEGRAL_R01.md`.
 
 R01 no se ejecuta en la intervención que formaliza esta norma. Las oleadas F09 en curso se preservan y no se alteran por esta formalización.
+
+> **Ejecución posterior.** R01 se ejecutó sobre `3e3ae8e` y fue **ACEPTADA** el 2026-12-07
+> (`docs/ACEPTACION_R01.md`), con 69 filas de matriz y riesgos residuales declarados.

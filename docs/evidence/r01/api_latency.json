@@ -1,0 +1,45 @@
+{
+  "method": "TestClient secuencial, 100 solicitudes por ruta",
+  "routes": {
+    "/v3/platform/health": {
+      "n": 100,
+      "status_codes": [
+        200
+      ],
+      "p50_ms": 2.58,
+      "p95_ms": 2.87,
+      "p99_ms": 3.35,
+      "max_ms": 31.62
+    },
+    "/v3/f09x/health": {
+      "n": 100,
+      "status_codes": [
+        200
+      ],
+      "p50_ms": 0.9,
+      "p95_ms": 1.04,
+      "p99_ms": 1.11,
+      "max_ms": 5.82
+    },
+    "/v3/platform/dashboard": {
+      "n": 100,
+      "status_codes": [
+        200
+      ],
+      "p50_ms": 7.49,
+      "p95_ms": 10.08,
+      "p99_ms": 10.92,
+      "max_ms": 15.02
+    },
+    "/v3/platform/history?per_page=20": {
+      "n": 100,
+      "status_codes": [
+        200
+      ],
+      "p50_ms": 3.32,
+      "p95_ms": 4.0,
+      "p99_ms": 4.31,
+      "max_ms": 4.6
+    }
+  }
+}

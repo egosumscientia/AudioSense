@@ -1,0 +1,28 @@
+........................................................................ [ 23%]
+........................................................................ [ 46%]
+........................................................................ [ 69%]
+..........................................s............................. [ 92%]
+.......................                                                  [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/pauloenriquetorovalderrama/Documents/Projects/AudioSense/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_lab_isolation.py: 11 warnings
+tests/test_provenance.py: 5 warnings
+  /Users/pauloenriquetorovalderrama/Documents/Projects/AudioSense/backend/.venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:4362: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore[call-arg, no-any-return, no-untyped-call]  # noqa: E501
+
+tests/test_lab_isolation.py::test_populate_measurements_marca_origen_sintetico
+tests/test_lab_isolation.py::test_populate_measurements_marca_origen_sintetico
+tests/test_lab_isolation.py::test_populate_measurements_marca_origen_sintetico
+tests/test_lab_isolation.py::test_populate_measurements_marca_origen_sintetico
+tests/test_lab_isolation.py::test_populate_measurements_marca_origen_sintetico
+  /Users/pauloenriquetorovalderrama/Documents/Projects/AudioSense/backend/app/lab/synthetic.py:70: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "timestamp": datetime.utcnow(),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+310 passed, 1 skipped, 22 warnings in 22.34s
+real 23.47
+user 15.35
+sys 2.27

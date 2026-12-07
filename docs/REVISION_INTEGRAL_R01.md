@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | En ejecución (R01.0 completado; R01.1 en curso) |
+| Estado | Ejecutada; **ACEPTADA** el 2026-12-07 (`docs/ACEPTACION_R01.md`) |
 | Fecha | 2026-12-07 |
 | Dependencia | F09 ampliada aceptada; F10 aceptada |
 | Sucesora | F13 (no puede iniciar sin R01 aceptada) |
@@ -101,3 +101,7 @@ R01 está **planificada y no ejecutada**. Esta intervención solo formaliza los 
 > `3e3ae8eb9b3d079677f035afb0e6e0c13a000172` (rama `main`, árbol limpio). El prerregistro,
 > el inventario y los criterios congelados están en `docs/R01_PREREGISTRO.md`; la matriz
 > en `docs/R01_MATRIZ.csv`. La nota anterior se conserva como hecho histórico.
+>
+> **Cierre (R01.3, 2026-12-07).** R01 fue **ACEPTADA** con 69 filas de matriz
+> (51 `pass`, 18 `partial`, 0 `fail`), correcciones mínimas verificadas y riesgos residuales
+> declarados. El acta es `docs/ACEPTACION_R01.md`; F13 queda habilitada.

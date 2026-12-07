@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/pauloenriquetorovalderrama/Documents/Projects/AudioSense/backend
+configfile: pytest.ini
+plugins: platformdirs-4.14.9, anyio-4.16.0
+collected 6 items
+
+tests/test_f09x_firmware.py ......                                       [100%]
+
+============================== 6 passed in 1.70s ===============================
