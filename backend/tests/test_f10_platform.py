@@ -222,3 +222,166 @@ def test_interfaz_historicos_tiene_filtros_y_paginacion():
     assert "Procedencia" in history and "Sintética" in history
     assert "result_sha256" in history
     assert "sensor_id" in history and "condition" in history
+
+
+# --- F10.3 analisis comparativo ------------------------------------------
+
+
+def test_intervalo_de_confianza_analitico():
+    result = statistics.confidence_interval([1, 2, 3, 4, 5])
+    assert result["n"] == 5
+    assert result["mean"] == 3.0
+    assert result["sd"] == pytest.approx(2.5 ** 0.5, rel=1e-12)
+    assert result["se"] == pytest.approx((2.5 ** 0.5) / 5 ** 0.5, rel=1e-12)
+    assert result["t_critical"] == pytest.approx(2.7764451051977987, rel=1e-10)
+    assert result["half_width"] == pytest.approx(
+        2.7764451051977987 * (2.5 ** 0.5) / 5 ** 0.5, rel=1e-10
+    )
+    assert result["ci_low"] < result["mean"] < result["ci_high"]
+    assert result["sufficient"] is False  # semiancho relativo 0,65 > 0,20
+
+
+def test_welch_contrastado_con_formula_y_referencia():
+    first = [1.0, 2.0, 3.0, 4.0, 5.0]
+    second = [2.0, 4.0, 6.0, 8.0, 10.0]
+    result = statistics.welch_test(first, second)
+    assert result["difference"] == pytest.approx(-3.0)
+    assert result["cohen_d"] == pytest.approx(-1.2, rel=1e-12)
+    from scipy import stats as scipy_stats
+
+    reference = scipy_stats.ttest_ind(first, second, equal_var=False)
+    assert result["t"] == pytest.approx(float(reference.statistic), rel=1e-12)
+    assert result["p_value"] == pytest.approx(float(reference.pvalue), rel=1e-12)
+    assert result["df"] == pytest.approx(5.882352941176471, rel=1e-12)
+    assert result["effect_label"] == "grande"
+    assert result["is_diagnosis"] is False
+
+
+def test_suficiencia_muestral_se_declara(repo):
+    small = statistics.confidence_interval([1.0, 2.0])
+    assert small["sufficient"] is False
+    result = compare_metric(
+        repo,
+        metric="rms_dbfs",
+        baseline={
+            "asset_id": "fan-01", "sensor_id": "fan-01-mic",
+            "from_ts": "2026-12-01T00:00:00+00:00",
+            "to_ts": "2026-12-01T02:00:00+00:00",
+        },
+        target={
+            "asset_id": "fan-01", "sensor_id": "fan-01-mic",
+            "from_ts": "2026-12-01T00:00:00+00:00",
+            "to_ts": "2026-12-01T02:00:00+00:00",
+        },
+    )
+    assert result["sample_sufficient"] is False
+    assert "sin muestra suficiente" in result["conclusion"]
+    assert result["is_diagnosis"] is False
+
+
+def test_comparacion_entre_activos_y_condiciones(repo):
+    assets = compare_metric(
+        repo,
+        metric="rms_dbfs",
+        baseline={"asset_id": "fan-01", "sensor_id": "fan-01-mic", "condition": "nominal"},
+        target={"asset_id": "compressor-01", "sensor_id": "compressor-01-mic", "condition": "nominal"},
+    )
+    assert assets["indicator"]["unit"] == "dBFS"
+    assert assets["baseline"]["n"] == 6 and assets["target"]["n"] == 6
+    assert assets["sample_sufficient"] is True
+    assert assets["result_type"] == "heuristic_estimate"
+    assert assets["claim"].endswith("no es diagnostico de falla")
+    conditions = compare_metric(
+        repo,
+        metric="rms_dbfs",
+        baseline={"asset_id": "pump-01", "sensor_id": "pump-01-mic", "condition": "nominal"},
+        target={"asset_id": "pump-01", "sensor_id": "pump-01-mic", "condition": "carga_alta"},
+    )
+    assert conditions["baseline"]["n"] == 6
+    assert conditions["comparison"]["difference"] < 0  # carga alta tiene mayor nivel
+    assert conditions["conclusion"] == "diferencia medible entre grupos"
+
+
+def test_comparacion_de_senales_bandas_y_espectros(repo):
+    result = compare_signals(
+        repo,
+        baseline_asset="fan-01",
+        target_asset="pump-01",
+        sensor_id=None,
+        baseline_condition="nominal",
+        target_condition="nominal",
+    )
+    assert len(result["bands"]) == 5
+    assert all("difference_target_minus_baseline" in band for band in result["bands"])
+    assert 0.0 <= result["spectrum"]["cosine_similarity"] <= 1.0
+    assert len(result["spectrum"]["baseline_amplitude"]) == len(
+        result["spectrum"]["target_amplitude"]
+    )
+    assert result["baseline"]["provenance"] == "synthetic"
+    assert result["is_diagnosis"] is False
+    assert result["baseline"]["signal_sha256"] != result["target"]["signal_sha256"]
+
+
+def test_api_comparacion(repo):
+    client = api_client(repo)
+    response = client.get(
+        "/v3/platform/compare",
+        params={
+            "metric": "rms_dbfs",
+            "baseline_asset": "fan-01",
+            "target_asset": "pump-01",
+            "baseline_condition": "nominal",
+            "target_condition": "nominal",
+        },
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["metric"] == "rms_dbfs"
+    assert body["sample_sufficient"] is True
+    signals = client.get(
+        "/v3/platform/compare/signals",
+        params={"baseline_asset": "fan-01", "target_asset": "pump-01"},
+    )
+    assert signals.status_code == 200
+    assert len(signals.json()["bands"]) == 5
+
+
+def test_api_comparacion_acepta_sensores_distintos(repo):
+    client = api_client(repo)
+    response = client.get(
+        "/v3/platform/compare",
+        params={
+            "metric": "rms_dbfs",
+            "baseline_asset": "fan-01",
+            "target_asset": "pump-01",
+            "baseline_sensor_id": "fan-01-mic",
+            "target_sensor_id": "pump-01-mic",
+            "baseline_condition": "nominal",
+            "target_condition": "nominal",
+        },
+    )
+    assert response.status_code == 200
+    assert response.json()["target"]["filters"]["sensor_id"] == "pump-01-mic"
+    signals = client.get(
+        "/v3/platform/compare/signals",
+        params={
+            "baseline_asset": "fan-01",
+            "target_asset": "pump-01",
+            "baseline_sensor_id": "fan-01-acc",
+            "target_sensor_id": "pump-01-acc",
+        },
+    )
+    assert signals.status_code == 200
+    assert signals.json()["baseline"]["sensor_id"] == "fan-01-acc"
+    assert signals.json()["target"]["sensor_id"] == "pump-01-acc"
+
+
+def test_interfaz_comparacion_declara_incertidumbre():
+    comparison = (
+        ROOT / "frontend" / "app" / "components" / "industrial" / "ComparisonPanel.tsx"
+    ).read_text()
+    assert 'aria-label="Configuración de comparación"' in comparison
+    assert "d de Cohen" in comparison
+    assert "Muestra insuficiente" in comparison
+    assert "no es diagnóstico" in comparison or "no diagnóstico" in comparison
+    assert "cosine_similarity" in comparison

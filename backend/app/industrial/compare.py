@@ -122,11 +122,15 @@ def compare_signals(
     baseline_asset: str,
     target_asset: str,
     sensor_id: Optional[str] = None,
+    baseline_sensor_id: Optional[str] = None,
+    target_sensor_id: Optional[str] = None,
     baseline_condition: Optional[str] = None,
     target_condition: Optional[str] = None,
 ) -> Dict[str, Any]:
-    baseline_sensor = sensor_id or f"{baseline_asset}-mic"
-    target_sensor = sensor_id or f"{target_asset}-mic"
+    baseline_sensor = (
+        baseline_sensor_id or sensor_id or f"{baseline_asset}-mic"
+    )
+    target_sensor = target_sensor_id or sensor_id or f"{target_asset}-mic"
 
     def latest(asset: str, sensor: str, condition: Optional[str]):
         result = repo.query_readings(

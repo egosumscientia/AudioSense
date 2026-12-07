@@ -156,19 +156,21 @@ def compare(
     baseline_condition: Optional[str] = Query(None),
     target_condition: Optional[str] = Query(None),
     sensor_id: Optional[str] = Query(None),
+    baseline_sensor_id: Optional[str] = Query(None),
+    target_sensor_id: Optional[str] = Query(None),
     from_ts: Optional[str] = Query(None, alias="from"),
     to_ts: Optional[str] = Query(None, alias="to"),
 ) -> dict:
     baseline = {
         "asset_id": baseline_asset,
-        "sensor_id": sensor_id or f"{baseline_asset}-mic",
+        "sensor_id": baseline_sensor_id or sensor_id or f"{baseline_asset}-mic",
         "condition": baseline_condition,
         "from_ts": from_ts,
         "to_ts": to_ts,
     }
     target = {
         "asset_id": target_asset,
-        "sensor_id": sensor_id or f"{target_asset}-mic",
+        "sensor_id": target_sensor_id or sensor_id or f"{target_asset}-mic",
         "condition": target_condition,
         "from_ts": from_ts,
         "to_ts": to_ts,
@@ -186,6 +188,8 @@ def compare_signals_endpoint(
     baseline_asset: str = Query(...),
     target_asset: str = Query(...),
     sensor_id: Optional[str] = Query(None),
+    baseline_sensor_id: Optional[str] = Query(None),
+    target_sensor_id: Optional[str] = Query(None),
     baseline_condition: Optional[str] = Query(None),
     target_condition: Optional[str] = Query(None),
 ) -> dict:
@@ -195,6 +199,8 @@ def compare_signals_endpoint(
             baseline_asset=baseline_asset,
             target_asset=target_asset,
             sensor_id=sensor_id,
+            baseline_sensor_id=baseline_sensor_id,
+            target_sensor_id=target_sensor_id,
             baseline_condition=baseline_condition,
             target_condition=target_condition,
         )

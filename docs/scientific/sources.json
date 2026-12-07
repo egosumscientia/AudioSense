@@ -1038,6 +1038,78 @@
       ],
       "venue": "FIPS PUB 180-4",
       "year": 2015
+    },
+    {
+      "authors": [
+        "Student (Gosset, W. S.)"
+      ],
+      "doi": "10.2307/2331554",
+      "id": "student1908",
+      "issue": "1",
+      "license": "Biometrika 1908; dominio publico por antiguedad de la obra",
+      "local_document": null,
+      "pages": "1-25",
+      "provenance": "Biometrika / JSTOR DOI metadata",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "The Probable Error of a Mean",
+      "type": "peer_reviewed_article",
+      "url": "https://doi.org/10.2307/2331554",
+      "used_for": [
+        "intervalo de confianza de la media",
+        "distribucion t",
+        "muestra pequena"
+      ],
+      "venue": "Biometrika",
+      "volume": "6",
+      "year": 1908
+    },
+    {
+      "authors": [
+        "Welch, B. L."
+      ],
+      "doi": "10.2307/2332510",
+      "id": "welch1947",
+      "issue": "1/2",
+      "license": "Biometrika/OUP; derechos reservados; referencia",
+      "local_document": null,
+      "pages": "28-35",
+      "provenance": "Biometrika / JSTOR DOI metadata",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "The Generalization of Student's Problem when Several Different Population Variances are Involved",
+      "type": "peer_reviewed_article",
+      "url": "https://doi.org/10.2307/2332510",
+      "used_for": [
+        "comparacion de medias",
+        "varianzas desiguales",
+        "grados de libertad de Welch"
+      ],
+      "venue": "Biometrika",
+      "volume": "34",
+      "year": 1947
+    },
+    {
+      "authors": [
+        "Cohen, J."
+      ],
+      "doi": "10.4324/9780203771587",
+      "id": "cohen1988",
+      "isbn": "978-0-8058-0283-2",
+      "license": "Routledge/Taylor & Francis; derechos reservados; referencia",
+      "local_document": null,
+      "provenance": "Editorial metadata / DOI",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Statistical Power Analysis for the Behavioral Sciences",
+      "type": "technical_book",
+      "url": "https://doi.org/10.4324/9780203771587",
+      "used_for": [
+        "tamano de efecto d de Cohen",
+        "interpretacion descriptiva del efecto"
+      ],
+      "venue": "Lawrence Erlbaum Associates (2.a ed.)",
+      "year": 1988
     }
   ],
   "updated": "2026-12-07"

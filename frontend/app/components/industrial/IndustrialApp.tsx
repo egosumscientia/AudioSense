@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ComparisonPanel from "./ComparisonPanel";
 import DashboardPanel from "./DashboardPanel";
 import HistoryPanel from "./HistoryPanel";
 import { apiBase, getJson } from "./api";
@@ -118,7 +119,7 @@ export default function IndustrialApp() {
         >
           {tab === "panel" && <DashboardPanel onSelectAsset={openHistory} />}
           {tab === "history" && <HistoryPanel initialAsset={selectedAsset} />}
-          {tab === "compare" && <ComingSoon code="F10.3" title="Comparación de firmas e indicadores" />}
+          {tab === "compare" && <ComparisonPanel />}
           {tab === "reports" && <ComingSoon code="F10.4 y F10.5" title="Informes técnicos y exportación" />}
           {tab === "plan" && <ComingSoon code="F10.6" title="Plano industrial 2D" />}
         </section>

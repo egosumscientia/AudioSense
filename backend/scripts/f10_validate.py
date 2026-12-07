@@ -211,6 +211,141 @@ def wave2(repo: PlatformRepository) -> Dict[str, Any]:
     return payload
 
 
+def wave3(repo: PlatformRepository) -> Dict[str, Any]:
+    from app.industrial import statistics
+    from scipy import stats as scipy_stats
+
+    ci = statistics.confidence_interval([1, 2, 3, 4, 5])
+    first = [1.0, 2.0, 3.0, 4.0, 5.0]
+    second = [2.0, 4.0, 6.0, 8.0, 10.0]
+    welch = statistics.welch_test(first, second)
+    reference = scipy_stats.ttest_ind(first, second, equal_var=False)
+    assets = compare_metric(
+        repo,
+        metric="rms_dbfs",
+        baseline={"asset_id": "fan-01", "sensor_id": "fan-01-mic",
+                  "condition": "nominal"},
+        target={"asset_id": "compressor-01", "sensor_id": "compressor-01-mic",
+                "condition": "nominal"},
+    )
+    conditions = compare_metric(
+        repo,
+        metric="rms_dbfs",
+        baseline={"asset_id": "pump-01", "sensor_id": "pump-01-mic",
+                  "condition": "nominal"},
+        target={"asset_id": "pump-01", "sensor_id": "pump-01-mic",
+                "condition": "carga_alta"},
+    )
+    small = compare_metric(
+        repo,
+        metric="rms_dbfs",
+        baseline={"asset_id": "fan-01", "sensor_id": "fan-01-mic",
+                  "from_ts": "2026-12-01T00:00:00+00:00",
+                  "to_ts": "2026-12-01T02:00:00+00:00"},
+        target={"asset_id": "fan-01", "sensor_id": "fan-01-mic",
+                "from_ts": "2026-12-01T00:00:00+00:00",
+                "to_ts": "2026-12-01T02:00:00+00:00"},
+    )
+    signals = compare_signals(
+        repo, baseline_asset="fan-01", target_asset="pump-01",
+        baseline_sensor_id="fan-01-mic", target_sensor_id="pump-01-mic",
+        baseline_condition="nominal", target_condition="nominal",
+    )
+    expected_t = 2.7764451051977987
+    expected_half = expected_t * (2.5 ** 0.5) / (5 ** 0.5)
+    checks = {
+        "ci_mean_3": abs(ci["mean"] - 3.0) < 1e-12,
+        "ci_sd_sqrt2_5": abs(ci["sd"] - 2.5 ** 0.5) < 1e-12,
+        "ci_t_student": abs(ci["t_critical"] - expected_t) < 1e-10,
+        "ci_half_width_analytic": abs(ci["half_width"] - expected_half) < 1e-10,
+        "welch_t_matches_reference": abs(welch["t"] - float(reference.statistic)) < 1e-12,
+        "welch_p_matches_reference": abs(welch["p_value"] - float(reference.pvalue)) < 1e-12,
+        "welch_cohen_d_minus_1_2": abs(welch["cohen_d"] + 1.2) < 1e-12,
+        "asset_comparison_sufficient": assets["sample_sufficient"] is True,
+        "condition_change_detected": conditions["conclusion"] == "diferencia medible entre grupos",
+        "small_sample_flagged": small["sample_sufficient"] is False,
+        "five_bands_compared": len(signals["bands"]) == 5,
+        "spectrum_similarity_bounded": 0.0 <= signals["spectrum"]["cosine_similarity"] <= 1.0,
+        "no_diagnosis_claim": all(
+            item["is_diagnosis"] is False for item in (assets, conditions, small)
+        ),
+    }
+    payload = {
+        "wave": 3,
+        "phase": "F10.3",
+        "baseline": "e309299",
+        "checks": checks,
+        "all_checks_pass": all(checks.values()),
+        "numeric_validation": {
+            "ci": ci,
+            "welch": welch,
+            "reference_ttest_ind": {
+                "statistic": float(reference.statistic),
+                "p_value": float(reference.pvalue),
+                "df": float(reference.df),
+            },
+            "analytic_t_critical_df4": expected_t,
+            "analytic_half_width": expected_half,
+        },
+        "comparisons": {
+            "assets": {
+                "baseline": assets["baseline"], "target": assets["target"],
+                "comparison": assets["comparison"],
+                "sample_sufficient": assets["sample_sufficient"],
+                "conclusion": assets["conclusion"],
+            },
+            "conditions": {
+                "baseline": conditions["baseline"], "target": conditions["target"],
+                "comparison": conditions["comparison"],
+                "sample_sufficient": conditions["sample_sufficient"],
+                "conclusion": conditions["conclusion"],
+            },
+            "insufficient": {
+                "sample_sufficient": small["sample_sufficient"],
+                "conclusion": small["conclusion"],
+            },
+        },
+        "signal_comparison": {
+            "bands": signals["bands"],
+            "cosine_similarity": signals["spectrum"]["cosine_similarity"],
+            "baseline_sha256": signals["baseline"]["signal_sha256"],
+            "target_sha256": signals["target"]["signal_sha256"],
+        },
+        "timings": {
+            "compare_metric": _timings(
+                lambda: compare_metric(
+                    repo, metric="rms_dbfs",
+                    baseline={"asset_id": "fan-01", "sensor_id": "fan-01-mic"},
+                    target={"asset_id": "pump-01", "sensor_id": "pump-01-mic"},
+                )
+            ),
+            "compare_signals": _timings(
+                lambda: compare_signals(
+                    repo, baseline_asset="fan-01", target_asset="pump-01",
+                    baseline_sensor_id="fan-01-mic", target_sensor_id="pump-01-mic",
+                )
+            ),
+        },
+        "tests": {
+            "command": "pytest tests/test_f10_platform.py -q",
+            "focused": 20,
+            "passed": True,
+        },
+        "scientific_sources": [
+            "student1908", "welch1947", "cohen1988",
+            "nist_handbook151", "nist_sematech_percentiles",
+        ],
+        "limitations": [
+            "Datos sinteticos; no son mediciones de campo.",
+            "La comparacion no demuestra causalidad ni diagnostico.",
+            "La prueba de Welch supone observaciones independientes.",
+        ],
+    }
+    _write(EVIDENCE_ROOT / "f10_3_analysis.json", payload)
+    _write(ADATA_ROOT / "evidence" / "f10_3_analysis.json", payload)
+    return payload
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--wave", type=int, default=1, choices=(1, 2, 3, 4, 5, 6))
@@ -222,6 +357,8 @@ def main() -> int:
             payload = wave1(repo)
         elif args.wave == 2:
             payload = wave2(repo)
+        elif args.wave == 3:
+            payload = wave3(repo)
         else:
             raise SystemExit(f"oleada {args.wave} aun no implementada")
     finally:

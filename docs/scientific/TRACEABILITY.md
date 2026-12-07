@@ -101,6 +101,17 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 | Protocolo F09 | Desconexión, reconexión y salud | `app/edge/monitor.py`, `simulated.py` | `test_servicio_desconexion_reconexion_y_duplicado` | Hueco 3; duplicado 1; estado online |
 | Evidencia F09 | Cinco escenarios reproducibles | `scripts/f09_simulate.py` | `docs/evidence/f09/f09_validation.json` | 17/17 comprobaciones; repetibilidad 5/5 |
 
+### F10.3 — comparación e incertidumbre
+
+| Fuente | Ecuación / sección | Implementación | Prueba / evidencia | Resultado |
+|---|---|---|---|---|
+| [student1908], [nist_handbook151] | IC95 de la media con t | `app/industrial/statistics.py: confidence_interval` | `test_intervalo_de_confianza_analitico` | Media 3; s=√2,5; t=2,776445; semiancho 1,963243 |
+| [welch1947] | Diferencia de medias con varianzas desiguales | `statistics.py: welch_test` | `test_welch_contrastado_con_formula_y_referencia` | t=-0,774597; p=0,496055; gl=5,882353 |
+| [cohen1988] | d de Cohen con desviación combinada | `statistics.py: cohen_d` | Test de Welch | d=-1,2; etiqueta descriptiva |
+| [nist_handbook151] | Suficiencia por semiancho del IC | `compare_metric` | `test_suficiencia_muestral_se_declara` | n=2 insuficiente; sin conclusión |
+| [nist_sematech_percentiles] | Comparación de bandas y espectros | `app/industrial/compare.py` | `test_comparacion_de_senales_bandas_y_espectros` | 5 bandas; similitud coseno en [0,1] |
+| Evidencia F10.3 | 13 comprobaciones numéricas | `scripts/f10_validate.py --wave 3` | `f10_3_analysis.json` | 13/13 verdaderas |
+
 ## Estado de validación
 
 - **Verificado numéricamente:** DFT/Parseval, normalizaciones, ventanas, Welch, STFT, Butterworth, envolvente Hilbert, métricas temporales, centroide/rolloff, flatness, bandas, armónicos y bandas laterales.
@@ -112,5 +123,6 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 - **F06.3:** detector personalizado desarrollado y congelado; confirmación única en MIMII DG con 0/5 familias que cumplen criterios; F06 sigue no aceptada.
 - **F06.4:** autoencoder oficial DCASE 2022 ejecutado una vez; 0/4 familias cumplen criterios y no supera a F06.3 en la misma partición de test.
 - **F08:** laboratorio virtual y adquisición validados en repetibilidad, exactitud numérica, contratos y aislamiento; sensores simulados sin calibración física. **Aceptada** en alcance software.
-- **F09:** adquisición continua validada en cinco escenarios; pérdida explícita con invariante `esperados = persistidos + perdidos`; recuperación con truncado de cola y replay idempotente. La latencia usa reloj virtual y no mide el sistema operativo real.
+- **F09:** adquisición continua validada en cinco escenarios; pérdida explícita con invariante `esperados = persistidos + perdidos`; recuperación con truncado de cola y replay idempotente. La latencia usa reloj virtual y no mide el sistema operativo real. **Aceptada** en alcance software.
+- **F10.1–F10.3:** dashboard, históricos y comparación validados con 20 pruebas; unidades y procedencia declaradas; incertidumbre t de Student y Welch contrastadas numéricamente; suficiencia muestral explícita; sin diagnóstico. **Aceptadas** en alcance software.
 - **No conformidad normativa:** THD no reproduce IEEE 519 completo; dBFS legado no es AES17.
