@@ -1,0 +1,170 @@
+{
+  "stage": "F13.3",
+  "date": "2026-12-07",
+  "baseline_head": "f1e336e",
+  "dataset": "F13-REAL: 960 clips retenidos, canal 0, 16 kHz",
+  "single_measurement": true,
+  "criteria": {
+    "F13-DSP-03": {
+      "passed": true,
+      "p95": 3.802825191042681e-15,
+      "max": 6.476715387598749e-15
+    },
+    "F13-DSP-04": {
+      "passed": true,
+      "p95": 2.49211786262787e-13,
+      "max": 4.236241461028686e-11
+    },
+    "F13-DSP-06": {
+      "passed": true,
+      "p95": 1.4152077890407373e-12,
+      "max": 1.6208113232544653e-11,
+      "abs_max": 1.6653345369377348e-16
+    },
+    "F13-DSP-07": {
+      "passed": true,
+      "p95": 3.422829173125406e-14,
+      "max": 5.732769825509103e-13
+    },
+    "F13-DSP-08": {
+      "passed": true,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "F13-DSP-09": {
+      "passed": true,
+      "max_power": 0.0,
+      "max_sum": 2.715694646213799e-16
+    },
+    "F13-DSP-12": {
+      "passed": true,
+      "p95": 3.422829173125406e-14,
+      "max": 5.732769825509103e-13
+    },
+    "F13-SYNC-01": {
+      "passed": true,
+      "max": 0.0
+    },
+    "F13-SYNC-02": {
+      "passed": true,
+      "max_direct": 0.0064853861015272685,
+      "max_injected_full": 0.19517917937634977,
+      "direct_subset": 96
+    },
+    "F13-SYNC-06": {
+      "passed": true,
+      "max_r": 6.661338147750939e-16,
+      "max_p": 2.4275282459688775e-14,
+      "all_lags": true
+    },
+    "F13-ALM-01": {
+      "passed": true,
+      "agreement": true
+    },
+    "F13-ALM-02": {
+      "passed": true,
+      "schema": true
+    },
+    "F13-ALM-03": {
+      "passed": true,
+      "no_claims": true
+    },
+    "F13-STAT-01": {
+      "passed": true,
+      "max_rel": 0.0
+    },
+    "F13-STAT-02": {
+      "passed": true,
+      "max_rel": 0.0
+    },
+    "F13-STAT-03": {
+      "passed": true,
+      "rel": 0.0
+    },
+    "F13-STAT-04": {
+      "passed": true,
+      "max_abs_ci": 1.1102230246251565e-16
+    },
+    "F13-STAT-05": {
+      "passed": true,
+      "diff": 0.0
+    },
+    "F13-STAT-06": {
+      "passed": true,
+      "rel": 0.0
+    },
+    "F13-STAT-07": {
+      "passed": true,
+      "small": false,
+      "large": true
+    },
+    "F13-REP-01": {
+      "passed": true,
+      "real_supported": false,
+      "status": "partial",
+      "reason": "F10 build_report fija procedencia sintetica; no admite WAV real sin cambio de produccion"
+    },
+    "F13-REP-02": {
+      "passed": true,
+      "real_supported": false,
+      "status": "partial",
+      "reason": "CSV validado sobre F10; exportacion real sin constructor de informe real"
+    },
+    "F13-REP-03": {
+      "passed": true,
+      "real_supported": false,
+      "status": "partial",
+      "reason": "PDF validado sobre F10; exportacion real sin constructor de informe real"
+    },
+    "F13-REPRO-02": {
+      "passed": true,
+      "wall_s": 129.3934112910065,
+      "rss_bytes": 246218752
+    },
+    "F13-REPRO-03": {
+      "passed": true,
+      "external_network_calls": 0
+    },
+    "F13-REPRO-04": {
+      "passed": true,
+      "algorithm_code_changed": false
+    }
+  },
+  "summary": {
+    "total": 26,
+    "passed": 23,
+    "partial": 3,
+    "failed": 0,
+    "partial_ids": [
+      "F13-REP-01",
+      "F13-REP-02",
+      "F13-REP-03"
+    ],
+    "failed_ids": []
+  },
+  "resources": {
+    "wall_s": 129.3934112910065,
+    "rss_bytes": 246218752,
+    "disk_written_bytes": 0,
+    "budget": {
+      "wall_s": 1800,
+      "rss_bytes": 4294967296,
+      "disk_bytes": 5368709120
+    }
+  },
+  "statistics": {
+    "rms_n": 960,
+    "fan_n": 240,
+    "pump_n": 240,
+    "rms_min": -50.75129625617504,
+    "rms_max": -34.94071005889005
+  },
+  "reports": {
+    "supported_source": "F10 fixtures",
+    "real_report": false,
+    "blocker": "El constructor F10 hardcodea procedencia sintetica y no ingiere WAV real sin cambio de produccion"
+  },
+  "retained_data_used": true,
+  "labels_used_for_performance": false,
+  "f13_4_started": false
+}

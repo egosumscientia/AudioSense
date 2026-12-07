@@ -1,0 +1,47 @@
+{
+  "stage": "F13.3",
+  "date": "2026-12-07",
+  "baseline_head": "f1e336e",
+  "status": "partial",
+  "total": 26,
+  "passed": 23,
+  "partial": 3,
+  "failed": 0,
+  "partial_ids": [
+    "F13-REP-01",
+    "F13-REP-02",
+    "F13-REP-03"
+  ],
+  "failed_ids": [],
+  "results": "/Users/pauloenriquetorovalderrama/Documents/Projects/AudioSense/docs/evidence/f13/f13_3_results.json",
+  "f13_4_started": false,
+  "protocol_sha256": "9d47288637ab514fb376c22777ae736eee9af6b760bb11e4259ef1ea21484a53",
+  "matrix_sha256": "7b0dee21462e731e9c18b57e6bfdf6a1e14f66a67aebe9c4c0346068f2aa11d4",
+  "f13_2_gate_sha256": "fc5682d6ae09a6c4d88e9c29b22be5f797c4ed7c5520e4c5fee9d5c8f1abddf3",
+  "addendum": "docs/F13.3_ADENDA.md",
+  "addendum_sha256": "93f303f7f836aaf29bfc36840021e79f2a6c38044e4d223950bd52a22ae09402",
+  "script": "backend/scripts/f13_3_validation.py",
+  "script_sha256": "cfb6a612dcb1b3e4f80ca596660579f76b5eed97a70e35b364904f9693d6bf1c",
+  "results_sha256": "06963c24d1db4275111b11b4bdc78e452432026eba536aa4b1f3af0b37a29842",
+  "log": "docs/evidence/f13/f13_3_validation.log",
+  "log_sha256": "e552ff26dcb47742a90f5c3bec7a8982cde3442d35090b24da3a4c55595b4204",
+  "blocked_ids": [
+    "F13-REP-01",
+    "F13-REP-02",
+    "F13-REP-03"
+  ],
+  "blocker": "El constructor F10 de informes hardcodea procedencia sintetica y no ingiere WAV real; validar informes/exportaciones reales requiere cambio de contrato/produccion autorizado.",
+  "limitations": [
+    "REP-01..03 parciales: informes/exportaciones validados sobre F10; no se emitio un informe real con procedencia correcta.",
+    "SYNC-02: oraculo directo en subconjunto determinista de 96 clips (segmento 8192); max directo 0,0065 muestras. El retardo inyectado en clip completo alcanza 0,195 muestras por borde/padding; se registra como limitacion de medida.",
+    "DSP-04: metrica aclarada en F13.3_ADENDA; error absoluto max 4,24e-11 y p95 relativo 2,49e-13 en bins significativos.",
+    "SYNC-01 real: compatibilidad con SciPy resample_poly; la independencia antialias es la prueba sintetica F13.2.",
+    "Etiquetas de condicion no usadas para rendimiento; el bootstrap usa pseudo-etiquetas por SHA-256 de signal_id.",
+    "Sin validacion fisica ni metrologica; niveles dBFS."
+  ],
+  "harness_revisions": 2,
+  "final_run": 3,
+  "algorithm_threshold_changes": 0,
+  "retained_data_used": true,
+  "labels_used_for_performance": false
+}

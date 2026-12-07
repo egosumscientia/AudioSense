@@ -1,0 +1,33 @@
+processed 100/960
+processed 200/960
+processed 300/960
+processed 400/960
+processed 500/960
+processed 600/960
+processed 700/960
+processed 800/960
+processed 900/960
+{
+  "summary": {
+    "total": 26,
+    "passed": 23,
+    "partial": 3,
+    "failed": 0,
+    "partial_ids": [
+      "F13-REP-01",
+      "F13-REP-02",
+      "F13-REP-03"
+    ],
+    "failed_ids": []
+  },
+  "resources": {
+    "wall_s": 129.3934112910065,
+    "rss_bytes": 246218752,
+    "disk_written_bytes": 0,
+    "budget": {
+      "wall_s": 1800,
+      "rss_bytes": 4294967296,
+      "disk_bytes": 5368709120
+    }
+  }
+}
