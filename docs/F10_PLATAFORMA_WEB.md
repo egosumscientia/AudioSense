@@ -49,9 +49,9 @@
 | Pruebas focalizadas | 38/38 |
 | Comprobaciones de subfases | 6/6 evidencias |
 | Persistencia PostgreSQL | 8/8 comprobaciones |
-| Build y flujos de navegador | build correcto; 6/6 flujos; 0 errores |
+| Build y flujos de navegador | Next 15.5.29; 6/6 flujos; 0 errores |
 | Fidelidad PDF/CSV | 23/23 comprobaciones |
-| Seguridad de dependencias | 1 alta resuelta; 1 crítica residual documentada |
+| Seguridad de dependencias | 0 altas y 0 críticas (npm audit) |
 | PDF Unicode | Noto Sans/Math (SIL OFL 1.1); 0,6–1,2 MB |
 | Comprobaciones integrales | 23/23 |
 | Dashboard p50/p95 | 1,608 / 1,786 ms |
@@ -83,7 +83,7 @@ Los tiempos son de software en memoria y no representan latencia de red ni de un
 5. Build de producción y seis flujos verificados en Chromium headless; sin auditor axe/WAVE ni prueba en Safari/Firefox/móvil.
 6. El PDF usa Noto Sans/Math (SIL OFL 1.1), gráficos vectoriales de una señal por activo y no está firmado digitalmente.
 7. La latencia medida no incluye red ni hardware.
-8. `next@14.2.35` mantiene una crítica de paquete; corregirla exige Next 16.5.1 (migración mayor no autorizada).
+8. Next 15.5.29 es rama de mantenimiento/backport; no se migró a Next 16 porque no era necesario para eliminar las vulnerabilidades.
 
 ## 7. Fuera de alcance
 

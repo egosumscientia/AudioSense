@@ -3,11 +3,10 @@
   "package_manager": "npm",
   "manifest": "frontend/package.json",
   "lockfile": "frontend/package-lock.json",
-  "lockfile_created_in_verification": true,
-  "lockfile_sha256": "76d829d7c3f575e80f0d5b46f8aaf86d1181b31aa5638147ef1f55fea9521c7e",
+  "lockfile_sha256": "173edcc831590cfa953a948932ede28bfd6ab1b9def2fbf7bc7a4f7913785de0",
   "declared_dependencies": {
     "autoprefixer": "^10.4.21",
-    "next": "14.2.35",
+    "next": "15.5.29",
     "postcss": "8.5.34",
     "react": "18.2.0",
     "react-dom": "18.2.0",
@@ -18,15 +17,15 @@
     "postcss": "8.5.34"
   },
   "install": {
-    "command": "npm install",
+    "command": "npm ci",
     "status": "ok"
   },
   "build": {
     "command": "npm run build",
     "status": "ok",
-    "next": "14.2.35",
+    "next": "15.5.29",
     "route": "/",
-    "first_load_js_kb": 206
+    "first_load_js_kb": 226
   },
   "browser": {
     "engine": "Chromium (Playwright)",
@@ -67,8 +66,8 @@
         "step": "F10.6 plano",
         "ok": true,
         "svg": 1,
-        "live": "pump-01 movido a (350, 56)",
-        "before": "Activos, zona, posición y estadoActivoZonaXYEstadoHistóricoBomba centrifugaZona A34056Sin conexiónAbrirVentilador de tiroZona A4856En líneaAbrirCompresor de tornilloZona B67280DegradadoAbrirMotor de lineaZona B270272En líneaAbrir"
+        "live": "pump-01 movido a (370, 56)",
+        "before": "Activos, zona, posición y estadoActivoZonaXYEstadoHistóricoBomba centrifugaZona A36056Sin conexiónAbrirVentilador de tiroZona A4856En líneaAbrirCompresor de tornilloZona B67280DegradadoAbrirMotor de lineaZona B270272En líneaAbrir"
       }
     ],
     "console_errors": [],
@@ -88,8 +87,8 @@
       "low": 0,
       "moderate": 0,
       "high": 0,
-      "critical": 1,
-      "total": 1
+      "critical": 0,
+      "total": 0
     },
     "evidence": "docs/evidence/f10/f10_security.json"
   },

@@ -167,7 +167,7 @@ No se encontraron errores dimensionales en RMS, potencia media, integral PSD, Pa
 - **Contratos:** procedencia sintética, unidades dBFS no SPL, alarmas `measurement_change`, consultas deterministas, informes reproducibles y exportación fiel.
 - **Aislamiento:** el dominio e informes de `app/industrial` no importan FastAPI, SQLAlchemy, Docker ni `app.reference`; el adaptador `repository.py` usa SQLAlchemy y PostgreSQL. Sin CAD, hardware ni dependencias entre repositorios.
 - **Métricas:** 4 activos, 8 sensores, 144 lecturas, 11 alarmas; dashboard p95 1,755 ms; histórico p95 7,870 ms; informe p95 4,281 ms.
-- **Verificación posterior:** build Next 14.2.35 y seis flujos en Chromium sin errores; persistencia PostgreSQL 8/8; PDF Unicode con señal y evidencia 23/23. No se introducen nuevos estimadores; los gráficos son visualización determinista y las fuentes Noto Sans/Math se usan bajo SIL OFL 1.1.
+- **Verificación posterior:** build Next 15.5.29 y seis flujos en Chromium sin errores; persistencia PostgreSQL 8/8; PDF Unicode con señal y evidencia 23/23. No se introducen nuevos estimadores; los gráficos son visualización determinista y las fuentes Noto Sans/Math se usan bajo SIL OFL 1.1.
 - **Limitación:** datos sintéticos, sin calibración instrumental; comparaciones descriptivas, no diagnóstico.
 
 ## 16. Conclusión

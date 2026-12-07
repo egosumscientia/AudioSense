@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.4.2 (F10 ratificada; seguridad de dependencias y PDF Unicode verificados) |
+| Versión | 0.4.3 (F10 ratificada; Next 15.5.29 sin vulnerabilidades altas/críticas y PDF Unicode) |
 | Fecha | 2026-12-07 |
-| Línea base | `f0fbf76` (rama `main`) |
+| Línea base | `303b575` (rama `main`) |
 | Estado | Documento rector vigente |
 | Alcance | AudioSense Industrial, todas las fases C01–C03 y F04–F15, exclusivamente software |
 | Autoridad | Este documento prevalece sobre planes parciales; los cambios requieren control de versiones |
@@ -370,7 +370,7 @@ Estas extensiones no forman parte de F04–F15 y no deben introducir dependencia
 | F06.4 | Completado | No aplica | Autoencoder oficial DCASE 2022: 0/4 familias cumplen; no supera a F06.3 (`docs/F06.4_EVALUACION_AUTOENCODER_DCASE.md`) |
 | F08 | Completado | Aceptado | Laboratorio virtual, sensores simulados, adquisición y alarmas deterministas (`docs/ACEPTACION_F08.md`) |
 | F09 | Completado | Aceptado | Edge: buffer acotado, secuenciación, salud, persistencia y recuperación; 5 escenarios y 15 pruebas (`docs/ACEPTACION_F09.md`) |
-| F10 | Completado | Aceptado y ratificado | Plataforma web completa; Next 14.2.35; PostgreSQL; PDF Unicode con señales; 38 pruebas; 1 crítica de Next documentada (`docs/ACEPTACION_F10.md`) |
+| F10 | Completado | Aceptado y ratificado | Plataforma web completa; Next 15.5.29; PostgreSQL; PDF Unicode con señales; 38 pruebas; 0 vulnerabilidades altas/críticas (`docs/ACEPTACION_F10.md`) |
 | F11–F13 | Planificado | No iniciada | Línea comercial: dependencias F08/F09/F10, sin requisito F06/F07 |
 | F14 | Planificado (investigación) | No iniciada | Línea científica; requiere F13 y evidencia longitudinal; no bloquea F15 |
 | F15 | Planificado | No iniciada | Línea comercial: F13 + F11 + F12; no requiere F14 |
@@ -379,6 +379,6 @@ Estas extensiones no forman parte de F04–F15 y no deben introducir dependencia
 
 **Línea de investigación:** F06 no aceptada; F07 y F14 permanecen planificadas como I+D. La pregunta, resultados negativos, hipótesis y patrimonio se conservan en `docs/F06_LINEA_INVESTIGACION.md`. Su aceptación no bloquea la línea comercial.
 
-La aceptación formal de C01–C03 habilitó F04, la de F04 habilitó F05 y la de F05 habilitó F08 y F06. F08 y F09 quedaron aceptadas y F09 habilitó F10. F10 está aceptada y ratificada tras la verificación de frontend, PostgreSQL, seguridad de dependencias y PDF Unicode; habilita F11, F12 y F13. La verificación se documenta en `docs/F10_VERIFICACION_CONSOLIDACION.md`. F06 no se declara aceptada porque sus criterios pre-registrados de detección no se cumplieron; F06.1 documenta causas, F06.2 aporta un banco independiente, F06.3 ejecuta la confirmación personalizada y F06.4 compara el AE oficial, sin que ninguna alcance los criterios. F07 no se inicia. Ninguna fase posterior puede declararse iniciada por conveniencia de calendario; solo por cumplimiento de dependencias y criterios verificables, incluida la trazabilidad científica de la sección 5.6.
+La aceptación formal de C01–C03 habilitó F04, la de F04 habilitó F05 y la de F05 habilitó F08 y F06. F08 y F09 quedaron aceptadas y F09 habilitó F10. F10 está aceptada y ratificada tras la verificación de frontend, PostgreSQL, migración de seguridad a Next 15.5.29 y PDF Unicode; habilita F11, F12 y F13. La verificación se documenta en `docs/F10_VERIFICACION_CONSOLIDACION.md`. F06 no se declara aceptada porque sus criterios pre-registrados de detección no se cumplieron; F06.1 documenta causas, F06.2 aporta un banco independiente, F06.3 ejecuta la confirmación personalizada y F06.4 compara el AE oficial, sin que ninguna alcance los criterios. F07 no se inicia. Ninguna fase posterior puede declararse iniciada por conveniencia de calendario; solo por cumplimiento de dependencias y criterios verificables, incluida la trazabilidad científica de la sección 5.6.
 
 Todas las fases se ejecutan en modalidad **exclusivamente software**. Las limitaciones de validación física de la sección 5.5 se mantienen vigentes y no bloquean la ejecución ni la aceptación. La validación instrumental e industrial podrá incorporarse cuando existan sensores, banco de ensayo o dispositivos disponibles, sin alterar las dependencias ni los criterios de aceptación software aquí definidos. La fundamentación científica externa y la trazabilidad bibliográfica de la sección 5.6 son requisitos permanentes de aceptación.

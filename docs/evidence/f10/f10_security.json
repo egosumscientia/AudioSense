@@ -264,15 +264,18 @@
       }
     ]
   },
-  "applied": {
-    "next": "14.0.0 -> 14.2.35 (patch/minor dentro de 14.x)",
-    "postcss": "override 8.5.34; next nested postcss 8.4.31 -> 8.5.34",
-    "commands": [
-      "npm install next@14.2.35 --save-exact",
-      "npm install (override postcss)"
-    ],
+  "migration": {
+    "authorized_major": true,
+    "from": "next@14.0.0",
+    "to": "next@15.5.29",
+    "selection_rationale": "15.5.29 es la version estable de la rama de mantenimiento/backport; npm audit queda en cero. No se asume que 16.5.1 sea necesaria.",
+    "react": "18.2.0 sin cambios; compatible con el peer range de Next 15.5.29",
+    "react_dom": "18.2.0 sin cambios",
+    "node": "26.14.0 (engines >=20)",
+    "typescript": "5.9.3 sin cambios",
+    "postcss_override": "8.5.34 retenido: next@15.5.29 sigue declarando postcss 8.4.31",
     "audit_fix_force_used": false,
-    "major_migration": false
+    "major_16_migration": false
   },
   "final": {
     "vulnerabilities": {
@@ -280,203 +283,34 @@
       "low": 0,
       "moderate": 0,
       "high": 0,
-      "critical": 1,
-      "total": 1
+      "critical": 0,
+      "total": 0
     },
     "postcss": [],
-    "next": [
-      {
-        "title": "Next.js self-hosted applications vulnerable to DoS via Image Optimizer remotePatterns configuration",
-        "url": "https://github.com/advisories/GHSA-9g9p-9gw9-jx7f",
-        "severity": "moderate",
-        "cvss": 5.9
-      },
-      {
-        "title": "Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components",
-        "url": "https://github.com/advisories/GHSA-h25m-26qc-wcjf",
-        "severity": "high",
-        "cvss": 7.5
-      },
-      {
-        "title": "Next.js: HTTP request smuggling in rewrites",
-        "url": "https://github.com/advisories/GHSA-ggv3-7p47-pfv8",
-        "severity": "moderate",
-        "cvss": 0
-      },
-      {
-        "title": "Next.js: Unbounded next/image disk cache growth can exhaust storage",
-        "url": "https://github.com/advisories/GHSA-3x4c-7xq6-9pq8",
-        "severity": "moderate",
-        "cvss": 0
-      },
-      {
-        "title": "Next.js has a Denial of Service with Server Components",
-        "url": "https://github.com/advisories/GHSA-q4gf-8mx6-v5v3",
-        "severity": "high",
-        "cvss": 7.5
-      },
-      {
-        "title": "Next.js Vulnerable to Denial of Service with Server Components",
-        "url": "https://github.com/advisories/GHSA-8h8q-6873-q5fj",
-        "severity": "high",
-        "cvss": 7.5
-      },
-      {
-        "title": "Next.js's Middleware / Proxy redirects can be cache-poisoned",
-        "url": "https://github.com/advisories/GHSA-3g8h-86w9-wvmq",
-        "severity": "low",
-        "cvss": 3.7
-      },
-      {
-        "title": "Next.js vulnerable to cross-site scripting in App Router applications using CSP nonces",
-        "url": "https://github.com/advisories/GHSA-ffhc-5mcf-pf4q",
-        "severity": "moderate",
-        "cvss": 4.7
-      },
-      {
-        "title": "Next.js vulnerable to cache poisoning via collisions in React Server Component cache-busting",
-        "url": "https://github.com/advisories/GHSA-vfv6-92ff-j949",
-        "severity": "low",
-        "cvss": 3.7
-      },
-      {
-        "title": "Next.js has cross-site scripting in beforeInteractive scripts with untrusted input",
-        "url": "https://github.com/advisories/GHSA-gx5p-jg67-6x7h",
-        "severity": "moderate",
-        "cvss": 6.1
-      },
-      {
-        "title": "Next.js has a Denial of Service in the Image Optimization API",
-        "url": "https://github.com/advisories/GHSA-h64f-5h5j-jqjh",
-        "severity": "moderate",
-        "cvss": 5.9
-      },
-      {
-        "title": "Next.js vulnerable to server-side request forgery in applications using WebSocket upgrades",
-        "url": "https://github.com/advisories/GHSA-c4j6-fc7j-m34r",
-        "severity": "high",
-        "cvss": 8.6
-      },
-      {
-        "title": "Next.js vulnerable to cache poisoning in React Server Component responses",
-        "url": "https://github.com/advisories/GHSA-wfc6-r584-vfw7",
-        "severity": "moderate",
-        "cvss": 5.4
-      },
-      {
-        "title": "Next.js has a Middleware / Proxy bypass in Pages Router applications using i18n",
-        "url": "https://github.com/advisories/GHSA-36qx-fr4f-26g5",
-        "severity": "high",
-        "cvss": 7.5
-      },
-      {
-        "title": "Next.js: Denial of Service in App Router using Server Actions",
-        "url": "https://github.com/advisories/GHSA-m99w-x7hq-7vfj",
-        "severity": "high",
-        "cvss": 0
-      },
-      {
-        "title": "Next.js: Server-Side Request Forgery in Server Actions on custom servers",
-        "url": "https://github.com/advisories/GHSA-89xv-2m56-2m9x",
-        "severity": "high",
-        "cvss": 0
-      },
-      {
-        "title": "Next.js: Cache confusion of response bodies for requests with bodies",
-        "url": "https://github.com/advisories/GHSA-68g3-v927-f742",
-        "severity": "moderate",
-        "cvss": 0
-      },
-      {
-        "title": "Next.js: Cache confusion of response bodies for requests with bodies containing invalid UTF-8 byte sequences",
-        "url": "https://github.com/advisories/GHSA-4633-3j49-mh5q",
-        "severity": "moderate",
-        "cvss": 0
-      },
-      {
-        "title": "Next.js: Unbounded Server Action payload in Edge runtime",
-        "url": "https://github.com/advisories/GHSA-4c39-4ccg-62r3",
-        "severity": "moderate",
-        "cvss": 0
-      },
-      {
-        "title": "Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname",
-        "url": "https://github.com/advisories/GHSA-p9j2-gv94-2wf4",
-        "severity": "high",
-        "cvss": 0
-      },
-      {
-        "title": "Next.js: Unauthenticated disclosure of internal Server Function endpoints",
-        "url": "https://github.com/advisories/GHSA-955p-x3mx-jcvp",
-        "severity": "moderate",
-        "cvss": 0
-      },
-      {
-        "title": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers",
-        "url": "https://github.com/advisories/GHSA-p293-qw3h-jr36",
-        "severity": "critical",
-        "cvss": 9
-      },
-      {
-        "title": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used",
-        "url": "https://github.com/advisories/GHSA-2xp9-vwfh-vxw4",
-        "severity": "critical",
-        "cvss": 0
-      },
-      {
-        "title": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used",
-        "url": "https://github.com/advisories/GHSA-2464-fhr4-w9xw",
-        "severity": "critical",
-        "cvss": 0
-      },
-      {
-        "title": "Next.js: Denial of Service in App Router using Server Actions",
-        "url": "https://github.com/advisories/GHSA-p3m5-59mp-jv5r",
-        "severity": "high",
-        "cvss": 0
-      },
-      {
-        "title": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses",
-        "url": "https://github.com/advisories/GHSA-pc58-hwjq-p385",
-        "severity": "moderate",
-        "cvss": 0
-      }
-    ],
-    "residual": [
-      "next@14.2.35 sigue marcado critico por avisos que solo se corrigen en next@16.5.1 (migracion mayor no autorizada)."
-    ]
+    "next": [],
+    "residual": []
   },
-  "effective_impact": {
-    "used_features": [
-      "App Router estatico",
-      "cliente React",
-      "fetch al backend"
-    ],
-    "not_used": [
-      "next/image",
-      "middleware",
-      "server actions",
-      "rewrites",
-      "custom server",
-      "i18n routing",
-      "WebSocket upgrades"
-    ],
-    "assessment": "Los avisos de RCE de Image Optimization, middleware/i18n y Server Actions no son alcanzables por las funciones usadas. Persisten vectores de DoS/cache poisoning si el servidor Next se expone a una red no confiable; el despliegue previsto es local y sin exposicion publica.",
-    "residual_risk": "Critico de paquete; impacto efectivo limitado a disponibilidad/cache en despliegues autoalojados expuestos."
+  "official_checks": {
+    "npm_audit": "0 vulnerabilidades (info/low/moderate/high/critical)",
+    "next_upgrade_guide": "https://nextjs.org/docs/app/guides/upgrading/version-15",
+    "next_dist_tag": "backport = 15.5.29; latest = 16.5.1 (no usado)",
+    "engines": "node ^18.18.0 || ^19.8.0 || >=20.0.0",
+    "peer_react": "^18.2.0 || ^19.0.0",
+    "advisory_source": "GitHub Advisory Database consumida por npm audit"
   },
   "build": {
     "command": "npm run build",
     "status": "ok",
-    "next": "14.2.35",
-    "first_load_js_kb": 206
+    "next": "15.5.29",
+    "first_load_js_kb": 226
   },
   "tests": {
     "browser": "6/6 flujos; 0 errores de consola; 0 peticiones fallidas",
     "focused_python": 38
   },
   "limitations": [
-    "No se realizo migracion mayor a Next 16; queda pendiente de autorizacion.",
-    "No se probo en un entorno expuesto a Internet.",
-    "npm audit no sustituye un analisis de seguridad formal."
+    "Next 15.5.29 pertenece a la rama de mantenimiento/backport; no es la latest 16.x.",
+    "No se realizo migracion a Next 16; no es necesaria para el objetivo de seguridad.",
+    "npm audit no sustituye un analisis formal de seguridad."
   ]
 }

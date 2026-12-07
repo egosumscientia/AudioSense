@@ -1,5 +1,5 @@
 {
-  "baseline": "f0fbf76",
+  "baseline": "303b575",
   "evidence_files": {
     "f10_1_dashboard.json": {
       "sha256": "c0327bb1a6838d2aa8ed2babb905b4ead174dd2366ada12c4b38bb7dca6e79fb",
@@ -34,11 +34,11 @@
       "all_checks_pass": true
     },
     "f10_frontend_build.json": {
-      "sha256": "f1a79112a78adcc39ff7fa5eca5b35dd8f5ddfddfaf430f81968d7813906656d",
+      "sha256": "e0847aeac989572300ca39b7bd87849a227a014de47f94328c9df00d66248dea",
       "all_checks_pass": true
     },
     "f10_security.json": {
-      "sha256": "dfa2e3729b0437f1360f191d91817aa944a7644a02b49bbe69481d55c2128e13",
+      "sha256": "47fe6dd56ff2762a677e3c354d792e4c31e30772e14a92c5dd131990e715510c",
       "all_checks_pass": true
     }
   },

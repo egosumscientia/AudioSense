@@ -3,8 +3,8 @@
 | Campo | Valor |
 |---|---|
 | Fecha | 2026-12-07 |
-| Línea base | `f0fbf76` |
-| Plan rector | `docs/PLAN_MAESTRO_AUDIOSENSE.md` v0.4.2 |
+| Línea base | `303b575` |
+| Plan rector | `docs/PLAN_MAESTRO_AUDIOSENSE.md` v0.4.3 |
 | Evidencia | `docs/evidence/f10/f10_frontend_build.json`, `f10_persistence.json`, `f10_security.json`, `f10_pdf_fidelity.json`, `f10_validation.json` |
 | Resultado | **F10 ratificada** en alcance software |
 
@@ -16,7 +16,7 @@
 | Persistencia SQLite sustituía a PostgreSQL | El repositorio F10 usaba `sqlite3` aunque el Plan exige PostgreSQL | Adaptador SQLAlchemy con PostgreSQL en runtime; SQLite solo en pruebas y modo offline explícito |
 | PDF sin señal fuente ni evidencia explícita | El generador solo emitía tablas de texto | Se añadieron evidencia, señales representativas, forma de onda y espectro vectoriales |
 | Lock de frontend ausente | `.gitignore` excluía `frontend/package-lock.json` | Se generó y versionó el lock para builds reproducibles |
-| Dependencias vulnerables | `next@14.0.0` y `postcss@8.4.31` anidado | Next 14.2.35 y override PostCSS 8.5.34 |
+| Dependencias vulnerables | `next@14.0.0` y `postcss@8.4.31` anidado | Next 15.5.29 y override PostCSS 8.5.34 |
 | PDF sin Unicode | Helvetica estándar y normalización ASCII | Fuentes Noto Sans/Math embebidas y ToUnicode |
 
 No se reabrieron funcionalidades ya verificadas ni se cambió el DSP, F06/F07/F14 o los contratos de datos.
@@ -25,7 +25,7 @@ No se reabrieron funcionalidades ya verificadas ni se cambió el DSP, F06/F07/F1
 
 - Gestor: npm 11.21.3; manifiesto `frontend/package.json`; lock `frontend/package-lock.json`.
 - Instalación: 142 paquetes.
-- Build: `npm run build` con Next.js 14.2.35; ruta `/`; 206 kB de First Load JS.
+- Build: `npm run build` con Next.js 15.5.29; ruta `/`; 226 kB de First Load JS.
 - Verificación en Chromium headless (Playwright), 1440 × 1000:
   - F10.1 dashboard: 4 activos y 2 SVG de señal/espectro.
   - F10.2 históricos: 25 filas y paginación.
@@ -34,7 +34,7 @@ No se reabrieron funcionalidades ya verificadas ni se cambió el DSP, F06/F07/F1
   - F10.5 exportación: descarga CSV y PDF.
   - F10.6 plano: movimiento por teclado y región `aria-live`.
 - 0 errores de consola y 0 peticiones fallidas.
-- `npm audit` final: 0 altas y 1 crítica residual en Next 14.2.35; detalle en `docs/F10_SEGURIDAD_DEPENDENCIAS.md`.
+- `npm audit` final: 0 vulnerabilidades altas ni críticas; Next 15.5.29; detalle en `docs/F10_SEGURIDAD_DEPENDENCIAS.md`.
 - Capturas en `/Volumes/ADATA-1TB/audiosense/f10/verification/`.
 
 ## 3. Persistencia PostgreSQL
@@ -71,7 +71,7 @@ Los tiempos son de software local y no incluyen red ni hardware.
 1. Datos y sensores sintéticos; sin calibración ni validación instrumental.
 2. PostgreSQL local; sin alta disponibilidad, replicación ni pruebas de carga.
 3. Navegador verificado solo en Chromium headless; sin Safari, Firefox, móvil ni auditor axe/WAVE.
-4. `npm audit` mantiene 1 vulnerabilidad crítica en Next 14.2.35; la corrección disponible es Next 16.5.1 (migración mayor no autorizada). El impacto efectivo se limita a DoS/caché en despliegues expuestos. La vulnerabilidad alta de PostCSS quedó resuelta.
+4. `npm audit` queda en cero altas y críticas con Next 15.5.29. Se mantiene en la rama de mantenimiento/backport; no se migró a Next 16 porque no era necesario.
 5. PDF con Helvetica estándar y texto ASCII; sin firma digital.
 6. Las alarmas y comparaciones siguen siendo descriptivas, no diagnóstico.
 

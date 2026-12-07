@@ -1,6 +1,6 @@
 {
   "f10": "validation",
-  "baseline": "f0fbf76",
+  "baseline": "303b575",
   "checks": {
     "all_wave_evidence_passes": true,
     "six_waves_present": true,
@@ -10,9 +10,9 @@
     "browser_six_flows": true,
     "browser_no_console_errors": true,
     "browser_no_failed_requests": true,
-    "security_high_resolved": true,
+    "security_zero_high_critical": true,
     "security_no_force": true,
-    "security_residual_documented": true,
+    "security_next_15_backport": true,
     "wave_plan_tests_33": true,
     "dashboard_4_assets": true,
     "history_144": true,
@@ -46,7 +46,8 @@
     "frontend_build": "ok",
     "browser_flows": 6,
     "security_high": 0,
-    "security_critical": 1
+    "security_critical": 0,
+    "next_version": "15.5.29"
   },
   "integrated_flow": {
     "dashboard": {
@@ -101,39 +102,39 @@
   "timings": {
     "dashboard": {
       "repeats": 20,
-      "p50_ms": 1.543,
-      "p95_ms": 1.684,
-      "max_ms": 1.762
+      "p50_ms": 1.644,
+      "p95_ms": 1.831,
+      "max_ms": 2.018
     },
     "history": {
       "repeats": 20,
-      "p50_ms": 6.788,
-      "p95_ms": 7.355,
-      "max_ms": 20.785
+      "p50_ms": 7.105,
+      "p95_ms": 7.986,
+      "max_ms": 21.682
     },
     "report": {
       "repeats": 20,
-      "p50_ms": 3.964,
-      "p95_ms": 4.145,
-      "max_ms": 4.885
+      "p50_ms": 3.838,
+      "p95_ms": 4.107,
+      "max_ms": 4.808
     },
     "csv": {
       "repeats": 20,
-      "p50_ms": 0.041,
-      "p95_ms": 0.045,
-      "max_ms": 0.065
+      "p50_ms": 0.038,
+      "p95_ms": 0.042,
+      "max_ms": 0.058
     },
     "pdf": {
       "repeats": 20,
-      "p50_ms": 3.072,
-      "p95_ms": 3.321,
-      "max_ms": 3.63
+      "p50_ms": 2.903,
+      "p95_ms": 3.057,
+      "max_ms": 3.325
     },
     "plan": {
       "repeats": 20,
-      "p50_ms": 1.651,
-      "p95_ms": 1.73,
-      "max_ms": 2.18
+      "p50_ms": 1.707,
+      "p95_ms": 1.789,
+      "max_ms": 2.129
     }
   },
   "scientific_sources": [
@@ -160,12 +161,11 @@
     "Las alarmas indican cambios medibles, no diagnosticos.",
     "PostgreSQL local; sin alta disponibilidad ni replicacion.",
     "Navegador verificado en Chromium headless; sin auditor axe/WAVE.",
-    "npm audit mantiene 1 vulnerabilidad critica en next@14.2.35; la correccion exige next@16.5.1 (migracion mayor no autorizada).",
-    "Impacto residual de la critica: DoS/cache en despliegues autoalojados expuestos; no se usan image optimizer, middleware, Server Actions, rewrites ni i18n.",
+    "Next 15.5.29 elimina las vulnerabilidades altas y criticas; no se migro a Next 16.",
     "Sin Docker, hardware ni dependencias entre repositorios."
   ],
   "manifest": {
-    "baseline": "f0fbf76",
+    "baseline": "303b575",
     "evidence_files": {
       "f10_1_dashboard.json": {
         "sha256": "c0327bb1a6838d2aa8ed2babb905b4ead174dd2366ada12c4b38bb7dca6e79fb",
@@ -200,11 +200,11 @@
         "all_checks_pass": true
       },
       "f10_frontend_build.json": {
-        "sha256": "f1a79112a78adcc39ff7fa5eca5b35dd8f5ddfddfaf430f81968d7813906656d",
+        "sha256": "e0847aeac989572300ca39b7bd87849a227a014de47f94328c9df00d66248dea",
         "all_checks_pass": true
       },
       "f10_security.json": {
-        "sha256": "dfa2e3729b0437f1360f191d91817aa944a7644a02b49bbe69481d55c2128e13",
+        "sha256": "47fe6dd56ff2762a677e3c354d792e4c31e30772e14a92c5dd131990e715510c",
         "all_checks_pass": true
       }
     },
