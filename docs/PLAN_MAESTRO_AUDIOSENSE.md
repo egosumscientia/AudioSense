@@ -458,7 +458,8 @@ Estas extensiones no forman parte de F04–F15 y no deben introducir dependencia
 | F09.0 | Completado | Aceptado | Edge original preservado: buffer acotado, secuenciación, salud, persistencia y recuperación; 5 escenarios y 15 pruebas (`docs/ACEPTACION_F09.0.md`) |
 | F09.1 | Completado | Aceptado | Inventario industrial: 196 elementos, esquema JSON, 6 pruebas; C0=2, C1=193, C3=1 (`docs/ACEPTACION_F09.1.md`) |
 | F09.2 | Completado | Aceptado | Contratos de señal/variable/evento, registro versionado, descubrimiento e ingesta sobre F09.0; 11 pruebas (`docs/ACEPTACION_F09.2.md`) |
-| F09.3–F09.8 | En ejecución | No aceptadas | Firmware, comunicaciones, automatización, instrumentación, sincronización y validación integral |
+| F09.3 | Completado | Aceptado | Firmware ESP32-S3 I²S/ADC compilado (ESP-IDF 5.4.5), protocolo ASF1, buffer y reconexión; 6 pruebas (`docs/ACEPTACION_F09.3.md`) |
+| F09.4–F09.8 | En ejecución | No aceptadas | Comunicaciones, automatización, instrumentación, sincronización y validación integral |
 | F10 | Completado | Aceptado y ratificado | Plataforma web completa; Next 15.5.29; PostgreSQL; PDF Unicode con señales; 38 pruebas; 0 vulnerabilidades altas/críticas (`docs/ACEPTACION_F10.md`) |
 | F11 | Completado | Aceptado | Android nativo Kotlin/Compose; 6/6 flujos, 16 pruebas, adquisición F09 y offline (`docs/ACEPTACION_F11.md`) |
 | F12 | Bloqueado | No aceptada | iOS nativo no compilado: sin Xcode ni SDK de simulador; paridad no establecida (`docs/F12_IOS.md`) |

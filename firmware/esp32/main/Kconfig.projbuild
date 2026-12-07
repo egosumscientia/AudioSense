@@ -1,0 +1,54 @@
+menu "AudioSense F09x Edge"
+
+    config F09X_WIFI_SSID
+        string "Wi-Fi SSID"
+        default ""
+        help
+            Red Wi-Fi de laboratorio. No se versionan credenciales.
+
+    config F09X_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+        help
+            Contrasena Wi-Fi de laboratorio. No se versiona.
+
+    config F09X_SERVER_HOST
+        string "Servidor TCP"
+        default "192.168.1.100"
+
+    config F09X_SERVER_PORT
+        int "Puerto TCP"
+        default 9000
+        range 1 65535
+
+    config F09X_SAMPLE_RATE
+        int "Frecuencia de muestreo (Hz)"
+        default 16000
+        range 8000 96000
+
+    config F09X_BLOCK_SAMPLES
+        int "Muestras por bloque"
+        default 256
+        range 32 1024
+
+    config F09X_BUFFER_BLOCKS
+        int "Bloques de buffer acotado"
+        default 8
+        range 2 32
+
+    choice F09X_SOURCE
+        prompt "Fuente de adquisicion"
+        default F09X_SOURCE_I2S
+        config F09X_SOURCE_I2S
+            bool "I2S"
+        config F09X_SOURCE_ADC
+            bool "ADC"
+    endchoice
+
+    config F09X_I2S_CHANNELS
+        int "Canales I2S (1 o 2)"
+        default 2
+        range 1 2
+        depends on F09X_SOURCE_I2S
+
+endmenu

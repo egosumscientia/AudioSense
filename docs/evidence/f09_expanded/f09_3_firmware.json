@@ -1,0 +1,75 @@
+{
+  "phase": "F09.3",
+  "title": "Firmware de referencia ESP32 e interoperabilidad de protocolo",
+  "date": "2026-12-07",
+  "line_base": "83dfee2513a1edc023cc5fb5e95175a2a4574347",
+  "toolchain": {
+    "esp_idf": "v5.4.5",
+    "target": "esp32s3",
+    "compiler": "xtensa-esp32s3-elf-gcc 14.2.0"
+  },
+  "builds": {
+    "i2s": {
+      "path": "firmware/esp32/build/audiosense_f09x_edge.bin",
+      "bytes": 723600,
+      "sha256": "28c4b34d13ebab1b4598088f893bfd98415a7ab7dfa61dc5c28dc7a15d56390d"
+    },
+    "adc": {
+      "path": "firmware/esp32/build_adc/audiosense_f09x_edge.bin",
+      "bytes": 712608,
+      "sha256": "91fd2f6abdb5058ae22cf9ad222bde8f1d227913d532b24c22c67d33a5fd1681"
+    }
+  },
+  "build_commands": [
+    "idf.py -B build -DIDF_TARGET=esp32s3 build",
+    "idf.py -B build_adc -DIDF_TARGET=esp32s3 -DSDKCONFIG=$PWD/build_adc/sdkconfig -DSDKCONFIG_DEFAULTS='sdkconfig.defaults;sdkconfig.adc.defaults' build"
+  ],
+  "tests": {
+    "host_protocol": "6/6",
+    "f09_edge_regression": "15/15"
+  },
+  "protocol": {
+    "magic": "ASF1",
+    "version": 1,
+    "header_bytes": 40,
+    "crc_bytes": 4,
+    "crc_vector": "0xCBF43926",
+    "payload": "float32 LE"
+  },
+  "checks": {
+    "i2s_build": "OK",
+    "adc_build": "OK",
+    "c_config_source_adc": "CONFIG_F09X_SOURCE_ADC=1",
+    "c_python_decode": "OK",
+    "python_c_verify": "OK",
+    "corruption_rejected": true,
+    "magic_rejected": true,
+    "bounded_buffer_overflow_flagged": true,
+    "sequence_and_crc_present": true
+  },
+  "sources": {
+    "firmware/esp32/CMakeLists.txt": "fab966d86459824fa6cfd1d558e4b79ea373653a062deab95157f8ab49cfe776",
+    "firmware/esp32/README.md": "7c40448d8f5ac45df570893151feb9fdd98bf5328d404974b4fbede8e51a5a22",
+    "firmware/esp32/components/f09x_protocol/CMakeLists.txt": "96e85b74ac630328362d70eeae7f8cf9860985e6471861b05114d236981abc9c",
+    "firmware/esp32/components/f09x_protocol/f09x_protocol.c": "00ad21ba38993ee4604f8c77afcf689fac4931cfc28701da833d5378d1607590",
+    "firmware/esp32/components/f09x_protocol/include/f09x_protocol.h": "1156395800962f32a9f1f7ae56a1283722715a73aa9166fcb297e9886529cd2e",
+    "firmware/esp32/main/CMakeLists.txt": "cb56bdd6ffedc4baf581f20559b59ac3cae2fa3e5f3ec4c866ab34a52c2be047",
+    "firmware/esp32/main/Kconfig.projbuild": "4ecdf6d98101b554a3ad2eb220ac640c0c68a480cc3ed0ac9b4c00409d13e0b2",
+    "firmware/esp32/main/f09x_main.c": "3d0b002f87e945cd23cc04154772793cbbb1654c621fddafe6bb37d343cc6ff8",
+    "firmware/esp32/sdkconfig.adc.defaults": "93b2ddb1dfa30e0107e7cc2757d2662c6cca58996089804f8ea9620f9df8ce52",
+    "firmware/esp32/sdkconfig.defaults": "9e0babafb19dfc99d5e474c7e634c9d8e31c4c3cad057d74d15836cd44018e03",
+    "firmware/esp32/test_host/test_protocol.c": "ec4277f273760851179eb5286023b3e483bd01ab6c6f3ce6b8e68c0bc05da158",
+    "backend/app/acquisition/firmware_protocol.py": "7d6dbe3545c1bf002a33d57a0f31e8e94854cad96aa3b0f8134009ea6be8012b",
+    "backend/app/acquisition/adapters/esp32_sim.py": "3194f305f83ca44fa6686f044c9de2dd1730b47d431beec9bc4e5d25ec46699d",
+    "backend/tests/test_f09x_firmware.py": "d99f0ead5097d8aa97444f6155034c35977fb56a591ffdba2a9ea7aa08cf6ea5"
+  },
+  "limitations": [
+    "No se ejecutó en hardware real; solo compilación ESP-IDF y pruebas host.",
+    "No hay validación eléctrica, de pines, relojes ni consumo.",
+    "El firmware no implementa TLS ni autenticación.",
+    "PDM, TDM y ADC multicanal no implementados.",
+    "STM32, RP2040/RP2350, Arduino y Nordic no tienen firmware implementado.",
+    "No se declara C4/C5."
+  ],
+  "accepted_scope": "F09.3 firmware de referencia ESP32-S3 compilado para I2S y ADC, protocolo e interoperabilidad; no se acepta aún F09 ampliada."
+}
