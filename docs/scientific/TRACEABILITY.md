@@ -93,7 +93,7 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 |---|---|---|---|---|
 | [rfc5905] | Offset y retardo NTP, §8 | `app/edge/clock.py: TimeSyncSample, ClockSynchronizer` | `test_ntp_offset_y_retardo_analiticos` | Offset 3.950 ns; retardo 100 ns |
 | [rfc3550] | Jitter de interarribo, §6.4.1 y A.8 | `app/edge/clock.py: JitterEstimator` | `test_jitter_rfc3550_valor_calculado` | Secuencia 0; 0; 0,625; 0,5859375 |
-| [nist_sematech_percentiles] | Percentil por rango cercano, §1.3.5.6 | `app/edge/clock.py: nearest_rank_percentile` | `test_percentil_rango_cercano_nist` | p50=5; p95=10 sobre 1..10 |
+| [nist_handbook151] §7.2.6.2 | Percentil por rango cercano, convención interna | `app/edge/clock.py: nearest_rank_percentile` | `test_percentil_rango_cercano_nist` | p50=5; p95=10 sobre 1..10 |
 | [peterson1961crc], [nist_fips180_4] | CRC32 y SHA-256 | `app/edge/storage.py: _encode_record, _decode_record` | `test_checksums_vectores_conocidos_y_corrupcion` | CRC32("123456789")=0xCBF43926; corrupción detectada |
 | [mohan1992aries], [rfc9110] | Registro previo, recuperación e idempotencia | `app/edge/storage.py: recover, SegmentStore.append` | `test_recuperacion_trunca_cola_y_deduplica` | Cola truncada; replay rechazado; orden preservado |
 | [rfc3550] | Secuencia, duplicado y hueco | `app/edge/clock.py: SequenceTracker` | `test_secuenciador_hueco_y_duplicado` | Hueco 2; duplicado rechazado |
@@ -109,7 +109,7 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 | [welch1947] | Diferencia de medias con varianzas desiguales | `statistics.py: welch_test` | `test_welch_contrastado_con_formula_y_referencia` | t=-1,897367; p=0,107531; gl=5,882353; contraste SciPy |
 | [cohen1988] | d de Cohen con desviación combinada | `statistics.py: cohen_d` | Test de Welch | d=-1,2; etiqueta descriptiva |
 | [nist_handbook151] | Suficiencia por semiancho del IC | `compare_metric` | `test_suficiencia_muestral_se_declara` | n=2 insuficiente; sin conclusión |
-| [nist_sematech_percentiles] | Comparación de bandas y espectros | `app/industrial/compare.py` | `test_comparacion_de_senales_bandas_y_espectros` | 5 bandas; similitud coseno en [0,1] |
+| [smith2007dft] para espectro, coseno interno | Comparación de bandas y espectros | `app/industrial/compare.py` | `test_comparacion_de_senales_bandas_y_espectros` | 5 bandas; similitud coseno en [0,1] |
 | Evidencia F10.3 | 13 comprobaciones numéricas | `scripts/f10_validate.py --wave 3` | `f10_3_analysis.json` | 13/13 verdaderas |
 | F10.4 | Informe reproducible con evidencia, unidades y limitaciones | `app/industrial/reports.py`, `reports.py: report_text_lines` | `test_informe_reproducible_con_evidencias_y_unidades` | SHA-256 estable; 24 señales; idempotente |
 | F10.5 | Exportación fiel CSV/PDF | `app/industrial/export.py` | `test_csv_conserva_unidades_procedencia_y_valores`, `test_pdf_estructura_xref_y_contenido` | Bytes deterministas; xref válido; valores 1e-12 |
@@ -189,6 +189,8 @@ Cada fila vincula una fuente externa con la ecuación implementada, el código, 
 
 ### Cobertura R01 de funciones públicas del núcleo
 
+[AS-VAL-02](AS-VAL-02.md) amplía la trazabilidad de referencias, límites y contrastes mediante [103 filas enlazadas por ID](AS-VAL-02.csv). Los resultados históricos mantienen su alcance original.
+
 Esta tabla cierra la cobertura exigida por R01: cada símbolo público de `backend/app/core/` queda vinculado a una fuente externa, a una composición de métodos ya fundamentados, a un contrato interno o a una declaración explícita de no validación. No se añaden fuentes nuevas ni se alteran resultados.
 
 | Fuente | Ecuación / sección | Implementación | Prueba / evidencia | Resultado |
@@ -200,7 +202,7 @@ Esta tabla cierra la cobertura exigida por R01: cada símbolo público de `backe
 | [smith2007filters] | Filtro de banda del adaptador de audio | `audio.py: apply_band_filter` | `test_audio_processing.py` | Bandas en dBFS; sin invención de nivel |
 | [tzanetakis2002], [smith2007dft], [nist_handbook151] | Composición de características y firmas | `features.py: compute_window_features, build_feature_matrix`; `signatures.py: extract_signature, feature_vector, feature_matrix, summarize_signatures` | `test_features.py`, `test_signatures.py` | Composición de métodos ya fundamentados; sin estimador nuevo |
 | [liu2008], [ledoit2004], [niculescu2005] | Entrenamiento, puntuación y calibración de detectores | `training.py: train_model, train_from_source`; `detection.py: Detector, fit_detector, validation_scores`; `anomaly.py: score_window` | `test_detection.py`, `test_core_training.py`, F06 | Reproducible; detección MIMII no aceptada (0/4) |
-| [nist_sematech_percentiles] | Umbral por percentil configurable | `detection.py: calibrate_threshold` | `test_detection.py` | Umbral monótono; no es probabilidad de fallo |
+| [nist_handbook151] §7.2.6.2 | Umbral por percentil configurable | `detection.py: calibrate_threshold` | `test_detection.py` | Umbral monótono; no es probabilidad de fallo |
 | Sin fuente externa | Estandarización robusta mediana/IQR | `detection.py: RobustStandardizer` | Pruebas de contrato F06 | **No validado**; heurística interna de preprocesado |
 | [smith2007dft] | STFT y agregación logarítmica por bandas | `timefreq.py: log_band_spectrogram` | `test_timefreq.py` | STFT fundamentado; agregación por bandas interna, sin fuente externa específica |
 | Fuentes del núcleo (composición) | Orquestación del análisis acústico | `audio.py: analyze_window, analyze_signal, analyze_audio_bytes`; `features.py: ensure_feature_vector` | `test_core_audio.py`, `test_audio_processing.py` | No introduce estimador nuevo |

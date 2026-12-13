@@ -9,7 +9,8 @@
     ],
     "redistribution": "Solo se incluyen documentos completos cuando la licencia autoriza su redistribucion; el resto se registra como ficha y referencia.",
     "software_documentation": "SciPy se usa solo como contraste numerico y referencia de implementacion; no sustituye la fundamentacion cientifica.",
-    "verification": "Metadatos verificados contra fuentes oficiales o indices academicos el 2026-12-07."
+    "verification": "Metadatos verificados contra fuentes oficiales o indices academicos el 2026-12-07.",
+    "verification_as_val_02": "2026-12-13. Ver AS-VAL-02.md para alcance, alias, comprobación de identificadores y límites de acceso."
   },
   "schema_version": "1.0.0",
   "sources": [
@@ -255,7 +256,11 @@
         "regresion lineal"
       ],
       "venue": "National Institute of Standards and Technology",
-      "year": 2012
+      "year": 2012,
+      "aliases": [
+        "nist_sematech_percentiles"
+      ],
+      "percentiles_url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc262.htm"
     },
     {
       "authors": [
@@ -291,7 +296,7 @@
       "sha256": null,
       "title": "AES17-2020: AES standard method for digital audio engineering - Measurement of digital audio equipment",
       "type": "technical_standard",
-      "url": "https://www.aes.org/publications/standards/search.cfm?docID=21",
+      "url": "https://aes.org/publications/standards-store/?id=21",
       "used_for": [
         "definicion dBFS relativa a sinusoide a escala completa",
         "nivel digital"
@@ -312,7 +317,7 @@
       "sha256": null,
       "title": "IEEE Std 519-2022: IEEE Standard for Harmonic Control in Electric Power Systems",
       "type": "technical_standard",
-      "url": "https://standards.ieee.org/ieee/519/11811/",
+      "url": "https://standards.ieee.org/ieee/519/10677/",
       "used_for": [
         "definicion conceptual de THD",
         "armonicos hasta orden configurable"
@@ -914,7 +919,7 @@
       "sha256": null,
       "title": "ISO 16063-1: Methods for the calibration of vibration and shock transducers — Part 1: Basic concepts",
       "type": "technical_standard",
-      "url": null,
+      "url": "https://www.iso.org/standard/25043.html",
       "used_for": [
         "modelo de transductor de vibracion",
         "sensibilidad",
@@ -1048,27 +1053,6 @@
       "venue": "ACM Transactions on Database Systems",
       "volume": "17",
       "year": 1992
-    },
-    {
-      "authors": [
-        "NIST/SEMATECH"
-      ],
-      "doi": "10.18434/M32189",
-      "id": "nist_sematech_percentiles",
-      "license": "NIST/SEMATECH; se cita como referencia, no se redistribuye",
-      "local_document": null,
-      "provenance": "National Institute of Standards and Technology",
-      "redistribution": "reference_only",
-      "sha256": null,
-      "title": "e-Handbook of Statistical Methods, seccion 1.3.5.6 Percentiles",
-      "type": "institutional_standard",
-      "url": "https://www.itl.nist.gov/div898/handbook/",
-      "used_for": [
-        "definicion de percentil por rango cercano",
-        "latencia p50/p95/p99"
-      ],
-      "venue": "NIST/SEMATECH",
-      "year": 2012
     },
     {
       "authors": [
@@ -1318,7 +1302,7 @@
       "year": 2022,
       "type": "institutional_standard",
       "venue": "IEC 61131-9",
-      "url": "https://webstore.iec.ch/searchform&q=61131-9",
+      "url": "https://webstore.iec.ch/en/publication/68534",
       "doi": null,
       "license": "IEC copyright; referencia",
       "redistribution": "reference_only",
@@ -1335,10 +1319,10 @@
         "USB Implementers Forum"
       ],
       "title": "USB Audio Device Class Specification 2.0",
-      "year": 2020,
+      "year": 2026,
       "type": "institutional_standard",
       "venue": "USB-IF",
-      "url": "https://www.usb.org/document-library/audio-device-class-specification-20",
+      "url": "https://www.usb.org/documents?search=Audio+2.0",
       "doi": null,
       "license": "USB-IF copyright; especificacion publica",
       "redistribution": "reference_only",
@@ -1348,8 +1332,747 @@
       "used_for": [
         "descriptores UAC 1.0/2.0, formato tipo I y streaming F09.6"
       ],
-      "url_status": "404 al 2026-12-07; enlace oficial pendiente de actualizar; edicion/anio no verificados"
+      "url_status": "USB-IF Release 2.0, consolidación con erratas y ECN hasta 2026-09-14. Comparación de versiones pendiente."
+    },
+    {
+      "authors": [
+        "ISO"
+      ],
+      "doi": null,
+      "id": "iso17359",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/71194.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Condition monitoring and diagnostics of machines — General guidelines",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/71194.html",
+      "used_for": [
+        "Definir activos, condiciones operativas y línea base. No prescribe alarmas AudioSense."
+      ],
+      "venue": "ISO 17359:2018",
+      "year": 2018,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO"
+      ],
+      "doi": null,
+      "id": "iso13374_1",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/21832.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Condition monitoring and diagnostics of machines — Data processing, communication and presentation — Part 1: General guidelines",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/21832.html",
+      "used_for": [
+        "Delimitar bloques funcionales y contratos de información. No prueba interoperabilidad."
+      ],
+      "venue": "ISO 13374-1:2003",
+      "year": 2003,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO"
+      ],
+      "doi": null,
+      "id": "iso13374_2",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/36645.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Condition monitoring and diagnostics of machines — Data processing, communication and presentation — Part 2: Data processing",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/36645.html",
+      "used_for": [
+        "Trazar transformaciones de señal a indicador. No determina algoritmos ni precisión."
+      ],
+      "venue": "ISO 13374-2:2007",
+      "year": 2007,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO"
+      ],
+      "doi": null,
+      "id": "iso13374_3",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/37611.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Condition monitoring and diagnostics of machines — Data processing, communication and presentation — Part 3: Communication",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/37611.html",
+      "used_for": [
+        "Documentar intercambio y semántica entre módulos. No certifica protocolos concretos."
+      ],
+      "venue": "ISO 13374-3:2012",
+      "year": 2012,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO"
+      ],
+      "doi": null,
+      "id": "iso13374_4",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/54933.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Condition monitoring and diagnostics of machine systems — Data processing, communication and presentation — Part 4: Presentation",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/54933.html",
+      "used_for": [
+        "Interpretación de vistas y decisiones. No establece tolerancias gráficas."
+      ],
+      "venue": "ISO 13374-4:2015",
+      "year": 2015,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO"
+      ],
+      "doi": null,
+      "id": "iso13373_2",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/68128.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Condition monitoring and diagnostics of machines — Vibration condition monitoring — Part 2: Processing, analysis and presentation of vibration data",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/68128.html",
+      "used_for": [
+        "Analogía espectral para vibración. No transferir severidad a audio aéreo."
+      ],
+      "venue": "ISO 13373-2:2016",
+      "year": 2016,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO"
+      ],
+      "doi": null,
+      "id": "iso13379",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/88027.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Condition monitoring and diagnostics of machine systems — Data interpretation and diagnostics techniques — Part 1: General guidelines",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/88027.html",
+      "used_for": [
+        "Delimitar interpretación y diagnóstico futuro. No valida clasificaciones."
+      ],
+      "venue": "ISO 13379-1:2025",
+      "year": 2025,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO"
+      ],
+      "doi": null,
+      "id": "iso13381",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/88029.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Condition monitoring and diagnostics of machine systems — Prognostics — Part 1: General guidelines and requirements",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/88029.html",
+      "used_for": [
+        "Delimitar pronóstico futuro. No respalda una salida de vida remanente."
+      ],
+      "venue": "ISO 13381-1:2025",
+      "year": 2025,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO"
+      ],
+      "doi": null,
+      "id": "iso80000_8",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/64978.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Quantities and units — Part 8: Acoustics",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/64978.html",
+      "used_for": [
+        "Magnitudes físicas y nomenclatura. Considerar Amd 1:2025 en https://www.iso.org/standard/87104.html antes de fijar cláusulas."
+      ],
+      "venue": "ISO 80000-8:2020",
+      "year": 2020,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO"
+      ],
+      "doi": null,
+      "id": "iso1683",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/64648.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Acoustics — Preferred reference values for acoustical and vibratory levels",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/64648.html",
+      "used_for": [
+        "Explicitar la referencia acústica. No relaciona automáticamente FS con Pa."
+      ],
+      "venue": "ISO 1683:2015",
+      "year": 2015,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO"
+      ],
+      "doi": null,
+      "id": "iso11201",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/54908.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Acoustics — Noise emitted by machinery and equipment — Determination of emission sound pressure levels at a work station and at other specified positions in an essentially free field over a reflecting plane with negligible environmental corrections",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/54908.html",
+      "used_for": [
+        "Solo para una futura medición de emisión que cumpla condiciones de campo y posición."
+      ],
+      "venue": "ISO 11201:2010",
+      "year": 2010,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "IEC"
+      ],
+      "doi": null,
+      "id": "iec60268_4",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://webstore.iec.ch/en/publication/32039",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Sound system equipment — Part 4: Microphones",
+      "type": "institutional_standard",
+      "url": "https://webstore.iec.ch/en/publication/32039",
+      "used_for": [
+        "Caracterizar sensibilidad y directividad. El sensor virtual no satisface este ensayo."
+      ],
+      "venue": "IEC 60268-4:2018",
+      "year": 2018,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "IEC"
+      ],
+      "doi": null,
+      "id": "iec61672_1",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://webstore.iec.ch/en/publication/5708",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Electroacoustics — Sound level meters — Part 1: Specifications",
+      "type": "institutional_standard",
+      "url": "https://webstore.iec.ch/en/publication/5708",
+      "used_for": [
+        "Solo al evaluar prestaciones de sonómetro. Sin asignar clase."
+      ],
+      "venue": "IEC 61672-1:2013",
+      "year": 2013,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "IEC"
+      ],
+      "doi": null,
+      "id": "iec60942",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://webstore.iec.ch/en/publication/30045",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Electroacoustics — Sound calibrators",
+      "type": "institutional_standard",
+      "url": "https://webstore.iec.ch/en/publication/30045",
+      "used_for": [
+        "Calibrador físico y su clase. Una señal PCM no es un calibrador."
+      ],
+      "venue": "IEC 60942:2017",
+      "year": 2017,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "IEC"
+      ],
+      "doi": null,
+      "id": "iec61260_1",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://webstore.iec.ch/en/publication/5063",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Electroacoustics — Octave-band and fractional-octave-band filters — Part 1: Specifications",
+      "type": "institutional_standard",
+      "url": "https://webstore.iec.ch/en/publication/5063",
+      "used_for": [
+        "Delimitar filtros de octava. Excluir equivalencia con agrupación de bins."
+      ],
+      "venue": "IEC 61260-1:2014",
+      "year": 2014,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "IEC"
+      ],
+      "doi": null,
+      "id": "iec62541_4",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://webstore.iec.ch/en/publication/82259",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "OPC Unified Architecture — Part 4: Services",
+      "type": "institutional_standard",
+      "url": "https://webstore.iec.ch/en/publication/82259",
+      "used_for": [
+        "Limitar a servicios OPC UA usados y revisar perfil negociado. No cubre toda la serie."
+      ],
+      "venue": "IEC 62541-4:2025",
+      "year": 2025,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "IEEE"
+      ],
+      "doi": null,
+      "id": "ieee1057",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://standards.ieee.org/ieee/1057/5945/",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "IEEE Standard for Digitizing Waveform Recorders",
+      "type": "institutional_standard",
+      "url": "https://standards.ieee.org/ieee/1057/5945/",
+      "used_for": [
+        "Ensayos de adquisición digital cuando se disponga de registrador físico."
+      ],
+      "venue": "IEEE 1057-2017",
+      "year": 2017,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "IEEE"
+      ],
+      "doi": null,
+      "id": "ieee1241",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://standards.ieee.org/ieee/1241/6797/",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "IEEE Standard for Terminology and Test Methods for Analog-to-Digital Converters",
+      "type": "institutional_standard",
+      "url": "https://standards.ieee.org/ieee/1241/6797/",
+      "used_for": [
+        "Caracterización futura del ADC. No atribuir ENOB al simulador."
+      ],
+      "venue": "IEEE 1241-2023",
+      "year": 2023,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO"
+      ],
+      "doi": null,
+      "id": "iso5725_1",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/69418.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Accuracy (trueness and precision) of measurement methods and results — Part 1: General principles and definitions",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/69418.html",
+      "used_for": [
+        "Separar sesgo y dispersión. No prescribe el tamaño de esta campaña."
+      ],
+      "venue": "ISO 5725-1:2023",
+      "year": 2023,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO/IEC"
+      ],
+      "doi": null,
+      "id": "iso17025",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/66912.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "General requirements for the competence of testing and calibration laboratories",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/66912.html",
+      "used_for": [
+        "Competencia y alcance del laboratorio externo. No acredita al producto."
+      ],
+      "venue": "ISO/IEC 17025:2017",
+      "year": 2017,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO/IEC"
+      ],
+      "doi": null,
+      "id": "iso4213",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/79799.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Information technology — Artificial intelligence — Assessment of machine learning classification performance",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/79799.html",
+      "used_for": [
+        "Evaluación de clasificadores con verdad independiente. Sin umbrales de F06 impuestos."
+      ],
+      "venue": "ISO/IEC TS 4213:2022",
+      "year": 2022,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO/IEC"
+      ],
+      "doi": null,
+      "id": "iso5259_2",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/81860.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Artificial intelligence — Data quality for analytics and machine learning (ML) — Part 2: Data quality measures",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/81860.html",
+      "used_for": [
+        "Medir cobertura y calidad de datos. No demuestra ausencia de fuga."
+      ],
+      "venue": "ISO/IEC 5259-2:2024",
+      "year": 2024,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO/IEC"
+      ],
+      "doi": null,
+      "id": "iso25010",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/78176.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/78176.html",
+      "used_for": [
+        "Seleccionar atributos del producto. No aporta acuerdos de servicio."
+      ],
+      "venue": "ISO/IEC 25010:2023",
+      "year": 2023,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO/IEC"
+      ],
+      "doi": null,
+      "id": "iso25023",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/35747.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Measurement of system and software product quality",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/35747.html",
+      "used_for": [
+        "Estructurar medidas de calidad. Revisar correspondencia con el modelo 2023 antes de adoptar medidas específicas."
+      ],
+      "venue": "ISO/IEC 25023:2016",
+      "year": 2016,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO/IEC"
+      ],
+      "doi": null,
+      "id": "iso25012",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/35736.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Software engineering — Software product Quality Requirements and Evaluation (SQuaRE) — Data quality model",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/35736.html",
+      "used_for": [
+        "Integridad y consistencia de datos. No garantiza durabilidad SQL."
+      ],
+      "venue": "ISO/IEC 25012:2008",
+      "year": 2008,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO/IEC/IEEE"
+      ],
+      "doi": null,
+      "id": "iso29119_2",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/79428.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Software and systems engineering — Software testing — Part 2: Test processes",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/79428.html",
+      "used_for": [
+        "Planificar, registrar y cerrar pruebas. Sin afirmar cumplimiento de procesos."
+      ],
+      "venue": "ISO/IEC/IEEE 29119-2:2021",
+      "year": 2021,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "ISO"
+      ],
+      "doi": null,
+      "id": "iso32000_1",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.iso.org/standard/51502.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Document management — Portable document format — Part 1: PDF 1.7",
+      "type": "institutional_standard",
+      "url": "https://www.iso.org/standard/51502.html",
+      "used_for": [
+        "Comparación de formatos. El exportador declara PDF 1.4, fuera de una declaración de conformidad 1.7."
+      ],
+      "venue": "ISO 32000-1:2008",
+      "year": 2008,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "JCGM"
+      ],
+      "doi": "10.59161/JCGM100-2008E",
+      "id": "gum100",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://doi.org/10.59161/JCGM100-2008E",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
+      "type": "institutional_reference",
+      "url": "https://doi.org/10.59161/JCGM100-2008E",
+      "used_for": [
+        "Modelo de medida, incertidumbres y covarianzas. Requiere presupuesto específico."
+      ],
+      "venue": "JCGM 100:2008",
+      "year": 2008,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "Shannon, Claude E."
+      ],
+      "doi": "10.1109/JRPROC.1949.232969",
+      "id": "shannon1949",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://doi.org/10.1109/JRPROC.1949.232969",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Communication in the Presence of Noise",
+      "type": "peer_reviewed",
+      "url": "https://doi.org/10.1109/JRPROC.1949.232969",
+      "used_for": [
+        "Muestreo de señales limitadas en banda. No garantiza rechazo analógico de alias."
+      ],
+      "venue": "Proceedings of the IRE 37(1), 1949",
+      "year": 1949,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "Marple, S. Lawrence, Jr."
+      ],
+      "doi": "10.1109/78.782222",
+      "id": "marple1999",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://doi.org/10.1109/78.782222",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Computing the discrete-time analytic signal via FFT",
+      "type": "peer_reviewed",
+      "url": "https://doi.org/10.1109/78.782222",
+      "used_for": [
+        "Tratamiento de frecuencias positivas y negativas. No elimina problemas de borde."
+      ],
+      "venue": "IEEE Transactions on Signal Processing 47(9), 1999",
+      "year": 1999,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "Liu, C. L.",
+        "Layland, James W."
+      ],
+      "doi": "10.1145/321738.321743",
+      "id": "liu1973",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://doi.org/10.1145/321738.321743",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment",
+      "type": "peer_reviewed",
+      "url": "https://doi.org/10.1145/321738.321743",
+      "used_for": [
+        "Plazos y carga periódica como referencia conceptual. No trasladar cotas de planificabilidad al servicio web."
+      ],
+      "venue": "Journal of the ACM 20(1), 1973",
+      "year": 1973,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "Guo, Chuan",
+        "Pleiss, Geoff",
+        "Sun, Yu",
+        "Weinberger, Kilian Q."
+      ],
+      "doi": null,
+      "id": "guo2017",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://proceedings.mlr.press/v70/guo17a.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "On Calibration of Modern Neural Networks",
+      "type": "peer_reviewed",
+      "url": "https://proceedings.mlr.press/v70/guo17a.html",
+      "used_for": [
+        "Error por bins. Fijar confianza, evento y discretización para clasificación binaria."
+      ],
+      "venue": "PMLR 70, 2017",
+      "year": 2017,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "Shafranovich, Yakov"
+      ],
+      "doi": null,
+      "id": "rfc4180",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.rfc-editor.org/rfc/rfc4180.txt",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Common Format and MIME Type for Comma-Separated Values (CSV) Files",
+      "type": "institutional_reference",
+      "url": "https://www.rfc-editor.org/rfc/rfc4180.txt",
+      "used_for": [
+        "Secciones 2 y 3, sintaxis e intercambio. Documento informativo."
+      ],
+      "venue": "RFC 4180, 2005",
+      "year": 2005,
+      "access_as_val_02": "Íntegro, RFC informativo"
+    },
+    {
+      "authors": [
+        "PostgreSQL Global Development Group"
+      ],
+      "doi": null,
+      "id": "pg16",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.postgresql.org/docs/16/transaction-iso.html",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "PostgreSQL Documentation — Transaction Isolation",
+      "type": "software_documentation",
+      "url": "https://www.postgresql.org/docs/16/transaction-iso.html",
+      "used_for": [
+        "Semántica de lectura y aislamiento. Ver también https://www.postgresql.org/docs/16/wal-reliability.html y comprobar versión ejecutada antes de extrapolar."
+      ],
+      "venue": "PostgreSQL 16, 2023",
+      "year": 2023,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
+    },
+    {
+      "authors": [
+        "W3C"
+      ],
+      "doi": null,
+      "id": "wcag22",
+      "license": "Derechos del titular. Solo referencia.",
+      "local_document": null,
+      "provenance": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
+      "redistribution": "reference_only",
+      "sha256": null,
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "type": "institutional_reference",
+      "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
+      "used_for": [
+        "Teclado, foco y alternativas al color. Prueba parcial no acredita un nivel WCAG."
+      ],
+      "venue": "W3C Recommendation, 2024",
+      "year": 2024,
+      "access_as_val_02": "Limitado a ficha, alcance, metadatos o extractos"
     }
   ],
-  "updated": "2026-12-07"
+  "updated": "2026-12-13"
 }

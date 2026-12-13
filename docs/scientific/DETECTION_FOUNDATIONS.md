@@ -45,11 +45,11 @@ Cada característica se estandariza con mediana y rango intercuartílico del ent
 z = (x - mediana) / IQR
 ```
 
-Si `IQR=0` se usa la desviación estándar y, si también es nula, escala 1. Ambos detectores devuelven `score` con dirección **mayor = más anómalo**. La salida es `model_estimate`, nunca una medición ni un diagnóstico.
+Si `IQR≤1e-12` se usa la desviación estándar si supera 1e-12 y en otro caso escala 1. Ambos detectores de `core/detection.py` devuelven `score` con dirección **mayor = más anómalo**. La salida es `model_estimate`, nunca una medición ni un diagnóstico.
 
 ## 6. Umbral calibrado
 
-El umbral se fija solo en validación, en el cuantil de la distribución normal correspondiente a la especificidad objetivo:
+El umbral se fija solo en validación, en el cuantil empírico superior (método `higher`) de los scores de ejemplos normales correspondiente a la especificidad objetivo:
 
 ```text
 τ = Q_{0.90}(scores normales de validación)
@@ -81,8 +81,8 @@ precisión = TP/(TP+FP)
 F1 = 2·precisión·sensibilidad/(precisión+sensibilidad)
 ```
 
-- **ROC-AUC:** probabilidad de ordenar un positivo por encima de un negativo [fawcett2006].
-- **PR-AUC:** área precisión-recall; más informativa con desbalance [saito2015].
+- **ROC-AUC:** probabilidad de ordenar un positivo por encima de un negativo más la mitad de la probabilidad de empate [fawcett2006].
+- **PR-AUC:** etiqueta histórica de la precisión media AP en `core/evaluation.py` y `core/detection.py`. Se calcula como `Σ (Rᵢ−Rᵢ₋₁)·Pᵢ` en orden de recall creciente. Difiere del área trapezoidal. [saito2015] motiva el análisis con desbalance. La [definición de software](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html) identifica la convención implementada.
 - **Brier:** error cuadrático medio de probabilidades [niculescu2005].
 - **ECE:** error de calibración esperado por bins de probabilidad.
 - **Incertidumbre:** bootstrap percentil 95 %, remuestreando por clase [efron1979].

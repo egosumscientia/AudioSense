@@ -65,7 +65,7 @@ P[k] = 2|X[k]|² / (N Σ w[n]²)  (bins interiores)
 P[k] =   |X[k]|² / (N Σ w[n]²)  (DC y Nyquist)
 ```
 
-`Σ_k P[k] ≈ mean(x²)`; con ventana rectangular la igualdad es exacta salvo redondeo.
+La identidad exacta salvo redondeo es `Σ_k P[k] = Σ(w²x²)/Σ(w²)`, donde x ya incorpora el detrend seleccionado. Solo con ventana rectangular se garantiza la media cuadrática de esa x para cualquier señal. Con eliminación de media, la componente continua original ya no participa.
 
 - PSD:
 
@@ -94,7 +94,7 @@ Para cada frame `m`, con ventana `w` y salto `H = nperseg - noverlap`:
 X[m,k] = Σ_n w[n] x[n + mH] e^{-j2πkn/nperseg}
 ```
 
-Se usa `scaling="spectrum"`: cada línea es un espectro de magnitud; `power = |X|²`. Resoluciones: `Δf = fs/nperseg`, paso temporal `H/fs`; el tiempo reportado es el centro de ventana. Existe un compromiso tiempo-frecuencia [smith2011sasp]. `boundary=None` y `padded=False` evitan extensión/padding implícitos.
+La expresión anterior es la suma sin normalizar, con x tras el detrend por trama. Para las ventanas de suma positiva de esta ruta, `scaling="spectrum"` devuelve `Z = X/Σw`, magnitud `abs(Z)` y `power = abs(Z)²`. No duplicar bins interiores como en §4 ni interpretar el resultado como PSD. Resoluciones: `Δf = fs/nperseg`, paso temporal `H/fs`; el tiempo reportado es el centro de ventana. Existe un compromiso tiempo-frecuencia [smith2011sasp]. `boundary=None` y `padded=False` evitan extensión/padding implícitos.
 
 ## 7. Filtros Butterworth
 
@@ -160,7 +160,7 @@ flatness  = exp(mean(log(P[k])))/mean(P[k])   (k != DC)
 
 Centroide y rolloff usan ponderación por magnitud, conforme a [tzanetakis2002]. El ancho es una extensión de segundo momento; no se declara validación perceptual. Flatness es la simplificación de banda completa de [johnston1988].
 
-Potencia por banda: `P_banda = Σ_{f∈banda} P[k]`, con `P[k]` de la PSD normalizada; `RMS_banda = sqrt(P_banda)`. La suma de bandas que cubren `[0, fs/2]` aproxima `mean(x²)` por Parseval.
+Potencia por banda: `P_banda = Σ_{f∈banda} P[k]`, con `P[k]` de la PSD normalizada; `RMS_banda = sqrt(P_banda)`. Para bandas disjuntas que cubren todos los bins una vez se recupera la suma ponderada de §4. La suma usa potencia por bin, equivalente a PSD multiplicada por Δf.
 
 ## 11. Armónicos y bandas laterales
 
@@ -189,7 +189,8 @@ Las funciones públicas de una señal exigen un vector 1D. `dsp.as_signal` recha
 
 ## 13. Límites numéricos y casos especiales
 
-- **Silencio:** espectros y bandas devuelven ceros; dBFS de potencia nula es `None`, no un piso arbitrario. Potencias de banda `<= 1e-20` se consideran nulas.
+- **Alcance de la política de silencio.** La salida industrial de `industrial/fixtures.indicators_for_signal` sustituye el nivel RMS indefinido por −120 dBFS. Es un valor de representación que puede entrar en medias y reglas. No equivale a presión medida.
+- **Silencio del núcleo:** espectros y bandas devuelven ceros; dBFS de potencia nula es `None`, no un piso arbitrario. Potencias de banda `<= 1e-20` se consideran nulas.
 - **DC:** la media se elimina por defecto; con `detrend=False` el bin DC se reporta sin duplicar.
 - **Nyquist:** el bin de Nyquist no se duplica en amplitud ni potencia.
 - **Señales cortas:** FFT exige `N>=2`; filtros de fase cero caen a causales si `N<=padlen`; Welch/STFT reducen `nperseg` al tamaño disponible y lo declaran.

@@ -4,9 +4,9 @@
 |---|---|
 | Autor | USB Implementers Forum |
 | Título | USB Audio Device Class Specification 2.0 |
-| Año | 2020 |
-| URL | https://www.usb.org/document-library/audio-device-class-specification-20 |
-| Estado del enlace | 404 al 2026-12-07; enlace oficial pendiente de actualizar; edición/año no verificados |
+| Consolidación | 2026, Release 2.0 con erratas y ECN hasta 2026-09-14 |
+| URL | https://www.usb.org/documents?search=Audio+2.0 |
+| Estado del enlace | Índice oficial USB-IF. No se ha cotejado todo el texto consolidado con el adaptador. |
 | Licencia | Copyright USB-IF; especificación pública |
 | Redistribución | Solo ficha y enlace; no se incluye el documento |
 
