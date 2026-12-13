@@ -26,6 +26,13 @@ Una fuente externa respalda un método; no certifica esta implementación. La co
 |---|---|
 | [AS-VAL-01](AS-VAL-01.md) | Inventario y matriz de trazabilidad, vacíos y protocolo futuro de contraste y rendimiento anonimizado |
 | [AS-VAL-02](AS-VAL-02.md) · [Matriz de 103 registros](AS-VAL-02.csv) | Aplicabilidad, fuentes, acceso y criterios preliminares de contraste |
+| [AS-VAL-03](AS-VAL-03.md) · [Cobertura de 103 registros](AS-VAL-03_COVERAGE.csv) · [Catálogo de 30 casos](AS-VAL-03_CASES.csv) | Diseño experimental y tolerancias **congelados v1.0** el 2026-12-13; sin ejecución ni aceptación |
+| [AS-VAL-03.1](AS-VAL-03.1.md) | Revisión crítica y dictamen de **conformidad condicionada**; correcciones documentales mínimas |
+| [AS-VAL-03.2](AS-VAL-03.2.md) | Resolución definitiva de tolerancias, presupuestos EXP-01, banco F06, aserciones por ID y mapa G0–G5; **congelada v1.0** |
+| [Registro de congelación](AS-VAL-03_FREEZE.md) | Versión, SHA-256, alcance, excepciones y claves habilitadas |
+| [`AS-VAL-03_STATIC.md`](AS-VAL-03_STATIC.md) · [`AS-VAL-03_DYNAMIC.md`](AS-VAL-03_DYNAMIC.md) · [`AS-VAL-03_CORPORA.md`](AS-VAL-03_CORPORA.md) | Protocolos estático, dinámico independiente y selección documental de bancos |
+| [`AS-VAL-03_STATISTICS.md`](AS-VAL-03_STATISTICS.md) · [`AS-VAL-03_SIMULTANEOUS.md`](AS-VAL-03_SIMULTANEOUS.md) | Metodología estadística y comparación simultánea |
+| [`AS-VAL-03_INTEGRAL.md`](AS-VAL-03_INTEGRAL.md) · [`AS-VAL-03_PERFORMANCE.md`](AS-VAL-03_PERFORMANCE.md) · [`AS-VAL-03_CUSTODY.md`](AS-VAL-03_CUSTODY.md) | Validación integral, rendimiento EXP-01 y custodia de evidencias |
 | `sources.json` | Registro estructurado: autores, DOI, edición, procedencia, licencia, redistribución y SHA-256 |
 | `bibliography.bib` | Bibliografía BibTeX |
 | `cards/` | Fichas de cada fuente; obligatorias para documentos protegidos |

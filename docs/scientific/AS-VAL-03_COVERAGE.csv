@@ -1,0 +1,104 @@
+id,capacidad,estado_as_val_01,aplicabilidad,modo,entregable,caso,disposicion,dependencia
+A01,Recibir grabación,I,M,Integral,INTEGRAL,CASO-01,Diseño completo,API y almacenamiento
+A02,Decodificar,I,M,Dinámico,DYNAMIC,CASO-02,Diseño completo,FFmpeg y Octave
+A03,Asegurar origen y forma,I,M,Integral,INTEGRAL,CASO-02,Diseño completo,API y almacenamiento
+A04,Controlar recursos,I,C,Estático + Integral,STATIC / INTEGRAL,CASO-03,Diseño completo,Cuotas de recursos
+A05,Trazar muestras,I,M,Integral,INTEGRAL,CASO-01,Diseño completo,Trazabilidad de muestras
+A06,Separar poblaciones,I,R,Integral,INTEGRAL,CASO-03,Diseño completo,Separación de poblaciones
+A07,Determinar cobertura,I,M,Integral,INTEGRAL,CASO-03,Diseño completo,Manifiesto de cobertura
+A08,Excitar DSP en laboratorio,I,R,Dinámico,DYNAMIC,CASO-04,Diseño completo,Señales sintéticas
+A09,Simular transductor,I,C,Dinámico,DYNAMIC,CASO-04,Condicionado hardware,Transductor virtual
+A10,Ensayar adquisición y alarmas,I,M,Integral,INTEGRAL,CASO-04,Diseño completo,Laboratorio virtual
+A11,Poblar y aislar laboratorio,I,M,Integral,INTEGRAL,CASO-04,Diseño completo,Base de demostración aislada
+E01,Identificar dispositivos,I,M,Documental,STATIC,CASO-05,Diseño completo,Inventario de dispositivos
+E02,Digitalizar en nodo,P,C,Documental,STATIC,CASO-06,Condicionado hardware,ADC del nodo
+E03,Intercambiar tramas,I,M,Documental,STATIC,CASO-05,Diseño completo,Contrato de tramas
+E04,Recibir flujo TCP,I,C,Dinámico,DYNAMIC,CASO-05,Condicionado hardware,Transporte TCP
+E05,Distribuir telemetría,I,C,Documental,STATIC,CASO-05,Condicionado hardware,MQTT y telemetría
+E06,Captar audio USB,P,C,Documental,STATIC,CASO-06,Condicionado hardware,USB Audio 2.0
+E07,Representar DAQ virtual,I,M,Documental,STATIC,CASO-06,Condicionado modelo virtual,DAQ virtual
+E08,Leer registros de proceso,I,C,Documental,STATIC,CASO-06,Condicionado hardware,Modbus RTU/TCP
+E09,Leer nodos industriales,I,C,Documental,STATIC,CASO-06,Condicionado hardware,OPC UA
+E10,Preservar bloque,I,C,Integral,INTEGRAL,CASO-06,Condicionado hardware,Bloque y almacenamiento
+E11,Controlar saturación,I,M,Integral,INTEGRAL,CASO-07,Diseño completo,Saturación
+E12,Sincronizar y vigilar,I,C,Dinámico,DYNAMIC,CASO-07,Condicionado hardware,Relojes y vigilancia
+E13,Seguir salud continua,I,M,Integral,INTEGRAL,CASO-07,Diseño completo,Salud del dispositivo
+E14,Recuperar segmentos,I,M,Integral,INTEGRAL,CASO-07,Diseño completo,Segmentos y recuperación
+E15,Integrar sesiones,I,M,Integral,INTEGRAL,CASO-08,Diseño completo,PostgreSQL real
+E16,Evitar duplicados,I,M,Integral,INTEGRAL,CASO-08,Diseño completo,Idempotencia
+E17,Unificar tasas,I,R,Dinámico,DYNAMIC,CASO-09,Condicionado fuente de datos,Tasas de muestreo
+E18,Estimar desfase,I,R,Dinámico,DYNAMIC,CASO-09,Diseño completo,Desfase
+E19,Alinear relojes,I,M,Dinámico,DYNAMIC,CASO-09,Diseño completo,Relojes
+E20,Relacionar proceso y sonido,I,R,Dinámico,DYNAMIC,CASO-09,Condicionado fuente de datos,Variable de proceso
+E21,Inspeccionar demo,I,M,Integral,INTEGRAL,CASO-10,Diseño completo,Demo de inspección
+D01,Medir intensidad digital,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-11,Diseño completo,Nivel digital
+D02,Expresar nivel,I,C,Estático + Dinámico,STATIC / DYNAMIC,CASO-11,Diseño completo,Convención de nivel
+D03,Ubicar tono,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-11,Diseño completo,Ubicación de tono
+D04,Distinguir ruido,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-11,Diseño completo,Ruido
+D05,Estimar SNR,I,R,Dinámico + Estadístico,DYNAMIC / STATISTICS,CASO-12,Diseño completo,SNR
+D06,Distribuir energía por banda,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-12,Diseño completo,Energía por banda
+D07,Localizar cambios,I,M,Estadístico,STATISTICS,CASO-13,Diseño completo,Detección de cambio
+D08,Aislar banda por máquina,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-13,Diseño completo,Banda de máquina
+D09,Avisar cambios,I,M,Estadístico,STATISTICS,CASO-13,Diseño completo,Aviso de cambio
+D10,Controlar fuga,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-13,Diseño completo,Fuga espectral
+D11,Separar componentes,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-14,Diseño completo,Separación de componentes
+D12,Verificar conservación,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-14,Diseño completo,Conservación de energía
+D13,Estimar densidad,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-14,Diseño completo,Densidad espectral
+D14,Seguir componentes,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-14,Diseño completo,Seguimiento de componentes
+D15,Filtrar,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-15,Diseño completo,Filtros
+D16,Separar bandas sin desfase,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-15,Diseño completo,Bandas sin desfase
+D17,Medir modulación,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-15,Diseño completo,Modulación
+D18,Explorar periodicidad de envolvente,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-15,Diseño completo,Envolvente
+D19,Describir impactos,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-16,Diseño completo,Impactos
+D20,Medir forma espectral,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-16,Diseño completo,Forma espectral
+D21,Comparar bandas,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-16,Diseño completo,Comparación de bandas
+D22,Medir distorsión,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-16,Diseño completo,Distorsión
+D23,Medir laterales,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-16,Diseño completo,Bandas laterales
+D24,Separar canales,I,M,Integral,INTEGRAL,CASO-17,Diseño completo,Canales
+D25,Condensar huella,I,M,Integral,INTEGRAL,CASO-17,Diseño completo,Huella
+D26,Representar evolución,I,R,Estático + Dinámico,STATIC / DYNAMIC,CASO-16,Diseño completo,Evolución tiempo-frecuencia
+D27,Medir presión absoluta,N,B,Fuera de alcance,MASTER,CASO-28,Fuera de alcance documentado,Calibración física y SPL
+M01,Resumir tendencia,I,R,Estadístico,STATISTICS,CASO-18,Diseño completo,Tendencia
+M02,Ajustar modelo operativo,I,R,Estadístico,STATISTICS,CASO-18,Diseño completo,Modelo operativo
+M03,Puntuar ventana reciente,I,R,Estadístico,STATISTICS,CASO-18,Diseño completo,Puntuación
+M04,Normalizar firmas,I,R,Estadístico,STATISTICS,CASO-18,Diseño completo,Normalización
+M05,Medir distancia multivariante,I,R,Estadístico,STATISTICS,CASO-18,Diseño completo,Distancia multivariante
+M06,Aislar firmas atípicas,I,R,Estadístico,STATISTICS,CASO-19,Diseño completo,Firmas atípicas
+M07,Elegir punto operativo,I,R,Estadístico,STATISTICS,CASO-19,Diseño completo,Punto operativo
+M08,Calibrar salida,I,R,Estadístico,STATISTICS,CASO-19,Diseño completo,Calibración
+M09,Evaluar clasificación,I,R,Estadístico,STATISTICS,CASO-19,Diseño completo,Evaluación
+M10,Medir incertidumbre,I,R,Estadístico,STATISTICS,CASO-19,Diseño completo,Incertidumbre
+M11,Investigar personalización,I,R,Estadístico,STATISTICS,CASO-20,Diseño completo,Personalización
+M12,Investigar reconstrucción,I,R,Estadístico,STATISTICS,CASO-20,Diseño completo,Reconstrucción
+M13,Diagnosticar falla y pronosticar vida,N,B,Fuera de alcance,MASTER,CASO-29,Fuera de alcance documentado,Diagnóstico y pronóstico
+P01,Consultar mediciones,I,M,Integral,INTEGRAL,CASO-21,Diseño completo,Consulta
+P02,Vigilar incidentes,I,M,Integral,INTEGRAL,CASO-21,Diseño completo,Incidentes
+P03,Inicializar planta de demostración,I,M,Integral,INTEGRAL,CASO-21,Diseño completo,Demo
+P04,Consultar historial,I,M,Integral,INTEGRAL,CASO-21,Diseño completo,Historial
+P05,Resumir planta,I,M,Integral,INTEGRAL,CASO-21,Diseño completo,Resumen
+P06,Mostrar evidencia acústica,I,M,Integral,INTEGRAL,CASO-21,Diseño completo,Evidencia acústica
+P07,Alertar variaciones,I,M,Integral,INTEGRAL,CASO-21,Diseño completo,Alertas
+P08,Estimar media y suficiencia,I,R,Integral,INTEGRAL,CASO-21,Diseño completo,Media y suficiencia
+P09,Contrastar condiciones,I,R,Integral,INTEGRAL,CASO-22,Diseño completo,Contraste
+P10,Cuantificar efecto,I,R,Integral,INTEGRAL,CASO-22,Diseño completo,Efecto
+P11,Cotejar señales,I,R,Integral,INTEGRAL,CASO-22,Diseño completo,Cotejo
+P12,Situar activos,I,M,Integral,INTEGRAL,CASO-22,Diseño completo,Activos
+P13,Consolidar informe,I,M,Integral,INTEGRAL,CASO-22,Diseño completo,Informe
+P14,Exportar tabla,I,M,Integral,INTEGRAL,CASO-22,Diseño completo,CSV
+P15,Entregar documento,I,M,Integral,INTEGRAL,CASO-22,Diseño completo,PDF
+P16,Controlar acceso,I,M,Integral,INTEGRAL,CASO-23,Diseño completo,Autenticación y autorización
+P17,Operar web,I,M,Integral,INTEGRAL,CASO-23,Diseño completo,Navegador real
+P18,Consultar desde Android,P,M,Integral,INTEGRAL,CASO-24,Condicionado Android,Consulta Android
+P19,Capturar en Android,P,C,Integral,INTEGRAL,CASO-24,Condicionado Android,Captura Android
+P20,Paridad iOS,N,B,Fuera de alcance,MASTER,CASO-30,Fuera de alcance documentado,Paridad iOS
+P21,Unificar captura e informe,I,M,Integral + Simultáneo,INTEGRAL / SIMULTANEOUS,CASO-25,Diseño completo,Captura e informe
+H01,Reserva CPU,N,M,Rendimiento,PERFORMANCE,CASO-26,Condicionado presupuesto,Reserva CPU
+H02,Acotar RAM,N,M,Rendimiento,PERFORMANCE,CASO-26,Condicionado cuota,RAM
+H03,Cumplir plazos,P,M,Rendimiento,PERFORMANCE,CASO-26,Condicionado escenario,Plazos
+H04,Sostener caudal,N,M,Rendimiento,PERFORMANCE,CASO-26,Condicionado carga,Caudal
+H05,Procesar en tiempo real,N,M,Rendimiento,PERFORMANCE,CASO-26,Condicionado formato,RTF
+H06,Atender concurrencia,N,M,Rendimiento,PERFORMANCE,CASO-27,Condicionado rutas,Concurrencia
+H07,Dimensionar retención,P,M,Rendimiento,PERFORMANCE,CASO-27,Condicionado cuota,Retención
+H08,Evitar bloqueo de E/S,N,M,Rendimiento,PERFORMANCE,CASO-27,Condicionado volumen,E/S
+H09,Sostener estabilidad,P,M,Rendimiento,PERFORMANCE,CASO-27,Condicionado estabilidad,Estabilidad 8 h
+H10,Mantener integridad,P,M,Rendimiento,PERFORMANCE,CASO-27,Condicionado fallo inducido,Integridad
