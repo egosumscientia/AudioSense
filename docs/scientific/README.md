@@ -24,6 +24,7 @@ Una fuente externa respalda un método; no certifica esta implementación. La co
 
 | Archivo | Contenido |
 |---|---|
+| [AS-VAL-01](AS-VAL-01.md) | Inventario y matriz de trazabilidad, vacíos y protocolo futuro de contraste y rendimiento anonimizado |
 | `sources.json` | Registro estructurado: autores, DOI, edición, procedencia, licencia, redistribución y SHA-256 |
 | `bibliography.bib` | Bibliografía BibTeX |
 | `cards/` | Fichas de cada fuente; obligatorias para documentos protegidos |

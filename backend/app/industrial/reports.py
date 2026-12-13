@@ -201,6 +201,7 @@ def build_report(
     to_ts: Optional[str] = None,
     conditions: Optional[List[str]] = None,
     metrics: Optional[List[str]] = None,
+    capture_ids: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     if not title.strip() or not author.strip():
         raise ValueError("title y author son obligatorios")
@@ -219,7 +220,19 @@ def build_report(
     conditions = list(conditions or [])
 
     readings: List[Dict[str, Any]] = []
-    for asset in selected_assets:
+    if capture_ids is not None:
+        if not repo.capture_scope or len(asset_ids) != 1 or not capture_ids or len(set(capture_ids)) != len(capture_ids):
+            raise ValueError("lote de captura invalido")
+        for key in capture_ids:
+            row = repo.get_reading(key)
+            if not row or row["asset_id"] != asset_ids[0] or row["provenance"] != repo.capture_scope["provenance"]:
+                raise ValueError("lectura ajena al lote")
+            readings.append(row)
+        if len({r["metadata"]["session_key"] for r in readings}) != 1:
+            raise ValueError("sesiones distintas")
+        from_ts, to_ts = min(r["recorded_at"] for r in readings), max(r["recorded_at"] for r in readings)
+        conditions = ["capture"]
+    for asset in ([] if capture_ids is not None else selected_assets):
         if conditions:
             for condition in conditions:
                 readings.extend(
@@ -384,6 +397,11 @@ def build_report(
         "not_a_diagnosis": True,
         "claim": "informe descriptivo de magnitudes medidas; no es diagnostico",
     }
+    if repo.capture_scope:
+        content["evidence"]["capture"] = [
+            {"reading_id": r["reading_id"], "recorded_at": r["recorded_at"],
+             "asset_id": r["asset_id"], **r["metadata"]} for r in readings
+        ]
     content_sha = hashlib.sha256(_canonical(content)).hexdigest()
     report_id = f"RPT-{content_sha[:12]}"
     created_at = datetime.now(timezone.utc).isoformat()

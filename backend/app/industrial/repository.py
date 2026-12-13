@@ -11,6 +11,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import threading
 from datetime import datetime
 from typing import Any, Dict, Iterable, List, Optional, Tuple
@@ -20,6 +21,8 @@ from sqlalchemy import (
     Float,
     Index,
     Integer,
+    LargeBinary,
+    Boolean,
     MetaData,
     String,
     Table,
@@ -92,6 +95,24 @@ readings_table = Table(
     Index("idx_f10_readings_asset", "asset_id", "sensor_id", "recorded_at"),
 )
 
+scope_table = Table(
+    "f10_capture_scope", metadata,
+    Column("singleton", Integer, primary_key=True),
+    Column("config", Text, nullable=False),
+)
+
+# PCM persistido antes de publicar la lectura. Permite reanudar tras una interrupción.
+captures = Table(
+    "f10_capture", metadata,
+    Column("reading_id", String(96), primary_key=True),
+    Column("session_key", String(64), nullable=False),
+    Column("sequence", Integer, nullable=False),
+    Column("header", Text, nullable=False),
+    Column("pcm", LargeBinary, nullable=False),
+    Column("pending", Boolean, nullable=False, index=True),
+    Index("idx_capture_session", "session_key", "sequence", unique=True),
+)
+
 reports_table = Table(
     "f10_reports",
     metadata,
@@ -144,6 +165,7 @@ class PlatformRepository:
         *,
         seed: bool = True,
         database_url: Optional[str] = None,
+        capture_scope: Optional[dict] = None,
     ):
         self.database_url = (
             database_url
@@ -160,8 +182,71 @@ class PlatformRepository:
         self._lock = threading.RLock()
         self.engine = _make_engine(str(self.database_url))
         self._create_schema()
-        if seed and self.count("readings") == 0:
+        try:
+            self.capture_scope = self._bind_scope(capture_scope)
+        except Exception:
+            self.engine.dispose()
+            raise
+        if self.capture_scope is None and seed and self.count("readings") == 0:
             self.seed()
+
+    @classmethod
+    def configured(cls):
+        raw = os.getenv("AUDIOSENSE_CAPTURE_SCOPE")
+        if raw is None:
+            return cls()
+        scope = json.loads(raw)
+        if not isinstance(scope, dict) or not os.getenv("AUDIOSENSE_F10_DB"):
+            raise ValueError("captura requiere alcance y base dedicada")
+        return cls(capture_scope=scope)
+
+    def _bind_scope(self, scope):
+        # Un despliegue y una base por empresa y procedencia. Nunca adoptar datos existentes.
+        config = _canonical(scope)
+        if scope is not None:
+            if set(scope) != {"company", "provenance", "devices"} or scope["provenance"] not in ("real", "synthetic"):
+                raise ValueError("alcance de captura invalido")
+            devices = scope["devices"]
+            if not isinstance(devices, dict) or not devices or len(set(devices.values())) != len(devices):
+                raise ValueError("asignacion dispositivo-activo no univoca")
+            for code in [scope["company"], *devices, *devices.values()]:
+                if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,47}", code):
+                    raise ValueError("codigo de captura invalido")
+        with self.engine.begin() as conn:
+            saved = conn.scalar(select(scope_table.c.config))
+            if saved is not None:
+                if saved != config:
+                    raise ValueError("base vinculada a otro alcance")
+                return json.loads(saved)
+            if scope is not None:
+                for table in (assets_table, sensors_table, readings_table, reports_table, captures):
+                    if conn.execute(select(table.c[0]).limit(1)).first():
+                        raise ValueError("captura requiere base vacia")
+            conn.execute(insert(scope_table).values(singleton=1, config=config))
+            if scope is not None:
+                for i, asset in enumerate(sorted(devices.values())):
+                    conn.execute(insert(assets_table).values(
+                        asset_id=asset, name=asset, family="audio", zone="captura",
+                        x=30+140*(i%4), y=40+90*(i//4), width=120, height=72))
+                    conn.execute(insert(sensors_table).values(
+                        sensor_id=asset+"-mic", asset_id=asset, kind="microphone",
+                        sample_rate_hz=16000, channels=1, bandwidth_hz=8000,
+                        calibration_status="unknown" if scope["provenance"] == "real" else "uncalibrated_simulation",
+                        provenance=scope["provenance"]))
+        return json.loads(config)
+
+    def catalog(self):
+        result = fixtures.catalog()
+        result["sensors"] = self.sensors()
+        if self.capture_scope:
+            result["assets"] = self.assets()
+            result["conditions"] = [{"condition": "capture", "label": "Captura"}]
+        return result
+
+    def capture_pcm(self, reading_id):
+        with self.engine.connect() as conn:
+            return conn.execute(select(captures.c.pcm).where(
+                captures.c.reading_id == reading_id)).scalar_one()
 
     @property
     def path(self) -> str:
@@ -172,6 +257,8 @@ class PlatformRepository:
 
     # ------------------------------------------------------------------ base
     def seed(self) -> None:
+        if self.capture_scope:
+            raise ValueError("siembra deshabilitada en captura")
         with self._lock, self.engine.begin() as conn:
             for asset in fixtures.ASSETS:
                 values = {
@@ -570,7 +657,7 @@ class PlatformRepository:
             "readings": self.count("readings"),
             "reports": self.count("reports"),
             "provenances": [p for p in PROVENANCES],
-            "conditions": list(CONDITION_LABELS),
+            "conditions": ["capture"] if self.capture_scope else list(CONDITION_LABELS),
             "backend": (
                 "postgresql"
                 if str(self.database_url).startswith("postgresql")

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 import threading
 from typing import List, Optional
 
@@ -26,7 +25,7 @@ def get_platform() -> PlatformRepository:
     global _repository
     with _repository_lock:
         if _repository is None:
-            _repository = PlatformRepository(os.getenv("AUDIOSENSE_F10_DB") or None)
+            _repository = PlatformRepository.configured()
         return _repository
 
 
@@ -74,11 +73,7 @@ def platform_health(repo: PlatformRepository = Depends(get_platform)) -> dict:
 
 @router.get("/catalog")
 def catalog(repo: PlatformRepository = Depends(get_platform)) -> dict:
-    from app.industrial.fixtures import catalog as fixture_catalog
-
-    result = fixture_catalog()
-    result["sensors"] = repo.sensors()
-    return result
+    return repo.catalog()
 
 
 @router.get("/dashboard")
@@ -99,7 +94,7 @@ def signal(
     sensor_id: Optional[str] = Query(None),
     reading_id: Optional[str] = Query(None),
     max_waveform_points: int = Query(512, ge=32, le=2048),
-    max_spectrum_bins: int = Query(256, ge=16, le=1024),
+    max_spectrum_bins: Optional[int] = Query(None, ge=16, le=1024),
     repo: PlatformRepository = Depends(get_platform),
 ) -> dict:
     try:

@@ -64,7 +64,13 @@ export default function ReportsPanel() {
 
   useEffect(() => {
     getJson("/v3/platform/catalog")
-      .then(setCatalog)
+      .then((payload) => {
+        setCatalog(payload);
+        if (payload.conditions?.[0]?.condition === "capture") {
+          setAssetIds([payload.assets[0].asset_id]);
+          setConditions(["capture"]);
+        }
+      })
       .catch((err) => setError(err?.message || "No se pudo cargar el catálogo"));
     loadRecent();
   }, []);
@@ -177,7 +183,7 @@ export default function ReportsPanel() {
             <fieldset className="border-0">
               <legend className="mb-1 text-[11px] uppercase tracking-wide text-slate-400">Condiciones</legend>
               <div className="flex flex-wrap gap-2">
-                {CONDITIONS.map((item) => (
+                {(catalog?.conditions?.[0]?.condition === "capture" ? [{ id: "capture", label: "Captura" }] : CONDITIONS).map((item) => (
                   <label key={item.id} className="flex items-center gap-2 rounded-md border border-slate-600 bg-slate-950/60 px-2 py-1 text-xs text-slate-200">
                     <input
                       type="checkbox"

@@ -101,6 +101,7 @@ def build_dashboard(
     panels = [asset_panel(repo, asset) for asset in assets]
     alarms = [alarm for panel in panels for alarm in panel["active_alarms"]]
     by_source = repo.provenance_counts()
+    source = repo.capture_scope["provenance"] if repo.capture_scope else "synthetic"
     statuses = [panel["status"] for panel in panels]
     kpis = {
         "assets_total": len(panels),
@@ -122,7 +123,7 @@ def build_dashboard(
         "data_version": DATA_VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "kpis": kpis,
-        "catalog": fixtures.catalog(),
+        "catalog": repo.catalog() if repo.capture_scope else fixtures.catalog(),
         "assets": panels,
         "active_alarms": alarms,
         "alarm_rules": rules_as_dicts(),
@@ -133,11 +134,12 @@ def build_dashboard(
         },
         "provenance_policy": {
             "allowed": ["real", "synthetic", "unknown"],
-            "current": "synthetic",
-            "statement": "Datos sinteticos de laboratorio; no son mediciones de campo.",
+            "current": source,
+            "statement": ("Captura real sin calibracion metrologica." if source == "real"
+                          else "Datos sinteticos de laboratorio; no son mediciones de campo."),
         },
         "limitations": [
-            "Sensores simulados no calibrados.",
+            "Captura no calibrada." if source == "real" else "Sensores simulados no calibrados.",
             "Sin validacion instrumental ni de campo.",
             "Las alarmas indican cambio medible, no diagnostico.",
         ],
@@ -183,7 +185,7 @@ def build_signal(
     sensor_id: Optional[str] = None,
     reading_id: Optional[str] = None,
     max_waveform_points: int = 512,
-    max_spectrum_bins: int = 256,
+    max_spectrum_bins: Optional[int] = None,
 ) -> Dict[str, Any]:
     if reading_id:
         reading = repo.get_reading(reading_id)
@@ -205,7 +207,15 @@ def build_signal(
     metadata = reading.get("metadata") or {}
     data_class = _data_class(reading)
     signal_path = metadata.get("signal_path")
-    if signal_path:
+    if metadata.get("capture"):
+        pcm = repo.capture_pcm(reading["reading_id"])
+        signal_sha256 = hashlib.sha256(pcm).hexdigest()
+        if signal_sha256 != reading["signal_sha256"] or len(pcm) != metadata["samples"] * 8:
+            raise RuntimeError("captura inconsistente")
+        signal = np.frombuffer(pcm, dtype="<f8")
+        sample_rate = float(metadata["sample_rate_hz"])
+        reconstructed = False
+    elif signal_path:
         path = _resolve_signal_path(str(signal_path))
         if not path.is_file():
             raise LookupError(f"senal real no encontrada: {path}")
@@ -240,13 +250,22 @@ def build_signal(
     waveform = _downsample(signal, max_waveform_points)
     waveform_indices = np.arange(0, signal.size, max(1, int(math.ceil(signal.size / max_waveform_points))))
     spectrum = spectral.fft_spectrum(signal, sample_rate, window="hann")
-    mask = spectrum.freqs_hz <= min(4000.0, sample_rate / 2.0)
+    capture = metadata.get("capture", False)
+    if max_spectrum_bins is None:
+        max_spectrum_bins = 513 if capture else 256
+    limit = sample_rate / 2.0 if capture else min(4000.0, sample_rate / 2.0)
+    mask = spectrum.freqs_hz <= limit
     freqs = spectrum.freqs_hz[mask]
     amplitude = spectrum.amplitude[mask]
     if freqs.size > max_spectrum_bins:
         stride = int(math.ceil(freqs.size / max_spectrum_bins))
-        freqs = freqs[::stride]
-        amplitude = amplitude[::stride]
+        indices = np.arange(0, freqs.size, stride)
+        if capture:
+            # Mantener el pico aunque el cliente solicite una vista reducida.
+            peak = int(np.argmax(amplitude[1:])) + 1
+            indices[max(1, peak // stride)] = peak
+        freqs = freqs[indices]
+        amplitude = amplitude[indices]
     peak_index = int(np.argmax(amplitude[1:]) + 1) if amplitude.size > 1 else 0
     if data_class == "synthetic":
         units_policy = "dBFS no es SPL; calibracion fisica pendiente"

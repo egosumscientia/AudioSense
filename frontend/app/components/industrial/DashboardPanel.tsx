@@ -106,7 +106,7 @@ export default function DashboardPanel({ onSelectAsset }: Props) {
           <div>
             <h2 className="text-xl font-semibold text-cyan-200">Panel operativo</h2>
             <p className="text-xs text-slate-400">
-              Datos sintéticos reproducibles · procedencia declarada · sin diagnóstico implícito
+              {data?.provenance_policy?.statement} · procedencia declarada · sin diagnóstico implícito
             </p>
           </div>
           <button

@@ -42,7 +42,14 @@ export default function ComparisonPanel() {
 
   useEffect(() => {
     getJson("/v3/platform/catalog")
-      .then(setCatalog)
+      .then((payload) => {
+        setCatalog(payload);
+        if (payload.conditions?.[0]?.condition === "capture") {
+          setBaseline(payload.assets[0].asset_id);
+          setTarget((payload.assets[1] || payload.assets[0]).asset_id);
+          setCondition("capture");
+        }
+      })
       .catch((err) => setError(err?.message || "No se pudo cargar el catálogo"));
   }, []);
 
@@ -131,7 +138,7 @@ export default function ComparisonPanel() {
               onChange={(event) => setCondition(event.target.value)}
               className="w-full rounded-md border border-slate-600 bg-slate-950 px-2 py-2 text-sm"
             >
-              {CONDITIONS.map((item) => (
+              {(condition === "capture" ? [{ id: "capture", label: "Captura" }] : CONDITIONS).map((item) => (
                 <option key={item.id} value={item.id}>{item.label}</option>
               ))}
             </select>
@@ -144,7 +151,7 @@ export default function ComparisonPanel() {
               className="w-full rounded-md border border-slate-600 bg-slate-950 px-2 py-2 text-sm"
             >
               <option value="mic">Micrófono</option>
-              <option value="acc">Acelerómetro</option>
+              {condition !== "capture" && <option value="acc">Acelerómetro</option>}
             </select>
           </Field>
           <Field label="Indicador" htmlFor="compare-metric">

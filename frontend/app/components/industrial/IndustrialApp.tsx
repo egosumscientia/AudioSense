@@ -132,7 +132,7 @@ export default function IndustrialApp() {
 
       <footer className="mx-auto max-w-7xl px-4 pb-10 text-xs text-slate-500">
         <p>
-          Datos sintéticos de laboratorio. Niveles en dBFS, no SPL. La calibración
+          Consulte la procedencia de cada lectura. Niveles en dBFS, no SPL. La calibración
           física y la validación instrumental están pendientes. Las alarmas indican
           cambios medibles, no diagnósticos.
         </p>
