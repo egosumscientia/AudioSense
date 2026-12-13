@@ -53,7 +53,7 @@ def test_retardo_correlacion_y_fase_independiente():
     assert np.isfinite(estimate.uncertainty_samples)
     independent = estimate_phase_delay(reference, target, SR)
     assert independent.delay_samples == pytest.approx(delay_samples, abs=0.5)
-    assert independent.method == "dft_phase_slope_narrowband"
+    assert independent.method == "dft_phase_single_bin_narrowband"
 
 
 def test_deriva_recuperada_por_regresion():
@@ -136,3 +136,7 @@ def test_parametros_invalidos():
         estimate_delay([1.0, 2.0], [1.0, 2.0], 16000)
     with pytest.raises(ValueError):
         estimate_drift([1, 2, 3], [1, 2])
+    with pytest.raises(ValueError):
+        correlate_variable(
+            np.ones(20), 1000, [0.0, 0.2, 0.1, 0.3], np.ones(4)
+        )

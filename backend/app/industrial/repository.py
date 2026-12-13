@@ -248,6 +248,99 @@ class PlatformRepository:
             return conn.execute(select(captures.c.pcm).where(
                 captures.c.reading_id == reading_id)).scalar_one()
 
+    # --------------------------------------------------------------- captura
+    def latest_capture_header(self, session_key: str) -> Optional[Dict[str, Any]]:
+        with self.engine.connect() as conn:
+            latest = conn.execute(
+                select(captures.c.header)
+                .where(captures.c.session_key == session_key)
+                .order_by(captures.c.sequence.desc())
+                .limit(1)
+            ).scalar()
+        return json.loads(latest) if latest else None
+
+    def pending_capture_pcm(self, reading_id: str) -> Optional[bytes]:
+        with self.engine.connect() as conn:
+            return conn.scalar(
+                select(captures.c.pcm).where(
+                    captures.c.reading_id == reading_id,
+                    captures.c.pending.is_(True),
+                )
+            )
+
+    def saved_capture_header(self, reading_id: str) -> Optional[Dict[str, Any]]:
+        with self.engine.connect() as conn:
+            saved = conn.scalar(
+                select(captures.c.header).where(captures.c.reading_id == reading_id)
+            )
+        return json.loads(saved) if saved else None
+
+    def pending_capture_headers(self) -> List[Dict[str, Any]]:
+        with self.engine.connect() as conn:
+            rows = conn.scalars(
+                select(captures.c.header).where(captures.c.pending.is_(True))
+            ).all()
+        return [json.loads(row) for row in rows]
+
+    def insert_capture_block(
+        self,
+        *,
+        reading_id: str,
+        session_key: str,
+        sequence: int,
+        header: Dict[str, Any],
+        pcm: bytes,
+    ) -> None:
+        with self.engine.begin() as conn:
+            conn.execute(
+                insert(captures).values(
+                    reading_id=reading_id,
+                    session_key=session_key,
+                    sequence=int(sequence),
+                    header=json.dumps(header),
+                    pcm=pcm,
+                    pending=True,
+                )
+            )
+
+    def insert_capture_reading(
+        self,
+        *,
+        reading_id: str,
+        asset_id: str,
+        sensor_id: str,
+        recorded_at: str,
+        provenance: str,
+        signal_sha256: str,
+        indicators: Dict[str, Any],
+        health: Dict[str, Any],
+        metadata: Dict[str, Any],
+    ) -> None:
+        with self.engine.begin() as conn:
+            conn.execute(
+                insert(readings_table).values(
+                    reading_id=reading_id,
+                    asset_id=asset_id,
+                    sensor_id=sensor_id,
+                    recorded_at=recorded_at,
+                    condition="capture",
+                    provenance=provenance,
+                    signal_seed=0,
+                    signal_sha256=signal_sha256,
+                    indicators=json.dumps(indicators, allow_nan=False),
+                    acquisition_health=json.dumps(health),
+                    metadata=json.dumps(metadata),
+                )
+            )
+
+    def mark_capture_published(self, reading_id: str) -> None:
+        with self.engine.begin() as conn:
+            conn.execute(
+                update(captures)
+                .where(captures.c.reading_id == reading_id)
+                .values(pending=False)
+            )
+
     @property
     def path(self) -> str:
         return str(self.database_url)

@@ -35,6 +35,9 @@ def test_analyze_audio_bytes_usa_el_mismo_contrato(tmp_path):
 
     assert result["filename"] == "tone.wav"
     assert result["data_source"] == "upload_bytes"
+    assert result["channel_policy"] == "mono_downmix_by_decoder"
+    assert result["decoded_container"] == "wav"
+    assert result["decoded_lossy_possible"] is False
     assert result["dominant_freq_hz"] == pytest.approx(500, abs=2)
     assert result["rms_db"] == pytest.approx(20.0 * np.log10(0.25 / np.sqrt(2)), abs=0.1)
 

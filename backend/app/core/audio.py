@@ -214,12 +214,23 @@ def analyze_audio_bytes(
 
     try:
         y, sr = _load_audio(tmp_path)
-        return analyze_signal(
+        result = analyze_signal(
             y,
             sr,
             machine_type=machine_type,
             filename=filename,
             data_source="upload_bytes",
         )
+        # El decodificador entrega mono; se declara para no confundirlo con
+        # un analisis multicanal explicito (D24).
+        result["channel_policy"] = "mono_downmix_by_decoder"
+        result["decoded_container"] = suffix.lstrip(".") or "unknown"
+        result["decoded_lossy_possible"] = suffix in {
+            ".mp3", ".m4a", ".ogg", ".oga"
+        }
+        result["analysis_units"]["channel_policy"] = (
+            "mono por decodificador; no usar para separacion de canales"
+        )
+        return result
     finally:
         os.remove(tmp_path)

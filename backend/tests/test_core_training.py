@@ -60,8 +60,22 @@ def test_entrena_desde_fuente_sin_base_de_datos():
     assert "anom_rate" not in bundle["feature_names"]
     assert bundle["train_windows"] >= 1
     assert bundle["train_samples"] == 200
+    assert bundle["training_quality"] == "clean"
     assert bundle["training_provenance"] == "synthetic"
     assert bundle["data_sources"] == {"synthetic": 200}
+
+
+def test_fallback_de_entrenamiento_se_declara():
+    records = [
+        {"timestamp": i, "value": 0.95, "frequency": 5000.0,
+         "status": "Anomalo", "source": "synthetic"}
+        for i in range(30)
+    ]
+    bundle = training.train_model(
+        records, window_size=10, threshold_pct=5, n_estimators=20
+    )
+    assert bundle["training_quality"] == "lowest_anom_rate_fallback"
+    assert bundle["note"]
 
 
 def test_score_window_detecta_ventana_extrema_mas_anomala():

@@ -257,7 +257,10 @@ def stft_spectrogram(
         resolution_hz=sr / effective_nperseg,
         time_resolution_s=effective_nperseg / sr,
         units={
-            "magnitude": "amplitud (scaling=spectrum de SciPy)",
+            "magnitude": (
+                "magnitud unilateral sin duplicacion (A/2 para tono real "
+                "alineado; scaling=spectrum de SciPy)"
+            ),
             "power": "amplitud^2",
             "frequency": "Hz",
             "time": "s",

@@ -281,7 +281,11 @@ def estimate_delay(
     max_lag_samples: Optional[int] = None,
     segment_count: int = 8,
 ) -> DelayEstimate:
-    """Retardo de ``target`` respecto a ``reference`` (positivo = retraso)."""
+    """Retardo de ``target`` respecto a ``reference`` (positivo = retraso).
+
+    La incertidumbre es el error estandar entre los retardos por segmento;
+    no es un bootstrap, un jackknife ni una cota de Cramer-Rao.
+    """
 
     ref = np.asarray(reference, dtype=float)
     tgt = np.asarray(target, dtype=float)
@@ -336,7 +340,10 @@ def estimate_phase_delay(
     target: Sequence[float] | np.ndarray,
     sample_rate_hz: float,
 ) -> DelayEstimate:
-    """Estimador independiente por pendiente de fase DFT (banda estrecha)."""
+    """Retardo por fase DFT en el bin dominante (banda estrecha).
+
+    No ajusta una pendiente de fase entre frecuencias; usa un unico bin.
+    """
 
     ref = np.asarray(reference, dtype=float)
     tgt = np.asarray(target, dtype=float)
@@ -363,7 +370,7 @@ def estimate_phase_delay(
         delay_samples=delay * sample_rate_hz,
         delay_seconds=delay,
         correlation=corr,
-        method="dft_phase_slope_narrowband",
+        method="dft_phase_single_bin_narrowband",
         uncertainty_samples=float("nan"),
         segment_delays=(),
         n_samples=ref.size,
@@ -546,6 +553,8 @@ def correlate_variable(
         raise ValueError("entradas deben ser finitas")
     if sample_rate_hz <= 0 or max_lag_s < 0:
         raise ValueError("parametros invalidos")
+    if np.any(np.diff(times) <= 0):
+        raise ValueError("variable_times_s debe ser estrictamente creciente")
     signal_times = np.arange(values.size) / float(sample_rate_hz)
     interpolated = np.interp(signal_times, times, variable, left=np.nan, right=np.nan)
     max_lag = int(round(max_lag_s * sample_rate_hz))

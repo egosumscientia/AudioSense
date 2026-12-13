@@ -1,0 +1,207 @@
+id,capacidad,fase,dictamen,evidencia,condicion
+A01,Recibir grabación,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+A01,Recibir grabación,AS-VAL-05,Conforme estático,audio.py:200-235; tests/test_core_audio.py,Sin condición adicional
+A02,Decodificar,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+A02,Decodificar,AS-VAL-05,Conforme estático,"audio.py:79-90,200-235; tests/test_core_audio.py",Sin condición adicional
+A03,Asegurar origen y forma,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+A03,Asegurar origen y forma,AS-VAL-05,Conforme estático,audio.py:200-235; reports.py:90-147,Sin condición adicional
+A04,Controlar recursos,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+A04,Controlar recursos,AS-VAL-05,Conforme estático,dsp.py:33-58; tests/test_units.py,Sin condición adicional
+A05,Trazar muestras,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+A05,Trazar muestras,AS-VAL-05,Conforme estático,capture.py:28-162; repository.py:246-340,Sin condición adicional
+A06,Separar poblaciones,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+A06,Separar poblaciones,AS-VAL-05,Conforme estático,industrial/domain.py; tests/test_f10_platform.py,Sin condición adicional
+A07,Determinar cobertura,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+A07,Determinar cobertura,AS-VAL-05,Conforme estático,industrial/domain.py; tests/test_f10_platform.py,Sin condición adicional
+A08,Excitar DSP en laboratorio,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+A08,Excitar DSP en laboratorio,AS-VAL-05,Conforme estático,industrial/fixtures.py; tests/test_f10_platform.py,Sin condición adicional
+A09,Simular transductor,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+A09,Simular transductor,AS-VAL-05,Condición pendiente (hardware),AS-VAL-03_COVERAGE.csv; AS-VAL-03.2.md §7,Ver AS-VAL-05.md
+A10,Ensayar adquisición y alarmas,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+A10,Ensayar adquisición y alarmas,AS-VAL-05,Conforme estático,industrial/alarms.py; tests/test_f10_platform.py,Sin condición adicional
+A11,Poblar y aislar laboratorio,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+A11,Poblar y aislar laboratorio,AS-VAL-05,Conforme estático,industrial/repository.py; tests/test_f10_postgres.py,Sin condición adicional
+E01,Identificar dispositivos,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+E01,Identificar dispositivos,AS-VAL-05,Conforme estático,acquisition/registry.py; tests/test_f09x_inventory.py,Sin condición adicional
+E02,Digitalizar en nodo,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+E02,Digitalizar en nodo,AS-VAL-05,Condición pendiente (hardware),AS-VAL-03_COVERAGE.csv; AS-VAL-03.2.md §7,Ver AS-VAL-05.md
+E03,Intercambiar tramas,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+E03,Intercambiar tramas,AS-VAL-05,Conforme estático,acquisition/contracts.py; tests/test_f09x_firmware.py,Sin condición adicional
+E04,Recibir flujo TCP,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+E04,Recibir flujo TCP,AS-VAL-05,Condición pendiente (hardware),AS-VAL-03_COVERAGE.csv; AS-VAL-03.2.md §7,Ver AS-VAL-05.md
+E05,Distribuir telemetría,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+E05,Distribuir telemetría,AS-VAL-05,Condición pendiente (hardware),AS-VAL-03_COVERAGE.csv; AS-VAL-03.2.md §7,Ver AS-VAL-05.md
+E06,Captar audio USB,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+E06,Captar audio USB,AS-VAL-05,Condición pendiente (hardware),AS-VAL-03_COVERAGE.csv; AS-VAL-03.2.md §7,Ver AS-VAL-05.md
+E07,Representar DAQ virtual,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+E07,Representar DAQ virtual,AS-VAL-05,Condición pendiente (modelo virtual),AS-VAL-03_COVERAGE.csv; AS-VAL-03.2.md §7,Ver AS-VAL-05.md
+E08,Leer registros de proceso,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+E08,Leer registros de proceso,AS-VAL-05,Condición pendiente (hardware),AS-VAL-03_COVERAGE.csv; AS-VAL-03.2.md §7,Ver AS-VAL-05.md
+E09,Leer nodos industriales,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+E09,Leer nodos industriales,AS-VAL-05,Condición pendiente (hardware),AS-VAL-03_COVERAGE.csv; AS-VAL-03.2.md §7,Ver AS-VAL-05.md
+E10,Preservar bloque,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+E10,Preservar bloque,AS-VAL-05,Condición pendiente (hardware),AS-VAL-03_COVERAGE.csv; AS-VAL-03.2.md §7,Ver AS-VAL-05.md
+E11,Controlar saturación,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+E11,Controlar saturación,AS-VAL-05,Conforme estático,acquisition/contracts.py; tests/test_f09x_acquisition.py,Sin condición adicional
+E12,Sincronizar y vigilar,AS-VAL-04,Conforme con condición,sync.py:373-409; tests/test_f09x_sync.py,Ver AS-VAL-04.md
+E12,Sincronizar y vigilar,AS-VAL-05,Condición pendiente (hardware),AS-VAL-03_COVERAGE.csv; AS-VAL-03.2.md §7,Ver AS-VAL-05.md
+E13,Seguir salud continua,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+E13,Seguir salud continua,AS-VAL-05,Conforme estático,edge/monitor.py; tests/test_f09_edge.py,Sin condición adicional
+E14,Recuperar segmentos,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+E14,Recuperar segmentos,AS-VAL-05,Conforme estático,acquisition/stores.py; tests/test_f09x_api.py,Sin condición adicional
+E15,Integrar sesiones,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+E15,Integrar sesiones,AS-VAL-05,Conforme estático,acquisition/ingestion.py; tests/test_f09x_acquisition.py,Sin condición adicional
+E16,Evitar duplicados,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+E16,Evitar duplicados,AS-VAL-05,Conforme estático,acquisition/ingestion.py; tests/test_f09x_acquisition.py,Sin condición adicional
+E17,Unificar tasas,AS-VAL-04,Conforme con condición,sync.py:224-256; tests/test_f09x_sync.py,Ver AS-VAL-04.md
+E17,Unificar tasas,AS-VAL-05,Condición pendiente (fuente de datos),AS-VAL-03_COVERAGE.csv; AS-VAL-03.2.md §7,Ver AS-VAL-05.md
+E18,Estimar desfase,AS-VAL-04,Conforme con condición,sync.py:276-370; tests/test_f09x_sync.py,Ver AS-VAL-04.md
+E18,Estimar desfase,AS-VAL-05,Conforme estático,sync.py:276-370; tests/test_f09x_sync.py,Sin condición adicional
+E19,Alinear relojes,AS-VAL-04,Conforme con condición,sync.py:373-409; tests/test_f09x_sync.py,Ver AS-VAL-04.md
+E19,Alinear relojes,AS-VAL-05,Conforme estático,sync.py:373-409; tests/test_f09x_sync.py,Sin condición adicional
+E20,Relacionar proceso y sonido,AS-VAL-04,Conforme con condición,sync.py:528-585; tests/test_f09x_sync.py,Ver AS-VAL-04.md
+E20,Relacionar proceso y sonido,AS-VAL-05,Condición pendiente (fuente de datos),AS-VAL-03_COVERAGE.csv; AS-VAL-03.2.md §7,Ver AS-VAL-05.md
+E21,Inspeccionar demo,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+E21,Inspeccionar demo,AS-VAL-05,Conforme estático,frontend components; tests/test_f10_platform.py,Sin condición adicional
+D01,Medir intensidad digital,AS-VAL-04,Conforme con condición,dsp.py:61-70; tests/test_units.py,Ver AS-VAL-04.md
+D01,Medir intensidad digital,AS-VAL-05,Conforme con condición,dsp.py:61-108; tests/test_units.py,Ver AS-VAL-05.md
+D02,Expresar nivel,AS-VAL-04,Conforme con condición,dsp.py:76-108; tests/test_units.py,Ver AS-VAL-04.md
+D02,Expresar nivel,AS-VAL-05,Conforme con condición,dsp.py:76-108; tests/test_units.py,Ver AS-VAL-05.md
+D03,Ubicar tono,AS-VAL-04,Conforme,dsp.py:120-141; tests/test_units.py,Sin condición adicional
+D03,Ubicar tono,AS-VAL-05,Conforme estático,dsp.py:120-141; tests/test_units.py,Sin condición adicional
+D04,Distinguir ruido,AS-VAL-04,Conforme,dsp.py:165-183; tests/test_units.py,Sin condición adicional
+D04,Distinguir ruido,AS-VAL-05,Conforme estático,dsp.py:165-183; tests/test_units.py,Sin condición adicional
+D05,Estimar SNR,AS-VAL-04,Conforme con condición,dsp.py:186-214; tests/test_units.py,Ver AS-VAL-04.md
+D05,Estimar SNR,AS-VAL-05,Conforme con condición,dsp.py:186-214; tests/test_units.py,Ver AS-VAL-05.md
+D06,Distribuir energía por banda,AS-VAL-04,Conforme,dsp.py:217-258; tests/test_units.py,Sin condición adicional
+D06,Distribuir energía por banda,AS-VAL-05,Conforme estático,dsp.py:217-258; tests/test_units.py,Sin condición adicional
+D07,Localizar cambios,AS-VAL-04,Conforme con condición,industrial/alarms.py; industrial/statistics.py,Ver AS-VAL-04.md
+D07,Localizar cambios,AS-VAL-05,Conforme estático,industrial/alarms.py; tests/test_f10_platform.py,Sin condición adicional
+D08,Aislar banda por máquina,AS-VAL-04,Conforme con condición,audio.py:51-61; tests/test_f09x_industrial.py,Ver AS-VAL-04.md
+D08,Aislar banda por máquina,AS-VAL-05,Conforme estático,audio.py:51-61; tests/test_f09x_industrial.py,Sin condición adicional
+D09,Avisar cambios,AS-VAL-04,Conforme con condición,industrial/alarms.py; AS-VAL-02 contradicciones,Ver AS-VAL-04.md
+D09,Avisar cambios,AS-VAL-05,Conforme estático,industrial/alarms.py; tests/test_f10_platform.py,Sin condición adicional
+D10,Controlar fuga,AS-VAL-04,Conforme,spectral.py:58-70; tests/test_dsp_scientific_reference.py,Sin condición adicional
+D10,Controlar fuga,AS-VAL-05,Conforme estático,spectral.py:58-70; tests/test_dsp_scientific_reference.py,Sin condición adicional
+D11,Separar componentes,AS-VAL-04,Conforme,spectral.py:90-134; tests/test_dsp_spectral.py,Sin condición adicional
+D11,Separar componentes,AS-VAL-05,Conforme estático,spectral.py:90-134; tests/test_dsp_spectral.py,Sin condición adicional
+D12,Verificar conservación,AS-VAL-04,Conforme,spectral.py:137-152; tests/test_dsp_spectral.py,Sin condición adicional
+D12,Verificar conservación,AS-VAL-05,Conforme estático,spectral.py:137-152; tests/test_dsp_spectral.py,Sin condición adicional
+D13,Estimar densidad,AS-VAL-04,Conforme,spectral.py:160-206; tests/test_dsp_scientific_reference.py,Sin condición adicional
+D13,Estimar densidad,AS-VAL-05,Conforme estático,spectral.py:160-206; tests/test_dsp_scientific_reference.py,Sin condición adicional
+D14,Seguir componentes,AS-VAL-04,Conforme,features_advanced.py:87-131; tests/test_dsp_features.py,Sin condición adicional
+D14,Seguir componentes,AS-VAL-05,Conforme estático,features_advanced.py:87-131; tests/test_dsp_features.py,Sin condición adicional
+D15,Filtrar,AS-VAL-04,Conforme,filters.py:66-124; tests/test_dsp_filters.py,Sin condición adicional
+D15,Filtrar,AS-VAL-05,Conforme estático,filters.py:66-124; tests/test_dsp_filters.py,Sin condición adicional
+D16,Separar bandas sin desfase,AS-VAL-04,Conforme,filters.py:95-124; tests/test_dsp_scientific_reference.py,Sin condición adicional
+D16,Separar bandas sin desfase,AS-VAL-05,Conforme estático,filters.py:95-124; tests/test_dsp_scientific_reference.py,Sin condición adicional
+D17,Medir modulación,AS-VAL-04,Conforme con condición,envelope.py:62-107; tests/test_dsp_envelope.py,Ver AS-VAL-04.md
+D17,Medir modulación,AS-VAL-05,Conforme estático,envelope.py:62-107; tests/test_dsp_envelope.py,Sin condición adicional
+D18,Explorar periodicidad de envolvente,AS-VAL-04,Conforme con condición,envelope.py:110-120; tests/test_dsp_envelope.py,Ver AS-VAL-04.md
+D18,Explorar periodicidad de envolvente,AS-VAL-05,Conforme estático,envelope.py:110-120; tests/test_dsp_envelope.py,Sin condición adicional
+D19,Describir impactos,AS-VAL-04,Conforme con condición,features_advanced.py:44-84; AS-VAL-02 contradicciones,Ver AS-VAL-04.md
+D19,Describir impactos,AS-VAL-05,Conforme con condición,features_advanced.py:44-84; tests/test_dsp_features.py,Ver AS-VAL-05.md
+D20,Medir forma espectral,AS-VAL-04,Conforme,features_advanced.py:87-131; FOUNDATIONS.md §10,Sin condición adicional
+D20,Medir forma espectral,AS-VAL-05,Conforme estático,features_advanced.py:87-131; tests/test_dsp_features.py,Sin condición adicional
+D21,Comparar bandas,AS-VAL-04,Conforme con condición,features_advanced.py:148-174; FOUNDATIONS.md §10,Ver AS-VAL-04.md
+D21,Comparar bandas,AS-VAL-05,Conforme estático,features_advanced.py:148-174; tests/test_dsp_features.py,Sin condición adicional
+D22,Medir distorsión,AS-VAL-04,Conforme con condición,features_advanced.py:181-225; FOUNDATIONS.md §11,Ver AS-VAL-04.md
+D22,Medir distorsión,AS-VAL-05,Conforme con condición,features_advanced.py:181-225; tests/test_dsp_features.py,Ver AS-VAL-05.md
+D23,Medir laterales,AS-VAL-04,Conforme con condición,features_advanced.py:228-283; FOUNDATIONS.md §11,Ver AS-VAL-04.md
+D23,Medir laterales,AS-VAL-05,Conforme estático,features_advanced.py:228-283; tests/test_dsp_features.py,Sin condición adicional
+D24,Separar canales,AS-VAL-04,Conforme,"features_advanced.py:26-41,324-339; tests/test_dsp_multichannel.py",Sin condición adicional
+D24,Separar canales,AS-VAL-05,Conforme con condición,"features_advanced.py:26-41,324-339; tests/test_dsp_multichannel.py",Ver AS-VAL-05.md
+D25,Condensar huella,AS-VAL-04,Conforme,signatures.py:49-93; tests/test_signatures.py,Sin condición adicional
+D25,Condensar huella,AS-VAL-05,Conforme estático,signatures.py:49-117; tests/test_signatures.py,Sin condición adicional
+D26,Representar evolución,AS-VAL-04,Conforme,spectral.py:209-265; timefreq.py:19-64; tests/test_timefreq.py,Sin condición adicional
+D26,Representar evolución,AS-VAL-05,Conforme estático,spectral.py:209-265; timefreq.py:19-64; tests/test_timefreq.py,Sin condición adicional
+D27,Medir presión absoluta,AS-VAL-04,Exclusión justificada,AS-VAL-03.2.md §7; AS-VAL-03_COVERAGE.csv,Ver AS-VAL-04.md
+D27,Medir presión absoluta,AS-VAL-05,Exclusión justificada,AS-VAL-03.2.md §7; AS-VAL-03_COVERAGE.csv,Ver AS-VAL-05.md
+M01,Resumir tendencia,AS-VAL-04,Conforme,"features.py:11-17,20-68; tests/test_features.py",Sin condición adicional
+M01,Resumir tendencia,AS-VAL-05,Conforme estático,features.py:11-17; tests/test_features.py,Sin condición adicional
+M02,Ajustar modelo operativo,AS-VAL-04,Conforme con condición,training.py:20-95; tests/test_core_training.py,Ver AS-VAL-04.md
+M02,Ajustar modelo operativo,AS-VAL-05,Conforme con condición,training.py:20-100; tests/test_core_training.py,Ver AS-VAL-05.md
+M03,Puntuar ventana reciente,AS-VAL-04,Conforme,anomaly.py:14-51; tests/test_core_training.py,Sin condición adicional
+M03,Puntuar ventana reciente,AS-VAL-05,Conforme estático,anomaly.py:14-51; tests/test_core_training.py,Sin condición adicional
+M04,Normalizar firmas,AS-VAL-04,Conforme,detection.py:36-62; tests/test_detection.py,Sin condición adicional
+M04,Normalizar firmas,AS-VAL-05,Conforme estático,detection.py:36-62; tests/test_detection.py,Sin condición adicional
+M05,Medir distancia multivariante,AS-VAL-04,Conforme,detection.py:65-87; tests/test_detection.py,Sin condición adicional
+M05,Medir distancia multivariante,AS-VAL-05,Conforme estático,detection.py:65-87; tests/test_detection.py,Sin condición adicional
+M06,Aislar firmas atípicas,AS-VAL-04,Conforme,detection.py:162-202; tests/test_detection.py,Sin condición adicional
+M06,Aislar firmas atípicas,AS-VAL-05,Conforme estático,detection.py:162-202; tests/test_detection.py,Sin condición adicional
+M07,Elegir punto operativo,AS-VAL-04,Conforme con condición,detection.py:205-237; tests/test_detection.py,Ver AS-VAL-04.md
+M07,Elegir punto operativo,AS-VAL-05,Conforme con condición,detection.py:205-237; tests/test_detection.py,Ver AS-VAL-05.md
+M08,Calibrar salida,AS-VAL-04,Conforme con condición,detection.py:240-262; tests/test_detection.py,Ver AS-VAL-04.md
+M08,Calibrar salida,AS-VAL-05,Conforme con condición,detection.py:240-262; tests/test_detection.py,Ver AS-VAL-05.md
+M09,Evaluar clasificación,AS-VAL-04,Conforme,evaluation.py:31-90; tests/test_evaluation.py,Sin condición adicional
+M09,Evaluar clasificación,AS-VAL-05,Conforme estático,evaluation.py:31-90; tests/test_evaluation.py,Sin condición adicional
+M10,Medir incertidumbre,AS-VAL-04,Conforme con condición,evaluation.py:139-206; tests/test_evaluation.py,Ver AS-VAL-04.md
+M10,Medir incertidumbre,AS-VAL-05,Condición pendiente (bootstrap agrupado F06),evaluation.py:139-206; AS-VAL-03_STATISTICS.md §3.1,Ver AS-VAL-05.md
+M11,Investigar personalización,AS-VAL-04,Conforme con condición,reference/dcase_ae.py; AS-VAL-02 M11,Ver AS-VAL-04.md
+M11,Investigar personalización,AS-VAL-05,Conforme estático (investigación),reference/dcase_ae.py; tests/test_reference_dcase_ae.py,Ver AS-VAL-05.md
+M12,Investigar reconstrucción,AS-VAL-04,Conforme con condición,reference/dcase_ae.py; AS-VAL-02 M12,Ver AS-VAL-04.md
+M12,Investigar reconstrucción,AS-VAL-05,Conforme estático (investigación),reference/dcase_ae.py; tests/test_reference_dcase_ae.py,Ver AS-VAL-05.md
+M13,Diagnosticar falla y pronosticar vida,AS-VAL-04,Exclusión justificada,AS-VAL-03.2.md §7; AS-VAL-03_COVERAGE.csv,Ver AS-VAL-04.md
+M13,Diagnosticar falla y pronosticar vida,AS-VAL-05,Exclusión justificada,AS-VAL-03.2.md §7; AS-VAL-03_COVERAGE.csv,Ver AS-VAL-05.md
+P01,Consultar mediciones,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+P01,Consultar mediciones,AS-VAL-05,Conforme estático,industrial/repository.py:439-527; tests/test_f10_platform.py,Sin condición adicional
+P02,Vigilar incidentes,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+P02,Vigilar incidentes,AS-VAL-05,Conforme estático,industrial/alarms.py; tests/test_f10_platform.py,Sin condición adicional
+P03,Inicializar planta de demostración,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+P03,Inicializar planta de demostración,AS-VAL-05,Conforme estático,industrial/repository.py:259-342; tests/test_f10_platform.py,Sin condición adicional
+P04,Consultar historial,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+P04,Consultar historial,AS-VAL-05,Conforme estático,industrial/repository.py:439-527; tests/test_f10_platform.py,Sin condición adicional
+P05,Resumir planta,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+P05,Resumir planta,AS-VAL-05,Conforme estático,industrial/dashboard.py; tests/test_f10_platform.py,Sin condición adicional
+P06,Mostrar evidencia acústica,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+P06,Mostrar evidencia acústica,AS-VAL-05,Conforme estático,industrial/dashboard.py; tests/test_f10_platform.py,Sin condición adicional
+P07,Alertar variaciones,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+P07,Alertar variaciones,AS-VAL-05,Conforme estático,industrial/alarms.py; tests/test_f10_platform.py,Sin condición adicional
+P08,Estimar media y suficiencia,AS-VAL-04,Conforme con condición,industrial/statistics.py:35-77; reports.py:260-283,Ver AS-VAL-04.md
+P08,Estimar media y suficiencia,AS-VAL-05,Conforme estático,industrial/statistics.py:35-77; reports.py:260-283,Sin condición adicional
+P09,Contrastar condiciones,AS-VAL-04,Conforme con condición,industrial/statistics.py:107-160; tests/test_f10_platform.py,Ver AS-VAL-04.md
+P09,Contrastar condiciones,AS-VAL-05,Conforme estático,industrial/statistics.py:107-160; tests/test_f10_platform.py,Sin condición adicional
+P10,Cuantificar efecto,AS-VAL-04,Conforme con condición,industrial/statistics.py:80-104; tests/test_f10_platform.py,Ver AS-VAL-04.md
+P10,Cuantificar efecto,AS-VAL-05,Conforme estático,industrial/statistics.py:80-104; tests/test_f10_platform.py,Sin condición adicional
+P11,Cotejar señales,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+P11,Cotejar señales,AS-VAL-05,Conforme estático,industrial/compare.py:28-136; tests/test_f10_platform.py,Sin condición adicional
+P12,Situar activos,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+P12,Situar activos,AS-VAL-05,Conforme estático,industrial/plan.py; tests/test_f10_platform.py,Sin condición adicional
+P13,Consolidar informe,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+P13,Consolidar informe,AS-VAL-05,Conforme estático,industrial/reports.py:194-426; tests/test_f10_platform.py,Sin condición adicional
+P14,Exportar tabla,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+P14,Exportar tabla,AS-VAL-05,Conforme estático,industrial/export.py:23-105; tests/test_f10_platform.py,Sin condición adicional
+P15,Entregar documento,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+P15,Entregar documento,AS-VAL-05,Conforme estático,industrial/export.py:309-352; tests/test_f10_platform.py,Sin condición adicional
+P16,Controlar acceso,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+P16,Controlar acceso,AS-VAL-05,Conforme con condición (CSRF básico),security/service.py; security/middleware.py; tests/test_f15_security_pg.py (8/8 PostgreSQL),CSRF básico; persistencia PostgreSQL verificada; ver AS-VAL-05.md
+P17,Operar web,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+P17,Operar web,AS-VAL-05,Conforme estático,frontend/app/page.tsx; tests/test_f10_platform.py,Sin condición adicional
+P18,Consultar desde Android,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+P18,Consultar desde Android,AS-VAL-05,Condición pendiente (Android),AS-VAL-03_COVERAGE.csv; AS-VAL-03.2.md §7,Ver AS-VAL-05.md
+P19,Capturar en Android,AS-VAL-04,No aplica (sin formulación matemática),Sin fórmula propia; contrato y código en AS-VAL-05,Sin condición adicional
+P19,Capturar en Android,AS-VAL-05,Condición pendiente (Android),AS-VAL-03_COVERAGE.csv; AS-VAL-03.2.md §7,Ver AS-VAL-05.md
+P20,Paridad iOS,AS-VAL-04,Exclusión justificada,AS-VAL-03.2.md §7; AS-VAL-03_COVERAGE.csv,Ver AS-VAL-04.md
+P20,Paridad iOS,AS-VAL-05,Exclusión justificada,AS-VAL-03.2.md §7; AS-VAL-03_COVERAGE.csv,Ver AS-VAL-05.md
+P21,Unificar captura e informe,AS-VAL-04,Conforme con condición,AS-VAL-01.3; audio.py:200-235; AS-VAL-03_INTEGRAL.md,Ver AS-VAL-04.md
+P21,Unificar captura e informe,AS-VAL-05,Conforme estático; condición G3,AS-VAL-01.3; audio.py:200-235; AS-VAL-03_INTEGRAL.md,Ver AS-VAL-05.md
+H01,Reserva CPU,AS-VAL-04,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-04.md
+H01,Reserva CPU,AS-VAL-05,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-05.md
+H02,Acotar RAM,AS-VAL-04,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-04.md
+H02,Acotar RAM,AS-VAL-05,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-05.md
+H03,Cumplir plazos,AS-VAL-04,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-04.md
+H03,Cumplir plazos,AS-VAL-05,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-05.md
+H04,Sostener caudal,AS-VAL-04,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-04.md
+H04,Sostener caudal,AS-VAL-05,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-05.md
+H05,Procesar en tiempo real,AS-VAL-04,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-04.md
+H05,Procesar en tiempo real,AS-VAL-05,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-05.md
+H06,Atender concurrencia,AS-VAL-04,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-04.md
+H06,Atender concurrencia,AS-VAL-05,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-05.md
+H07,Dimensionar retención,AS-VAL-04,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-04.md
+H07,Dimensionar retención,AS-VAL-05,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-05.md
+H08,Evitar bloqueo de E/S,AS-VAL-04,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-04.md
+H08,Evitar bloqueo de E/S,AS-VAL-05,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-05.md
+H09,Sostener estabilidad,AS-VAL-04,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-04.md
+H09,Sostener estabilidad,AS-VAL-05,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-05.md
+H10,Mantener integridad,AS-VAL-04,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-04.md
+H10,Mantener integridad,AS-VAL-05,Condición pendiente (G4),AS-VAL-03_PERFORMANCE.md; AS-VAL-03.2.md §6,Ver AS-VAL-05.md

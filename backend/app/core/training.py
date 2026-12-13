@@ -26,7 +26,12 @@ def train_model(
     contamination: float = 0.05,
     random_state: int = 42,
 ) -> Dict[str, Any]:
-    """Entrena con registros en memoria y devuelve el bundle serializable."""
+    """Entrena con registros en memoria y devuelve el bundle serializable.
+
+    Prioriza ventanas sin anomalias declaradas. Si no existen, aplica los
+    fallbacks declarados en ``note`` y expone ``training_quality`` para que
+    el consumidor no los confunda con entrenamiento nominal limpio.
+    """
     if window_size < 1:
         raise ValueError(f"window_size debe ser >= 1 (recibido {window_size})")
     if not (0.0 < float(threshold_pct) < 100.0):
@@ -43,14 +48,17 @@ def train_model(
     # Entrena solo con ventanas sin anomalias declaradas (anom_rate == 0).
     clean_rows = [r for r in feature_rows if r.get("anom_rate", 0.0) == 0.0]
     note = ""
+    quality = "clean"
     if not clean_rows:
         clean_rows = [r for r in feature_rows if r.get("anom_rate", 0.0) <= 0.1]
         note = "Se usaron ventanas con <=10% anomalias por falta de ventanas 100% normales."
+        quality = "relaxed_10pct"
     if not clean_rows:
         sorted_rows = sorted(feature_rows, key=lambda r: r.get("anom_rate", 1.0))
         cutoff = max(1, int(len(sorted_rows) * 0.25))
         clean_rows = sorted_rows[:cutoff]
         note = "Se usaron las ventanas con menor tasa de anomalias (fallback)."
+        quality = "lowest_anom_rate_fallback"
     if not clean_rows:
         raise RuntimeError("No hay ventanas utilizables para entrenar")
 
@@ -88,6 +96,7 @@ def train_model(
         "window_size": window_size,
         "train_windows": len(clean_rows),
         "train_samples": len(records),
+        "training_quality": quality,
         "note": note,
         # Procedencia explicita del conjunto de entrenamiento.
         "training_provenance": provenance["provenance"],

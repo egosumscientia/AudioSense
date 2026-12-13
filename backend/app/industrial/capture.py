@@ -1,14 +1,12 @@
 """Publicación continua F09 → F10. Un productor por dispositivo y sesión."""
 from __future__ import annotations
 
-import json
 import os
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
-from sqlalchemy import insert, select, update
 
 from app.acquisition.adapters.usb_audio import (
     SoundDeviceUsbAudioDevice, UsbAudioAdapter, UsbAudioConfig, VirtualUsbAudioDevice,
@@ -18,7 +16,7 @@ from app.acquisition.ingestion import IngestionService
 from app.acquisition.registry import DeviceRegistry
 from app.industrial.fixtures import indicators_for_signal
 from app.industrial.reports import build_report
-from app.industrial.repository import PlatformRepository, captures, digest_items, readings_table
+from app.industrial.repository import PlatformRepository, digest_items
 
 UNIT = "amplitud digital (FS=1.0)"
 RATE = 16000
@@ -55,10 +53,7 @@ class CaptureSession:
     def __enter__(self):
         self.ingestion.open()
         try:
-            with self.repo.engine.connect() as conn:
-                latest = conn.execute(select(captures.c.header).where(
-                    captures.c.session_key == self.key).order_by(captures.c.sequence.desc()).limit(1)).scalar()
-            self.last = json.loads(latest) if latest else None
+            self.last = self.repo.latest_capture_header(self.key)
             if self.last and self.last["every"] != self.every:
                 raise ValueError("periodo incompatible con la sesion")
             if self.last:
@@ -74,9 +69,7 @@ class CaptureSession:
     def _resume(self):
         # La escritura es síncrona. Solo puede quedar pendiente el último bloque.
         key = self._id(self.last["sequence"])
-        with self.repo.engine.connect() as conn:
-            pcm = conn.scalar(select(captures.c.pcm).where(
-                captures.c.reading_id == key, captures.c.pending.is_(True)))
+        pcm = self.repo.pending_capture_pcm(key)
         if pcm is not None:
             h = self.last
             signal = SampledSignal(
@@ -107,9 +100,7 @@ class CaptureSession:
         seq = header["sequence"]
         key = self._id(seq)
         if self.last and seq <= self.last["sequence"]:
-            with self.repo.engine.connect() as conn:
-                saved = conn.scalar(select(captures.c.header).where(captures.c.reading_id == key))
-            saved = json.loads(saved) if saved else None
+            saved = self.repo.saved_capture_header(key)
             if not saved or any(saved[k] != v for k, v in header.items()
                                 if k != "acquired_monotonic_ns"):
                 raise ValueError("reenvio conflictivo o fuera de orden")
@@ -124,10 +115,13 @@ class CaptureSession:
         header["complete"] = (not missing and not header["missing_blocks"]
                               and signal.n_samples == BLOCK and not signal.quality[0].flags
                               and signal.quality[0].status.value == "good")
-        with self.repo.engine.begin() as conn:
-            conn.execute(insert(captures).values(
-                reading_id=key, session_key=self.key, sequence=seq, header=json.dumps(header),
-                pcm=signal.payload.astype("<f8", copy=False).tobytes(), pending=True))
+        self.repo.insert_capture_block(
+            reading_id=key,
+            session_key=self.key,
+            sequence=seq,
+            header=header,
+            pcm=signal.payload.astype("<f8", copy=False).tobytes(),
+        )
         self.last = header
         self._publish(signal, header)
         return key
@@ -145,21 +139,24 @@ class CaptureSession:
             indicators = indicators_for_signal(signal.payload, RATE)
             health = {"status": "online" if header["complete"] else "degraded",
                       "lost_samples": header["missing_samples"], "gap_blocks": header["missing_blocks"]}
-            with self.repo.engine.begin() as conn:
-                conn.execute(insert(readings_table).values(
-                    reading_id=key, asset_id=self.asset, sensor_id=self.asset+"-mic",
-                    recorded_at=timestamp.isoformat(), condition="capture", provenance=self.origin,
-                    signal_seed=0, signal_sha256=header["payload_sha256"],
-                    indicators=json.dumps(indicators, allow_nan=False),
-                    acquisition_health=json.dumps(health), metadata=json.dumps(header)))
+            self.repo.insert_capture_reading(
+                reading_id=key,
+                asset_id=self.asset,
+                sensor_id=self.asset + "-mic",
+                recorded_at=timestamp.isoformat(),
+                provenance=self.origin,
+                signal_sha256=header["payload_sha256"],
+                indicators=indicators,
+                health=health,
+                metadata=header,
+            )
         if self.every and (seq+1) % self.every == 0:
             ids = [self._id(n) for n in range(seq+1-self.every, seq+1)]
             batch = [self.repo.get_reading(i) for i in ids]
             if all(row and row["metadata"]["complete"] for row in batch):
                 build_report(self.repo, title=f"Captura {self.asset} · {seq+1-self.every}-{seq}",
                              author="AudioSense", asset_ids=[self.asset], capture_ids=ids)
-        with self.repo.engine.begin() as conn:
-            conn.execute(update(captures).where(captures.c.reading_id == key).values(pending=False))
+        self.repo.mark_capture_published(key)
 
 
 def run_capture(repo, root, device, source, *, every=0, started_at=None):
@@ -168,10 +165,7 @@ def run_capture(repo, root, device, source, *, every=0, started_at=None):
     if not scope or device not in scope["devices"]:
         raise ValueError("fuente no configurada")
     # Reanudar publicaciones interrumpidas antes de abrir una nueva sesión física.
-    with repo.engine.connect() as conn:
-        pending = conn.scalars(select(captures.c.header).where(captures.c.pending.is_(True))).all()
-    for record in pending:
-        header = json.loads(record)
+    for header in repo.pending_capture_headers():
         if header["device_id"] == device:
             with CaptureSession(repo, root, device, datetime.fromisoformat(header["started_at"]), header["every"]):
                 pass
