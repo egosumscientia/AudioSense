@@ -57,8 +57,10 @@ function evaluate(expression) {
     return [i+1, Math.round((s.querySelector('footer').getBoundingClientRect().top-m.bottom)/3.78), Math.round((box.right-right)/3.78)];
   })`);
   if(process.argv.includes("--layout")) console.log(layout.map(([n,b,r])=>n+"="+b+"/"+r).join(" "));
-  if (!layout.length || layout.some(([n,b,r])=> b<3 || r<14))
+  if (!layout.length || layout.length > 35 || layout.some(([n,b,r])=> b<3 || r<14))
     throw Error("Revisar composición " + JSON.stringify(layout.filter(([n,b,r])=> b<3 || r<14)));
+  const references = await evaluate(`Array.from(document.links, a => a.href)`);
+  if (references.some(href => !href.startsWith("https://"))) throw Error("Enlace no público");
   const {data} = await call("Page.printToPDF", {
     landscape: false, displayHeaderFooter: false, printBackground: true, scale: 1,
     marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0, preferCSSPageSize: true,
@@ -72,11 +74,16 @@ function evaluate(expression) {
     throw Error("Revisar metadatos del PDF");
   pdf.write(fields.padEnd(end - start), start, "ascii");
   const raw = pdf.toString("latin1");
-  if (/file:\/\/|\/URI\b|\/Launch\b|\/EmbeddedFile|\/Metadata\b|Mozilla|HeadlessChrome/i.test(raw))
+  if (/file:\/\/|\/Launch\b|\/EmbeddedFile|\/Metadata\b|Mozilla|HeadlessChrome/i.test(raw))
     throw Error("Revisar datos externos del PDF");
   if ((raw.match(/\/Type\s*\/Page\b/g)||[]).length !== layout.length)
     throw Error("Paginación inesperada");
+  const targets = [...raw.matchAll(/\/URI\s*\(([^\r\n]*?)\)\s*>>/g)]
+    .map(match => match[1].replace(/\\([()])/g, "$1"));
+  if (targets.some(href => !references.includes(href)) ||
+      references.some(href => !targets.includes(href))) throw Error("Revisar enlaces del PDF");
   writeFileSync(pdfPath, pdf);
+  writeFileSync(path.join(__dirname, path.basename(pdfPath)), pdf);
   clearTimeout(timer);
   console.log(JSON.stringify({pages: layout.length, bytes: pdf.length}));
   proc.kill();
