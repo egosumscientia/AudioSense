@@ -19,3 +19,20 @@ def test_private_context(tmp_path):
     with pytest.raises(HTTPException) as error:
         receive(Context(**dict(row, value=-11)), scope)
     assert error.value.status_code == 409
+
+
+def test_authenticated_ingest_idempotent_and_calibrated(tmp_path):
+    from app.routers.interop import Ingest, ingest
+
+    source = "ma://mecatria/local/00000000-0000-4000-8000-000000000004"
+    payload = Ingest(
+        operating_states=[{"asset_id": "a1", "time_s": 0.0, "state": "running"}],
+        acoustic_indicators=[{"asset_id": "a1", "time_s": 0.0, "indicator": "rms_pressure", "value": 0.02, "unit": "Pa"}],
+        events=[], diagnostic_results=[],
+    )
+    first = ingest(payload, (tmp_path, source))
+    second = ingest(payload, (tmp_path, source))
+    assert first["sha256"] == second["sha256"] and first["created_at"] == second["created_at"]
+    with pytest.raises(ValidationError):
+        Ingest(operating_states=[], events=[], diagnostic_results=[],
+               acoustic_indicators=[{"asset_id": "a1", "time_s": 0.0, "indicator": "rms_pressure", "value": -24.5, "unit": "dBFS"}])

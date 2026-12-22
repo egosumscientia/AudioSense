@@ -1,15 +1,18 @@
 """Contexto externo privado por cuenta. No alimenta el motor acústico."""
 import hashlib
 import json
+import math
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator, model_validator
 
 router = APIRouter(prefix="/v3/platform/context")
+ingest_router = APIRouter(prefix="/v3/platform/ingest")
 Identifier = Annotated[str, Field(pattern=r"^[A-Za-z0-9_.:-]{1,128}$")]
 
 
@@ -35,6 +38,35 @@ class Context(BaseModel):
         units = {"speed": "rpm", "active_power": "W", "rms_dbfs": "dBFS"}
         if self.unit != units.get(self.kind) or isinstance(self.value, str) != (self.kind == "state"):
             raise ValueError("Magnitud, tipo o unidad incompatible")
+        return self
+
+
+class Ingest(BaseModel):
+    """Sobre propuesto audiosense-proposed-v1 recibido de otra plataforma."""
+    model_config = ConfigDict(extra="forbid")
+    operating_states: list[dict[str, Any]]
+    acoustic_indicators: list[dict[str, Any]]
+    events: list[dict[str, Any]]
+    diagnostic_results: list[dict[str, Any]]
+
+    @model_validator(mode="after")
+    def check_items(self):
+        for row in self.operating_states:
+            if (not isinstance(row.get("asset_id"), str) or not row["asset_id"]
+                    or isinstance(row.get("time_s"), bool)
+                    or not isinstance(row.get("time_s"), (int, float))
+                    or not math.isfinite(float(row["time_s"])) or row["time_s"] < 0
+                    or not isinstance(row.get("state"), str) or not row["state"]):
+                raise ValueError("Estado operativo inválido")
+        for row in self.acoustic_indicators:
+            value = row.get("value")
+            if (isinstance(value, bool) or not isinstance(value, (int, float))
+                    or not math.isfinite(float(value))
+                    or not isinstance(row.get("indicator"), str)
+                    or row.get("unit") not in {"Pa", "kPa", "dBFS"}):
+                raise ValueError("Indicador acústico inválido")
+            if row["indicator"] in {"rms_pressure", "peak_pressure"} and row["unit"] not in {"Pa", "kPa"}:
+                raise ValueError("Presión acústica requiere unidad calibrada")
         return self
 
 
@@ -80,3 +112,33 @@ def consult(observation_id: Identifier, scope=Depends(account)):
         return Context.model_validate_json((scope[0] / (observation_id + ".json")).read_bytes())
     except FileNotFoundError:
         raise HTTPException(404, "Observación inexistente")
+
+
+@ingest_router.post("")
+def ingest(payload: Ingest, scope=Depends(account)):
+    """Ingesta periférica autenticada e idempotente por contenido (P-03)."""
+    directory, source = scope
+    storage = directory / "ingest"
+    storage.mkdir(mode=0o700, exist_ok=True)
+    canonical = json.dumps(payload.model_dump(), sort_keys=True, ensure_ascii=False,
+                           separators=(",", ":")).encode("utf-8")
+    digest = hashlib.sha256(canonical).hexdigest()
+    target = storage / (digest + ".json")
+    try:
+        with NamedTemporaryFile(dir=storage) as tmp:
+            tmp.write(canonical)
+            tmp.flush()
+            os.fsync(tmp.fileno())
+            os.link(tmp.name, target)
+    except FileExistsError:
+        pass
+    created_at = datetime.fromtimestamp(target.stat().st_mtime, timezone.utc).isoformat().replace("+00:00", "Z")
+    return {
+        "id": digest,
+        "sha256": digest,
+        "status": "accepted",
+        "created_at": created_at,
+        "source": source,
+        "summary": {key: len(getattr(payload, key)) for key in (
+            "operating_states", "acoustic_indicators", "events", "diagnostic_results")},
+    }
