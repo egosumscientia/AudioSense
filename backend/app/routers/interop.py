@@ -1,0 +1,82 @@
+"""Contexto externo privado por cuenta. No alimenta el motor acústico."""
+import hashlib
+import json
+import os
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, Depends, HTTPException, Request
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator, model_validator
+
+router = APIRouter(prefix="/v3/platform/context")
+Identifier = Annotated[str, Field(pattern=r"^[A-Za-z0-9_.:-]{1,128}$")]
+
+
+class Context(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    source: str = Field(pattern=r"^ma://(controlcore|controltextile|smartenergy|mecatria|factorytwin)/[A-Za-z0-9_-]+/[a-f0-9-]{36}$")
+    asset_id: Identifier
+    observation_id: Identifier
+    observed_at: AwareDatetime = Field(strict=False)
+    kind: Literal["state", "speed", "active_power", "rms_dbfs"]
+    value: Annotated[float, Field(strict=True, allow_inf_nan=False)] | Identifier
+    unit: Literal["rpm", "W", "dBFS"] | None = None
+
+    @field_validator("observed_at", mode="before")
+    @classmethod
+    def require_timestamp(cls, value):
+        if not isinstance(value, str) or "T" not in value:
+            raise ValueError("Se requiere fecha ISO con zona")
+        return value
+
+    @model_validator(mode="after")
+    def check_quantity(self):
+        units = {"speed": "rpm", "active_power": "W", "rms_dbfs": "dBFS"}
+        if self.unit != units.get(self.kind) or isinstance(self.value, str) != (self.kind == "state"):
+            raise ValueError("Magnitud, tipo o unidad incompatible")
+        return self
+
+
+def account(request: Request) -> tuple[Path, str]:
+    actor = getattr(request.state, "user", None)
+    if not actor or actor["role"] != "operator":
+        raise HTTPException(403, "Se requiere cuenta operadora dedicada")
+    source = json.loads(os.environ["AUDIOSENSE_CONTEXT_SOURCES"]).get(actor["username"])
+    if not source:
+        raise HTTPException(403, "Origen no habilitado")
+    root = Path(os.environ["AUDIOSENSE_CONTEXT_DIR"])
+    if not root.is_absolute() or not root.is_dir() or root.stat().st_mode & 0o077:
+        raise HTTPException(503, "Se requiere directorio privado")
+    namespace = hashlib.sha256(f'{actor["user_id"]}:{source}'.encode()).hexdigest()
+    directory = root / namespace
+    directory.mkdir(mode=0o700, exist_ok=True)
+    return directory, source
+
+
+@router.post("")
+def receive(context: Context, scope=Depends(account)):
+    directory, source = scope
+    if context.source != source:
+        raise HTTPException(403, "Origen no autorizado")
+    data = context.model_dump_json().encode()
+    digest = hashlib.sha256(data).hexdigest()
+    target = directory / (context.observation_id + ".json")
+    try:
+        with NamedTemporaryFile(dir=directory) as tmp:
+            tmp.write(data)
+            tmp.flush()
+            os.fsync(tmp.fileno())
+            os.link(tmp.name, target)
+    except FileExistsError:
+        if target.read_bytes() != data:
+            raise HTTPException(409, "Identificador reutilizado con otros datos")
+    return {"observation_id": context.observation_id, "sha256": digest}
+
+
+@router.get("/{observation_id}", response_model=Context)
+def consult(observation_id: Identifier, scope=Depends(account)):
+    try:
+        return Context.model_validate_json((scope[0] / (observation_id + ".json")).read_bytes())
+    except FileNotFoundError:
+        raise HTTPException(404, "Observación inexistente")

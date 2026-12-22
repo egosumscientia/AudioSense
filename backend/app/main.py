@@ -57,6 +57,12 @@ app.include_router(anomaly.router)
 app.include_router(industrial.router)
 app.include_router(f09x.router)
 
+if os.getenv("AUDIOSENSE_CONTEXT_DIR") and os.getenv("AUDIOSENSE_CONTEXT_SOURCES"):
+    from app.routers.interop import router as context_router
+
+    app.include_router(context_router)
+
+
 @app.get("/")
 def health():
     return {"status": "ok"}
