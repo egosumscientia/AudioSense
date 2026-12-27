@@ -51,6 +51,10 @@ from app.industrial.domain import (
 
 ORDERINGS = ("asc", "desc")
 LEGACY_PROJECT_ID = "legacy-f10"
+
+
+class ProjectRevisionConflict(RuntimeError):
+    """La revision esperada no coincide con la revision actual del proyecto."""
 DEFAULT_DATABASE_URL = os.getenv("AUDIOSENSE_F10_DB") or os.getenv("DATABASE_URL")
 
 metadata = MetaData()
@@ -344,13 +348,58 @@ class PlatformRepository:
 
     @classmethod
     def configured(cls):
-        raw = os.getenv("AUDIOSENSE_CAPTURE_SCOPE")
-        if raw is None:
-            return cls()
-        scope = json.loads(raw)
-        if not isinstance(scope, dict) or not os.getenv("AUDIOSENSE_F10_DB"):
-            raise ValueError("captura requiere alcance y base dedicada")
-        return cls(capture_scope=scope)
+        """Abre la captura sobre un proyecto explicita y efectivamente autorizado.
+
+        Exige AUDIOSENSE_CAPTURE_PROJECT_ID y AUDIOSENSE_CAPTURE_USER_ID; el
+        usuario debe pertenecer al proyecto con rol operador o administrador y
+        el proyecto debe ser de adquisicion fisica con alcance de captura.
+        """
+        project_id = os.getenv("AUDIOSENSE_CAPTURE_PROJECT_ID", "").strip()
+        user_raw = os.getenv("AUDIOSENSE_CAPTURE_USER_ID", "").strip()
+        if not project_id or not user_raw:
+            raise ValueError(
+                "captura requiere proyecto autorizado: defina AUDIOSENSE_CAPTURE_PROJECT_ID y AUDIOSENSE_CAPTURE_USER_ID"
+            )
+        try:
+            uid = int(user_raw)
+        except ValueError as exc:
+            raise ValueError("AUDIOSENSE_CAPTURE_USER_ID invalido") from exc
+        if uid < 1:
+            raise ValueError("AUDIOSENSE_CAPTURE_USER_ID invalido")
+        url = os.getenv("AUDIOSENSE_F10_DB") or os.getenv("DATABASE_URL") or DEFAULT_DATABASE_URL
+        if not url:
+            raise ValueError(
+                "DATABASE_URL o AUDIOSENSE_F10_DB es obligatoria; no hay credenciales por defecto"
+            )
+        engine = get_engine_for_user(uid, str(url))
+        with engine.connect() as conn:
+            row = conn.execute(
+                select(projects_table).where(projects_table.c.project_id == project_id)
+            ).mappings().first()
+            if row is None:
+                raise PermissionError("proyecto de captura inexistente o no autorizado")
+            role = conn.execute(
+                select(project_members_table.c.role).where(
+                    project_members_table.c.project_id == project_id,
+                    project_members_table.c.user_id == uid,
+                )
+            ).scalar()
+        if role not in ("operator", "admin"):
+            raise PermissionError(
+                "se requiere rol operador o administrador del proyecto para capturar"
+            )
+        if row["environment"] != "physical_acquisition":
+            raise ValueError("la captura solo se admite en un proyecto physical_acquisition")
+        if not row["capture_scope"]:
+            raise ValueError("el proyecto no tiene alcance de captura autorizado")
+        scope = json.loads(row["capture_scope"])
+        repo = cls.for_project(project_id, user_id=uid, url=str(url))
+        for asset_id in sorted(set(scope.get("devices", {}).values())):
+            if repo.get_asset(asset_id) is None:
+                raise ValueError(f"activo de captura inexistente en el proyecto: {asset_id}")
+            if repo.get_sensor(asset_id + "-mic") is None:
+                raise ValueError(f"sensor de captura inexistente en el proyecto: {asset_id}-mic")
+        return repo
 
     @classmethod
     def for_project(
@@ -905,13 +954,48 @@ class PlatformRepository:
         return [self._reading(row) for row in rows]
 
     # ------------------------------------------------------------------ plan
+    def project_revision(self) -> int:
+        with self.engine.connect() as conn:
+            revision = conn.execute(
+                select(projects_table.c.revision).where(
+                    projects_table.c.project_id == self.project_id
+                )
+            ).scalar()
+        if revision is None:
+            raise LookupError(f"proyecto no encontrado: {self.project_id}")
+        return int(revision)
+
     def move_asset(
-        self, asset_id: str, x: float, y: float, *, bounds: Tuple[float, float]
+        self,
+        asset_id: str,
+        x: float,
+        y: float,
+        *,
+        bounds: Tuple[float, float],
+        expected_revision: Optional[int] = None,
     ) -> Dict[str, Any]:
         for value in (x, y):
             if not isinstance(value, (int, float)) or not math.isfinite(float(value)):
                 raise ValueError("coordenadas deben ser numeros finitos")
+        if expected_revision is not None:
+            if isinstance(expected_revision, bool) or not isinstance(expected_revision, int) or expected_revision < 1:
+                raise ValueError("revision invalida")
+        elif self.project_id != LEGACY_PROJECT_ID:
+            raise ValueError("revision requerida para mover activos del proyecto")
         with self.engine.begin() as conn:
+            project_stmt = select(projects_table.c.revision, projects_table.c.updated_at).where(
+                projects_table.c.project_id == self.project_id
+            )
+            if conn.dialect.name == "postgresql":
+                project_stmt = project_stmt.with_for_update()
+            project_row = conn.execute(project_stmt).mappings().first()
+            if project_row is None:
+                raise LookupError(f"proyecto no encontrado: {self.project_id}")
+            current_revision = int(project_row["revision"])
+            if expected_revision is not None and expected_revision != current_revision:
+                raise ProjectRevisionConflict(
+                    f"conflicto de revision del plano: esperada {expected_revision}, actual {current_revision}"
+                )
             statement = select(assets_table).where(
                 assets_table.c.project_id == self.project_id,
                 assets_table.c.asset_id == asset_id,
@@ -936,6 +1020,14 @@ class PlatformRepository:
                     assets_table.c.asset_id == asset_id,
                 )
                 .values(x=float(x), y=float(y))
+            )
+            conn.execute(
+                update(projects_table)
+                .where(
+                    projects_table.c.project_id == self.project_id,
+                    projects_table.c.revision == current_revision,
+                )
+                .values(revision=current_revision + 1, updated_at=_now_iso())
             )
             updated = conn.execute(
                 select(assets_table).where(

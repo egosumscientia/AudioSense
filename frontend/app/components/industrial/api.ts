@@ -5,6 +5,8 @@ export const REQUEST_TIMEOUT_MS = 10_000;
 export const LONG_REQUEST_TIMEOUT_MS = 120_000;
 
 let activeProjectId: string | null = null;
+let sessionContextKey = "";
+let sessionEpoch = 0;
 
 export function setActiveProjectId(projectId: string | null): void {
   activeProjectId = projectId || null;
@@ -12,6 +14,13 @@ export function setActiveProjectId(projectId: string | null): void {
 
 export function getActiveProjectId(): string | null {
   return activeProjectId;
+}
+
+// Cada cambio de sesión incrementa la época: nunca se reutilizan respuestas
+// deduplicadas de otra sesión aunque el usuario o proyecto coincidan.
+export function setSessionContext(context: string | null): void {
+  sessionEpoch += 1;
+  sessionContextKey = context || "";
 }
 
 export type ApiErrorKind =
@@ -176,7 +185,7 @@ export function errorKind(error: unknown): ApiErrorKind | "unknown" {
 const inFlightGets = new Map<string, Promise<any>>();
 
 export function getJson(path: string, params?: Record<string, any>): Promise<any> {
-  const key = `${path}${buildQuery(params)}`;
+  const key = `${path}${buildQuery(params)}|project=${activeProjectId || ""}|session=${sessionEpoch}:${sessionContextKey}`;
   const existing = inFlightGets.get(key);
   if (existing) return existing;
   const promise = rawFetch("GET", path, { params })

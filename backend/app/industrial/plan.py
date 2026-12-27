@@ -7,7 +7,7 @@ plano.
 
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from app.industrial.dashboard import STATUS_PRIORITY
 from app.industrial.repository import PlatformRepository
@@ -48,6 +48,7 @@ def build_plan(repo: PlatformRepository) -> Dict[str, Any]:
         )
     return {
         "schema_version": "f10.6",
+        "revision": repo.project_revision(),
         "bounds": {"width": PLAN_BOUNDS[0], "height": PLAN_BOUNDS[1]},
         "zones": ZONES,
         "assets": assets,
@@ -80,7 +81,10 @@ def build_plan(repo: PlatformRepository) -> Dict[str, Any]:
 
 
 def move_asset(
-    repo: PlatformRepository, asset_id: str, x: float, y: float
+    repo: PlatformRepository, asset_id: str, x: float, y: float,
+    revision: Optional[int] = None,
 ) -> Dict[str, Any]:
-    repo.move_asset(asset_id, x, y, bounds=PLAN_BOUNDS)
+    repo.move_asset(
+        asset_id, x, y, bounds=PLAN_BOUNDS, expected_revision=revision
+    )
     return build_plan(repo)

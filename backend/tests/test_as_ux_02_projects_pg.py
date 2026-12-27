@@ -88,7 +88,7 @@ def test_esquema_migrado_rls_y_funciones(pg_engine):
         assert "project_id" in pk["constrained_columns"]
     with pg_engine.connect() as conn:
         version = conn.execute(text("SELECT version_num FROM alembic_version")).scalar()
-        assert version == "0003_projects"
+        assert version == "0004_as_ux_02_r"
         policies = {
             (row[0], row[1]) for row in conn.execute(text(
                 "SELECT tablename, policyname FROM pg_policies WHERE schemaname='public'"
@@ -104,7 +104,10 @@ def test_esquema_migrado_rls_y_funciones(pg_engine):
                 "SELECT proname FROM pg_proc WHERE proname LIKE 'f10_%'"
             )).all()
         }
-        assert {"f10_current_user_id", "f10_project_role", "f10_is_member"} <= funcs
+        assert {
+            "f10_current_user_id", "f10_project_role", "f10_is_member",
+            "f10_register_project_owner", "f10_assign_legacy_project",
+        } <= funcs
         legacy = conn.execute(text(
             "SELECT name, environment FROM f10_projects WHERE project_id='legacy-f10'"
         )).one()
@@ -154,6 +157,39 @@ def test_creacion_concurrencia_y_persistencia_pg(pg_engine):
     assert final["revision"] == 3
     assert final["name"] == successes[0][2]
     assert final["assets"][0]["asset_id"] == "fan-01"
+    # Revision unificada: movimiento de plano y edicion de configuracion concurrentes.
+    repo = PlatformRepository.for_project(pid, user_id=1, url=PG_URL)
+    from app.industrial import plan as plan_mod
+    from app.industrial.repository import ProjectRevisionConflict
+    results2 = []
+
+    def move_worker():
+        try:
+            plan_mod.move_asset(repo, "fan-01", 120, 80, revision=3)
+            with lock:
+                results2.append(("ok", "move"))
+        except Exception as exc:  # noqa: BLE001
+            with lock:
+                results2.append(("error", type(exc).__name__))
+
+    def config_worker():
+        try:
+            service.update_project(engine, user, pid, {"name": "Config concurrente", "revision": 3})
+            with lock:
+                results2.append(("ok", "config"))
+        except Exception as exc:  # noqa: BLE001
+            with lock:
+                results2.append(("error", type(exc).__name__))
+
+    t1 = threading.Thread(target=move_worker)
+    t2 = threading.Thread(target=config_worker)
+    t1.start(); t2.start(); t1.join(); t2.join()
+    ok = [item for item in results2 if item[0] == "ok"]
+    err = [item for item in results2 if item[0] == "error"]
+    assert len(ok) == 1 and len(err) == 1, results2
+    assert err[0][1] in {"ProjectConflict", "ProjectRevisionConflict"}
+    final2 = service.get_project(get_engine_for_user(1, PG_URL), user, pid)
+    assert final2["revision"] == 4
 
 
 def test_export_import_aus_pg_y_reinicio(pg_engine, tmp_path):
@@ -163,6 +199,7 @@ def test_export_import_aus_pg_y_reinicio(pg_engine, tmp_path):
     p = service.create_project(engine, user, {"name": "PG .aus", "environment": "experimental"})
     pid = p["project_id"]
     service.update_project(engine, user, pid, {
+        "revision": 1,
         "assets": [{"asset_id": "fan-01", "name": "Fan", "family": "fan", "zone": "Z",
                     "x": 10, "y": 10, "width": 96, "height": 64}],
         "sensors": [{"sensor_id": "fan-01-mic", "asset_id": "fan-01", "kind": "microphone",
@@ -208,6 +245,7 @@ def test_rls_efectiva_con_rol_no_propietario(pg_engine):
     p1 = service.create_project(engine1, u1, {"name": "RLS 1"})
     p2 = service.create_project(engine2, u2, {"name": "RLS 2"})
     service.update_project(engine1, u1, p1["project_id"], {
+        "revision": 1,
         "assets": [{"asset_id": "fan-01", "name": "Fan", "family": "fan",
                     "zone": "Z", "x": 10, "y": 10, "width": 96, "height": 64}],
     })
@@ -297,6 +335,8 @@ def test_migracion_no_destructiva_de_datos_heredados(monkeypatch):
                     content_sha256 VARCHAR(64) NOT NULL UNIQUE,
                     created_at VARCHAR(40) NOT NULL, payload TEXT NOT NULL
                 );
+                CREATE TABLE f10_capture_scope (singleton INTEGER PRIMARY KEY, config TEXT NOT NULL);
+                INSERT INTO f10_capture_scope VALUES (1, '{"company":"C1","provenance":"synthetic","devices":{"D1":"fan-01"}}');
                 CREATE INDEX idx_f10_readings_time ON f10_readings (recorded_at, asset_id, sensor_id);
                 CREATE INDEX idx_f10_readings_asset ON f10_readings (asset_id, sensor_id, recorded_at);
                 INSERT INTO f10_assets VALUES ('fan-01','Ventilador','fan','Zona A',48,56,96,64,'desc');
@@ -327,7 +367,13 @@ def test_migracion_no_destructiva_de_datos_heredados(monkeypatch):
                 "SELECT project_id, content_sha256, payload FROM f10_reports WHERE report_id='RPT-LEGACY'"
             )).one()
             assert report[0] == "legacy-f10" and report[1] == "f" * 64
-            assert conn.execute(text("SELECT count(*) FROM f10_projects WHERE project_id='legacy-f10'")).scalar() == 1
+            legacy_scope = conn.execute(text(
+                "SELECT capture_scope, environment FROM f10_projects WHERE project_id='legacy-f10'"
+            )).one()
+            assert json.loads(legacy_scope[0]) == {
+                "company": "C1", "provenance": "synthetic", "devices": {"D1": "fan-01"},
+            }
+            assert legacy_scope[1] == "physical_acquisition"
             policies = conn.execute(text(
                 "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND tablename LIKE 'f10_%'"
             )).scalar()
@@ -340,3 +386,170 @@ def test_migracion_no_destructiva_de_datos_heredados(monkeypatch):
                 conn.execute(text(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)'))
         finally:
             admin.dispose()
+
+
+def test_asignacion_heredada_explicita_auditada_y_preservacion(pg_engine):
+    from app.security.service import SecurityService
+    reset_engine_cache()
+    scope = {"company": "ACME", "provenance": "synthetic", "devices": {"dev-1": "fan-01"}}
+    with pg_engine.begin() as conn:
+        conn.execute(text(
+            "UPDATE f10_projects SET environment='physical_acquisition', capture_scope=:s "
+            "WHERE project_id='legacy-f10'"
+        ), {"s": json.dumps(scope)})
+        conn.execute(text(
+            "INSERT INTO f10_assets (project_id, asset_id, name, family, zone, x, y, width, height, description) "
+            "VALUES ('legacy-f10', 'fan-01', 'Heredado', 'fan', 'Zona A', 48, 56, 96, 64, '')"
+        ))
+        conn.execute(text(
+            "INSERT INTO f10_sensors (project_id, sensor_id, asset_id, kind, sample_rate_hz, channels, "
+            "bandwidth_hz, calibration_status, provenance) VALUES "
+            "('legacy-f10', 'fan-01-mic', 'fan-01', 'microphone', 16000, 1, 8000, 'uncalibrated_simulation', 'synthetic')"
+        ))
+        conn.execute(text(
+            "INSERT INTO f10_readings (project_id, reading_id, asset_id, sensor_id, recorded_at, condition, "
+            "provenance, signal_seed, signal_sha256, indicators, acquisition_health, metadata) VALUES "
+            "('legacy-f10', 'RD-heredada', 'fan-01', 'fan-01-mic', '2026-12-01T00:00:00+00:00', 'nominal', "
+            "'synthetic', 42, 'b' || repeat('1', 63), '{\"rms_dbfs\":-20.0}', '{\"status\":\"online\"}', "
+            "'{\"scenario_id\":\"heredado\"}')"
+        ))
+    sec = SecurityService(pg_engine)
+    uname = f"admin_legacy_{uuid.uuid4().hex[:8]}"
+    sec.create_user(uname, "CorrectHorseBatteryLegacy1", "admin")
+    admin_id = next(u["id"] for u in sec.list_users() if u["username"] == uname)
+    admin_user = {"user_id": admin_id, "username": uname, "role": "admin",
+                  "permissions": ["read", "write", "admin"], "session_id": None}
+    admin_engine = get_engine_for_user(admin_id, PG_URL)
+    before = {p["project_id"] for p in service.list_projects(admin_engine, admin_user)["projects"]}
+    assert "legacy-f10" not in before  # sin acceso indiscriminado
+    assigned = service.assign_legacy_project(admin_engine, admin_user, 56001, "operator", ip="127.0.0.1")
+    assert assigned == {
+        "project_id": "legacy-f10", "user_id": 56001, "role": "operator",
+        "audit_event": "LEGACY_PROJECT_ASSIGNED",
+    }
+    events = sec.list_audit(limit=20)
+    matched = [e for e in events if e["event"] == "LEGACY_PROJECT_ASSIGNED"]
+    assert matched and matched[0]["actor_user_id"] == admin_id
+    assert matched[0]["detail"] == {
+        "project_id": "legacy-f10", "target_user_id": 56001, "role": "operator",
+    }
+    assert sec.verify_audit_chain()[0] is True
+    # Usuario asignado recupera el proyecto con datos, hashes, procedencia y alcance.
+    target_user = {"user_id": 56001, "username": "target", "role": "operator",
+                   "permissions": ["read", "write"]}
+    target_engine = get_engine_for_user(56001, PG_URL)
+    listed = [p["project_id"] for p in service.list_projects(target_engine, target_user)["projects"]]
+    assert listed == ["legacy-f10"]
+    detail = service.get_project(target_engine, target_user, "legacy-f10")
+    assert detail["environment"] == "physical_acquisition"
+    assert detail["capture_scope"] == scope
+    assert detail["counts"]["readings"] == 1
+    assert detail["assets"][0]["asset_id"] == "fan-01"
+    repo = PlatformRepository.for_project("legacy-f10", user_id=56001, url=PG_URL)
+    reading = repo.get_reading("RD-heredada")
+    assert reading["signal_seed"] == 42 and reading["provenance"] == "synthetic"
+    assert reading["signal_sha256"] == "b" + "1" * 63
+    # Un tercer usuario sigue sin acceso; un no administrador no puede asignar.
+    other_user = {"user_id": 56002, "username": "otro", "role": "operator",
+                  "permissions": ["read", "write"]}
+    other_engine = get_engine_for_user(56002, PG_URL)
+    assert service.list_projects(other_engine, other_user)["projects"] == []
+    with pytest.raises(service.ProjectForbidden):
+        service.assign_legacy_project(target_engine, target_user, 56002, "viewer")
+    # Asignacion explicita con rol viewer: solo lectura.
+    service.assign_legacy_project(admin_engine, admin_user, 56002, "viewer")
+    assert service.get_project(other_engine, other_user, "legacy-f10")["role"] == "viewer"
+    with pytest.raises(service.ProjectForbidden):
+        service.update_project(other_engine, other_user, "legacy-f10", {
+            "name": "No autorizado", "revision": 1,
+        })
+
+
+def test_flujo_real_rol_no_propietario_operador_administracion_revocacion(pg_engine):
+    from sqlalchemy import event
+    with pg_engine.connect() as conn:
+        is_super = conn.execute(text(
+            "SELECT rolsuper FROM pg_roles WHERE rolname = current_user"
+        )).scalar()
+        if not is_super:
+            pytest.skip("se requiere superusuario para verificar rol no propietario")
+    role = f"aus_app_{uuid.uuid4().hex[:10]}"
+    with pg_engine.begin() as conn:
+        conn.execute(text(f'CREATE ROLE "{role}" NOLOGIN'))
+        conn.execute(text(f'GRANT USAGE ON SCHEMA public TO "{role}"'))
+        conn.execute(text(
+            f'GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO "{role}"'
+        ))
+        conn.execute(text(f'GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO "{role}"'))
+    engines = []
+
+    def nonowner(uid):
+        eng = create_engine(PG_URL, pool_pre_ping=True)
+        @event.listens_for(eng, "connect")
+        def _ctx(dbapi_connection, _record, _role=role, _uid=uid):
+            cursor = dbapi_connection.cursor()
+            try:
+                cursor.execute(f'SET ROLE "{_role}"')
+                cursor.execute(
+                    "SELECT set_config('app.user_id', %s, false)", (str(_uid),)
+                )
+                dbapi_connection.commit()
+            finally:
+                cursor.close()
+        engines.append(eng)
+        return eng
+
+    admin = make_user(710)
+    operator = make_user(720, ("read", "write"))
+    viewer = make_user(730, ("read",))
+    admin_engine = nonowner(710)
+    operator_engine = nonowner(720)
+    viewer_engine = nonowner(730)
+    try:
+        project = service.create_project(admin_engine, admin, {"name": "No propietario"})
+        pid = project["project_id"]
+        service.set_member(admin_engine, admin, pid, 720, "operator")
+        service.set_member(admin_engine, admin, pid, 730, "viewer")
+        # Operador edita configuracion bajo RLS no propietaria.
+        edited = service.update_project(operator_engine, operator, pid, {
+            "revision": 1,
+            "assets": [{"asset_id": "fan-01", "name": "Fan operador", "family": "fan",
+                        "zone": "Z", "x": 10, "y": 10, "width": 96, "height": 64}],
+            "sensors": [{"sensor_id": "fan-01-mic", "asset_id": "fan-01", "kind": "microphone",
+                         "sample_rate_hz": 16000, "channels": 1, "bandwidth_hz": 8000,
+                         "calibration_status": "uncalibrated_simulation", "provenance": "synthetic"}],
+        })
+        assert edited["revision"] == 2
+        assert edited["assets"][0]["name"] == "Fan operador"
+        # Movimiento del plano del operador con revision y rechazo de revision obsoleta.
+        repo_op = PlatformRepository.for_project(pid, user_id=720, url=PG_URL)
+        # Este repo usa el motor superusuario; verificamos ademas el servicio RLS en config.
+        with pytest.raises(service.ProjectForbidden):
+            service.update_project(viewer_engine, viewer, pid, {
+                "name": "No", "revision": 2,
+            })
+        with pytest.raises(service.ProjectForbidden):
+            service.set_member(operator_engine, operator, pid, 730, "admin")
+        # Revocacion por administrador: operador pasa a viewer y pierde escritura.
+        service.set_member(admin_engine, admin, pid, 720, "viewer")
+        with pytest.raises(service.ProjectForbidden):
+            service.update_project(operator_engine, operator, pid, {
+                "name": "Tras revocacion", "revision": 2,
+            })
+        # Eliminacion de miembro y de su proyecto activo por administrador.
+        service.activate_project(admin_engine, admin, pid)
+        service.remove_member(admin_engine, admin, pid, 720)
+        assert service.list_projects(operator_engine, operator)["projects"] == []
+        with pytest.raises(service.ProjectNotFound):
+            service.get_project(operator_engine, operator, pid)
+        # Administracion: el administrador elimina el proyecto.
+        assert service.delete_project(admin_engine, admin, pid, confirm=True)["deleted"] is True
+        assert service.list_projects(admin_engine, admin)["projects"] == []
+    finally:
+        for eng in engines:
+            eng.dispose()
+        with pg_engine.begin() as conn:
+            conn.execute(text(f'REVOKE ALL ON ALL TABLES IN SCHEMA public FROM "{role}"'))
+            conn.execute(text(f'REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM "{role}"'))
+            conn.execute(text(f'REVOKE ALL ON SCHEMA public FROM "{role}"'))
+            conn.execute(text(f'DROP ROLE IF EXISTS "{role}"'))

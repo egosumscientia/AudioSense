@@ -50,6 +50,12 @@ class MemberRequest(BaseModel):
     role: str
 
 
+class LegacyAssignRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    user_id: int = Field(ge=1)
+    role: str = Field(default="admin", pattern="^(viewer|operator|admin)$")
+
+
 def _user(request: Request) -> dict:
     user = getattr(request.state, "user", None)
     if not user or user.get("user_id") is None:
@@ -112,6 +118,19 @@ async def import_project(
 def deactivate_project(request: Request, engine=Depends(_engine)):
     user = _user(request)
     return _call(lambda: service.deactivate_project(engine, user))
+
+
+@router.post("/legacy/assign")
+def assign_legacy_project(
+    payload: LegacyAssignRequest, request: Request, engine=Depends(_engine)
+):
+    user = _user(request)
+    ip = request.client.host if request.client else None
+    return _call(
+        lambda: service.assign_legacy_project(
+            engine, user, payload.user_id, payload.role, ip=ip
+        )
+    )
 
 
 @router.get("/{project_id}")

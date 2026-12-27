@@ -13,11 +13,12 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-from sqlalchemy import and_, delete, func, insert, literal, select, update
+from sqlalchemy import and_, delete, func, insert, literal, select, text, update
 from sqlalchemy.exc import IntegrityError
 
 from app.industrial.domain import PROVENANCES
 from app.industrial.repository import (
+    LEGACY_PROJECT_ID,
     active_projects_table,
     assets_table,
     captures,
@@ -379,6 +380,20 @@ def _insert_assets_sensors(conn, project_id: str, assets: Optional[List[dict]], 
     return validated_assets, validated_sensors
 
 
+def register_project_owner(conn, project_id: str, user_id: int, now: str) -> None:
+    if conn.dialect.name == "postgresql":
+        ok = conn.execute(
+            text("SELECT f10_register_project_owner(:p, :u)"),
+            {"p": project_id, "u": user_id},
+        ).scalar()
+        if not ok:
+            raise ProjectValidationError("no se pudo registrar el administrador del proyecto")
+    else:
+        conn.execute(insert(project_members_table).values(
+            project_id=project_id, user_id=user_id, role="admin", created_at=now
+        ))
+
+
 def create_project(engine, user: Optional[dict], payload: Dict[str, Any]) -> Dict[str, Any]:
     require_global(user, "write")
     if not isinstance(payload, dict):
@@ -422,9 +437,7 @@ def create_project(engine, user: Optional[dict], payload: Dict[str, Any]) -> Dic
             updated_at=now,
             revision=1,
         ))
-        conn.execute(insert(project_members_table).values(
-            project_id=project_id, user_id=uid, role="admin", created_at=now
-        ))
+        register_project_owner(conn, project_id, uid, now)
         if validated_assets:
             conn.execute(insert(assets_table), validated_assets)
         if validated_sensors:
@@ -508,6 +521,19 @@ def _sync_children(conn, project_id: str, payload: Dict[str, Any]) -> None:
             exists = item["sensor_id"] in existing_sensors
             values = {k: v for k, v in item.items() if k not in ("project_id", "sensor_id")}
             if exists:
+                previous_asset = existing_sensors[item["sensor_id"]]
+                if previous_asset != item["asset_id"]:
+                    has_readings = conn.execute(
+                        select(readings_table.c.reading_id).where(
+                            readings_table.c.project_id == project_id,
+                            readings_table.c.sensor_id == item["sensor_id"],
+                        ).limit(1)
+                    ).first()
+                    if has_readings:
+                        raise ProjectValidationError(
+                            f"no se puede reasignar el sensor {item['sensor_id']} a otro activo: "
+                            "tiene lecturas historicas existentes"
+                        )
                 conn.execute(update(sensors_table).where(
                     sensors_table.c.project_id == project_id,
                     sensors_table.c.sensor_id == item["sensor_id"],
@@ -556,9 +582,10 @@ def update_project(engine, user: Optional[dict], project_id: str, payload: Dict[
     metadata_payload = {k: v for k, v in payload.items() if k in {"name", "company", "plant", "description", "environment", "capture_scope"}}
     clean = validate_project_metadata(metadata_payload, partial=True)
     expected_revision = payload.get("revision")
-    if expected_revision is not None:
-        if isinstance(expected_revision, bool) or not isinstance(expected_revision, int) or expected_revision < 1:
-            raise ProjectValidationError("revision invalida")
+    if expected_revision is None:
+        raise ProjectValidationError("revision requerida para guardar configuracion")
+    if isinstance(expected_revision, bool) or not isinstance(expected_revision, int) or expected_revision < 1:
+        raise ProjectValidationError("revision invalida")
     has_changes = bool(clean) or "assets" in payload or "sensors" in payload
     if not has_changes:
         raise ProjectValidationError("sin cambios que guardar")
@@ -572,7 +599,7 @@ def update_project(engine, user: Optional[dict], project_id: str, payload: Dict[
                 .with_for_update()
             ).mappings().first()
         current_revision = int(row["revision"])
-        if expected_revision is not None and expected_revision != current_revision:
+        if expected_revision != current_revision:
             raise ProjectConflict(
                 f"conflicto de revision: esperada {expected_revision}, actual {current_revision}"
             )
@@ -650,9 +677,7 @@ def duplicate_project(engine, user: Optional[dict], project_id: str, payload: Op
             updated_at=now,
             revision=1,
         ))
-        conn.execute(insert(project_members_table).values(
-            project_id=project_id_new, user_id=uid, role="admin", created_at=now
-        ))
+        register_project_owner(conn, project_id_new, uid, now)
         _copy_project_rows(conn, project_id, project_id_new)
         row = _project_row(conn, project_id_new)
         return _project_detail(conn, row, user_id=uid, role="admin")
@@ -727,6 +752,87 @@ def resolve_active_project(engine, user: Optional[dict]) -> Optional[str]:
         if _project_row(conn, pid) is None:
             return None
         return pid
+
+
+def assign_legacy_project(
+    engine,
+    user: Optional[dict],
+    target_user_id: int,
+    role: str = "admin",
+    *,
+    ip: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Asignacion administrativa explicita y auditada del proyecto heredado.
+
+    Solo un administrador global puede ejecutarla y solo afecta a legacy-f10;
+    no concede acceso indiscriminado ni altera datos, hashes o alcance.
+    """
+    require_global(user, "admin")
+    if role not in PROJECT_ROLES:
+        raise ProjectValidationError("rol de proyecto invalido")
+    if isinstance(target_user_id, bool) or not isinstance(target_user_id, int) or target_user_id < 1:
+        raise ProjectValidationError("user_id invalido")
+    admin_id = int(user["user_id"])
+    now = now_iso()
+    with engine.begin() as conn:
+        if engine.dialect.name == "postgresql":
+            ok = conn.execute(
+                text("SELECT f10_assign_legacy_project(:pid, :uid, :role)"),
+                {"pid": LEGACY_PROJECT_ID, "uid": target_user_id, "role": role},
+            ).scalar()
+        else:
+            exists = conn.execute(
+                select(projects_table.c.project_id).where(
+                    projects_table.c.project_id == LEGACY_PROJECT_ID
+                )
+            ).scalar()
+            ok = bool(exists)
+            if ok:
+                existing = conn.execute(
+                    select(project_members_table.c.role).where(
+                        project_members_table.c.project_id == LEGACY_PROJECT_ID,
+                        project_members_table.c.user_id == target_user_id,
+                    )
+                ).scalar()
+                if existing:
+                    conn.execute(update(project_members_table).where(
+                        project_members_table.c.project_id == LEGACY_PROJECT_ID,
+                        project_members_table.c.user_id == target_user_id,
+                    ).values(role=role))
+                else:
+                    conn.execute(insert(project_members_table).values(
+                        project_id=LEGACY_PROJECT_ID, user_id=target_user_id,
+                        role=role, created_at=now,
+                    ))
+        if not ok:
+            raise ProjectNotFound("proyecto heredado no disponible")
+        try:
+            from sqlalchemy.orm import Session
+            from app.security.service import SecurityService
+            security = SecurityService(engine)
+            with Session(bind=conn) as session:
+                security.append_audit(
+                    session,
+                    "LEGACY_PROJECT_ASSIGNED",
+                    actor_user_id=admin_id,
+                    session_id=user.get("session_id") if isinstance(user, dict) else None,
+                    ip=ip,
+                    detail={
+                        "project_id": LEGACY_PROJECT_ID,
+                        "target_user_id": target_user_id,
+                        "role": role,
+                    },
+                )
+        except Exception as exc:  # la asignacion y su auditoria son atomicas
+            raise ProjectValidationError(
+                "no se pudo registrar la auditoria de la asignacion; operacion revertida"
+            ) from exc
+    return {
+        "project_id": LEGACY_PROJECT_ID,
+        "user_id": target_user_id,
+        "role": role,
+        "audit_event": "LEGACY_PROJECT_ASSIGNED",
+    }
 
 
 def list_members(engine, user: Optional[dict], project_id: str) -> Dict[str, Any]:

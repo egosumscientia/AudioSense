@@ -214,6 +214,8 @@ def export_project_aus(engine, user: Optional[dict], project_id: str):
                 select(sensors_table).where(sensors_table.c.project_id == pid)
                 .order_by(sensors_table.c.sensor_id)
             ).mappings().all()]
+            if len(assets) > _max_records() or len(sensors) > _max_records():
+                raise AusFormatError("demasiados activos o sensores para el formato")
             scope = json.loads(row["capture_scope"]) if row["capture_scope"] else None
             project_doc = {
                 "format_version": FORMAT_VERSION,
@@ -233,6 +235,8 @@ def export_project_aus(engine, user: Optional[dict], project_id: str):
                     captures.c.header, captures.c.pending,
                 ).where(captures.c.project_id == pid).order_by(captures.c.reading_id)
             ).mappings().all()
+            if len(capture_rows) > _max_records():
+                raise AusFormatError("demasiadas capturas para el formato")
             capture_records: List[Dict[str, Any]] = []
             for cap in capture_rows:
                 pcm = conn.execute(
@@ -342,6 +346,8 @@ def export_project_aus(engine, user: Optional[dict], project_id: str):
                         .order_by(reports_table.c.report_id)
                     ).mappings().all()
                     report_count = len(report_rows)
+                    if report_count > _max_records():
+                        raise AusFormatError("demasiados informes para el formato")
                     for rep in report_rows:
                         payload = json.loads(rep["payload"])
                         if payload.get("report_id") != rep["report_id"]:
@@ -403,10 +409,33 @@ def export_project_aus(engine, user: Optional[dict], project_id: str):
                     raw.write((_sha256_hex(manifest_bytes) + "\n").encode("ascii"))
             finally:
                 zf.close()
+        temp.seek(0, os.SEEK_END)
+        archive_size = temp.tell()
+        if archive_size <= 0:
+            raise AusFormatError("exportacion .aus vacia")
+        if archive_size > _max_archive_bytes():
+            raise AusFormatError("exportacion .aus supera el tamano maximo permitido")
+        temp.seek(0)
+        try:
+            zcheck = zipfile.ZipFile(temp, "r")
+        except zipfile.BadZipFile as exc:
+            raise AusFormatError("exportacion .aus generada invalida") from exc
+        try:
+            checked = _validate_archive(zcheck)
+            _validate_contents(zcheck, checked)
+        except AusFormatError as exc:
+            raise AusFormatError(
+                "exportacion rechazada: el archivo generado no cumple las condiciones de aceptacion de importacion: "
+                + str(exc)
+            ) from exc
+        finally:
+            zcheck.close()
         temp.seek(0)
         return temp
-    except BaseException:
+    except BaseException as exc:
         temp.close()
+        if isinstance(exc, (ValueError, TypeError)) and not isinstance(exc, AusFormatError):
+            raise AusFormatError(f"exportacion rechazada: {exc}") from exc
         raise
 
 
@@ -585,6 +614,228 @@ def _validate_archive(zf: zipfile.ZipFile) -> Dict[str, Any]:
     }
 
 
+def _validate_contents(zf: zipfile.ZipFile, archive: Dict[str, Any]) -> Dict[str, Any]:
+    """Controles estructurales e integridad compartidos por importacion y exportacion."""
+    manifest = archive["manifest"]
+    files = archive["files"]
+    infos = archive["info_by_name"]
+    manifest = archive["manifest"]
+    files = archive["files"]
+    infos = archive["info_by_name"]
+
+    project_doc = _parse_json(
+        _read_zip_entry(zf, infos["project.json"], limit=4 * 1024 * 1024).decode("utf-8"),
+        label="project.json",
+    )
+    if not isinstance(project_doc, dict):
+        raise AusFormatError("project.json invalido")
+    extra = set(project_doc) - PROJECT_JSON_KEYS
+    if extra:
+        raise AusFormatError(f"project.json con campos no permitidos: {', '.join(sorted(extra))}")
+    if project_doc.get("format_version") != FORMAT_VERSION:
+        raise AusFormatError("project.json con version incompatible")
+    missing = PROJECT_JSON_KEYS - set(project_doc)
+    if missing:
+        raise AusFormatError(f"project.json incompleto: faltan {', '.join(sorted(missing))}")
+    if _contains_sensitive(project_doc):
+        raise AusFormatError("project.json contiene campos sensibles no permitidos")
+    meta_payload = {
+        "name": project_doc["name"],
+        "company": project_doc["company"],
+        "plant": project_doc["plant"],
+        "description": project_doc["description"],
+        "environment": project_doc["environment"],
+        "capture_scope": project_doc["capture_scope"],
+    }
+    metadata_clean = service.validate_project_metadata(meta_payload)
+    if metadata_clean.get("capture_scope") is not None and metadata_clean["environment"] != "physical_acquisition":
+        raise AusFormatError("capture_scope solo se admite en entorno physical_acquisition")
+    raw_assets = project_doc["assets"]
+    raw_sensors = project_doc["sensors"]
+    if not isinstance(raw_assets, list) or not isinstance(raw_sensors, list):
+        raise AusFormatError("assets y sensors deben ser listas")
+    validated_assets = [service.validate_asset(item) for item in raw_assets]
+    asset_ids = [item["asset_id"] for item in validated_assets]
+    if len(set(asset_ids)) != len(asset_ids):
+        raise AusFormatError("asset_id duplicado en project.json")
+    validated_sensors = [
+        service.validate_sensor(item, asset_ids=asset_ids) for item in raw_sensors
+    ]
+    sensor_ids = [item["sensor_id"] for item in validated_sensors]
+    if len(set(sensor_ids)) != len(sensor_ids):
+        raise AusFormatError("sensor_id duplicado en project.json")
+    sensor_owner = {item["sensor_id"]: item["asset_id"] for item in validated_sensors}
+
+    # Validacion de lecturas
+    readings_seen: Dict[str, Dict[str, Any]] = {}
+    for rec in _iter_jsonl(zf, infos["readings.jsonl"], label="readings.jsonl"):
+        if set(rec) != READING_KEYS:
+            raise AusFormatError("lectura con campos no permitidos o faltantes")
+        rid = rec["reading_id"]
+        if not isinstance(rid, str) or not READING_ID_RE.fullmatch(rid):
+            raise AusFormatError("reading_id invalido")
+        if rid in readings_seen:
+            raise AusFormatError(f"reading_id duplicado: {rid}")
+        if rec["asset_id"] not in set(asset_ids):
+            raise AusFormatError(f"lectura {rid} referencia activo inexistente")
+        if rec["sensor_id"] not in sensor_owner:
+            raise AusFormatError(f"lectura {rid} referencia sensor inexistente")
+        if sensor_owner[rec["sensor_id"]] != rec["asset_id"]:
+            raise AusFormatError(f"lectura {rid} con sensor ajeno al activo")
+        try:
+            parse_timestamp(rec["recorded_at"])
+        except ValueError as exc:
+            raise AusFormatError(f"fecha invalida en lectura {rid}") from exc
+        if not isinstance(rec["condition"], str) or not rec["condition"]:
+            raise AusFormatError(f"condicion invalida en lectura {rid}")
+        if rec["provenance"] not in PROVENANCES:
+            raise AusFormatError(f"procedencia invalida en lectura {rid}")
+        if isinstance(rec["signal_seed"], bool) or not isinstance(rec["signal_seed"], int):
+            raise AusFormatError(f"semilla invalida en lectura {rid}")
+        if not isinstance(rec["signal_sha256"], str) or not SHA_RE.fullmatch(rec["signal_sha256"]):
+            raise AusFormatError(f"SHA-256 de senal invalido en lectura {rid}")
+        for field in ("indicators", "acquisition_health", "metadata"):
+            if not isinstance(rec[field], dict):
+                raise AusFormatError(f"{field} invalido en lectura {rid}")
+            _check_finite(rec[field], label=f"lectura {rid}.{field}")
+            if _contains_sensitive(rec[field]):
+                raise AusFormatError(f"campos sensibles no permitidos en lectura {rid}")
+        if rec.get("signal_mode") not in SIGNAL_MODES:
+            raise AusFormatError(f"signal_mode invalido en lectura {rid}")
+        readings_seen[rid] = rec
+        if len(readings_seen) > _max_records():
+            raise AusFormatError("demasiadas lecturas en el archivo .aus")
+
+    # Capturas y senales
+    capture_entries: List[Dict[str, Any]] = []
+    capture_ids = set()
+    referenced_signal_paths = set()
+    for cap in _iter_jsonl(zf, infos["captures.jsonl"], label="captures.jsonl"):
+        if set(cap) != CAPTURE_KEYS:
+            raise AusFormatError("captura con campos no permitidos o faltantes")
+        rid = cap["reading_id"]
+        if rid not in readings_seen:
+            raise AusFormatError(f"captura referencia lectura inexistente: {rid}")
+        if rid in capture_ids:
+            raise AusFormatError(f"captura duplicada para lectura {rid}")
+        if not isinstance(cap["session_key"], str) or not cap["session_key"] or len(cap["session_key"]) > 64:
+            raise AusFormatError(f"session_key invalido en captura {rid}")
+        if isinstance(cap["sequence"], bool) or not isinstance(cap["sequence"], int) or cap["sequence"] < 0:
+            raise AusFormatError(f"secuencia invalida en captura {rid}")
+        if not isinstance(cap["header"], dict) or _contains_sensitive(cap["header"]):
+            raise AusFormatError(f"cabecera de captura invalida en {rid}")
+        expected_path = f"signals/{rid}.pcm"
+        if cap["pcm_path"] != expected_path or expected_path not in files:
+            raise AusFormatError(f"ruta de senal invalida en captura {rid}")
+        if cap["pcm_path"] in referenced_signal_paths:
+            raise AusFormatError(f"senal duplicada: {cap['pcm_path']}")
+        referenced_signal_paths.add(cap["pcm_path"])
+        entry = files[expected_path]
+        if cap["pcm_sha256"] != entry["sha256"] or cap["pcm_size"] != entry["size"]:
+            raise AusFormatError(f"senal de captura no coincide con el manifiesto: {rid}")
+        if cap["pcm_sha256"] != readings_seen[rid]["signal_sha256"]:
+            raise AusFormatError(f"senal de captura no coincide con la lectura {rid}")
+        if cap["pcm_size"] > _max_signal_bytes():
+            raise AusFormatError(f"senal de captura demasiado grande: {rid}")
+        if not isinstance(cap["pending"], bool):
+            raise AusFormatError(f"estado pending invalido en captura {rid}")
+        capture_ids.add(rid)
+        capture_entries.append(cap)
+    manifest_signal_paths = {
+        path for path, item in files.items() if item["kind"] == "capture_signal"
+    }
+    if manifest_signal_paths != referenced_signal_paths:
+        raise AusFormatError("el archivo .aus contiene senales no referenciadas o faltantes")
+
+    # Informes
+    reports_seen: List[Dict[str, Any]] = []
+    report_ids = set()
+    report_hashes = set()
+    for payload in _iter_jsonl(zf, infos["reports.jsonl"], label="reports.jsonl"):
+        if _contains_sensitive(payload):
+            raise AusFormatError("informe con campos sensibles no permitidos")
+        rid = payload.get("report_id")
+        sha = payload.get("content_sha256")
+        if not isinstance(rid, str) or not REPORT_ID_RE.fullmatch(rid):
+            raise AusFormatError("report_id invalido")
+        if not isinstance(sha, str) or not SHA_RE.fullmatch(sha):
+            raise AusFormatError("content_sha256 invalido en informe")
+        if rid in report_ids:
+            raise AusFormatError(f"report_id duplicado: {rid}")
+        if sha in report_hashes:
+            raise AusFormatError(f"content_sha256 duplicado en informes: {sha}")
+        if payload.get("reproducible_sha256") not in (None, sha):
+            raise AusFormatError("reproducible_sha256 inconsistente")
+        _check_finite(payload, label=f"informe {rid}")
+        try:
+            if _report_content_sha(payload) != sha:
+                raise AusFormatError(f"informe {rid} no coincide con su SHA-256")
+        except (TypeError, ValueError) as exc:
+            if isinstance(exc, AusFormatError):
+                raise
+            raise AusFormatError(f"informe {rid} no serializable") from exc
+        if not isinstance(payload.get("created_at"), str):
+            raise AusFormatError(f"created_at invalido en informe {rid}")
+        scope = payload.get("scope")
+        if isinstance(scope, dict):
+            for aid in scope.get("asset_ids") or []:
+                if aid not in set(asset_ids):
+                    raise AusFormatError(f"informe {rid} referencia activo inexistente")
+            for sid in scope.get("sensors") or []:
+                if sid not in sensor_owner:
+                    raise AusFormatError(f"informe {rid} referencia sensor inexistente")
+        evidence = payload.get("evidence")
+        if isinstance(evidence, dict):
+            for reading_id in evidence.get("reading_ids") or []:
+                if reading_id not in readings_seen:
+                    raise AusFormatError(f"informe {rid} referencia lectura inexistente")
+        report_ids.add(rid)
+        report_hashes.add(sha)
+        reports_seen.append(payload)
+
+    # Verificar conteos y clasificacion de senales del manifiesto
+    counts = manifest.get("counts")
+    if not isinstance(counts, dict) or set(counts) != {
+        "assets", "sensors", "readings", "reports", "captures",
+    }:
+        raise AusFormatError("conteos del manifiesto invalidos")
+    expected_counts = {
+        "assets": len(validated_assets),
+        "sensors": len(validated_sensors),
+        "readings": len(readings_seen),
+        "reports": len(reports_seen),
+        "captures": len(capture_entries),
+    }
+    if any(counts.get(k) != v for k, v in expected_counts.items()):
+        raise AusFormatError("archivo .aus incompleto: conteos no coinciden con el contenido")
+    signal_manifest = manifest.get("signals")
+    if not isinstance(signal_manifest, dict) or set(signal_manifest) != {
+        "capture_pcm", "synthetic_reconstructible",
+        "excluded_external", "excluded_unavailable",
+    }:
+        raise AusFormatError("resumen de senales del manifiesto invalido")
+    computed_signals = {
+        "capture_pcm": 0,
+        "synthetic_reconstructible": 0,
+        "excluded_external": 0,
+        "excluded_unavailable": 0,
+    }
+    for rid, rec in readings_seen.items():
+        mode = rec["signal_mode"]
+        if mode == "capture_pcm" and rid not in capture_ids:
+            raise AusFormatError(f"lectura {rid} declara captura PCM inexistente")
+        if mode != "capture_pcm" and rid in capture_ids:
+            raise AusFormatError(f"captura {rid} sin modo capture_pcm")
+        computed_signals[mode] += 1
+    if computed_signals != signal_manifest:
+        raise AusFormatError("resumen de senales no coincide con el contenido")
+    return {
+        "metadata_clean": metadata_clean,
+        "validated_assets": validated_assets,
+        "validated_sensors": validated_sensors,
+    }
+
+
 def import_project_aus(engine, user: Optional[dict], fileobj) -> Dict[str, Any]:
     """Valida de forma atomica y crea un proyecto nuevo a partir de un .aus."""
     service.require_global(user, "write")
@@ -607,218 +858,12 @@ def import_project_aus(engine, user: Optional[dict], fileobj) -> Dict[str, Any]:
         raise AusFormatError("archivo .aus corrupto o no es un contenedor valido") from exc
     try:
         archive = _validate_archive(zf)
-        manifest = archive["manifest"]
-        files = archive["files"]
-        infos = archive["info_by_name"]
-
-        project_doc = _parse_json(
-            _read_zip_entry(zf, infos["project.json"], limit=4 * 1024 * 1024).decode("utf-8"),
-            label="project.json",
-        )
-        if not isinstance(project_doc, dict):
-            raise AusFormatError("project.json invalido")
-        extra = set(project_doc) - PROJECT_JSON_KEYS
-        if extra:
-            raise AusFormatError(f"project.json con campos no permitidos: {', '.join(sorted(extra))}")
-        if project_doc.get("format_version") != FORMAT_VERSION:
-            raise AusFormatError("project.json con version incompatible")
-        missing = PROJECT_JSON_KEYS - set(project_doc)
-        if missing:
-            raise AusFormatError(f"project.json incompleto: faltan {', '.join(sorted(missing))}")
-        if _contains_sensitive(project_doc):
-            raise AusFormatError("project.json contiene campos sensibles no permitidos")
-        meta_payload = {
-            "name": project_doc["name"],
-            "company": project_doc["company"],
-            "plant": project_doc["plant"],
-            "description": project_doc["description"],
-            "environment": project_doc["environment"],
-            "capture_scope": project_doc["capture_scope"],
-        }
-        metadata_clean = service.validate_project_metadata(meta_payload)
-        if metadata_clean.get("capture_scope") is not None and metadata_clean["environment"] != "physical_acquisition":
-            raise AusFormatError("capture_scope solo se admite en entorno physical_acquisition")
-        raw_assets = project_doc["assets"]
-        raw_sensors = project_doc["sensors"]
-        if not isinstance(raw_assets, list) or not isinstance(raw_sensors, list):
-            raise AusFormatError("assets y sensors deben ser listas")
-        validated_assets = [service.validate_asset(item) for item in raw_assets]
-        asset_ids = [item["asset_id"] for item in validated_assets]
-        if len(set(asset_ids)) != len(asset_ids):
-            raise AusFormatError("asset_id duplicado en project.json")
-        validated_sensors = [
-            service.validate_sensor(item, asset_ids=asset_ids) for item in raw_sensors
-        ]
-        sensor_ids = [item["sensor_id"] for item in validated_sensors]
-        if len(set(sensor_ids)) != len(sensor_ids):
-            raise AusFormatError("sensor_id duplicado en project.json")
-        sensor_owner = {item["sensor_id"]: item["asset_id"] for item in validated_sensors}
-
-        # Validacion de lecturas
-        readings_seen: Dict[str, Dict[str, Any]] = {}
-        for rec in _iter_jsonl(zf, infos["readings.jsonl"], label="readings.jsonl"):
-            if set(rec) != READING_KEYS:
-                raise AusFormatError("lectura con campos no permitidos o faltantes")
-            rid = rec["reading_id"]
-            if not isinstance(rid, str) or not READING_ID_RE.fullmatch(rid):
-                raise AusFormatError("reading_id invalido")
-            if rid in readings_seen:
-                raise AusFormatError(f"reading_id duplicado: {rid}")
-            if rec["asset_id"] not in set(asset_ids):
-                raise AusFormatError(f"lectura {rid} referencia activo inexistente")
-            if rec["sensor_id"] not in sensor_owner:
-                raise AusFormatError(f"lectura {rid} referencia sensor inexistente")
-            if sensor_owner[rec["sensor_id"]] != rec["asset_id"]:
-                raise AusFormatError(f"lectura {rid} con sensor ajeno al activo")
-            try:
-                parse_timestamp(rec["recorded_at"])
-            except ValueError as exc:
-                raise AusFormatError(f"fecha invalida en lectura {rid}") from exc
-            if not isinstance(rec["condition"], str) or not rec["condition"]:
-                raise AusFormatError(f"condicion invalida en lectura {rid}")
-            if rec["provenance"] not in PROVENANCES:
-                raise AusFormatError(f"procedencia invalida en lectura {rid}")
-            if isinstance(rec["signal_seed"], bool) or not isinstance(rec["signal_seed"], int):
-                raise AusFormatError(f"semilla invalida en lectura {rid}")
-            if not isinstance(rec["signal_sha256"], str) or not SHA_RE.fullmatch(rec["signal_sha256"]):
-                raise AusFormatError(f"SHA-256 de senal invalido en lectura {rid}")
-            for field in ("indicators", "acquisition_health", "metadata"):
-                if not isinstance(rec[field], dict):
-                    raise AusFormatError(f"{field} invalido en lectura {rid}")
-                _check_finite(rec[field], label=f"lectura {rid}.{field}")
-                if _contains_sensitive(rec[field]):
-                    raise AusFormatError(f"campos sensibles no permitidos en lectura {rid}")
-            if rec.get("signal_mode") not in SIGNAL_MODES:
-                raise AusFormatError(f"signal_mode invalido en lectura {rid}")
-            readings_seen[rid] = rec
-            if len(readings_seen) > _max_records():
-                raise AusFormatError("demasiadas lecturas en el archivo .aus")
-
-        # Capturas y senales
-        capture_entries: List[Dict[str, Any]] = []
-        capture_ids = set()
-        referenced_signal_paths = set()
-        for cap in _iter_jsonl(zf, infos["captures.jsonl"], label="captures.jsonl"):
-            if set(cap) != CAPTURE_KEYS:
-                raise AusFormatError("captura con campos no permitidos o faltantes")
-            rid = cap["reading_id"]
-            if rid not in readings_seen:
-                raise AusFormatError(f"captura referencia lectura inexistente: {rid}")
-            if rid in capture_ids:
-                raise AusFormatError(f"captura duplicada para lectura {rid}")
-            if not isinstance(cap["session_key"], str) or not cap["session_key"] or len(cap["session_key"]) > 64:
-                raise AusFormatError(f"session_key invalido en captura {rid}")
-            if isinstance(cap["sequence"], bool) or not isinstance(cap["sequence"], int) or cap["sequence"] < 0:
-                raise AusFormatError(f"secuencia invalida en captura {rid}")
-            if not isinstance(cap["header"], dict) or _contains_sensitive(cap["header"]):
-                raise AusFormatError(f"cabecera de captura invalida en {rid}")
-            expected_path = f"signals/{rid}.pcm"
-            if cap["pcm_path"] != expected_path or expected_path not in files:
-                raise AusFormatError(f"ruta de senal invalida en captura {rid}")
-            if cap["pcm_path"] in referenced_signal_paths:
-                raise AusFormatError(f"senal duplicada: {cap['pcm_path']}")
-            referenced_signal_paths.add(cap["pcm_path"])
-            entry = files[expected_path]
-            if cap["pcm_sha256"] != entry["sha256"] or cap["pcm_size"] != entry["size"]:
-                raise AusFormatError(f"senal de captura no coincide con el manifiesto: {rid}")
-            if cap["pcm_sha256"] != readings_seen[rid]["signal_sha256"]:
-                raise AusFormatError(f"senal de captura no coincide con la lectura {rid}")
-            if cap["pcm_size"] > _max_signal_bytes():
-                raise AusFormatError(f"senal de captura demasiado grande: {rid}")
-            if not isinstance(cap["pending"], bool):
-                raise AusFormatError(f"estado pending invalido en captura {rid}")
-            capture_ids.add(rid)
-            capture_entries.append(cap)
-        manifest_signal_paths = {
-            path for path, item in files.items() if item["kind"] == "capture_signal"
-        }
-        if manifest_signal_paths != referenced_signal_paths:
-            raise AusFormatError("el archivo .aus contiene senales no referenciadas o faltantes")
-
-        # Informes
-        reports_seen: List[Dict[str, Any]] = []
-        report_ids = set()
-        report_hashes = set()
-        for payload in _iter_jsonl(zf, infos["reports.jsonl"], label="reports.jsonl"):
-            if _contains_sensitive(payload):
-                raise AusFormatError("informe con campos sensibles no permitidos")
-            rid = payload.get("report_id")
-            sha = payload.get("content_sha256")
-            if not isinstance(rid, str) or not REPORT_ID_RE.fullmatch(rid):
-                raise AusFormatError("report_id invalido")
-            if not isinstance(sha, str) or not SHA_RE.fullmatch(sha):
-                raise AusFormatError("content_sha256 invalido en informe")
-            if rid in report_ids:
-                raise AusFormatError(f"report_id duplicado: {rid}")
-            if sha in report_hashes:
-                raise AusFormatError(f"content_sha256 duplicado en informes: {sha}")
-            if payload.get("reproducible_sha256") not in (None, sha):
-                raise AusFormatError("reproducible_sha256 inconsistente")
-            _check_finite(payload, label=f"informe {rid}")
-            try:
-                if _report_content_sha(payload) != sha:
-                    raise AusFormatError(f"informe {rid} no coincide con su SHA-256")
-            except (TypeError, ValueError) as exc:
-                if isinstance(exc, AusFormatError):
-                    raise
-                raise AusFormatError(f"informe {rid} no serializable") from exc
-            if not isinstance(payload.get("created_at"), str):
-                raise AusFormatError(f"created_at invalido en informe {rid}")
-            scope = payload.get("scope")
-            if isinstance(scope, dict):
-                for aid in scope.get("asset_ids") or []:
-                    if aid not in set(asset_ids):
-                        raise AusFormatError(f"informe {rid} referencia activo inexistente")
-                for sid in scope.get("sensors") or []:
-                    if sid not in sensor_owner:
-                        raise AusFormatError(f"informe {rid} referencia sensor inexistente")
-            evidence = payload.get("evidence")
-            if isinstance(evidence, dict):
-                for reading_id in evidence.get("reading_ids") or []:
-                    if reading_id not in readings_seen:
-                        raise AusFormatError(f"informe {rid} referencia lectura inexistente")
-            report_ids.add(rid)
-            report_hashes.add(sha)
-            reports_seen.append(payload)
-
-        # Verificar conteos y clasificacion de senales del manifiesto
-        counts = manifest.get("counts")
-        if not isinstance(counts, dict) or set(counts) != {
-            "assets", "sensors", "readings", "reports", "captures",
-        }:
-            raise AusFormatError("conteos del manifiesto invalidos")
-        expected_counts = {
-            "assets": len(validated_assets),
-            "sensors": len(validated_sensors),
-            "readings": len(readings_seen),
-            "reports": len(reports_seen),
-            "captures": len(capture_entries),
-        }
-        if any(counts.get(k) != v for k, v in expected_counts.items()):
-            raise AusFormatError("archivo .aus incompleto: conteos no coinciden con el contenido")
-        signal_manifest = manifest.get("signals")
-        if not isinstance(signal_manifest, dict) or set(signal_manifest) != {
-            "capture_pcm", "synthetic_reconstructible",
-            "excluded_external", "excluded_unavailable",
-        }:
-            raise AusFormatError("resumen de senales del manifiesto invalido")
-        computed_signals = {
-            "capture_pcm": 0,
-            "synthetic_reconstructible": 0,
-            "excluded_external": 0,
-            "excluded_unavailable": 0,
-        }
-        for rid, rec in readings_seen.items():
-            mode = rec["signal_mode"]
-            if mode == "capture_pcm" and rid not in capture_ids:
-                raise AusFormatError(f"lectura {rid} declara captura PCM inexistente")
-            if mode != "capture_pcm" and rid in capture_ids:
-                raise AusFormatError(f"captura {rid} sin modo capture_pcm")
-            computed_signals[mode] += 1
-        if computed_signals != signal_manifest:
-            raise AusFormatError("resumen de senales no coincide con el contenido")
+        context = _validate_contents(zf, archive)
     finally:
         zf.close()
+    metadata_clean = context["metadata_clean"]
+    validated_assets = context["validated_assets"]
+    validated_sensors = context["validated_sensors"]
 
     now = service.now_iso()
     new_id = f"PRJ-{uuid.uuid4().hex[:12].upper()}"
@@ -843,9 +888,7 @@ def import_project_aus(engine, user: Optional[dict], fileobj) -> Dict[str, Any]:
                 updated_at=now,
                 revision=1,
             ))
-            conn.execute(insert(project_members_table).values(
-                project_id=new_id, user_id=uid, role="admin", created_at=now
-            ))
+            service.register_project_owner(conn, new_id, uid, now)
             if validated_assets:
                 conn.execute(insert(assets_table), [
                     {**item, "project_id": new_id} for item in validated_assets

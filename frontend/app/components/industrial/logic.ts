@@ -442,3 +442,19 @@ export function validateReportForm(
       : undefined,
   };
 }
+
+// Representacion estable del borrador de proyecto sin interpretar JSON libre.
+export function serializeProjectDraft(editor: Record<string, any>): string {
+  return JSON.stringify({
+    mode: editor.mode ?? "",
+    project_id: editor.project_id ?? "",
+    name: editor.name ?? "",
+    company: editor.company ?? "",
+    plant: editor.plant ?? "",
+    description: editor.description ?? "",
+    environment: editor.environment ?? "",
+    captureScopeText: editor.captureScopeText ?? "",
+    assets: editor.assets ?? [],
+    sensors: editor.sensors ?? [],
+  });
+}

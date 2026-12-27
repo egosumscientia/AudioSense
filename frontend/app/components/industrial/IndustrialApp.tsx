@@ -153,6 +153,16 @@ export default function IndustrialApp({ user, onLogout, loggingOut, logoutError 
     setTab("history");
   };
 
+  const handleLogout = async () => {
+    if (projectsDirty) {
+      const confirmed = window.confirm(
+        "Hay cambios pendientes sin guardar en el proyecto. ¿Desea cerrar sesión y descartarlos?"
+      );
+      if (!confirmed) return;
+    }
+    await onLogout();
+  };
+
   const requiresProject = PROJECT_TABS.includes(tab);
 
   let connectionText = "";
@@ -250,7 +260,7 @@ export default function IndustrialApp({ user, onLogout, loggingOut, logoutError 
               </span>
               <button
                 type="button"
-                onClick={() => onLogout()}
+                onClick={() => handleLogout()}
                 disabled={loggingOut}
                 className="rounded border border-slate-600 px-2 py-1 text-slate-200 hover:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 disabled:opacity-60"
               >

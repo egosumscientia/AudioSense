@@ -9,6 +9,7 @@ import {
   postJson,
   postForm,
   setActiveProjectId,
+  setSessionContext,
   setSessionExpiredHandler,
 } from "../app/components/industrial/api.ts";
 
@@ -230,6 +231,42 @@ test("proyecto activo viaja en X-Project-Id y los formularios multiparte conserv
     assert.equal(calls[3].init.headers["X-Project-Id"], undefined);
   } finally {
     setActiveProjectId(null);
+    globalThis.fetch = previous;
+  }
+});
+
+
+test("deduplicacion HTTP separa proyecto activo y contexto de sesion", async () => {
+  const previous = globalThis.fetch;
+  let calls = 0;
+  let release;
+  const gate = new Promise((resolve) => {
+    release = resolve;
+  });
+  globalThis.fetch = async () => {
+    const call = ++calls;
+    await gate;
+    return jsonResponse(200, { call });
+  };
+  try {
+    setActiveProjectId("PRJ-A");
+    setSessionContext("s1");
+    const a1 = getJson("/v3/platform/plan");
+    const a2 = getJson("/v3/platform/plan");
+    assert.equal(calls, 1);
+    setActiveProjectId("PRJ-B");
+    const b = getJson("/v3/platform/plan");
+    assert.equal(calls, 2);
+    setSessionContext("s2");
+    const c = getJson("/v3/platform/plan");
+    assert.equal(calls, 3);
+    release();
+    const [ra1, ra2, rb, rc] = await Promise.all([a1, a2, b, c]);
+    assert.equal(ra1.call, ra2.call);
+    assert.equal(new Set([ra1.call, rb.call, rc.call]).size, 3);
+  } finally {
+    setActiveProjectId(null);
+    setSessionContext(null);
     globalThis.fetch = previous;
   }
 });

@@ -8,6 +8,7 @@ import {
   numericDomain,
   parseLocalDateTime,
   RequestTracker,
+  serializeProjectDraft,
   spectrumPoints,
   validateComparisonForm,
   validateDateRange,
@@ -347,4 +348,27 @@ test("informes impiden selecciones ambiguas y fechas inválidas", () => {
   );
   assert.equal(captureMulti.ok, false);
   assert.ok(captureMulti.errors.assetIds);
+});
+
+
+test("borrador de proyecto con alcance JSON invalido se serializa sin lanzar errores", () => {
+  const draft = {
+    mode: "edit",
+    project_id: "PRJ-1",
+    name: "Proyecto",
+    company: "ACME",
+    plant: "P1",
+    description: "",
+    environment: "physical_acquisition",
+    captureScopeText: "{ json invalido",
+    assets: [{ asset_id: "a1" }],
+    sensors: [],
+    revision: 7,
+  };
+  const first = serializeProjectDraft(draft);
+  assert.equal(typeof first, "string");
+  assert.ok(first.includes("json invalido"));
+  const second = serializeProjectDraft({ ...draft, captureScopeText: "{ otro invalido" });
+  assert.notEqual(first, second);
+  assert.ok(!first.includes("revision"));
 });

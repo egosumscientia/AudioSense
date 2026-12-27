@@ -15,7 +15,11 @@ import {
   ROLE_LABEL,
   setActiveProjectId,
 } from "./api";
-import { can, type SessionUser } from "./logic";
+import {
+  can,
+  serializeProjectDraft,
+  type SessionUser,
+} from "./logic";
 
 type ProjectSummary = {
   project_id: string;
@@ -299,8 +303,10 @@ export default function ProjectsPanel({
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [importInputKey, setImportInputKey] = useState(0);
+  const [legacyUserId, setLegacyUserId] = useState("");
+  const [legacyRole, setLegacyRole] = useState("operator");
 
-  const serialized = editor ? JSON.stringify(editorPayload(editor)) : "";
+  const serialized = editor ? serializeProjectDraft(editor) : "";
   const isDirty = Boolean(editor) && serialized !== baseline;
 
   useEffect(() => {
@@ -340,7 +346,7 @@ export default function ProjectsPanel({
 
   const applyEditor = (next: EditorState) => {
     setEditor(next);
-    setBaseline(JSON.stringify(editorPayload(next)));
+    setBaseline(serializeProjectDraft(next));
     setConflict(false);
   };
 
@@ -363,6 +369,11 @@ export default function ProjectsPanel({
       try {
         await postJson(`/v3/projects/${encodeURIComponent(project.project_id)}/activate`, {});
         setActiveProjectId(project.project_id);
+        if (editor && editor.project_id !== project.project_id) {
+          setEditor(null);
+          setBaseline("");
+          setConflict(false);
+        }
         await reloadProjects();
         setMessage(`Proyecto activo: ${project.name} (${project.project_id}).`);
       } catch (err) {
@@ -467,6 +478,40 @@ export default function ProjectsPanel({
     });
   };
 
+  const assignLegacyProject = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!can(user, "admin")) return;
+    const target = Number(legacyUserId);
+    if (!Number.isInteger(target) || target < 1) {
+      setActionError("Indique un id de usuario numérico válido para la asignación administrativa.");
+      return;
+    }
+    if (
+      !window.confirm(
+        `¿Asignar explícitamente el proyecto heredado F10 al usuario ${target} con rol ${legacyRole}? ` +
+          "Se registrará el evento LEGACY_PROJECT_ASSIGNED en la auditoría."
+      )
+    ) {
+      return;
+    }
+    await withBusy("legacy", async () => {
+      try {
+        const result = await postJson("/v3/projects/legacy/assign", {
+          user_id: target,
+          role: legacyRole,
+        });
+        setLegacyUserId("");
+        await reloadProjects();
+        setMessage(
+          `Proyecto heredado ${result.project_id} asignado explícitamente al usuario ${result.user_id} ` +
+            `con rol ${result.role}; evento ${result.audit_event} registrado en auditoría.`
+        );
+      } catch (err) {
+        setActionError(errorMessage(err, "No se pudo asignar el proyecto heredado."));
+      }
+    });
+  };
+
   const importProject = async () => {
     if (!canWriteGlobal) return;
     if (!selectedFile) {
@@ -479,22 +524,38 @@ export default function ProjectsPanel({
     }
     if (!confirmDiscard()) return;
     await withBusy("importing", async () => {
+      const form = new FormData();
+      form.append("file", selectedFile, selectedFile.name);
+      let imported: any;
       try {
-        const form = new FormData();
-        form.append("file", selectedFile, selectedFile.name);
-        const imported = await postForm("/v3/projects/import", form);
-        await postJson(`/v3/projects/${encodeURIComponent(imported.project_id)}/activate`, {});
-        setActiveProjectId(imported.project_id);
-        setSelectedFile(null);
-        setImportInputKey((value) => value + 1);
-        applyEditor(editorFromDetail(imported));
-        await reloadProjects();
-        setMessage(
-          `Importación .aus validada y confirmada en PostgreSQL: ${imported.name} (${imported.project_id}), ` +
-            `${imported.counts?.readings ?? 0} lecturas. Proyecto activado.`
-        );
+        imported = await postForm("/v3/projects/import", form);
       } catch (err) {
         setActionError(errorMessage(err, "No se pudo importar el archivo .aus."));
+        await reloadProjects();
+        return;
+      }
+      // La importación ya está persistida de forma atómica: no se repite si falla la activación.
+      applyEditor(editorFromDetail(imported));
+      setSelectedFile(null);
+      setImportInputKey((value) => value + 1);
+      await reloadProjects();
+      setMessage(
+        `Importación .aus validada, importada y persistida en PostgreSQL: ${imported.name} (${imported.project_id}), ` +
+          `${imported.counts?.readings ?? 0} lecturas.`
+      );
+      try {
+        await postJson(`/v3/projects/${encodeURIComponent(imported.project_id)}/activate`, {});
+        setActiveProjectId(imported.project_id);
+        await reloadProjects();
+        setMessage(
+          `Importación .aus validada, persistida y activada: ${imported.name} (${imported.project_id}), ` +
+            `${imported.counts?.readings ?? 0} lecturas.`
+        );
+      } catch (err) {
+        setActionError(
+          `Proyecto importado y persistido (${imported.project_id}), pero la activación falló: ` +
+            `${errorMessage(err, "error de activación")}. Ábralo desde la lista; no es necesario importar de nuevo el .aus.`
+        );
         await reloadProjects();
       }
     });
@@ -506,8 +567,9 @@ export default function ProjectsPanel({
     setActionError(null);
     setMessage("");
     setConflict(false);
-    setEditor({ ...EMPTY_EDITOR, assets: [], sensors: [] });
-    setBaseline(JSON.stringify(editorPayload(EMPTY_EDITOR)));
+    const empty = { ...EMPTY_EDITOR, assets: [], sensors: [] };
+    setEditor(empty);
+    setBaseline(serializeProjectDraft(empty));
   };
 
   const saveEditor = async (event: React.FormEvent) => {
@@ -528,18 +590,38 @@ export default function ProjectsPanel({
       return;
     }
     await withBusy("saving", async () => {
-      try {
-        if (editor.mode === "create") {
-          const created = await postJson("/v3/projects", payload);
+      if (editor.mode === "create") {
+        let created: any;
+        try {
+          created = await postJson("/v3/projects", payload);
+        } catch (err) {
+          setActionError(errorMessage(err, "No se pudo crear el proyecto. El borrador se conserva."));
+          return;
+        }
+        // Ya está persistido: pasamos a modo edición para impedir una creación duplicada.
+        applyEditor(editorFromDetail(created));
+        await reloadProjects();
+        setMessage(
+          `Proyecto creado y persistido (confirmado por el servidor): ${created.name} (${created.project_id}), ` +
+            `revisión ${created.revision} · ${formatDate(created.updated_at)}.`
+        );
+        try {
           await postJson(`/v3/projects/${encodeURIComponent(created.project_id)}/activate`, {});
           setActiveProjectId(created.project_id);
-          applyEditor(editorFromDetail(created));
           await reloadProjects();
           setMessage(
-            `Proyecto creado y guardado (confirmado por el servidor): ${created.name} (${created.project_id}), ` +
+            `Proyecto creado, persistido y activado: ${created.name} (${created.project_id}), ` +
               `revisión ${created.revision} · ${formatDate(created.updated_at)}.`
           );
-        } else {
+        } catch (err) {
+          setActionError(
+            `Proyecto creado y persistido (${created.project_id}), pero la activación falló: ` +
+              `${errorMessage(err, "error de activación")}. Ábralo desde la lista; no es necesario crearlo de nuevo.`
+          );
+          await reloadProjects();
+        }
+      } else {
+        try {
           const updated = await patchJson(
             `/v3/projects/${encodeURIComponent(editor.project_id || "")}`,
             { ...payload, revision: editor.revision }
@@ -550,15 +632,15 @@ export default function ProjectsPanel({
             `Guardado confirmado por el servidor: revisión ${updated.revision} · ` +
               `modificado ${formatDate(updated.updated_at)}.`
           );
-        }
-      } catch (err) {
-        if (err instanceof ApiError && err.status === 409) {
-          setConflict(true);
-          setActionError(
-            `${errorMessage(err, "Conflicto de edición concurrente.")} Recargue el proyecto antes de guardar de nuevo; sus cambios locales no se han sobrescrito.`
-          );
-        } else {
-          setActionError(errorMessage(err, "No se pudo guardar el proyecto."));
+        } catch (err) {
+          if (err instanceof ApiError && err.status === 409) {
+            setConflict(true);
+            setActionError(
+              `${errorMessage(err, "Conflicto de edición concurrente.")} Recargue el proyecto antes de guardar de nuevo; sus cambios locales no se han sobrescrito.`
+            );
+          } else {
+            setActionError(errorMessage(err, "No se pudo guardar el proyecto. El borrador se conserva."));
+          }
         }
       }
     });
@@ -712,6 +794,58 @@ export default function ProjectsPanel({
             </p>
           )}
         </div>
+
+        {can(user, "admin") && (
+          <form
+            onSubmit={assignLegacyProject}
+            aria-label="Asignación administrativa del proyecto heredado"
+            className="mt-4 rounded-xl border border-slate-700 bg-slate-950/40 p-4 text-xs text-slate-200"
+          >
+            <h3 className="text-sm font-semibold text-cyan-200">
+              Recuperación autorizada del proyecto heredado F10
+            </h3>
+            <p className="mt-1 text-slate-300">
+              Asignación administrativa explícita y auditada (LEGACY_PROJECT_ASSIGNED). Solo un
+              administrador global puede asignar miembros al proyecto heredado; no se concede
+              acceso a otros proyectos ni a todos los usuarios.
+            </p>
+            <div className="mt-3 flex flex-wrap items-end gap-2">
+              <label htmlFor="legacy-user-id" className="text-[11px] uppercase tracking-wide text-slate-300">
+                Id de usuario
+                <input
+                  id="legacy-user-id"
+                  type="number"
+                  min={1}
+                  value={legacyUserId}
+                  onChange={(event) => setLegacyUserId(event.target.value)}
+                  disabled={busy !== null}
+                  className="mt-1 block w-28 rounded border border-slate-600 bg-slate-950 px-2 py-1 text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400 disabled:opacity-60"
+                />
+              </label>
+              <label htmlFor="legacy-project-role" className="text-[11px] uppercase tracking-wide text-slate-300">
+                Rol en el proyecto heredado
+                <select
+                  id="legacy-project-role"
+                  value={legacyRole}
+                  onChange={(event) => setLegacyRole(event.target.value)}
+                  disabled={busy !== null}
+                  className="mt-1 block rounded border border-slate-600 bg-slate-950 px-2 py-1 text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400 disabled:opacity-60"
+                >
+                  <option value="viewer">Observador (viewer)</option>
+                  <option value="operator">Operador (operator)</option>
+                  <option value="admin">Administrador (admin)</option>
+                </select>
+              </label>
+              <button
+                type="submit"
+                disabled={busy !== null}
+                className="rounded-md border border-cyan-500/60 bg-cyan-500/10 px-3 py-2 text-xs font-semibold text-cyan-100 focus:outline-none focus:ring-2 focus:ring-cyan-400 disabled:opacity-60"
+              >
+                {busy === "legacy" ? "Asignando…" : "Asignar proyecto heredado"}
+              </button>
+            </div>
+          </form>
+        )}
 
         {error && (
           <div role="alert" className="mt-3 rounded-lg bg-rose-500/10 px-3 py-2 text-sm text-rose-100">

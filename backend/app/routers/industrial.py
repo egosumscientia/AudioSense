@@ -13,7 +13,12 @@ from pydantic import BaseModel, Field
 from app.industrial import export, plan
 from app.industrial.compare import compare_metric, compare_signals
 from app.industrial.dashboard import build_dashboard, build_signal
-from app.industrial.repository import PlatformRepository, get_engine_for_user
+from app.industrial.repository import (
+    LEGACY_PROJECT_ID,
+    PlatformRepository,
+    ProjectRevisionConflict,
+    get_engine_for_user,
+)
 from app.industrial.reports import build_report
 from app.projects import service as project_service
 
@@ -100,6 +105,7 @@ class ReportRequest(BaseModel):
 class PlanMove(BaseModel):
     x: float
     y: float
+    revision: Optional[int] = Field(default=None, ge=1)
 
 
 def get_platform_for_health(
@@ -367,7 +373,16 @@ def get_plan(repo: PlatformRepository = Depends(get_platform)) -> dict:
 
 @router.patch("/plan/assets/{asset_id}")
 def move_plan_asset(asset_id: str, move: PlanMove, repo: PlatformRepository = Depends(get_platform)) -> dict:
+    if repo.project_id != LEGACY_PROJECT_ID and move.revision is None:
+        raise HTTPException(
+            status_code=400,
+            detail="revision requerida para mover activos del proyecto",
+        )
     try:
-        return plan.move_asset(repo, asset_id, move.x, move.y)
+        return plan.move_asset(
+            repo, asset_id, move.x, move.y, revision=move.revision
+        )
+    except ProjectRevisionConflict as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     except (LookupError, ValueError) as exc:
         raise _error(exc) from exc

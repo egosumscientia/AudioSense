@@ -7,6 +7,7 @@ import {
   errorMessage,
   getJson,
   postJson,
+  setSessionContext,
   setSessionExpiredHandler,
 } from "./industrial/api";
 import type { SessionUser } from "./industrial/logic";
@@ -29,8 +30,15 @@ export default function AuthGate() {
     setCheckError(null);
     try {
       const body = await getJson("/auth/me");
-      setUser(body?.user || null);
+      const nextUser = body?.user || null;
+      setSessionContext(
+        nextUser
+          ? `${nextUser.user_id ?? ""}|${nextUser.username ?? ""}|${nextUser.session_id ?? ""}`
+          : null
+      );
+      setUser(nextUser);
     } catch (err) {
+      setSessionContext(null);
       if (err instanceof ApiError && err.kind === "unauthenticated") {
         setUser(null);
       } else {
@@ -48,6 +56,7 @@ export default function AuthGate() {
 
   useEffect(() => {
     return setSessionExpiredHandler(() => {
+      setSessionContext(null);
       setUser(null);
       setLogoutError(null);
       setError("La sesión ha expirado o fue revocada. Inicie sesión de nuevo.");
@@ -73,6 +82,9 @@ export default function AuthGate() {
         setError("Respuesta de inicio de sesión inválida.");
         return;
       }
+      setSessionContext(
+        `${body.user.user_id ?? ""}|${body.user.username ?? ""}|${body.user.session_id ?? ""}`
+      );
       setUser(body.user);
       setPassword("");
     } catch (err) {
@@ -94,11 +106,13 @@ export default function AuthGate() {
     setLogoutError(null);
     try {
       await postJson("/auth/logout", {});
+      setSessionContext(null);
       setUser(null);
       setError(null);
     } catch (err) {
       if (err instanceof ApiError && (err.kind === "expired" || err.kind === "unauthenticated")) {
         // El servidor ya considera la sesión inválida; no se simula un cierre correcto.
+        setSessionContext(null);
         setUser(null);
         setError("La sesión ya no era válida en el servidor.");
       } else {

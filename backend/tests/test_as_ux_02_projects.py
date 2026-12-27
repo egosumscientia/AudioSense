@@ -19,6 +19,7 @@ from app.industrial.repository import (
     PlatformRepository,
     assets_table,
     captures,
+    ensure_legacy_project_row,
     get_engine_for_user,
     readings_table,
     reports_table,
@@ -164,7 +165,7 @@ def test_creacion_vacia_edicion_revision_y_persistencia(tmp_path):
     # No se puede eliminar un activo/sensor con lecturas.
     insert_fixture_reading(engine, pid)
     with pytest.raises(service.ProjectValidationError):
-        service.update_project(engine, user, pid, {"assets": [], "sensors": []})
+        service.update_project(engine, user, pid, {"assets": [], "sensors": [], "revision": 2})
 
 
 def already_active_absent(payload):
@@ -204,9 +205,9 @@ def test_aislamiento_entre_proyectos_y_usuarios(tmp_path):
     service.set_member(engine, u1, pid1, 20, "viewer")
     assert service.get_project(engine, u2, pid1)["role"] == "viewer"
     with pytest.raises(service.ProjectForbidden):
-        service.update_project(engine, u2, pid1, {"name": "Cambio no autorizado"})
+        service.update_project(engine, u2, pid1, {"name": "Cambio no autorizado", "revision": 2})
     service.set_member(engine, u1, pid1, 20, "operator")
-    edited = service.update_project(engine, u2, pid1, {"name": "Editado por operador"})
+    edited = service.update_project(engine, u2, pid1, {"name": "Editado por operador", "revision": 2})
     assert edited["name"] == "Editado por operador"
     with pytest.raises(service.ProjectForbidden):
         service.delete_project(engine, u2, pid1, confirm=True)
@@ -216,7 +217,7 @@ def test_aislamiento_entre_proyectos_y_usuarios(tmp_path):
         service.create_project(engine, u3, {"name": "No permitido"})
     assert service.get_project(engine, u3, pid1)["project_id"] == pid1
     with pytest.raises(service.ProjectForbidden):
-        service.update_project(engine, u3, pid1, {"name": "X"})
+        service.update_project(engine, u3, pid1, {"name": "X", "revision": 3})
 
     removed = service.remove_member(engine, u1, pid1, 20)
     assert removed["removed"] is True
@@ -248,7 +249,7 @@ def test_duplicacion_eliminacion_y_copias_independientes(tmp_path):
     assert copy_repo.reports()[0]["content_sha256"] == report["content_sha256"]
 
     # Editar la copia no altera el original.
-    service.update_project(engine, user, cid, {"name": "Copia editada"})
+    service.update_project(engine, user, cid, {"name": "Copia editada", "revision": 1})
     assert service.get_project(engine, user, pid)["name"] == "Original"
     assert service.get_project(engine, user, cid)["name"] == "Copia editada"
 
@@ -537,3 +538,253 @@ def test_api_autorizacion_por_proyecto_aislamiento_y_flujo_aus(tmp_path, monkeyp
     # No aparecio un proyecto parcial tras el rechazo.
     names_u2 = [p["project_id"] for p in client.get("/v3/projects", headers=u2).json()["projects"]]
     assert set(names_u2) == {pid2, new_pid}
+
+
+def test_revision_unificada_plano_config_y_reasignacion_sensores(tmp_path):
+    from app.industrial.repository import ProjectRevisionConflict
+    from app.industrial import plan as plan_mod
+    engine, url = new_engine(tmp_path, "rev")
+    user = make_user(1, ["read", "write", "admin"])
+    p = service.create_project(engine, user, {"name": "Revisiones"})
+    pid = p["project_id"]
+    with pytest.raises(service.ProjectValidationError):
+        service.update_project(engine, user, pid, {"name": "Sin revision"})
+    cfg = add_fixture_config(engine, user, pid, 1)
+    assert cfg["revision"] == 2
+    repo = PlatformRepository.for_project(pid, user_id=1, url=url)
+    layout = plan_mod.build_plan(repo)
+    assert layout["revision"] == 2
+    with pytest.raises(ValueError):
+        repo.move_asset("fan-01", 100, 100, bounds=(640, 420))
+    with pytest.raises(ProjectRevisionConflict):
+        repo.move_asset("fan-01", 100, 100, bounds=(640, 420), expected_revision=1)
+    moved = plan_mod.move_asset(repo, "fan-01", 100, 100, revision=2)
+    assert moved["revision"] == 3
+    assert next(a for a in moved["assets"] if a["asset_id"] == "fan-01")["x"] == 100.0
+    # La configuracion con revision anterior no sobrescribe el movimiento del plano.
+    with pytest.raises(service.ProjectConflict):
+        service.update_project(engine, user, pid, {"name": "Vieja", "revision": 2})
+    with pytest.raises(ProjectRevisionConflict):
+        repo.move_asset("fan-01", 120, 100, bounds=(640, 420), expected_revision=2)
+    cfg2 = service.update_project(engine, user, pid, {"name": "Nueva", "revision": 3})
+    assert cfg2["revision"] == 4
+    # El plano con revision obsoleta tras editar configuracion tambien se rechaza.
+    with pytest.raises(ProjectRevisionConflict):
+        repo.move_asset("fan-01", 120, 100, bounds=(640, 420), expected_revision=3)
+
+    # Reasignacion de sensor con lecturas historicas prohibida.
+    insert_fixture_reading(engine, pid)
+    current = service.get_project(engine, user, pid)
+    assets = [dict(item) for item in current["assets"]]
+    assets.append({
+        "asset_id": "fan-02", "name": "Fan 2", "family": "fan", "zone": "Zona A",
+        "x": 200, "y": 56, "width": 96, "height": 64, "description": "",
+    })
+    sensors = [dict(item) for item in current["sensors"]]
+    sensors[0]["asset_id"] = "fan-02"
+    with pytest.raises(service.ProjectValidationError, match="reasignar"):
+        service.update_project(engine, user, pid, {
+            "revision": current["revision"],
+            "assets": assets,
+            "sensors": sensors,
+        })
+    unchanged = service.get_project(engine, user, pid)
+    assert unchanged["sensors"][0]["asset_id"] == "fan-01"
+    assert unchanged["revision"] == current["revision"]
+    # Sin lecturas si se permite reasignar.
+    p2 = service.create_project(engine, user, {"name": "Sin lecturas"})
+    add_fixture_config(engine, user, p2["project_id"], 1)
+    cur2 = service.get_project(engine, user, p2["project_id"])
+    assets2 = [dict(item) for item in cur2["assets"]] + [{
+        "asset_id": "fan-02", "name": "Fan 2", "family": "fan", "zone": "Zona A",
+        "x": 200, "y": 56, "width": 96, "height": 64, "description": "",
+    }]
+    sensors2 = [dict(item) for item in cur2["sensors"]]
+    sensors2[0]["asset_id"] = "fan-02"
+    reassigned = service.update_project(engine, user, p2["project_id"], {
+        "revision": cur2["revision"], "assets": assets2, "sensors": sensors2,
+    })
+    assert reassigned["sensors"][0]["asset_id"] == "fan-02"
+
+
+def test_api_plano_y_config_comparten_revision(tmp_path, monkeypatch):
+    url = f"sqlite+pysqlite:///{tmp_path / 'api-rev.db'}"
+    client = api_client(monkeypatch, url)
+    u1 = {"x-test-user": "1", "x-test-perms": "read,write,admin"}
+    pid = client.post("/v3/projects", json={"name": "API Rev"}, headers=u1).json()["project_id"]
+    client.post(f"/v3/projects/{pid}/activate", headers=u1)
+    patched = client.patch(f"/v3/projects/{pid}", headers=u1, json={
+        "revision": 1,
+        "assets": [{"asset_id": "fan-01", "name": "Fan", "family": "fan",
+                    "zone": "Z", "x": 10, "y": 10, "width": 96, "height": 64}],
+    })
+    assert patched.status_code == 200 and patched.json()["revision"] == 2
+    plan = client.get("/v3/platform/plan", headers=u1).json()
+    assert plan["revision"] == 2
+    assert client.patch("/v3/platform/plan/assets/fan-01", headers=u1,
+                        json={"x": 60, "y": 60}).status_code == 400
+    conflict = client.patch("/v3/platform/plan/assets/fan-01", headers=u1,
+                            json={"x": 60, "y": 60, "revision": 1})
+    assert conflict.status_code == 409
+    moved = client.patch("/v3/platform/plan/assets/fan-01", headers=u1,
+                         json={"x": 60, "y": 60, "revision": 2})
+    assert moved.status_code == 200 and moved.json()["revision"] == 3
+    assert client.patch(f"/v3/projects/{pid}", headers=u1, json={
+        "name": "Obsoleta", "revision": 2
+    }).status_code == 409
+    assert client.patch(f"/v3/platform/plan/assets/fan-01", headers=u1,
+                        json={"x": 70, "y": 60, "revision": 2}).status_code == 409
+
+
+def test_export_aus_aplica_las_mismas_condiciones_que_la_importacion(tmp_path, monkeypatch):
+    engine, url = new_engine(tmp_path, "aus-export-invalid", uid=1)
+    user = make_user(1, ["read", "write", "admin"])
+    p = service.create_project(engine, user, {
+        "name": "Export invalido", "environment": "physical_acquisition",
+        "capture_scope": {"company": "ACME", "provenance": "synthetic", "devices": {"d1": "fan-01"}},
+    })
+    pid = p["project_id"]
+    cfg = service.update_project(engine, user, pid, {
+        "revision": 1,
+        "assets": [
+            {"asset_id": "fan-01", "name": "Fan 1", "family": "fan", "zone": "Z",
+             "x": 10, "y": 10, "width": 96, "height": 64},
+            {"asset_id": "fan-02", "name": "Fan 2", "family": "fan", "zone": "Z",
+             "x": 200, "y": 10, "width": 96, "height": 64},
+        ],
+        "sensors": [
+            {"sensor_id": "fan-01-mic", "asset_id": "fan-01", "kind": "microphone",
+             "sample_rate_hz": 16000, "channels": 1, "bandwidth_hz": 8000,
+             "calibration_status": "uncalibrated_simulation", "provenance": "synthetic"},
+            {"sensor_id": "fan-02-mic", "asset_id": "fan-02", "kind": "microphone",
+             "sample_rate_hz": 16000, "channels": 1, "bandwidth_hz": 8000,
+             "calibration_status": "uncalibrated_simulation", "provenance": "synthetic"},
+        ],
+    })
+    base = next(
+        r for r in generate_readings()
+        if r.asset_id == "fan-01" and r.sensor_id == "fan-01-mic" and r.condition == "nominal"
+    )
+    # Lectura incoherente: sensor de fan-02 usada por activo fan-01 (invalida al importar).
+    with engine.begin() as conn:
+        conn.execute(insert(readings_table).values(
+            project_id=pid, reading_id="incoherente", asset_id="fan-01", sensor_id="fan-02-mic",
+            recorded_at=base.recorded_at, condition="nominal", provenance="synthetic",
+            signal_seed=base.signal_seed, signal_sha256=base.signal_sha256,
+            indicators=canon(base.indicators), acquisition_health=canon(base.acquisition_health),
+            metadata=canon(base.metadata),
+        ))
+    with pytest.raises(aus.AusFormatError, match="exportacion rechazada"):
+        aus.export_project_aus(engine, user, pid)
+
+    # Lectura valida pero limite de tamano de archivo: se rechaza tambien al exportar.
+    with engine.begin() as conn:
+        conn.execute(readings_table.delete().where(
+            readings_table.c.project_id == pid,
+            readings_table.c.reading_id == "incoherente",
+        ))
+    insert_fixture_reading(engine, pid)
+    monkeypatch.setenv("AUS_MAX_BYTES", "100")
+    try:
+        with pytest.raises(aus.AusFormatError, match="exportacion rechazada|tamano maximo"):
+            aus.export_project_aus(engine, user, pid)
+    finally:
+        monkeypatch.delenv("AUS_MAX_BYTES", raising=False)
+
+
+def test_captura_vinculada_a_proyecto_autorizado(tmp_path, monkeypatch):
+    from app.industrial.repository import PlatformRepository
+    engine, url = new_engine(tmp_path, "capture-proj", uid=1)
+    admin = make_user(1, ["read", "write", "admin"])
+    operator = make_user(2, ["read", "write"])
+    viewer = make_user(3, ["read"])
+    scope = {"company": "ACME", "provenance": "synthetic", "devices": {"dev-1": "fan-01"}}
+    p = service.create_project(engine, admin, {
+        "name": "Captura", "environment": "physical_acquisition", "capture_scope": scope,
+    })
+    pid = p["project_id"]
+    service.update_project(engine, admin, pid, {
+        "revision": 1,
+        "assets": [{"asset_id": "fan-01", "name": "Fan", "family": "fan", "zone": "Z",
+                    "x": 10, "y": 10, "width": 96, "height": 64}],
+        "sensors": [{"sensor_id": "fan-01-mic", "asset_id": "fan-01", "kind": "microphone",
+                     "sample_rate_hz": 16000, "channels": 1, "bandwidth_hz": 8000,
+                     "calibration_status": "uncalibrated_simulation", "provenance": "synthetic"}],
+    })
+    service.set_member(engine, admin, pid, 2, "operator")
+    service.set_member(engine, admin, pid, 3, "viewer")
+    # Experimento sin proyecto explicito no se admite.
+    monkeypatch.setenv("AUDIOSENSE_CAPTURE_SCOPE", json.dumps(scope))
+    monkeypatch.delenv("AUDIOSENSE_CAPTURE_PROJECT_ID", raising=False)
+    monkeypatch.delenv("AUDIOSENSE_CAPTURE_USER_ID", raising=False)
+    with pytest.raises(ValueError, match="proyecto autorizado"):
+        PlatformRepository.configured()
+    monkeypatch.setenv("AUDIOSENSE_F10_DB", url)
+    monkeypatch.delenv("AUDIOSENSE_CAPTURE_SCOPE", raising=False)
+    monkeypatch.setenv("AUDIOSENSE_CAPTURE_PROJECT_ID", pid)
+    monkeypatch.setenv("AUDIOSENSE_CAPTURE_USER_ID", "2")
+    repo = PlatformRepository.configured()
+    assert repo.project_id == pid and repo.capture_scope == scope
+    # Captura dentro del proyecto autorizado; no es visible desde otro proyecto.
+    sha = insert_capture_reading(repo, "cap-proj-1")
+    assert repo.get_reading("cap-proj-1")["signal_sha256"] == sha
+    p_other = service.create_project(engine, admin, {"name": "Otro"})
+    other = PlatformRepository.for_project(p_other["project_id"], user_id=1, url=url)
+    assert other.get_reading("cap-proj-1") is None
+    # Viewer no autorizado para capturar; proyecto ajeno tampoco.
+    monkeypatch.setenv("AUDIOSENSE_CAPTURE_USER_ID", "3")
+    with pytest.raises(PermissionError):
+        PlatformRepository.configured()
+    monkeypatch.setenv("AUDIOSENSE_CAPTURE_USER_ID", "2")
+    monkeypatch.setenv("AUDIOSENSE_CAPTURE_PROJECT_ID", p_other["project_id"])
+    with pytest.raises(PermissionError):
+        PlatformRepository.configured()
+    # Proyecto experimental no admite captura aunque sea administrador.
+    p_exp = service.create_project(engine, admin, {"name": "Experimental"})
+    monkeypatch.setenv("AUDIOSENSE_CAPTURE_PROJECT_ID", p_exp["project_id"])
+    monkeypatch.setenv("AUDIOSENSE_CAPTURE_USER_ID", "1")
+    with pytest.raises(ValueError, match="physical_acquisition"):
+        PlatformRepository.configured()
+
+
+def test_api_asignacion_administrativa_proyecto_heredado_auditada(tmp_path, monkeypatch):
+    from app.db import Base
+    import app.security.models  # noqa: F401  registra tablas de auditoria/autenticacion
+    url = f"sqlite+pysqlite:///{tmp_path / 'legacy-api.db'}"
+    client = api_client(monkeypatch, url)
+    engine = get_engine_for_user(1, url)
+    Base.metadata.create_all(engine)
+    with engine.begin() as conn:
+        conn.execute(text(
+            "INSERT INTO auth_roles (id, name, description) VALUES (1, 'admin', 'admin')"
+        ))
+        conn.execute(text(
+            "INSERT INTO auth_users (id, username, password_hash, role_id, is_active, failed_attempts) "
+            "VALUES (1, 'admin', '$argon2id$v=19$m=65536,t=3,p=4$abc$def', 1, 1, 0)"
+        ))
+        ensure_legacy_project_row(conn)
+        conn.execute(text(
+            "INSERT INTO f10_assets (project_id, asset_id, name, family, zone, x, y, width, height, description) "
+            "VALUES ('legacy-f10', 'fan-01', 'Heredado', 'fan', 'Z', 10, 10, 96, 64, '')"
+        ))
+    admin = {"x-test-user": "1", "x-test-perms": "read,write,admin"}
+    operator = {"x-test-user": "2", "x-test-perms": "read,write"}
+    # Antes de la asignacion explicita no hay acceso indiscriminado.
+    assert client.get("/v3/projects", headers=operator).json()["projects"] == []
+    denied = client.post("/v3/projects/legacy/assign", headers=operator,
+                         json={"user_id": 2, "role": "operator"})
+    assert denied.status_code == 403
+    assigned = client.post("/v3/projects/legacy/assign", headers=admin,
+                           json={"user_id": 2, "role": "operator"})
+    assert assigned.status_code == 200, assigned.text
+    assert assigned.json()["audit_event"] == "LEGACY_PROJECT_ASSIGNED"
+    with engine.connect() as conn:
+        events = conn.execute(text(
+            "SELECT event, actor_user_id, detail FROM auth_audit ORDER BY id"
+        )).all()
+    assert events and events[-1][0] == "LEGACY_PROJECT_ASSIGNED"
+    assert events[-1][1] == 1
+    listed = client.get("/v3/projects", headers=operator).json()["projects"]
+    assert [p["project_id"] for p in listed] == ["legacy-f10"]
+    detail = client.get("/v3/projects/legacy-f10", headers=operator)
+    assert detail.status_code == 200 and detail.json()["assets"][0]["asset_id"] == "fan-01"

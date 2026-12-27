@@ -60,7 +60,7 @@ def test_migrations_schema_constraints_and_indexes(pg_engine):
     assert {"ix_auth_audit_created", "ix_auth_audit_event"} <= audit_indexes
     with pg_engine.connect() as conn:
         version = conn.execute(text("SELECT version_num FROM alembic_version")).scalar()
-    assert version == "0003_projects"
+    assert version == "0004_as_ux_02_r"
 
 
 def test_argon2id_and_session_token_hash_only(pg_engine):

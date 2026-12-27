@@ -119,7 +119,11 @@ permitidos se rechaza de forma explícita con error HTTP 400 sin crear proyecto.
 
 - **Exportación:** instantánea consistente en una transacción PostgreSQL con
   aislamiento `REPEATABLE READ` (ficha `pg16.md`); se genera en un archivo
-  temporal en disco y se transmite por bloques, con memoria acotada.
+  temporal en disco y se transmite por bloques, con memoria acotada. Antes de
+  entregarlo se aplica exactamente la misma validación estructural, de
+  integridad, referencias, límites y aceptación que la importación; si el
+  archivo no sería aceptado, la exportación se rechaza explícitamente y no se
+  entrega.
 - **Importación:** doble pasada: validación completa previa y escritura dentro
   de una única transacción (proyecto, miembro administrador, activos, sensores,
   lecturas por lotes, capturas y PCM, informes). Cualquier fallo revierte todo

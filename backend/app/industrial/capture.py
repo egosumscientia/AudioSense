@@ -185,8 +185,6 @@ def run_capture(repo, root, device, source, *, every=0, started_at=None):
 
 
 def main():
-    if not os.getenv("AUDIOSENSE_CAPTURE_SCOPE"):
-        raise ValueError("falta configurar captura")
     repo = PlatformRepository.configured()
     try:
         real = repo.capture_scope["provenance"] == "real"

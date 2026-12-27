@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  ApiError,
   errorKind,
   errorMessage,
   getJson,
@@ -176,9 +177,13 @@ export default function PlanPanel({ onOpenHistory, canWrite }: Props) {
           continue;
         }
         try {
+          const expectedRevision = confirmedRef.current?.revision;
+          if (typeof expectedRevision !== "number") {
+            throw new Error("Revisión del plano no disponible; recargue el plano.");
+          }
           const updated = await patchJson(
             `/v3/platform/plan/assets/${encodeURIComponent(target.assetId)}`,
-            { x: target.x, y: target.y }
+            { x: target.x, y: target.y, revision: expectedRevision }
           );
           if (!validLayout(updated)) {
             throw new Error("Respuesta del plano incompleta.");
@@ -202,10 +207,13 @@ export default function PlanPanel({ onOpenHistory, canWrite }: Props) {
           const confirmedNow = confirmedRef.current;
           if (confirmedNow) applyLayout(confirmedNow);
           const ambiguous = isAmbiguousPersistenceError(errorKind(err));
+          const conflict = err instanceof ApiError && err.status === 409;
           setUncertainty(ambiguous);
           setError(
             ambiguous
               ? `${errorMessage(err, "No se pudo confirmar el movimiento.")} No es posible confirmar si el servidor aplicó el último movimiento; se restaura la última posición confirmada. Recargue el plano para verificar.`
+              : conflict
+              ? `${errorMessage(err, "Conflicto de revisión.")} Se restaura la última posición confirmada; recargue el plano para obtener la revisión actual antes de volver a mover.`
               : `${errorMessage(err, "Movimiento rechazado.")} Se restaura la posición confirmada anterior.`
           );
           setMessage("");
