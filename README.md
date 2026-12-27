@@ -1,6 +1,6 @@
 # AI-AudioSense
 
-Demo/MVP para analisis rapido de audio industrial con IA. Incluye backend FastAPI con procesamiento (librosa/NumPy) y frontend Next.js 15.5.29 con graficos en Recharts. Corre sobre PostgreSQL (aiaudiosense / audiouser / audiopwd) y puede orquestarse con Docker cuando haga falta.
+Demo/MVP para analisis rapido de audio industrial con IA. Incluye backend FastAPI con procesamiento (librosa/NumPy) y frontend Next.js 15.5.29 con graficos en Recharts. Corre sobre PostgreSQL con credenciales suministradas por variables de entorno (sin credenciales por defecto) y puede orquestarse con Docker cuando haga falta.
 
 ## Normativa vigente
 
@@ -12,7 +12,7 @@ Demo/MVP para analisis rapido de audio industrial con IA. Incluye backend FastAP
 
 ## Stack
 - Backend: Python 3.10, FastAPI, SQLAlchemy, librosa, NumPy.
-- Base de datos: Postgres (via `DATABASE_URL`), BD `aiaudiosense` usuario `audiouser` pwd `audiopwd`.
+- Base de datos: PostgreSQL via `DATABASE_URL`; usuario, contraseña y base de datos se definen en el entorno (sin credenciales predeterminadas).
 - Frontend: Next.js 15.5.29 (React 18), TailwindCSS, Recharts.
 - Android: Kotlin + Jetpack Compose (F11), emulador API 35; consume `/v3/platform`.
 - Contenedores opcionales: Docker/Docker Compose (backend, frontend, Postgres).
@@ -28,33 +28,53 @@ Demo/MVP para analisis rapido de audio industrial con IA. Incluye backend FastAP
 - `backend/app/routers/analysis.py`: `GET /analyses` (dashboard de mediciones).
 - `backend/app/routers/developer.py`: `/v2/generate|train|update|clear` para poblar/entrenar/testear.
 - `backend/app/models.py`: tablas `Analysis`, `Measurement`, `Model`, `Machine`.
-- `frontend/app/page.tsx`: landing + toggle modo dev, dashboard, charts, cards.
-- `frontend/app/components/*`: `DashboardView`, `ChartView`, `ResultCard`.
+- `frontend/app/page.tsx`: entrada que renderiza la puerta de autenticación.
+- `frontend/app/components/AuthGate.tsx`: login/logout y sesión; `frontend/app/components/industrial/`: paneles de la plataforma.
 - `android/`: aplicacion Android nativa F11 (Kotlin/Compose), pruebas y contratos F09.
 - `docker-compose.yml`: orquesta backend, frontend (3001->3000) y Postgres.
 
 ## Como correr en local (sin Docker)
-### Backend
+Ejecución local segura en macOS ARM64 nativo (también aplicable a otros sistemas con PostgreSQL local). No hay credenciales ni secretos por defecto.
+
+### PostgreSQL
+1. Cree una base de datos y un usuario propios con una contraseña larga y única (no reutilice valores de ejemplo).
+2. Defina las variables en su shell o en `backend/.env` (no las escriba en el repositorio):
+```bash
+export DATABASE_URL='postgresql+psycopg://USUARIO:CONTRASENA@127.0.0.1:5432/BASEDEDATOS'
+```
+
+### Migraciones
 ```bash
 cd backend
-python -m venv .venv
-source .venv/bin/activate  # en Windows PowerShell: .\.venv\Scripts\Activate.ps1
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-# configura tu Postgres local:
-echo DATABASE_URL=postgresql+psycopg://audiouser:audiopwd@localhost:5432/aiaudiosense > .env
-uvicorn app.main:app --reload --port 8000
+alembic -c alembic.ini upgrade head
+```
+
+### Backend y login inicial
+Cree el administrador inicial solo mediante variables de entorno; la contraseña debe tener al menos 12 caracteres y no se registra en el repositorio:
+```bash
+export AUDIOSENSE_BOOTSTRAP_ADMIN_USERNAME='admin-inicial'
+export AUDIOSENSE_BOOTSTRAP_ADMIN_PASSWORD='CONTRASENA_LARGA_UNICA'  # mínimo 12 caracteres
+# opcional en local: orígenes CORS permitidos (por defecto solo localhost:3000/3001)
+export AUDIOSENSE_CORS_ORIGINS='http://127.0.0.1:3000,http://localhost:3000'
+uvicorn app.main:app --host 127.0.0.1 --port 8000
 # pruebas unitarias con senales sinteticas (no requieren base de datos):
 pytest -q
 ```
+El administrador inicial solo se crea si no existe; después inicie sesión en la interfaz con ese usuario y continúe la gestión desde la sección de administración. No use `/v2/*` ni el simulador de laboratorio como flujo industrial.
 
 ### Frontend
 ```bash
 cd frontend
 npm install
-# en bash: export NEXT_PUBLIC_API_URL=http://localhost:8000
-# en PowerShell: $env:NEXT_PUBLIC_API_URL="http://localhost:8000"
+export NEXT_PUBLIC_API_URL='http://127.0.0.1:8000'
 npm run dev  # http://localhost:3000
+# o compilación de producción local:
+npm run build && npm run start
 ```
+Abra `http://localhost:3000`, inicie sesión con el usuario/contraseña definidos en el entorno y cierre sesión al terminar. Las cookies de sesión son `HttpOnly` y `SameSite=Strict`; con TLS (`AUDIOSENSE_TLS_ENABLED`) se marcan además como `Secure`.
 
 ## Como correr con Docker (opcional)
 ```bash
@@ -108,7 +128,7 @@ python -m app.lab.simulator
 - Sin uploader: el dashboard consume solo `measurements` generadas/simuladas.
 
 ## Entornos
-- Desarrollo y produccion: Postgres (local o contenedor) con `DATABASE_URL=postgresql+psycopg://audiouser:audiopwd@localhost:5432/aiaudiosense` (ajusta host si usas Docker).
+- Desarrollo y produccion: PostgreSQL con `DATABASE_URL` propio (usuario, contraseña y base definidos por el operador; sin credenciales predeterminadas). Aplique `alembic -c alembic.ini upgrade head` antes de iniciar el backend.
 
 ## Pruebas
 - Unitarias con senales sinteticas de resultado conocido: `cd backend && pytest -q`.
