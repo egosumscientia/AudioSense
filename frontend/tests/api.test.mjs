@@ -2,10 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   ApiError,
+  deleteJson,
   errorKind,
   getJson,
   patchJson,
   postJson,
+  postForm,
+  setActiveProjectId,
   setSessionExpiredHandler,
 } from "../app/components/industrial/api.ts";
 
@@ -197,6 +200,36 @@ test("cliente conserva cookies y parámetros de la consulta", async () => {
     assert.equal(captured.init.headers["Content-Type"], "application/json");
     assert.equal(captured.init.body, JSON.stringify({ x: 10, y: 20 }));
   } finally {
+    globalThis.fetch = previous;
+  }
+});
+
+
+test("proyecto activo viaja en X-Project-Id y los formularios multiparte conservan cookies", async () => {
+  const previous = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, init) => {
+    calls.push({ url, init });
+    return jsonResponse(200, { ok: true });
+  };
+  try {
+    setActiveProjectId("PRJ-TEST");
+    await getJson("/v3/platform/plan");
+    assert.equal(calls[0].init.headers["X-Project-Id"], "PRJ-TEST");
+    const form = new FormData();
+    form.append("file", new Blob(["abc"]), "x.aus");
+    await postForm("/v3/projects/import", form);
+    assert.equal(calls[1].init.credentials, "include");
+    assert.equal(calls[1].init.headers["X-Project-Id"], "PRJ-TEST");
+    assert.equal(calls[1].init.headers["Content-Type"], undefined);
+    assert.ok(calls[1].init.body instanceof FormData);
+    await deleteJson("/v3/projects/PRJ-TEST?confirm=true");
+    assert.equal(calls[2].init.method, "DELETE");
+    setActiveProjectId(null);
+    await getJson("/v3/platform/plan");
+    assert.equal(calls[3].init.headers["X-Project-Id"], undefined);
+  } finally {
+    setActiveProjectId(null);
     globalThis.fetch = previous;
   }
 });

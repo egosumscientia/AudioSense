@@ -547,7 +547,7 @@ export default function ReportsPanel({ canWrite }: Props) {
             <h3 className="text-lg font-semibold text-cyan-200">Integridad del contenido y reproducibilidad</h3>
             <dl className="mt-2 grid gap-2 text-xs text-slate-200">
               <div>
-                <dt className="text-slate-400">Integridad del contenido (SHA-256)</dt>
+                <dt className="text-slate-400">Integridad del contenido · SHA-256 reproducible</dt>
                 <dd className="break-all font-mono">
                   {report.content_sha256 || report.reproducible_sha256}
                 </dd>

@@ -2,18 +2,20 @@
 
 from __future__ import annotations
 
+import os
 import threading
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
 from app.industrial import export, plan
 from app.industrial.compare import compare_metric, compare_signals
 from app.industrial.dashboard import build_dashboard, build_signal
-from app.industrial.repository import PlatformRepository
+from app.industrial.repository import PlatformRepository, get_engine_for_user
 from app.industrial.reports import build_report
+from app.projects import service as project_service
 
 router = APIRouter(prefix="/v3/platform", tags=["Industrial platform"])
 
@@ -21,12 +23,53 @@ _repository: Optional[PlatformRepository] = None
 _repository_lock = threading.Lock()
 
 
-def get_platform() -> PlatformRepository:
-    global _repository
-    with _repository_lock:
-        if _repository is None:
-            _repository = PlatformRepository.configured()
-        return _repository
+def _auth_disabled() -> bool:
+    return os.getenv("AUDIOSENSE_AUTH_DISABLED", "").strip().lower() in {
+        "1", "true", "yes", "on",
+    }
+
+
+def get_platform(
+    request: Request,
+    project_id: Optional[str] = Query(None, include_in_schema=False),
+    x_project_id: Optional[str] = Header(None, alias="X-Project-Id"),
+) -> PlatformRepository:
+    """Resuelve el repositorio del proyecto autorizado para el usuario actual.
+
+    Solo en el modo heredado sin autenticacion (pruebas/uso offline explicito)
+    se conserva el repositorio global. Con autenticacion, cada peticion queda
+    ligada a un proyecto concreto mediante autorizacion efectiva y RLS.
+    """
+    if _auth_disabled():
+        global _repository
+        with _repository_lock:
+            if _repository is None:
+                _repository = PlatformRepository.configured()
+            return _repository
+    user = getattr(request.state, "user", None)
+    if not user or user.get("user_id") is None:
+        raise HTTPException(status_code=401, detail="No autenticado")
+    uid = int(user["user_id"])
+    engine = get_engine_for_user(uid)
+    requested = (x_project_id or project_id or "").strip()
+    if not requested:
+        requested = project_service.resolve_active_project(engine, user) or ""
+    if not requested:
+        raise HTTPException(
+            status_code=400,
+            detail="Seleccione o active un proyecto antes de consultar la plataforma.",
+        )
+    write = request.method.upper() in {"POST", "PUT", "PATCH", "DELETE"}
+    try:
+        with engine.connect() as conn:
+            project_service.require_project_access(
+                conn, user, requested, write=write
+            )
+    except project_service.ProjectNotFound as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except project_service.ProjectForbidden as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    return PlatformRepository.for_project(requested, user_id=uid)
 
 
 def reset_platform(path: str = ":memory:") -> PlatformRepository:
@@ -59,9 +102,55 @@ class PlanMove(BaseModel):
     y: float
 
 
+def get_platform_for_health(
+    request: Request,
+    project_id: Optional[str] = Query(None, include_in_schema=False),
+    x_project_id: Optional[str] = Header(None, alias="X-Project-Id"),
+) -> Optional[PlatformRepository]:
+    if _auth_disabled():
+        return get_platform(request, project_id, x_project_id)
+    user = getattr(request.state, "user", None)
+    if not user or user.get("user_id") is None:
+        raise HTTPException(status_code=401, detail="No autenticado")
+    uid = int(user["user_id"])
+    engine = get_engine_for_user(uid)
+    requested = (x_project_id or project_id or "").strip()
+    if not requested:
+        requested = project_service.resolve_active_project(engine, user) or ""
+    if not requested:
+        return None
+    try:
+        with engine.connect() as conn:
+            project_service.require_project_access(conn, user, requested)
+    except project_service.ProjectNotFound as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except project_service.ProjectForbidden as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    return PlatformRepository.for_project(requested, user_id=uid)
+
+
 @router.get("/health")
-def platform_health(repo: PlatformRepository = Depends(get_platform)) -> dict:
-    repo = repo
+def platform_health(
+    repo: Optional[PlatformRepository] = Depends(get_platform_for_health),
+) -> dict:
+    if repo is None:
+        return {
+            "status": "ok",
+            "schema_version": "f10.1",
+            "repository": {
+                "project_id": None,
+                "assets": 0,
+                "sensors": 0,
+                "readings": 0,
+                "reports": 0,
+                "provenances": [],
+                "conditions": [],
+                "backend": "postgresql",
+            },
+            "project_required": True,
+            "not_spl": True,
+            "not_a_diagnosis": True,
+        }
     return {
         "status": "ok",
         "schema_version": "f10.1",

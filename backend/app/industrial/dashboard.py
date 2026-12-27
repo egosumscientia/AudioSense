@@ -123,7 +123,7 @@ def build_dashboard(
         "data_version": DATA_VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "kpis": kpis,
-        "catalog": repo.catalog() if repo.capture_scope else fixtures.catalog(),
+        "catalog": repo.catalog(),
         "assets": panels,
         "active_alarms": alarms,
         "alarm_rules": rules_as_dicts(),

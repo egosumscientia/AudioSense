@@ -13,12 +13,14 @@ import math
 import os
 import re
 import threading
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from sqlalchemy import (
     Column,
     Float,
+    ForeignKey,
+    ForeignKeyConstraint,
     Index,
     Integer,
     LargeBinary,
@@ -27,8 +29,10 @@ from sqlalchemy import (
     String,
     Table,
     Text,
+    UniqueConstraint,
     and_,
     create_engine,
+    event,
     func,
     insert,
     select,
@@ -46,13 +50,51 @@ from app.industrial.domain import (
 )
 
 ORDERINGS = ("asc", "desc")
+LEGACY_PROJECT_ID = "legacy-f10"
 DEFAULT_DATABASE_URL = os.getenv("AUDIOSENSE_F10_DB") or os.getenv("DATABASE_URL")
 
 metadata = MetaData()
 
+projects_table = Table(
+    "f10_projects",
+    metadata,
+    Column("project_id", String(64), primary_key=True),
+    Column("name", String(200), nullable=False),
+    Column("company", String(200), nullable=False, default="", server_default=""),
+    Column("plant", String(200), nullable=False, default="", server_default=""),
+    Column("description", Text, nullable=False, default="", server_default=""),
+    Column("environment", String(32), nullable=False, default="experimental", server_default="experimental"),
+    Column("owner_user_id", Integer, nullable=True),
+    Column("capture_scope", Text, nullable=True),
+    Column("created_at", String(40), nullable=False),
+    Column("updated_at", String(40), nullable=False),
+    Column("revision", Integer, nullable=False, default=1, server_default="1"),
+    UniqueConstraint("project_id", name="uq_f10_projects_id"),
+    Index("idx_f10_projects_owner", "owner_user_id"),
+)
+
+project_members_table = Table(
+    "f10_project_members",
+    metadata,
+    Column("project_id", String(64), ForeignKey("f10_projects.project_id", ondelete="CASCADE"), primary_key=True),
+    Column("user_id", Integer, primary_key=True),
+    Column("role", String(32), nullable=False, default="viewer", server_default="viewer"),
+    Column("created_at", String(40), nullable=False),
+    Index("idx_f10_project_members_user", "user_id"),
+)
+
+active_projects_table = Table(
+    "f10_active_projects",
+    metadata,
+    Column("user_id", Integer, primary_key=True),
+    Column("project_id", String(64), ForeignKey("f10_projects.project_id", ondelete="CASCADE"), nullable=False),
+    Column("updated_at", String(40), nullable=False),
+)
+
 assets_table = Table(
     "f10_assets",
     metadata,
+    Column("project_id", String(64), ForeignKey("f10_projects.project_id", ondelete="CASCADE"), primary_key=True, default=LEGACY_PROJECT_ID, server_default=LEGACY_PROJECT_ID),
     Column("asset_id", String(64), primary_key=True),
     Column("name", String(200), nullable=False),
     Column("family", String(64), nullable=False),
@@ -67,6 +109,7 @@ assets_table = Table(
 sensors_table = Table(
     "f10_sensors",
     metadata,
+    Column("project_id", String(64), ForeignKey("f10_projects.project_id", ondelete="CASCADE"), primary_key=True, default=LEGACY_PROJECT_ID, server_default=LEGACY_PROJECT_ID),
     Column("sensor_id", String(96), primary_key=True),
     Column("asset_id", String(64), nullable=False),
     Column("kind", String(32), nullable=False),
@@ -75,11 +118,13 @@ sensors_table = Table(
     Column("bandwidth_hz", Float, nullable=False),
     Column("calibration_status", String(64), nullable=False),
     Column("provenance", String(16), nullable=False),
+    ForeignKeyConstraint(["project_id", "asset_id"], ["f10_assets.project_id", "f10_assets.asset_id"], ondelete="CASCADE", name="fk_f10_sensors_asset"),
 )
 
 readings_table = Table(
     "f10_readings",
     metadata,
+    Column("project_id", String(64), ForeignKey("f10_projects.project_id", ondelete="CASCADE"), primary_key=True, default=LEGACY_PROJECT_ID, server_default=LEGACY_PROJECT_ID),
     Column("reading_id", String(96), primary_key=True),
     Column("asset_id", String(64), nullable=False),
     Column("sensor_id", String(96), nullable=False),
@@ -91,8 +136,10 @@ readings_table = Table(
     Column("indicators", Text, nullable=False),
     Column("acquisition_health", Text, nullable=False),
     Column("metadata", Text, nullable=False),
-    Index("idx_f10_readings_time", "recorded_at", "asset_id", "sensor_id"),
-    Index("idx_f10_readings_asset", "asset_id", "sensor_id", "recorded_at"),
+    ForeignKeyConstraint(["project_id", "asset_id"], ["f10_assets.project_id", "f10_assets.asset_id"], ondelete="CASCADE", name="fk_f10_readings_asset"),
+    ForeignKeyConstraint(["project_id", "sensor_id"], ["f10_sensors.project_id", "f10_sensors.sensor_id"], ondelete="CASCADE", name="fk_f10_readings_sensor"),
+    Index("idx_f10_readings_time", "project_id", "recorded_at", "asset_id", "sensor_id"),
+    Index("idx_f10_readings_asset", "project_id", "asset_id", "sensor_id", "recorded_at"),
 )
 
 scope_table = Table(
@@ -104,22 +151,25 @@ scope_table = Table(
 # PCM persistido antes de publicar la lectura. Permite reanudar tras una interrupción.
 captures = Table(
     "f10_capture", metadata,
+    Column("project_id", String(64), ForeignKey("f10_projects.project_id", ondelete="CASCADE"), primary_key=True, default=LEGACY_PROJECT_ID, server_default=LEGACY_PROJECT_ID),
     Column("reading_id", String(96), primary_key=True),
     Column("session_key", String(64), nullable=False),
     Column("sequence", Integer, nullable=False),
     Column("header", Text, nullable=False),
     Column("pcm", LargeBinary, nullable=False),
     Column("pending", Boolean, nullable=False, index=True),
-    Index("idx_capture_session", "session_key", "sequence", unique=True),
+    Index("idx_capture_session", "project_id", "session_key", "sequence", unique=True),
 )
 
 reports_table = Table(
     "f10_reports",
     metadata,
+    Column("project_id", String(64), ForeignKey("f10_projects.project_id", ondelete="CASCADE"), primary_key=True, default=LEGACY_PROJECT_ID, server_default=LEGACY_PROJECT_ID),
     Column("report_id", String(64), primary_key=True),
-    Column("content_sha256", String(64), nullable=False, unique=True),
+    Column("content_sha256", String(64), nullable=False),
     Column("created_at", String(40), nullable=False),
     Column("payload", Text, nullable=False),
+    UniqueConstraint("project_id", "content_sha256", name="uq_f10_reports_content"),
 )
 
 
@@ -145,7 +195,11 @@ def parse_timestamp(value: Optional[str]) -> Optional[str]:
     return parsed.isoformat()
 
 
-def _make_engine(url: str):
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _make_engine(url: str, *, rls_user_id: Optional[int] = None):
     if url in (":memory:", "sqlite://", "sqlite:///:memory:"):
         url = "sqlite+pysqlite:///:memory:"
     kwargs: Dict[str, Any] = {"pool_pre_ping": True, "future": True}
@@ -153,7 +207,84 @@ def _make_engine(url: str):
         kwargs["connect_args"] = {"check_same_thread": False}
         if ":memory:" in url:
             kwargs["poolclass"] = StaticPool
-    return create_engine(url, **kwargs)
+        eng = create_engine(url, **kwargs)
+
+        @event.listens_for(eng, "connect")
+        def _sqlite_fk(dbapi_connection, _record):
+            cursor = dbapi_connection.cursor()
+            try:
+                cursor.execute("PRAGMA foreign_keys=ON")
+            finally:
+                cursor.close()
+
+        return eng
+    eng = create_engine(url, **kwargs)
+    if eng.dialect.name == "postgresql":
+        @event.listens_for(eng, "connect")
+        def _pg_rls(dbapi_connection, _record):
+            cursor = dbapi_connection.cursor()
+            try:
+                cursor.execute(
+                    "SELECT set_config('app.user_id', %s, false)",
+                    ("" if rls_user_id is None else str(rls_user_id),),
+                )
+                dbapi_connection.commit()
+            finally:
+                cursor.close()
+    return eng
+
+
+_ENGINE_CACHE: Dict[Tuple[str, Optional[int]], Any] = {}
+_ENGINE_CACHE_LOCK = threading.Lock()
+
+
+def get_database_url() -> str:
+    url = os.getenv("AUDIOSENSE_F10_DB") or os.getenv("DATABASE_URL") or DEFAULT_DATABASE_URL
+    if not url:
+        raise ValueError("DATABASE_URL o AUDIOSENSE_F10_DB es obligatoria; no hay credenciales por defecto")
+    return str(url)
+
+
+def ensure_legacy_project_row(conn) -> None:
+    existing = conn.execute(
+        select(projects_table.c.project_id).where(
+            projects_table.c.project_id == LEGACY_PROJECT_ID
+        )
+    ).first()
+    if existing is not None:
+        return
+    now = _now_iso()
+    try:
+        conn.execute(
+            insert(projects_table).values(
+                project_id=LEGACY_PROJECT_ID,
+                name="Proyecto heredado F10",
+                company="",
+                plant="",
+                description="Datos y resultados previos a AS-UX-02, preservados sin cambios.",
+                environment="experimental",
+                owner_user_id=None,
+                capture_scope=None,
+                created_at=now,
+                updated_at=now,
+                revision=1,
+            )
+        )
+    except IntegrityError:
+        pass
+
+
+def get_engine_for_user(user_id: Optional[int], url: Optional[str] = None):
+    """Motor cacheado por (URL, usuario) con contexto RLS fijado en conexión."""
+    resolved = str(url or get_database_url())
+    key = (resolved, user_id)
+    with _ENGINE_CACHE_LOCK:
+        engine = _ENGINE_CACHE.get(key)
+        if engine is None:
+            engine = _make_engine(resolved, rls_user_id=user_id)
+            metadata.create_all(engine)
+            _ENGINE_CACHE[key] = engine
+        return engine
 
 
 class PlatformRepository:
@@ -163,9 +294,12 @@ class PlatformRepository:
         self,
         url: Optional[str] = None,
         *,
-        seed: bool = True,
+        seed: Optional[bool] = None,
         database_url: Optional[str] = None,
         capture_scope: Optional[dict] = None,
+        project_id: Optional[str] = None,
+        user_id: Optional[int] = None,
+        engine=None,
     ):
         self.database_url = (
             database_url
@@ -179,16 +313,34 @@ class PlatformRepository:
                 "DATABASE_URL o AUDIOSENSE_F10_DB es obligatoria; no hay "
                 "credenciales por defecto"
             )
+        self.project_id = project_id or LEGACY_PROJECT_ID
+        self.user_id = user_id
         self._lock = threading.RLock()
-        self.engine = _make_engine(str(self.database_url))
+        if engine is not None:
+            self.engine = engine
+            self._owns_engine = False
+        else:
+            self.engine = _make_engine(str(self.database_url), rls_user_id=user_id)
+            self._owns_engine = True
         self._create_schema()
         try:
-            self.capture_scope = self._bind_scope(capture_scope)
+            if self.project_id == LEGACY_PROJECT_ID:
+                self._ensure_legacy_project()
+                self.capture_scope = self._bind_scope(capture_scope)
+                if seed is None:
+                    seed = True
+                if self.capture_scope is None and seed and self.count("readings") == 0:
+                    self.seed()
+            else:
+                row = self._project_row()
+                if row is None:
+                    raise LookupError(f"proyecto no encontrado: {self.project_id}")
+                scope = row["capture_scope"]
+                self.capture_scope = json.loads(scope) if scope else None
         except Exception:
-            self.engine.dispose()
+            if self._owns_engine:
+                self.engine.dispose()
             raise
-        if self.capture_scope is None and seed and self.count("readings") == 0:
-            self.seed()
 
     @classmethod
     def configured(cls):
@@ -199,6 +351,30 @@ class PlatformRepository:
         if not isinstance(scope, dict) or not os.getenv("AUDIOSENSE_F10_DB"):
             raise ValueError("captura requiere alcance y base dedicada")
         return cls(capture_scope=scope)
+
+    @classmethod
+    def for_project(
+        cls, project_id: str, *, user_id: Optional[int] = None,
+        url: Optional[str] = None,
+    ):
+        resolved = str(url or get_database_url())
+        engine = get_engine_for_user(user_id, resolved)
+        return cls(
+            url=resolved, project_id=project_id, user_id=user_id,
+            seed=False, engine=engine,
+        )
+
+    def _project_row(self):
+        with self.engine.connect() as conn:
+            return conn.execute(
+                select(projects_table).where(
+                    projects_table.c.project_id == self.project_id
+                )
+            ).mappings().first()
+
+    def _ensure_legacy_project(self) -> None:
+        with self.engine.begin() as conn:
+            ensure_legacy_project_row(conn)
 
     def _bind_scope(self, scope):
         # Un despliegue y una base por empresa y procedencia. Nunca adoptar datos existentes.
@@ -220,15 +396,21 @@ class PlatformRepository:
                 return json.loads(saved)
             if scope is not None:
                 for table in (assets_table, sensors_table, readings_table, reports_table, captures):
-                    if conn.execute(select(table.c[0]).limit(1)).first():
+                    if conn.execute(
+                        select(table.c.project_id).where(
+                            table.c.project_id == LEGACY_PROJECT_ID
+                        ).limit(1)
+                    ).first():
                         raise ValueError("captura requiere base vacia")
             conn.execute(insert(scope_table).values(singleton=1, config=config))
             if scope is not None:
                 for i, asset in enumerate(sorted(devices.values())):
                     conn.execute(insert(assets_table).values(
+                        project_id=LEGACY_PROJECT_ID,
                         asset_id=asset, name=asset, family="audio", zone="captura",
                         x=30+140*(i%4), y=40+90*(i//4), width=120, height=72))
                     conn.execute(insert(sensors_table).values(
+                        project_id=LEGACY_PROJECT_ID,
                         sensor_id=asset+"-mic", asset_id=asset, kind="microphone",
                         sample_rate_hz=16000, channels=1, bandwidth_hz=8000,
                         calibration_status="unknown" if scope["provenance"] == "real" else "uncalibrated_simulation",
@@ -236,16 +418,32 @@ class PlatformRepository:
         return json.loads(config)
 
     def catalog(self):
-        result = fixtures.catalog()
-        result["sensors"] = self.sensors()
-        if self.capture_scope:
-            result["assets"] = self.assets()
-            result["conditions"] = [{"condition": "capture", "label": "Captura"}]
-        return result
+        if self.project_id == LEGACY_PROJECT_ID and not self.capture_scope:
+            result = fixtures.catalog()
+            result["sensors"] = self.sensors()
+            return result
+        return {
+            "assets": self.assets(),
+            "sensors": self.sensors(),
+            "conditions": (
+                [{"condition": "capture", "label": "Captura"}]
+                if self.capture_scope
+                else [
+                    {"condition": key, "label": label}
+                    for key, label in (
+                        ("nominal", "Carga nominal"),
+                        ("carga_alta", "Carga alta"),
+                        ("carga_baja", "Carga baja"),
+                    )
+                ]
+            ),
+            "data_version": "f10-fixtures-v1",
+        }
 
     def capture_pcm(self, reading_id):
         with self.engine.connect() as conn:
             return conn.execute(select(captures.c.pcm).where(
+                captures.c.project_id == self.project_id,
                 captures.c.reading_id == reading_id)).scalar_one()
 
     # --------------------------------------------------------------- captura
@@ -253,7 +451,10 @@ class PlatformRepository:
         with self.engine.connect() as conn:
             latest = conn.execute(
                 select(captures.c.header)
-                .where(captures.c.session_key == session_key)
+                .where(
+                    captures.c.project_id == self.project_id,
+                    captures.c.session_key == session_key,
+                )
                 .order_by(captures.c.sequence.desc())
                 .limit(1)
             ).scalar()
@@ -263,6 +464,7 @@ class PlatformRepository:
         with self.engine.connect() as conn:
             return conn.scalar(
                 select(captures.c.pcm).where(
+                    captures.c.project_id == self.project_id,
                     captures.c.reading_id == reading_id,
                     captures.c.pending.is_(True),
                 )
@@ -271,14 +473,20 @@ class PlatformRepository:
     def saved_capture_header(self, reading_id: str) -> Optional[Dict[str, Any]]:
         with self.engine.connect() as conn:
             saved = conn.scalar(
-                select(captures.c.header).where(captures.c.reading_id == reading_id)
+                select(captures.c.header).where(
+                    captures.c.project_id == self.project_id,
+                    captures.c.reading_id == reading_id,
+                )
             )
         return json.loads(saved) if saved else None
 
     def pending_capture_headers(self) -> List[Dict[str, Any]]:
         with self.engine.connect() as conn:
             rows = conn.scalars(
-                select(captures.c.header).where(captures.c.pending.is_(True))
+                select(captures.c.header).where(
+                    captures.c.project_id == self.project_id,
+                    captures.c.pending.is_(True),
+                )
             ).all()
         return [json.loads(row) for row in rows]
 
@@ -294,6 +502,7 @@ class PlatformRepository:
         with self.engine.begin() as conn:
             conn.execute(
                 insert(captures).values(
+                    project_id=self.project_id,
                     reading_id=reading_id,
                     session_key=session_key,
                     sequence=int(sequence),
@@ -319,6 +528,7 @@ class PlatformRepository:
         with self.engine.begin() as conn:
             conn.execute(
                 insert(readings_table).values(
+                    project_id=self.project_id,
                     reading_id=reading_id,
                     asset_id=asset_id,
                     sensor_id=sensor_id,
@@ -337,7 +547,10 @@ class PlatformRepository:
         with self.engine.begin() as conn:
             conn.execute(
                 update(captures)
-                .where(captures.c.reading_id == reading_id)
+                .where(
+                    captures.c.project_id == self.project_id,
+                    captures.c.reading_id == reading_id,
+                )
                 .values(pending=False)
             )
 
@@ -350,11 +563,13 @@ class PlatformRepository:
 
     # ------------------------------------------------------------------ base
     def seed(self) -> None:
-        if self.capture_scope:
-            raise ValueError("siembra deshabilitada en captura")
+        if self.capture_scope or self.project_id != LEGACY_PROJECT_ID:
+            raise ValueError("siembra deshabilitada")
+        pid = self.project_id
         with self._lock, self.engine.begin() as conn:
             for asset in fixtures.ASSETS:
                 values = {
+                    "project_id": pid,
                     "asset_id": asset.asset_id,
                     "name": asset.name,
                     "family": asset.family,
@@ -367,13 +582,17 @@ class PlatformRepository:
                 }
                 existing = conn.execute(
                     select(assets_table.c.asset_id).where(
-                        assets_table.c.asset_id == asset.asset_id
+                        assets_table.c.project_id == pid,
+                        assets_table.c.asset_id == asset.asset_id,
                     )
                 ).first()
                 if existing:
                     conn.execute(
                         update(assets_table)
-                        .where(assets_table.c.asset_id == asset.asset_id)
+                        .where(
+                            assets_table.c.project_id == pid,
+                            assets_table.c.asset_id == asset.asset_id,
+                        )
                         .values(**values)
                     )
                 else:
@@ -381,6 +600,7 @@ class PlatformRepository:
             for asset in fixtures.ASSETS:
                 for sensor in fixtures.sensors_for_asset(asset):
                     values = {
+                        "project_id": pid,
                         "sensor_id": sensor.sensor_id,
                         "asset_id": sensor.asset_id,
                         "kind": sensor.kind,
@@ -392,19 +612,24 @@ class PlatformRepository:
                     }
                     existing = conn.execute(
                         select(sensors_table.c.sensor_id).where(
-                            sensors_table.c.sensor_id == sensor.sensor_id
+                            sensors_table.c.project_id == pid,
+                            sensors_table.c.sensor_id == sensor.sensor_id,
                         )
                     ).first()
                     if existing:
                         conn.execute(
                             update(sensors_table)
-                            .where(sensors_table.c.sensor_id == sensor.sensor_id)
+                            .where(
+                                sensors_table.c.project_id == pid,
+                                sensors_table.c.sensor_id == sensor.sensor_id,
+                            )
                             .values(**values)
                         )
                     else:
                         conn.execute(insert(sensors_table).values(**values))
             readings = [
                 {
+                    "project_id": pid,
                     "reading_id": reading.reading_id,
                     "asset_id": reading.asset_id,
                     "sensor_id": reading.sensor_id,
@@ -423,7 +648,9 @@ class PlatformRepository:
                 existing_ids = {
                     row[0]
                     for row in conn.execute(
-                        select(readings_table.c.reading_id)
+                        select(readings_table.c.reading_id).where(
+                            readings_table.c.project_id == pid
+                        )
                     ).fetchall()
                 }
                 fresh = [
@@ -443,8 +670,13 @@ class PlatformRepository:
         if table not in mapping:
             raise ValueError("tabla no permitida")
         with self.engine.connect() as conn:
+            target = mapping[table]
             return int(
-                conn.execute(select(func.count()).select_from(mapping[table])).scalar()
+                conn.execute(
+                    select(func.count()).select_from(target).where(
+                        target.c.project_id == self.project_id
+                    )
+                ).scalar()
                 or 0
             )
 
@@ -454,7 +686,9 @@ class PlatformRepository:
                 select(
                     readings_table.c.provenance,
                     func.count().label("n"),
-                ).group_by(readings_table.c.provenance)
+                )
+                .where(readings_table.c.project_id == self.project_id)
+                .group_by(readings_table.c.provenance)
             ).fetchall()
         counts = {str(row[0]): int(row[1]) for row in rows}
         for value in PROVENANCES:
@@ -462,30 +696,40 @@ class PlatformRepository:
         return counts
 
     def close(self) -> None:
-        with self._lock:
-            self.engine.dispose()
+        if self._owns_engine:
+            with self._lock:
+                self.engine.dispose()
 
     # --------------------------------------------------------------- catalogo
     def assets(self) -> List[Dict[str, Any]]:
         with self.engine.connect() as conn:
             rows = conn.execute(
-                select(assets_table).order_by(
-                    assets_table.c.zone, assets_table.c.name
-                )
+                select(assets_table)
+                .where(assets_table.c.project_id == self.project_id)
+                .order_by(assets_table.c.zone, assets_table.c.name)
             ).fetchall()
-        return [dict(row._mapping) for row in rows]
+        return [self._asset_dict(row._mapping) for row in rows]
+
+    @staticmethod
+    def _asset_dict(mapping) -> Dict[str, Any]:
+        item = dict(mapping)
+        item.pop("project_id", None)
+        return item
 
     def get_asset(self, asset_id: str) -> Optional[Dict[str, Any]]:
         with self.engine.connect() as conn:
             row = conn.execute(
                 select(assets_table).where(
-                    assets_table.c.asset_id == asset_id
+                    assets_table.c.project_id == self.project_id,
+                    assets_table.c.asset_id == asset_id,
                 )
             ).first()
-        return dict(row._mapping) if row else None
+        return self._asset_dict(row._mapping) if row else None
 
     def sensors(self, asset_id: Optional[str] = None) -> List[Dict[str, Any]]:
-        statement = select(sensors_table)
+        statement = select(sensors_table).where(
+            sensors_table.c.project_id == self.project_id
+        )
         if asset_id:
             statement = statement.where(sensors_table.c.asset_id == asset_id)
         statement = statement.order_by(
@@ -496,6 +740,7 @@ class PlatformRepository:
         result = []
         for row in rows:
             item = dict(row._mapping)
+            item.pop("project_id", None)
             item["unit"] = "amplitud digital (FS=1.0)"
             item["not_spl"] = True
             result.append(item)
@@ -505,15 +750,21 @@ class PlatformRepository:
         with self.engine.connect() as conn:
             row = conn.execute(
                 select(sensors_table).where(
-                    sensors_table.c.sensor_id == sensor_id
+                    sensors_table.c.project_id == self.project_id,
+                    sensors_table.c.sensor_id == sensor_id,
                 )
             ).first()
-        return dict(row._mapping) if row else None
+        if not row:
+            return None
+        item = dict(row._mapping)
+        item.pop("project_id", None)
+        return item
 
     # -------------------------------------------------------------- lecturas
     @staticmethod
     def _reading(row) -> Dict[str, Any]:
         item = dict(row._mapping)
+        item.pop("project_id", None)
         item["indicators"] = json.loads(item["indicators"])
         item["indicator_meta"] = {
             key: dict(INDICATOR_SPECS[key])
@@ -558,7 +809,7 @@ class PlatformRepository:
             raise ValueError("from no puede superar a to")
         provenance = validate_provenance(provenance)
 
-        clauses = []
+        clauses = [readings_table.c.project_id == self.project_id]
         for column, value in (
             (readings_table.c.asset_id, asset_id),
             (readings_table.c.sensor_id, sensor_id),
@@ -571,13 +822,9 @@ class PlatformRepository:
             clauses.append(readings_table.c.recorded_at >= start)
         if end:
             clauses.append(readings_table.c.recorded_at <= end)
-        where = and_(*clauses) if clauses else None
-
-        count_statement = select(func.count()).select_from(readings_table)
-        statement = select(readings_table)
-        if where is not None:
-            count_statement = count_statement.where(where)
-            statement = statement.where(where)
+        where = and_(*clauses)
+        count_statement = select(func.count()).select_from(readings_table).where(where)
+        statement = select(readings_table).where(where)
         with self.engine.connect() as conn:
             total = int(conn.execute(count_statement).scalar() or 0)
             order_column = (
@@ -622,7 +869,8 @@ class PlatformRepository:
         with self.engine.connect() as conn:
             row = conn.execute(
                 select(readings_table).where(
-                    readings_table.c.reading_id == reading_id
+                    readings_table.c.project_id == self.project_id,
+                    readings_table.c.reading_id == reading_id,
                 )
             ).first()
         return self._reading(row) if row else None
@@ -634,17 +882,19 @@ class PlatformRepository:
                 readings_table.c.sensor_id,
                 func.max(readings_table.c.recorded_at).label("recorded_at"),
             )
+            .where(readings_table.c.project_id == self.project_id)
             .group_by(readings_table.c.asset_id, readings_table.c.sensor_id)
             .subquery()
         )
         statement = select(readings_table).join(
             latest,
             and_(
+                readings_table.c.project_id == self.project_id,
                 readings_table.c.asset_id == latest.c.asset_id,
                 readings_table.c.sensor_id == latest.c.sensor_id,
                 readings_table.c.recorded_at == latest.c.recorded_at,
             ),
-        )
+        ).where(readings_table.c.project_id == self.project_id)
         if asset_id:
             statement = statement.where(readings_table.c.asset_id == asset_id)
         statement = statement.order_by(
@@ -663,7 +913,8 @@ class PlatformRepository:
                 raise ValueError("coordenadas deben ser numeros finitos")
         with self.engine.begin() as conn:
             statement = select(assets_table).where(
-                assets_table.c.asset_id == asset_id
+                assets_table.c.project_id == self.project_id,
+                assets_table.c.asset_id == asset_id,
             )
             if conn.dialect.name == "postgresql":
                 statement = statement.with_for_update()
@@ -680,13 +931,19 @@ class PlatformRepository:
                 )
             conn.execute(
                 update(assets_table)
-                .where(assets_table.c.asset_id == asset_id)
+                .where(
+                    assets_table.c.project_id == self.project_id,
+                    assets_table.c.asset_id == asset_id,
+                )
                 .values(x=float(x), y=float(y))
             )
             updated = conn.execute(
-                select(assets_table).where(assets_table.c.asset_id == asset_id)
+                select(assets_table).where(
+                    assets_table.c.project_id == self.project_id,
+                    assets_table.c.asset_id == asset_id,
+                )
             ).first()
-        return dict(updated._mapping)  # type: ignore[union-attr]
+        return self._asset_dict(updated._mapping)  # type: ignore[union-attr]
 
     # --------------------------------------------------------------- informes
     def save_report(
@@ -697,13 +954,15 @@ class PlatformRepository:
             with self.engine.begin() as conn:
                 existing = conn.execute(
                     select(reports_table.c.payload).where(
-                        reports_table.c.content_sha256 == content_sha256
+                        reports_table.c.project_id == self.project_id,
+                        reports_table.c.content_sha256 == content_sha256,
                     )
                 ).first()
                 if existing:
                     return json.loads(existing[0]), False
                 conn.execute(
                     insert(reports_table).values(
+                        project_id=self.project_id,
                         report_id=report_id,
                         content_sha256=content_sha256,
                         created_at=created_at,
@@ -714,7 +973,8 @@ class PlatformRepository:
             with self.engine.connect() as conn:
                 existing = conn.execute(
                     select(reports_table.c.payload).where(
-                        reports_table.c.content_sha256 == content_sha256
+                        reports_table.c.project_id == self.project_id,
+                        reports_table.c.content_sha256 == content_sha256,
                     )
                 ).first()
             if existing:
@@ -726,7 +986,8 @@ class PlatformRepository:
         with self.engine.connect() as conn:
             row = conn.execute(
                 select(reports_table.c.payload).where(
-                    reports_table.c.report_id == report_id
+                    reports_table.c.project_id == self.project_id,
+                    reports_table.c.report_id == report_id,
                 )
             ).first()
         return json.loads(row[0]) if row else None
@@ -738,13 +999,16 @@ class PlatformRepository:
                     reports_table.c.report_id,
                     reports_table.c.content_sha256,
                     reports_table.c.created_at,
-                ).order_by(reports_table.c.created_at.desc())
+                )
+                .where(reports_table.c.project_id == self.project_id)
+                .order_by(reports_table.c.created_at.desc())
             ).fetchall()
         return [dict(row._mapping) for row in rows]
 
     # --------------------------------------------------------------- resumen
     def summary(self) -> Dict[str, Any]:
         return {
+            "project_id": self.project_id,
             "assets": self.count("assets"),
             "sensors": self.count("sensors"),
             "readings": self.count("readings"),

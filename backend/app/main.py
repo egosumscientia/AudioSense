@@ -6,7 +6,7 @@ from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.db import engine, init_db
-from app.routers import analysis, developer, anomaly, industrial, f09x
+from app.routers import analysis, developer, anomaly, industrial, f09x, projects
 from app.security import router as security_router
 from app.security.middleware import install_security_middleware
 from app.security.service import SecurityService
@@ -51,6 +51,7 @@ app.add_middleware(
 )
 
 app.include_router(security_router.router)
+app.include_router(projects.router)
 app.include_router(analysis.router)
 app.include_router(developer.router)
 app.include_router(anomaly.router)

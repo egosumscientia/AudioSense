@@ -2,6 +2,17 @@ export const apiBase =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 export const REQUEST_TIMEOUT_MS = 10_000;
+export const LONG_REQUEST_TIMEOUT_MS = 120_000;
+
+let activeProjectId: string | null = null;
+
+export function setActiveProjectId(projectId: string | null): void {
+  activeProjectId = projectId || null;
+}
+
+export function getActiveProjectId(): string | null {
+  return activeProjectId;
+}
 
 export type ApiErrorKind =
   | "unauthenticated"
@@ -94,20 +105,35 @@ function buildQuery(params?: Record<string, any>): string {
 async function rawFetch(
   method: string,
   path: string,
-  options: { params?: Record<string, any>; body?: Json; accept?: string } = {}
+  options: {
+    params?: Record<string, any>;
+    body?: Json;
+    form?: FormData;
+    accept?: string;
+    timeoutMs?: number;
+  } = {}
 ): Promise<Response> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const timer = setTimeout(
+    () => controller.abort(),
+    options.timeoutMs ?? REQUEST_TIMEOUT_MS
+  );
   const url = `${apiBase}${path}${options.params ? buildQuery(options.params) : ""}`;
   const headers: Record<string, string> = {};
   if (options.body !== undefined) headers["Content-Type"] = "application/json";
   if (options.accept) headers.Accept = options.accept;
+  if (activeProjectId) headers["X-Project-Id"] = activeProjectId;
   let response: Response;
   try {
     response = await fetch(url, {
       method,
       headers,
-      body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+      body:
+        options.form !== undefined
+          ? options.form
+          : options.body !== undefined
+          ? JSON.stringify(options.body)
+          : undefined,
       credentials: "include",
       cache: method === "GET" ? "no-store" : undefined,
       signal: controller.signal,
@@ -170,8 +196,23 @@ export function patchJson(path: string, body: Json): Promise<any> {
   return rawFetch("PATCH", path, { body }).then((response) => response.json());
 }
 
-export async function downloadFile(path: string, filename: string): Promise<void> {
-  const response = await rawFetch("GET", path);
+export function postForm(path: string, form: FormData): Promise<any> {
+  return rawFetch("POST", path, {
+    form,
+    timeoutMs: LONG_REQUEST_TIMEOUT_MS,
+  }).then((response) => response.json());
+}
+
+export function deleteJson(path: string): Promise<any> {
+  return rawFetch("DELETE", path).then((response) => response.json());
+}
+
+export async function downloadFile(
+  path: string,
+  filename: string,
+  timeoutMs: number = REQUEST_TIMEOUT_MS
+): Promise<void> {
+  const response = await rawFetch("GET", path, { timeoutMs });
   const blob = await response.blob();
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");

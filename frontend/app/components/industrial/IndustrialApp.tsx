@@ -7,6 +7,7 @@ import DashboardPanel from "./DashboardPanel";
 import DevicesPanel from "./DevicesPanel";
 import HistoryPanel from "./HistoryPanel";
 import PlanPanel from "./PlanPanel";
+import ProjectsPanel from "./ProjectsPanel";
 import ReportsPanel from "./ReportsPanel";
 import {
   apiBase,
@@ -14,10 +15,19 @@ import {
   formatDate,
   getJson,
   ROLE_LABEL,
+  setActiveProjectId,
 } from "./api";
 import { can, type SessionUser } from "./logic";
 
-type TabId = "panel" | "devices" | "history" | "compare" | "reports" | "plan" | "admin";
+type TabId =
+  | "proyectos"
+  | "panel"
+  | "devices"
+  | "history"
+  | "compare"
+  | "reports"
+  | "plan"
+  | "admin";
 
 type Props = {
   user: SessionUser;
@@ -27,6 +37,7 @@ type Props = {
 };
 
 const BASE_TABS: { id: TabId; label: string }[] = [
+  { id: "proyectos", label: "Proyectos" },
   { id: "panel", label: "Panel" },
   { id: "devices", label: "Dispositivos" },
   { id: "history", label: "Históricos" },
@@ -35,14 +46,22 @@ const BASE_TABS: { id: TabId; label: string }[] = [
   { id: "plan", label: "Plano 2D" },
 ];
 
+const PROJECT_TABS: TabId[] = ["panel", "devices", "history", "compare", "reports", "plan"];
 const HEALTH_POLL_MS = 30_000;
 
 export default function IndustrialApp({ user, onLogout, loggingOut, logoutError }: Props) {
-  const [tab, setTab] = useState<TabId>("panel");
+  const [tab, setTab] = useState<TabId>("proyectos");
+  const [projects, setProjects] = useState<any[]>([]);
+  const [projectsStatus, setProjectsStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [projectsError, setProjectsError] = useState<string | null>(null);
+  const [activeProject, setActiveProject] = useState<any>(null);
+  const [projectsDirty, setProjectsDirty] = useState(false);
+  const projectsTracker = useRef(0);
+
   const [selectedAsset, setSelectedAsset] = useState<string>("");
   const [health, setHealth] = useState<any>(null);
   const [healthError, setHealthError] = useState<string | null>(null);
-  const [healthChecking, setHealthChecking] = useState(true);
+  const [healthChecking, setHealthChecking] = useState(false);
   const [lastCheckedAt, setLastCheckedAt] = useState<number | null>(null);
   const [lastSuccessAt, setLastSuccessAt] = useState<number | null>(null);
   const healthToken = useRef(0);
@@ -51,8 +70,37 @@ export default function IndustrialApp({ user, onLogout, loggingOut, logoutError 
   const canWrite = can(user, "write");
   const isAdmin = can(user, "admin");
   const tabs = isAdmin ? [...BASE_TABS, { id: "admin" as TabId, label: "Administración" }] : BASE_TABS;
+  const activeProjectId = activeProject?.project_id || "";
+
+  const reloadProjects = useCallback(async () => {
+    const token = ++projectsTracker.current;
+    setProjectsStatus((current) => (current === "ready" ? current : "loading"));
+    setProjectsError(null);
+    try {
+      const payload = await getJson("/v3/projects");
+      if (token !== projectsTracker.current) return;
+      const items = Array.isArray(payload?.projects) ? payload.projects : [];
+      const active = items.find((item: any) => item.active) || null;
+      setProjects(items);
+      setActiveProject(active);
+      setActiveProjectId(active?.project_id || null);
+      setProjectsStatus("ready");
+    } catch (err) {
+      if (token !== projectsTracker.current) return;
+      setProjectsError(errorMessage(err, "No se pudieron cargar los proyectos."));
+      setProjectsStatus("error");
+    }
+  }, []);
+
+  useEffect(() => {
+    reloadProjects();
+    return () => {
+      projectsTracker.current += 1;
+    };
+  }, [reloadProjects]);
 
   const loadHealth = useCallback(async () => {
+    if (!activeProjectId) return;
     if (healthInFlight.current) return;
     healthInFlight.current = true;
     const token = ++healthToken.current;
@@ -70,22 +118,34 @@ export default function IndustrialApp({ user, onLogout, loggingOut, logoutError 
       if (token === healthToken.current) {
         setLastCheckedAt(Date.now());
         setHealthChecking(false);
+        healthInFlight.current = false;
       }
-      healthInFlight.current = false;
     }
-  }, []);
+  }, [activeProjectId]);
 
   useEffect(() => {
+    healthToken.current += 1;
+    healthInFlight.current = false;
+    setHealth(null);
+    setHealthError(null);
+    setLastCheckedAt(null);
+    setLastSuccessAt(null);
+    if (!activeProjectId) {
+      setHealthChecking(false);
+      return;
+    }
+    setHealthChecking(true);
     loadHealth();
     const timer = setInterval(loadHealth, HEALTH_POLL_MS);
     return () => {
       clearInterval(timer);
       healthToken.current += 1;
+      healthInFlight.current = false;
     };
-  }, [loadHealth]);
+  }, [activeProjectId, loadHealth]);
 
   useEffect(() => {
-    if (tab === "admin" && !isAdmin) setTab("panel");
+    if (tab === "admin" && !isAdmin) setTab("proyectos");
   }, [tab, isAdmin]);
 
   const openHistory = (assetId: string) => {
@@ -93,16 +153,28 @@ export default function IndustrialApp({ user, onLogout, loggingOut, logoutError 
     setTab("history");
   };
 
-  const connectionText = healthChecking && !lastCheckedAt
-    ? "Comprobando API…"
-    : healthError
-    ? `API no disponible: ${healthError}`
-    : health
-    ? `API conectada · comprobada ${formatDate(lastCheckedAt)}`
-    : "Comprobando API…";
+  const requiresProject = PROJECT_TABS.includes(tab);
 
-  const online = Boolean(health) && !healthError && !healthChecking;
-  const degraded = Boolean(health) && (Boolean(healthError) || healthChecking);
+  let connectionText = "";
+  if (!activeProjectId) {
+    connectionText =
+      projectsStatus === "loading"
+        ? "Cargando proyectos…"
+        : projectsStatus === "error"
+        ? `No se pudieron cargar proyectos: ${projectsError || "error"}`
+        : "Sin proyecto activo";
+  } else if (healthChecking && !lastCheckedAt) {
+    connectionText = "Comprobando API del proyecto…";
+  } else if (healthError) {
+    connectionText = `API no disponible: ${healthError}`;
+  } else if (health) {
+    connectionText = `API conectada · comprobada ${formatDate(lastCheckedAt)}`;
+  } else {
+    connectionText = "Comprobando API del proyecto…";
+  }
+
+  const online = Boolean(activeProjectId && health && !healthError && !healthChecking);
+  const degraded = Boolean(activeProjectId && health && (Boolean(healthError) || healthChecking));
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-slate-950 text-slate-100">
@@ -122,8 +194,16 @@ export default function IndustrialApp({ user, onLogout, loggingOut, logoutError 
               Plataforma de monitorización acústica
             </h1>
             <p className="text-xs text-slate-300">
-              {apiBase} · {health?.repository?.assets ?? "—"} activos ·{" "}
-              {health?.repository?.readings ?? "—"} lecturas
+              {apiBase} ·{" "}
+              {activeProject
+                ? `Proyecto activo: ${activeProject.name} (${activeProject.project_id}) · entorno ${
+                    activeProject.environment === "physical_acquisition"
+                      ? "adquisición física"
+                      : "experimental"
+                  } · ${health?.repository?.assets ?? "—"} activos · ${
+                    health?.repository?.readings ?? "—"
+                  } lecturas`
+                : "Sin proyecto activo"}
             </p>
           </div>
           <div className="flex flex-col items-start gap-2 text-xs sm:items-end">
@@ -141,7 +221,7 @@ export default function IndustrialApp({ user, onLogout, loggingOut, logoutError 
               <span role="status" className="text-slate-200">
                 {connectionText}
               </span>
-              {healthError && (
+              {activeProjectId && healthError && (
                 <button
                   type="button"
                   onClick={loadHealth}
@@ -152,13 +232,19 @@ export default function IndustrialApp({ user, onLogout, loggingOut, logoutError 
                 </button>
               )}
             </div>
+            {activeProject && projectsDirty && (
+              <p className="rounded border border-amber-500/40 bg-amber-500/10 px-2 py-1 text-amber-200">
+                Cambios pendientes sin guardar en el proyecto activo
+              </p>
+            )}
             <div className="flex flex-wrap items-center gap-3 rounded-lg border border-slate-800 bg-slate-900/60 px-3 py-2">
               <span>
                 Sesión: <strong>{user.username}</strong> · rol{" "}
                 {ROLE_LABEL[user.role] || user.role}
               </span>
               <span className="text-slate-300">
-                Permisos: {Array.isArray(user.permissions) && user.permissions.length
+                Permisos:{" "}
+                {Array.isArray(user.permissions) && user.permissions.length
                   ? user.permissions.join(", ")
                   : "ninguno"}
               </span>
@@ -223,30 +309,80 @@ export default function IndustrialApp({ user, onLogout, loggingOut, logoutError 
       </header>
 
       <main id="contenido-principal" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
-        <section
-          role="tabpanel"
-          id={`panel-${tab}`}
-          aria-labelledby={`tab-${tab}`}
-          tabIndex={0}
+        <div
+          id="panel-proyectos"
+          role={tab === "proyectos" ? "tabpanel" : undefined}
+          aria-labelledby={tab === "proyectos" ? "tab-proyectos" : undefined}
+          tabIndex={tab === "proyectos" ? 0 : undefined}
+          hidden={tab !== "proyectos"}
           className="min-w-0 focus:outline-none"
         >
-          {tab === "panel" && <DashboardPanel onSelectAsset={openHistory} />}
-          {tab === "devices" && <DevicesPanel canWrite={canWrite} />}
-          {tab === "history" && <HistoryPanel initialAsset={selectedAsset} />}
-          {tab === "compare" && <ComparisonPanel />}
-          {tab === "reports" && <ReportsPanel canWrite={canWrite} />}
-          {tab === "plan" && <PlanPanel onOpenHistory={openHistory} canWrite={canWrite} />}
-          {tab === "admin" && isAdmin && <AdminPanel currentUser={user} />}
-        </section>
+          <ProjectsPanel
+            user={user}
+            projects={projects}
+            status={projectsStatus}
+            error={projectsError}
+            activeProject={activeProject}
+            reloadProjects={reloadProjects}
+            onDirtyChange={setProjectsDirty}
+          />
+        </div>
+
+        {tab !== "proyectos" && (
+          <section
+            role="tabpanel"
+            id={`panel-${tab}`}
+            aria-labelledby={`tab-${tab}`}
+            tabIndex={0}
+            className="min-w-0 focus:outline-none"
+          >
+            {requiresProject && !activeProject ? (
+              <div
+                role="status"
+                className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-sm text-amber-100"
+              >
+                <p>Seleccione o cree un proyecto activo en la sección Proyectos para consultar esta sección.</p>
+                <button
+                  type="button"
+                  onClick={() => setTab("proyectos")}
+                  className="mt-3 rounded-md border border-amber-400/60 px-3 py-1 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-300"
+                >
+                  Ir a Proyectos
+                </button>
+              </div>
+            ) : (
+              <>
+                {tab === "panel" && <DashboardPanel key={activeProjectId} onSelectAsset={openHistory} />}
+                {tab === "devices" && <DevicesPanel key={activeProjectId} canWrite={canWrite} />}
+                {tab === "history" && (
+                  <HistoryPanel key={activeProjectId} initialAsset={selectedAsset} />
+                )}
+                {tab === "compare" && <ComparisonPanel key={activeProjectId} />}
+                {tab === "reports" && <ReportsPanel key={activeProjectId} canWrite={canWrite} />}
+                {tab === "plan" && (
+                  <PlanPanel
+                    key={activeProjectId}
+                    onOpenHistory={openHistory}
+                    canWrite={canWrite}
+                  />
+                )}
+                {tab === "admin" && isAdmin && <AdminPanel currentUser={user} />}
+              </>
+            )}
+          </section>
+        )}
       </main>
 
       <footer className="mx-auto w-full max-w-7xl px-4 pb-10 text-xs text-slate-400">
         <p>
           Consulte la procedencia de cada lectura. Niveles en dBFS (escala completa digital),
           no SPL calibrado. La calibración física y la validación instrumental están pendientes.
-          Las alarmas indican cambios medibles, no diagnósticos.
+          Las alarmas indican cambios medibles, no diagnósticos. El archivo .aus es portable y
+          verificable por SHA-256; su exportación no sustituye la persistencia operativa en
+          PostgreSQL.
         </p>
         <p className="mt-1">
+          Proyecto activo: {activeProject ? `${activeProject.name} (${activeProject.project_id})` : "ninguno"} ·
           Activo preseleccionado para histórico: {selectedAsset || "ninguno"}.
         </p>
       </footer>
