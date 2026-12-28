@@ -30,6 +30,13 @@ _MIN_MEASURABLE_NOISE_RATIO = 1e-10
 _MIN_SIGNAL_POWER_RATIO = 0.05
 
 
+def _real_number(value: object) -> bool:
+    return (
+        not isinstance(value, (bool, np.bool_))
+        and isinstance(value, (int, float, np.integer, np.floating))
+    )
+
+
 def as_signal(y: Iterable[float], *, name: str = "senal") -> np.ndarray:
     """Convierte a vector 1D float; rechaza matrices multicanal.
 
@@ -37,7 +44,21 @@ def as_signal(y: Iterable[float], *, name: str = "senal") -> np.ndarray:
     amplitudes y fases. Para audio multicanal debe seleccionarse un canal o
     usarse el analisis explicito por canal.
     """
-    arr = np.asarray(y, dtype=float)
+    try:
+        raw = np.asarray(y)
+    except Exception as exc:
+        raise ValueError(f"{name} invalida") from exc
+    if raw.dtype.kind == "b":
+        raise ValueError(f"{name} no admite valores booleanos")
+    if raw.dtype.kind == "O":
+        if any(not _real_number(item) for item in raw.flat):
+            raise ValueError(f"{name} contiene valores no numericos")
+    elif raw.dtype.kind not in "iuf":
+        raise ValueError(f"{name} contiene valores no numericos")
+    try:
+        arr = np.asarray(y, dtype=float)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{name} contiene valores no numericos") from exc
     if arr.ndim != 1:
         raise ValueError(
             f"{name} debe ser 1D; se recibio un arreglo de {arr.ndim} dimensiones. "
@@ -52,10 +73,25 @@ def as_signal(y: Iterable[float], *, name: str = "senal") -> np.ndarray:
 
 def validate_sample_rate(sr: float) -> float:
     """Valida una frecuencia de muestreo positiva y finita."""
-    sr = float(sr)
+    if not _real_number(sr):
+        raise ValueError(f"frecuencia de muestreo invalida: {sr!r} Hz")
+    try:
+        sr = float(sr)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"frecuencia de muestreo invalida: {sr!r} Hz") from exc
     if not math.isfinite(sr) or sr <= 0:
         raise ValueError(f"frecuencia de muestreo invalida: {sr!r} Hz")
     return sr
+
+
+def _valid_positive(value: object) -> float:
+    if not _real_number(value):
+        return 0.0
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return 0.0
+    return number if math.isfinite(number) and number > 0.0 else 0.0
 
 
 def rms_amplitude(y: Iterable[float]) -> float:
@@ -82,16 +118,16 @@ def amplitude_to_dbfs(amplitude: float) -> Optional[float]:
     use :func:`rms_to_dbfs_aes17` cuando se requiera la convencion AES17.
     Silencio -> None.
     """
-    amplitude = float(amplitude)
-    if not math.isfinite(amplitude) or amplitude <= 0.0:
+    amplitude = _valid_positive(amplitude)
+    if amplitude <= 0.0:
         return None
     return 20.0 * math.log10(amplitude)
 
 
 def rms_to_dbfs_aes17(amplitude: float) -> Optional[float]:
     """dBFS con referencia AES17: RMS de sinusoide a escala completa."""
-    amplitude = float(amplitude)
-    if not math.isfinite(amplitude) or amplitude <= 0.0:
+    amplitude = _valid_positive(amplitude)
+    if amplitude <= 0.0:
         return None
     return 20.0 * math.log10(amplitude / AES17_FULL_SCALE_SINE_RMS)
 
@@ -102,8 +138,8 @@ def power_to_dbfs(power: float) -> Optional[float]:
     Comparte la referencia de :func:`amplitude_to_dbfs`: potencia 1.0 = 0 dB,
     no la potencia de una sinusoide a escala completa (AES17: 0,5 = 0 dBFS).
     """
-    power = float(power)
-    if not math.isfinite(power) or power <= 0.0:
+    power = _valid_positive(power)
+    if power <= 0.0:
         return None
     return 10.0 * math.log10(power)
 
@@ -227,9 +263,20 @@ def band_power_levels_dbfs(
     """
     arr = as_signal(y)
     sr = validate_sample_rate(sr)
-    edges = [float(e) for e in band_edges_hz]
-    if len(edges) < 2:
+    raw_edges = list(band_edges_hz)
+    if len(raw_edges) < 2:
         raise ValueError("se requieren al menos dos bordes de banda")
+    edges = []
+    for edge in raw_edges:
+        if not _real_number(edge):
+            raise ValueError("los bordes de banda deben ser numeros finitos")
+        try:
+            value = float(edge)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError("los bordes de banda deben ser numeros finitos") from exc
+        if not math.isfinite(value):
+            raise ValueError("los bordes de banda deben ser numeros finitos")
+        edges.append(value)
     if any(b <= a for a, b in zip(edges, edges[1:])):
         raise ValueError("los bordes de banda deben ser estrictamente crecientes")
     if edges[0] < 0:

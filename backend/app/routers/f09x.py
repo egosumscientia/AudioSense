@@ -6,6 +6,7 @@ Los datos de demostracion son sinteticos; no se presentan como diagnostico.
 
 from __future__ import annotations
 
+import math
 import tempfile
 import threading
 import time
@@ -13,7 +14,7 @@ from typing import Any, Dict, List, Optional
 
 import numpy as np
 from fastapi import APIRouter, HTTPException, Query
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.acquisition.contracts import (
     ChannelQuality,
@@ -35,10 +36,29 @@ _DEMO: Optional[Dict[str, Any]] = None
 _LOCK = threading.Lock()
 
 
+def _finite_json(value: Any) -> bool:
+    if isinstance(value, float):
+        return math.isfinite(value)
+    if isinstance(value, (bool, int, str)) or value is None:
+        return True
+    if isinstance(value, list):
+        return all(_finite_json(item) for item in value)
+    if isinstance(value, dict):
+        return all(isinstance(key, str) and _finite_json(item) for key, item in value.items())
+    return False
+
+
 class DeviceConfigUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     state: Optional[str] = None
     firmware: Optional[str] = Field(default=None, max_length=120)
     metadata: Optional[Dict[str, Any]] = None
+
+    @model_validator(mode="after")
+    def validate_metadata(self):
+        if self.metadata is not None and not _finite_json(self.metadata):
+            raise ValueError("metadata debe contener valores JSON finitos")
+        return self
 
 
 def _signal(
@@ -278,6 +298,11 @@ def signal_view(
 @router.get("/variables")
 def variable_view(device_id: Optional[str] = Query(default=None)) -> dict:
     demo = get_demo()
+    if device_id is not None:
+        try:
+            demo["registry"].get(device_id)
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
     rows = [
         row for row in demo["variables"]
         if device_id is None or row["device_id"] == device_id

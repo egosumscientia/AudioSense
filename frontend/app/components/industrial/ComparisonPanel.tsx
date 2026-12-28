@@ -175,7 +175,15 @@ export default function ComparisonPanel() {
         ? { status: "ready", data: metricOutcome.data }
         : { status: "error", error: errorMessage(metricOutcome.error, "No se pudo ejecutar la comparación del indicador.") },
       signals: signalsOutcome.ok
-        ? { status: "ready", data: signalsOutcome.data }
+        ? (signalsOutcome.data &&
+           signalsOutcome.data.baseline &&
+           signalsOutcome.data.target &&
+           signalsOutcome.data.spectrum &&
+           Array.isArray(signalsOutcome.data.bands) &&
+           Array.isArray(signalsOutcome.data.spectrum.baseline_freqs_hz) &&
+           Array.isArray(signalsOutcome.data.spectrum.target_freqs_hz)
+            ? { status: "ready", data: signalsOutcome.data }
+            : { status: "error", error: "Respuesta de comparación de señales incompleta." })
         : { status: "error", error: errorMessage(signalsOutcome.error, "No se pudieron comparar las señales.") },
     });
     loadingRef.current = false;

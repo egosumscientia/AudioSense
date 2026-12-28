@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import math
 import os
 import threading
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from fastapi.responses import Response
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.industrial import export, plan
 from app.industrial.compare import compare_metric, compare_signals
@@ -93,6 +94,7 @@ def _error(exc: Exception) -> HTTPException:
 
 
 class ReportRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     title: str = Field(min_length=1, max_length=200)
     author: str = Field(min_length=1, max_length=120)
     asset_ids: List[str] = Field(min_length=1)
@@ -101,11 +103,41 @@ class ReportRequest(BaseModel):
     conditions: Optional[List[str]] = None
     metrics: Optional[List[str]] = None
 
+    @field_validator("asset_ids", "conditions", "metrics", mode="after")
+    @classmethod
+    def check_text_items(cls, value):
+        if value is not None and any(not isinstance(item, str) or not item.strip() for item in value):
+            raise ValueError("elementos de lista invalidos")
+        return value
+
 
 class PlanMove(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     x: float
     y: float
     revision: Optional[int] = Field(default=None, ge=1)
+
+    @field_validator("x", "y", mode="before")
+    @classmethod
+    def check_coordinate(cls, value):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError("coordenada debe ser numerica")
+        try:
+            number = float(value)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError("coordenada debe ser numerica") from exc
+        if not math.isfinite(number):
+            raise ValueError("coordenada debe ser finita")
+        return number
+
+    @field_validator("revision", mode="before")
+    @classmethod
+    def check_revision(cls, value):
+        if value is None:
+            return value
+        if isinstance(value, bool) or not isinstance(value, int):
+            raise ValueError("revision debe ser entero")
+        return value
 
 
 def get_platform_for_health(
@@ -236,7 +268,10 @@ def history(
 
 @router.get("/history/{reading_id}")
 def reading_detail(reading_id: str, repo: PlatformRepository = Depends(get_platform)) -> dict:
-    reading = repo.get_reading(reading_id)
+    try:
+        reading = repo.get_reading(reading_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="lectura corrupta o invalida") from exc
     if reading is None:
         raise HTTPException(status_code=404, detail="lectura no encontrada")
     return reading
@@ -300,7 +335,7 @@ def compare_signals_endpoint(
             baseline_condition=baseline_condition,
             target_condition=target_condition,
         )
-    except (LookupError, ValueError) as exc:
+    except (LookupError, ValueError, RuntimeError) as exc:
         raise _error(exc) from exc
 
 
@@ -317,7 +352,7 @@ def create_report(request: ReportRequest, repo: PlatformRepository = Depends(get
             conditions=request.conditions,
             metrics=request.metrics,
         )
-    except (LookupError, ValueError) as exc:
+    except (LookupError, ValueError, RuntimeError) as exc:
         raise _error(exc) from exc
 
 
@@ -328,7 +363,10 @@ def list_reports(repo: PlatformRepository = Depends(get_platform)) -> dict:
 
 @router.get("/reports/{report_id}")
 def get_report(report_id: str, repo: PlatformRepository = Depends(get_platform)) -> dict:
-    report = repo.get_report(report_id)
+    try:
+        report = repo.get_report(report_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="informe corrupto o invalido") from exc
     if report is None:
         raise HTTPException(status_code=404, detail="informe no encontrado")
     return report
@@ -336,11 +374,17 @@ def get_report(report_id: str, repo: PlatformRepository = Depends(get_platform))
 
 @router.get("/reports/{report_id}/csv")
 def export_csv(report_id: str, repo: PlatformRepository = Depends(get_platform)) -> Response:
-    report = repo.get_report(report_id)
-    if report is None:
-        raise HTTPException(status_code=404, detail="informe no encontrado")
+    try:
+        report = repo.get_report(report_id)
+        if report is None:
+            raise HTTPException(status_code=404, detail="informe no encontrado")
+        content = export.report_to_csv(report)
+    except HTTPException:
+        raise
+    except (KeyError, TypeError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail="informe con estructura no exportable") from exc
     return Response(
-        content=export.report_to_csv(report),
+        content=content,
         media_type=export.CSV_MEDIA_TYPE,
         headers={
             "Content-Disposition": export.content_disposition(
@@ -352,11 +396,17 @@ def export_csv(report_id: str, repo: PlatformRepository = Depends(get_platform))
 
 @router.get("/reports/{report_id}/pdf")
 def export_pdf(report_id: str, repo: PlatformRepository = Depends(get_platform)) -> Response:
-    report = repo.get_report(report_id)
-    if report is None:
-        raise HTTPException(status_code=404, detail="informe no encontrado")
+    try:
+        report = repo.get_report(report_id)
+        if report is None:
+            raise HTTPException(status_code=404, detail="informe no encontrado")
+        content = export.report_to_pdf(report)
+    except HTTPException:
+        raise
+    except (KeyError, TypeError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail="informe con estructura no exportable") from exc
     return Response(
-        content=export.report_to_pdf(report),
+        content=content,
         media_type=export.PDF_MEDIA_TYPE,
         headers={
             "Content-Disposition": export.content_disposition(

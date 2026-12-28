@@ -9,7 +9,15 @@ from tempfile import NamedTemporaryFile
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    Field,
+    ValidationError,
+    field_validator,
+    model_validator,
+)
 
 router = APIRouter(prefix="/v3/platform/context")
 ingest_router = APIRouter(prefix="/v3/platform/ingest")
@@ -49,24 +57,70 @@ class Ingest(BaseModel):
     events: list[dict[str, Any]]
     diagnostic_results: list[dict[str, Any]]
 
+    @staticmethod
+    def _valid_number(value) -> bool:
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return False
+        try:
+            number = float(value)
+        except (TypeError, ValueError, OverflowError):
+            return False
+        return math.isfinite(number)
+
+    @classmethod
+    def _valid_time_and_asset(cls, row):
+        asset_id = row.get("asset_id")
+        time_s = row.get("time_s")
+        if (not isinstance(asset_id, str) or not asset_id
+                or not cls._valid_number(time_s) or time_s < 0):
+            return False
+        return True
+
+    @staticmethod
+    def _finite_tree(value):
+        if isinstance(value, float):
+            return math.isfinite(value)
+        if isinstance(value, bool) or value is None or isinstance(value, (int, str)):
+            return True
+        if isinstance(value, list):
+            return all(Ingest._finite_tree(item) for item in value)
+        if isinstance(value, dict):
+            return all(
+                isinstance(key, str) and Ingest._finite_tree(item)
+                for key, item in value.items()
+            )
+        return False
+
     @model_validator(mode="after")
     def check_items(self):
         for row in self.operating_states:
-            if (not isinstance(row.get("asset_id"), str) or not row["asset_id"]
-                    or isinstance(row.get("time_s"), bool)
-                    or not isinstance(row.get("time_s"), (int, float))
-                    or not math.isfinite(float(row["time_s"])) or row["time_s"] < 0
-                    or not isinstance(row.get("state"), str) or not row["state"]):
+            if not self._valid_time_and_asset(row) or (
+                not isinstance(row.get("state"), str) or not row["state"]
+            ):
                 raise ValueError("Estado operativo inválido")
         for row in self.acoustic_indicators:
             value = row.get("value")
-            if (isinstance(value, bool) or not isinstance(value, (int, float))
-                    or not math.isfinite(float(value))
-                    or not isinstance(row.get("indicator"), str)
+            if (not self._valid_time_and_asset(row)
+                    or not self._valid_number(value)
+                    or not isinstance(row.get("indicator"), str) or not row["indicator"]
                     or row.get("unit") not in {"Pa", "kPa", "dBFS"}):
                 raise ValueError("Indicador acústico inválido")
             if row["indicator"] in {"rms_pressure", "peak_pressure"} and row["unit"] not in {"Pa", "kPa"}:
                 raise ValueError("Presión acústica requiere unidad calibrada")
+        for group in (self.events, self.diagnostic_results):
+            for row in group:
+                if not isinstance(row, dict):
+                    raise ValueError("Registro inválido")
+                if "asset_id" in row and (
+                    not isinstance(row["asset_id"], str) or not row["asset_id"]
+                ):
+                    raise ValueError("Registro inválido")
+                if "time_s" in row:
+                    value = row["time_s"]
+                    if not self._valid_number(value) or value < 0:
+                        raise ValueError("Registro inválido")
+                if not Ingest._finite_tree(row):
+                    raise ValueError("Registro inválido")
         return self
 
 
@@ -112,6 +166,8 @@ def consult(observation_id: Identifier, scope=Depends(account)):
         return Context.model_validate_json((scope[0] / (observation_id + ".json")).read_bytes())
     except FileNotFoundError:
         raise HTTPException(404, "Observación inexistente")
+    except (ValidationError, ValueError, OSError) as exc:
+        raise HTTPException(500, "Observación almacenada corrupta") from exc
 
 
 @ingest_router.post("")

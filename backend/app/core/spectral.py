@@ -56,7 +56,7 @@ class Spectrogram:
 
 
 def get_window_values(window: str, n: int) -> np.ndarray:
-    if not isinstance(n, (int, np.integer)) or int(n) < 1:
+    if isinstance(n, (bool, np.bool_)) or not isinstance(n, (int, np.integer)) or int(n) < 1:
         raise ValueError("n debe ser un entero >= 1")
     try:
         values = signal.get_window(window, int(n), fftbins=True)
@@ -172,10 +172,15 @@ def welch_psd(
     n = arr.size
     if n < 2:
         raise ValueError("se requieren al menos 2 muestras para PSD")
-    if not isinstance(nperseg, (int, np.integer)) or int(nperseg) < 2:
+    if isinstance(nperseg, (bool, np.bool_)) or not isinstance(nperseg, (int, np.integer)) or int(nperseg) < 2:
         raise ValueError("nperseg debe ser un entero >= 2")
     effective_nperseg = int(min(int(nperseg), n))
-    overlap = 0 if noverlap is None else int(noverlap)
+    if noverlap is None:
+        overlap = 0
+    else:
+        if isinstance(noverlap, (bool, np.bool_)) or not isinstance(noverlap, (int, np.integer)):
+            raise ValueError("noverlap debe ser un entero >= 0")
+        overlap = int(noverlap)
     if overlap < 0:
         raise ValueError("noverlap no puede ser negativo")
     overlap = min(overlap, effective_nperseg - 1) if effective_nperseg > 1 else 0
@@ -221,10 +226,15 @@ def stft_spectrogram(
     n = arr.size
     if n < 2:
         raise ValueError("se requieren al menos 2 muestras para STFT")
-    if not isinstance(nperseg, (int, np.integer)) or int(nperseg) < 2:
+    if isinstance(nperseg, (bool, np.bool_)) or not isinstance(nperseg, (int, np.integer)) or int(nperseg) < 2:
         raise ValueError("nperseg debe ser un entero >= 2")
     effective_nperseg = int(min(int(nperseg), n))
-    overlap = effective_nperseg // 2 if noverlap is None else int(noverlap)
+    if noverlap is None:
+        overlap = effective_nperseg // 2
+    else:
+        if isinstance(noverlap, (bool, np.bool_)) or not isinstance(noverlap, (int, np.integer)):
+            raise ValueError("noverlap debe ser un entero >= 0")
+        overlap = int(noverlap)
     if overlap < 0:
         raise ValueError("noverlap no puede ser negativo")
     overlap = min(overlap, effective_nperseg - 1)

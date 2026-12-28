@@ -76,14 +76,30 @@ def _text(value: Any, name: str, *, allow_empty: bool = False) -> str:
 
 
 def _finite(value: Any, name: str, *, minimum: Optional[float] = None) -> float:
+    if isinstance(value, (bool, np.bool_)) or not isinstance(
+        value, (int, float, np.integer, np.floating)
+    ):
+        raise ValueError(f"{name} debe ser numerico")
     try:
         number = float(value)
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError(f"{name} debe ser numerico") from exc
     if not np.isfinite(number):
         raise ValueError(f"{name} debe ser finito")
     if minimum is not None and number < minimum:
         raise ValueError(f"{name} debe ser >= {minimum}")
+    return number
+
+
+def _integer(value: Any, name: str, *, minimum: Optional[int] = None,
+             maximum: Optional[int] = None) -> int:
+    if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, np.integer)):
+        raise ValueError(f"{name} debe ser entero")
+    number = int(value)
+    if minimum is not None and number < minimum:
+        raise ValueError(f"{name} debe ser >= {minimum}")
+    if maximum is not None and number > maximum:
+        raise ValueError(f"{name} debe ser <= {maximum}")
     return number
 
 
@@ -113,11 +129,14 @@ class Calibration:
         if self.uncertainty is not None:
             object.__setattr__(self, "uncertainty", _finite(self.uncertainty, "uncertainty", minimum=0.0))
         if self.coverage_factor is not None:
-            object.__setattr__(self, "coverage_factor", _finite(self.coverage_factor, "coverage_factor", minimum=0.0))
-        if self.valid_from_ns is not None and int(self.valid_from_ns) < 0:
-            raise ValueError("valid_from_ns debe ser >= 0")
-        if self.valid_to_ns is not None and int(self.valid_to_ns) < 0:
-            raise ValueError("valid_to_ns debe ser >= 0")
+            factor = _finite(self.coverage_factor, "coverage_factor", minimum=0.0)
+            if factor <= 0.0:
+                raise ValueError("coverage_factor debe ser > 0")
+            object.__setattr__(self, "coverage_factor", factor)
+        if self.valid_from_ns is not None:
+            object.__setattr__(self, "valid_from_ns", _integer(self.valid_from_ns, "valid_from_ns", minimum=0))
+        if self.valid_to_ns is not None:
+            object.__setattr__(self, "valid_to_ns", _integer(self.valid_to_ns, "valid_to_ns", minimum=0))
         if (
             self.valid_from_ns is not None
             and self.valid_to_ns is not None
@@ -203,10 +222,12 @@ class ChannelSpec:
                 raise ValueError("sample_rate_hz debe ser > 0")
         if self.bandwidth_hz is not None:
             object.__setattr__(self, "bandwidth_hz", _finite(self.bandwidth_hz, "bandwidth_hz", minimum=0.0))
+            if self.bandwidth_hz <= 0:
+                raise ValueError("bandwidth_hz debe ser > 0")
             if self.sample_rate_hz is not None and self.bandwidth_hz > self.sample_rate_hz / 2.0:
                 raise ValueError("bandwidth_hz supera Nyquist")
-        if self.resolution_bits is not None and int(self.resolution_bits) <= 0:
-            raise ValueError("resolution_bits debe ser > 0")
+        if self.resolution_bits is not None:
+            object.__setattr__(self, "resolution_bits", _integer(self.resolution_bits, "resolution_bits", minimum=1))
         if self.range_min is not None:
             object.__setattr__(self, "range_min", _finite(self.range_min, "range_min"))
         if self.range_max is not None:
@@ -217,9 +238,13 @@ class ChannelSpec:
             and self.range_max <= self.range_min
         ):
             raise ValueError("range_max debe superar range_min")
+        if not isinstance(self.enabled, (bool, np.bool_)):
+            raise ValueError("enabled debe ser booleano")
         object.__setattr__(self, "enabled", bool(self.enabled))
         if self.capabilities is None:
             object.__setattr__(self, "capabilities", {})
+        elif not isinstance(self.capabilities, dict):
+            raise ValueError("capabilities debe ser un objeto")
 
     def as_dict(self) -> Dict[str, Any]:
         return {
@@ -253,12 +278,18 @@ class DeviceCapabilities:
     protocols: Tuple[str, ...] = ()
 
     def __post_init__(self):
-        if int(self.max_channels) < 1:
-            raise ValueError("max_channels debe ser >= 1")
+        for name in ("discovery", "read_only", "timestamping",
+                     "operational_variables", "events"):
+            if not isinstance(getattr(self, name), (bool, np.bool_)):
+                raise ValueError(f"{name} debe ser booleano")
+        object.__setattr__(self, "max_channels", _integer(self.max_channels, "max_channels", minimum=1))
         if self.max_sample_rate_hz is not None:
-            object.__setattr__(self, "max_sample_rate_hz", _finite(self.max_sample_rate_hz, "max_sample_rate_hz", minimum=0.0))
-        if self.block_size is not None and int(self.block_size) < 1:
-            raise ValueError("block_size debe ser >= 1")
+            rate = _finite(self.max_sample_rate_hz, "max_sample_rate_hz", minimum=0.0)
+            if rate <= 0.0:
+                raise ValueError("max_sample_rate_hz debe ser > 0")
+            object.__setattr__(self, "max_sample_rate_hz", rate)
+        if self.block_size is not None:
+            object.__setattr__(self, "block_size", _integer(self.block_size, "block_size", minimum=1))
         object.__setattr__(self, "protocols", tuple(str(p) for p in self.protocols))
 
     def as_dict(self) -> Dict[str, Any]:
@@ -297,8 +328,13 @@ class DeviceSpec:
             object.__setattr__(self, name, _text(getattr(self, name), name))
         if self.provenance not in PROVENANCES:
             raise ValueError(f"provenance debe ser {PROVENANCES}")
+        if not isinstance(self.metadata, dict):
+            raise ValueError("metadata debe ser un objeto")
         object.__setattr__(self, "state", DeviceState(self.state))
         object.__setattr__(self, "channels", tuple(self.channels))
+        channel_ids = [channel.channel_id for channel in self.channels]
+        if len(set(channel_ids)) != len(channel_ids):
+            raise ValueError("canales duplicados en el dispositivo")
         for channel in self.channels:
             if channel.device_id != self.device_id:
                 raise ValueError(f"canal {channel.channel_id} no pertenece a {self.device_id}")
@@ -309,8 +345,7 @@ class DeviceSpec:
                     raise ValueError(f"canal {channel.channel_id} supera la frecuencia maxima")
             if self.capabilities.max_channels < len(self.channels):
                 raise ValueError("numero de canales supera max_channels")
-        if int(self.version) < 1:
-            raise ValueError("version debe ser >= 1")
+        object.__setattr__(self, "version", _integer(self.version, "version", minimum=1))
 
     def channel(self, channel_id: str) -> ChannelSpec:
         for channel in self.channels:
@@ -363,16 +398,24 @@ class SampledSignal:
     session_id: Optional[int] = None
 
     def __post_init__(self):
-        if self.session_id is not None and int(self.session_id) < 0:
-            raise ValueError("session_id debe ser >= 0")
+        if self.session_id is not None:
+            object.__setattr__(self, "session_id", _integer(self.session_id, "session_id", minimum=0))
         object.__setattr__(self, "device_id", _text(self.device_id, "device_id"))
         object.__setattr__(self, "stream_id", _text(self.stream_id, "stream_id"))
-        if int(self.sequence) < 0 or int(self.start_sample) < 0:
-            raise ValueError("sequence y start_sample deben ser >= 0")
+        object.__setattr__(self, "sequence", _integer(self.sequence, "sequence", minimum=0))
+        object.__setattr__(self, "start_sample", _integer(self.start_sample, "start_sample", minimum=0))
         object.__setattr__(self, "sample_rate_hz", _finite(self.sample_rate_hz, "sample_rate_hz", minimum=0.0))
         if self.sample_rate_hz <= 0:
             raise ValueError("sample_rate_hz debe ser > 0")
-        data = np.ascontiguousarray(np.asarray(self.payload, dtype=float))
+        raw_payload = np.asarray(self.payload)
+        if raw_payload.dtype.kind == "b":
+            raise ValueError("payload booleano no admitido")
+        if raw_payload.dtype.kind not in "iuf":
+            raise ValueError("payload debe contener numeros reales")
+        try:
+            data = np.ascontiguousarray(np.asarray(self.payload, dtype=float))
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError("payload numerico invalido") from exc
         if data.ndim == 1:
             data = data.reshape(-1, 1)
         if data.ndim != 2 or data.shape[0] < 1 or data.shape[1] < 1:
@@ -383,12 +426,16 @@ class SampledSignal:
         channels = tuple(str(c) for c in self.channel_ids)
         units = tuple(str(u) for u in self.units)
         quality = tuple(self.quality)
+        if len(set(channels)) != len(channels):
+            raise ValueError("channel_ids duplicados")
         if len(channels) != data.shape[1]:
             raise ValueError("channel_ids no coincide con las columnas del payload")
         if len(units) != data.shape[1]:
             raise ValueError("units no coincide con las columnas del payload")
         if len(quality) != data.shape[1]:
             raise ValueError("quality no coincide con las columnas del payload")
+        if any(not isinstance(q, ChannelQuality) for q in quality):
+            raise ValueError("quality contiene elementos invalidos")
         if [q.channel_id for q in quality] != list(channels):
             raise ValueError("quality debe seguir el orden de channel_ids")
         if self.provenance not in PROVENANCES:
@@ -396,8 +443,8 @@ class SampledSignal:
         object.__setattr__(self, "channel_ids", channels)
         object.__setattr__(self, "units", units)
         object.__setattr__(self, "quality", quality)
-        if int(self.acquired_monotonic_ns) < 0 or int(self.device_time_ns) < 0:
-            raise ValueError("timestamps deben ser >= 0")
+        object.__setattr__(self, "acquired_monotonic_ns", _integer(self.acquired_monotonic_ns, "acquired_monotonic_ns", minimum=0))
+        object.__setattr__(self, "device_time_ns", _integer(self.device_time_ns, "device_time_ns", minimum=0))
 
     @property
     def block_id(self) -> str:
@@ -481,16 +528,14 @@ class OperationalSample:
         object.__setattr__(self, "device_id", _text(self.device_id, "device_id"))
         object.__setattr__(self, "variable_id", _text(self.variable_id, "variable_id"))
         object.__setattr__(self, "unit", _text(self.unit, "unit"))
-        object.__setattr__(self, "timestamp_ns", int(self.timestamp_ns))
-        if self.timestamp_ns < 0:
-            raise ValueError("timestamp_ns debe ser >= 0")
+        object.__setattr__(self, "timestamp_ns", _integer(self.timestamp_ns, "timestamp_ns", minimum=0))
         object.__setattr__(self, "value", _finite(self.value, "value"))
         object.__setattr__(self, "quality", QualityStatus(self.quality))
         if self.provenance not in PROVENANCES:
             raise ValueError(f"provenance debe ser {PROVENANCES}")
-        if int(self.sequence) < 0:
-            raise ValueError("sequence debe ser >= 0")
-        object.__setattr__(self, "sequence", int(self.sequence))
+        object.__setattr__(self, "sequence", _integer(self.sequence, "sequence", minimum=0))
+        if not isinstance(self.metadata, dict):
+            raise ValueError("metadata debe ser un objeto")
 
     @property
     def record_id(self) -> str:
@@ -528,12 +573,12 @@ class EventRecord:
     def __post_init__(self):
         for name in ("device_id", "event_id", "event_type", "severity", "code"):
             object.__setattr__(self, name, _text(getattr(self, name), name))
-        object.__setattr__(self, "timestamp_ns", int(self.timestamp_ns))
-        if self.timestamp_ns < 0:
-            raise ValueError("timestamp_ns debe ser >= 0")
+        object.__setattr__(self, "timestamp_ns", _integer(self.timestamp_ns, "timestamp_ns", minimum=0))
         object.__setattr__(self, "quality", QualityStatus(self.quality))
         if self.provenance not in PROVENANCES:
             raise ValueError(f"provenance debe ser {PROVENANCES}")
+        if not isinstance(self.metadata, dict):
+            raise ValueError("metadata debe ser un objeto")
 
     @property
     def record_id(self) -> str:

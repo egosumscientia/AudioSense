@@ -29,14 +29,25 @@ def log_band_spectrogram(
     """Devuelve fotogramas x bandas con ejes y resoluciones declaradas."""
     arr = dsp.as_signal(y)
     sr = dsp.validate_sample_rate(sample_rate_hz)
+    for value, name in ((n_fft, "n_fft"), (hop_length, "hop_length"), (n_bands, "n_bands")):
+        if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, np.integer)):
+            raise ValueError(f"{name} debe ser entero")
     if n_fft < 16 or hop_length < 1 or hop_length > n_fft:
         raise ValueError("n_fft/hop_length invalidos")
     if n_bands < 2:
         raise ValueError("n_bands debe ser >= 2")
     nyquist = sr / 2.0
-    fmax = nyquist if fmax_hz is None else float(fmax_hz)
-    if not (0.0 < fmin_hz < fmax <= nyquist):
+    for value in ([fmin_hz] if fmax_hz is None else [fmin_hz, fmax_hz]):
+        if isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, float, np.integer, np.floating)):
+            raise ValueError("se requiere 0 < fmin_hz < fmax_hz <= Nyquist")
+    try:
+        fmin = float(fmin_hz)
+        fmax = nyquist if fmax_hz is None else float(fmax_hz)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("se requiere 0 < fmin_hz < fmax_hz <= Nyquist") from exc
+    if not (np.isfinite(fmin) and np.isfinite(fmax) and 0.0 < fmin < fmax <= nyquist):
         raise ValueError("se requiere 0 < fmin_hz < fmax_hz <= Nyquist")
+    fmin_hz = fmin
     stft = spectral.stft_spectrogram(
         arr, sr, nperseg=n_fft, noverlap=n_fft - hop_length
     )

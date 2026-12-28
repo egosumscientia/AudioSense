@@ -143,6 +143,11 @@ function emptySensor(assetId = ""): SensorDraft {
 }
 
 function editorFromDetail(detail: any): EditorState {
+  if (!detail || typeof detail !== "object" || !detail.project_id) {
+    throw new Error("Respuesta de proyecto incompleta.");
+  }
+  const detailAssets = Array.isArray(detail.assets) ? detail.assets : [];
+  const detailSensors = Array.isArray(detail.sensors) ? detail.sensors : [];
   return {
     mode: "edit",
     project_id: detail.project_id,
@@ -160,7 +165,7 @@ function editorFromDetail(detail: any): EditorState {
       detail.capture_scope && Object.keys(detail.capture_scope).length
         ? JSON.stringify(detail.capture_scope, null, 2)
         : "",
-    assets: (detail.assets || []).map((item: any) => ({
+    assets: detailAssets.map((item: any) => ({
       asset_id: item.asset_id || "",
       name: item.name || "",
       family: item.family || "custom",
@@ -171,7 +176,7 @@ function editorFromDetail(detail: any): EditorState {
       height: item.height ?? 64,
       description: item.description || "",
     })),
-    sensors: (detail.sensors || []).map((item: any) => ({
+    sensors: detailSensors.map((item: any) => ({
       sensor_id: item.sensor_id || "",
       asset_id: item.asset_id || "",
       kind: item.kind || "microphone",
@@ -258,6 +263,15 @@ function validateEditor(editor: EditorState): string[] {
     const bandwidth = Number(item.bandwidth_hz);
     if (!Number.isFinite(rate) || rate <= 0) errors.push(`Sensor ${index + 1}: frecuencia de muestreo inválida.`);
     if (!Number.isFinite(bandwidth) || bandwidth <= 0) errors.push(`Sensor ${index + 1}: ancho de banda inválido.`);
+    if (
+      Number.isFinite(rate) &&
+      rate > 0 &&
+      Number.isFinite(bandwidth) &&
+      bandwidth > 0 &&
+      bandwidth > rate / 2
+    ) {
+      errors.push(`Sensor ${index + 1}: el ancho de banda supera Nyquist (frecuencia/2).`);
+    }
     const channels = Number(item.channels);
     if (!Number.isInteger(channels) || channels < 1 || channels > 1024) {
       errors.push(`Sensor ${index + 1}: canales inválidos.`);

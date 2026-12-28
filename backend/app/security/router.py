@@ -6,7 +6,7 @@ import os
 from typing import Optional
 
 from fastapi import APIRouter, HTTPException, Request, Response
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.db import engine
 from app.security.service import (
@@ -20,22 +20,26 @@ router = APIRouter(prefix="/auth", tags=["Security"])
 
 
 class LoginRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     username: str = Field(min_length=3, max_length=64)
     password: str = Field(min_length=1, max_length=256)
 
 
 class UserCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     username: str = Field(min_length=3, max_length=64)
     password: str = Field(min_length=12, max_length=256)
     role: str = Field(default="viewer", pattern="^(viewer|operator|admin)$")
 
 
 class UserUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     role: Optional[str] = Field(default=None, pattern="^(viewer|operator|admin)$")
-    is_active: Optional[bool] = None
+    is_active: Optional[bool] = Field(default=None, strict=True)
 
 
 class PasswordChange(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     password: str = Field(min_length=12, max_length=256)
 
 

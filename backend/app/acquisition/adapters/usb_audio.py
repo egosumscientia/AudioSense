@@ -189,6 +189,12 @@ class UsbAudioConfig:
     device: Optional[str] = None
 
     def __post_init__(self):
+        for name in ("sample_rate_hz", "channels", "block_samples", "bit_depth", "seed"):
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise ValueError(f"{name} debe ser entero")
+        if not np.isfinite(self.duration_s) or self.duration_s <= 0:
+            raise ValueError("duration_s debe ser > 0")
         if not 8000 <= int(self.sample_rate_hz) <= 384000:
             raise ValueError("sample_rate_hz fuera de rango")
         if not 1 <= int(self.channels) <= 64:
@@ -197,8 +203,18 @@ class UsbAudioConfig:
             raise ValueError("block_samples fuera de rango")
         if not 8 <= int(self.bit_depth) <= 32:
             raise ValueError("bit_depth fuera de rango")
-        if not np.isfinite(self.gain) or self.gain <= 0:
+        for name in ("gain", "tone_hz", "amplitude", "noise_rms", "bandwidth_hz", "anti_alias_hz"):
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not np.isfinite(value):
+                raise ValueError(f"{name} invalido")
+        if self.gain <= 0:
             raise ValueError("gain debe ser > 0")
+        if self.tone_hz < 0 or self.tone_hz > self.sample_rate_hz / 2:
+            raise ValueError("tone_hz fuera de Nyquist")
+        if self.noise_rms < 0:
+            raise ValueError("noise_rms debe ser >= 0")
+        if self.bandwidth_hz <= 0:
+            raise ValueError("bandwidth_hz debe ser > 0")
         if self.bandwidth_hz > self.sample_rate_hz / 2:
             raise ValueError("bandwidth_hz supera Nyquist")
         if self.anti_alias_hz < self.bandwidth_hz:

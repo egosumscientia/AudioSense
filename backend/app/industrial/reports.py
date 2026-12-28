@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from collections import Counter
 from datetime import datetime, timezone
 from typing import Any, Dict, Iterable, List, Optional
@@ -191,6 +192,30 @@ def _alarm_summary(readings: Iterable[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 
+def _metric_value(reading: Dict[str, Any], metric: str) -> float:
+    indicators = reading.get("indicators")
+    if not isinstance(indicators, dict) or metric not in indicators:
+        raise ValueError(
+            f"lectura {reading.get('reading_id')} sin indicador {metric}"
+        )
+    raw = indicators[metric]
+    if isinstance(raw, bool) or not isinstance(raw, (int, float)):
+        raise ValueError(
+            f"lectura {reading.get('reading_id')} con indicador no numerico {metric}"
+        )
+    try:
+        value = float(raw)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(
+            f"lectura {reading.get('reading_id')} con indicador invalido {metric}"
+        ) from exc
+    if not math.isfinite(value):
+        raise ValueError(
+            f"lectura {reading.get('reading_id')} con indicador no finito {metric}"
+        )
+    return value
+
+
 def build_report(
     repo: PlatformRepository,
     *,
@@ -203,32 +228,56 @@ def build_report(
     metrics: Optional[List[str]] = None,
     capture_ids: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
+    if not isinstance(title, str) or not isinstance(author, str):
+        raise ValueError("title y author deben ser texto")
     if not title.strip() or not author.strip():
         raise ValueError("title y author son obligatorios")
-    if not asset_ids:
+    if not isinstance(asset_ids, list) or not asset_ids:
         raise ValueError("asset_ids no puede estar vacio")
+    if any(not isinstance(item, str) or not item for item in asset_ids):
+        raise ValueError("asset_ids invalido")
+    if len(set(asset_ids)) != len(asset_ids):
+        raise ValueError("asset_ids contiene duplicados")
     selected_assets = []
     for asset_id in asset_ids:
         asset = repo.get_asset(asset_id)
         if asset is None:
             raise LookupError(f"activo no encontrado: {asset_id}")
         selected_assets.append(asset)
-    selected_metrics = list(metrics or DEFAULT_REPORT_METRICS)
+    if metrics is not None and not isinstance(metrics, list):
+        raise ValueError("metrics debe ser una lista")
+    if metrics is not None and len(metrics) == 0:
+        raise ValueError("metrics no puede estar vacio")
+    selected_metrics = list(metrics if metrics is not None else DEFAULT_REPORT_METRICS)
     for metric in selected_metrics:
-        if metric not in INDICATOR_SPECS:
+        if not isinstance(metric, str) or metric not in INDICATOR_SPECS:
             raise ValueError(f"indicador no declarado: {metric!r}")
+    if len(set(selected_metrics)) != len(selected_metrics):
+        raise ValueError("metrics contiene duplicados")
+    if conditions is not None and not isinstance(conditions, list):
+        raise ValueError("conditions debe ser una lista")
     conditions = list(conditions or [])
+    for condition in conditions:
+        if not isinstance(condition, str) or not condition or len(condition) > 32:
+            raise ValueError("condicion invalida")
+    if len(set(conditions)) != len(conditions):
+        raise ValueError("conditions contiene duplicados")
 
     readings: List[Dict[str, Any]] = []
     if capture_ids is not None:
-        if not repo.capture_scope or len(asset_ids) != 1 or not capture_ids or len(set(capture_ids)) != len(capture_ids):
+        if (
+            not repo.capture_scope or len(asset_ids) != 1
+            or not isinstance(capture_ids, list) or not capture_ids
+            or any(not isinstance(key, str) or not key for key in capture_ids)
+            or len(set(capture_ids)) != len(capture_ids)
+        ):
             raise ValueError("lote de captura invalido")
         for key in capture_ids:
             row = repo.get_reading(key)
             if not row or row["asset_id"] != asset_ids[0] or row["provenance"] != repo.capture_scope["provenance"]:
                 raise ValueError("lectura ajena al lote")
             readings.append(row)
-        if len({r["metadata"]["session_key"] for r in readings}) != 1:
+        if len({r["metadata"].get("session_key") for r in readings}) != 1:
             raise ValueError("sesiones distintas")
         from_ts, to_ts = min(r["recorded_at"] for r in readings), max(r["recorded_at"] for r in readings)
         conditions = ["capture"]
@@ -258,7 +307,7 @@ def build_report(
     for asset in selected_assets:
         asset_readings = [r for r in readings if r["asset_id"] == asset["asset_id"]]
         for metric in selected_metrics:
-            values = [float(r["indicators"][metric]) for r in asset_readings]
+            values = [_metric_value(r, metric) for r in asset_readings]
             stats = statistics.confidence_interval(values)
             metrics_block.append(
                 {
@@ -314,16 +363,39 @@ def build_report(
         )
     ).hexdigest()
     signals_block = []
+    unavailable_signals = []
     for asset in selected_assets:
-        candidates = [r for r in readings if r["asset_id"] == asset["asset_id"]]
+        candidates = [
+            r for r in readings if r["asset_id"] == asset["asset_id"]
+        ]
         if not candidates:
             continue
-        representative = max(
-            candidates, key=lambda r: (r["recorded_at"], r["sensor_id"])
+        candidates.sort(
+            key=lambda r: (r["recorded_at"], r["sensor_id"]), reverse=True
         )
-        signal = build_signal(
-            repo, asset_id=asset["asset_id"], reading_id=representative["reading_id"]
-        )
+        signal = None
+        representative = None
+        last_error = None
+        for candidate in candidates:
+            try:
+                signal = build_signal(
+                    repo,
+                    asset_id=asset["asset_id"],
+                    reading_id=candidate["reading_id"],
+                )
+                representative = candidate
+                break
+            except (LookupError, ValueError, RuntimeError) as exc:
+                last_error = exc
+        if signal is None or representative is None:
+            unavailable_signals.append(
+                {
+                    "asset_id": asset["asset_id"],
+                    "reading_id": candidates[0]["reading_id"],
+                    "reason": str(last_error) if last_error else "senal no disponible",
+                }
+            )
+            continue
         signals_block.append(
             {
                 "asset_id": asset["asset_id"],
@@ -390,6 +462,7 @@ def build_report(
             "signal_hashes": sorted({r["signal_sha256"] for r in readings}),
         },
         "signals": signals_block,
+        "unavailable_signals": unavailable_signals,
         "limitations": limitations_block,
         "scientific_sources": sources_block,
         "model_version": "not_applicable_no_inference_model",

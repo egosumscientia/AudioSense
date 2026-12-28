@@ -25,7 +25,18 @@ _POWER_EPS = 1e-20
 
 def channel_matrix(y: Iterable[float], *, channels: Optional[int] = None) -> np.ndarray:
     """Devuelve una matriz (muestras, canales) sin mezclar canales."""
-    arr = np.asarray(y, dtype=float)
+    try:
+        raw = np.asarray(y)
+    except Exception as exc:
+        raise ValueError("la senal debe ser numerica") from exc
+    if raw.dtype.kind == "b":
+        raise ValueError("la senal no admite valores booleanos")
+    if raw.dtype.kind not in "iuf":
+        raise ValueError("la senal debe ser numerica")
+    try:
+        arr = np.asarray(y, dtype=float)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("la senal debe ser numerica") from exc
     if arr.ndim == 1:
         arr = arr[:, None]
     elif arr.ndim != 2:
@@ -34,10 +45,13 @@ def channel_matrix(y: Iterable[float], *, channels: Optional[int] = None) -> np.
         raise ValueError("la senal no contiene muestras o canales")
     if not np.all(np.isfinite(arr)):
         raise ValueError("la senal contiene valores no finitos (NaN/Inf)")
-    if channels is not None and int(channels) != arr.shape[1]:
-        raise ValueError(
-            f"se esperaban {channels} canales y se recibieron {arr.shape[1]}"
-        )
+    if channels is not None:
+        if isinstance(channels, (bool, np.bool_)) or not isinstance(channels, (int, np.integer)):
+            raise ValueError("channels debe ser entero")
+        if int(channels) != arr.shape[1]:
+            raise ValueError(
+                f"se esperaban {channels} canales y se recibieron {arr.shape[1]}"
+            )
     return arr
 
 
@@ -132,12 +146,31 @@ def spectral_features(spectrum: spectral.Spectrum) -> Dict[str, Any]:
 
 
 def _validate_bands(bands_hz: Iterable[Iterable[float]], nyquist: float) -> List[tuple]:
-    bands = [(float(lo), float(hi)) for lo, hi in bands_hz]
+    try:
+        raw_bands = list(bands_hz)
+    except Exception as exc:
+        raise ValueError("bandas invalidas") from exc
+    bands = []
+    for item in raw_bands:
+        try:
+            lo_raw, hi_raw = item
+        except Exception as exc:
+            raise ValueError("cada banda requiere dos bordes") from exc
+        for value in (lo_raw, hi_raw):
+            if isinstance(value, (bool, np.bool_)) or not isinstance(
+                value, (int, float, np.integer, np.floating)
+            ):
+                raise ValueError("los bordes de banda deben ser numeros finitos")
+        try:
+            lo, hi = float(lo_raw), float(hi_raw)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError("los bordes de banda deben ser numeros finitos") from exc
+        if not (np.isfinite(lo) and np.isfinite(hi)):
+            raise ValueError("los bordes de banda deben ser finitos")
+        bands.append((lo, hi))
     if not bands:
         raise ValueError("se requiere al menos una banda")
     for lo, hi in bands:
-        if not (np.isfinite(lo) and np.isfinite(hi)):
-            raise ValueError("los bordes de banda deben ser finitos")
         if lo < 0.0 or hi > nyquist or lo >= hi:
             raise ValueError(
                 f"banda invalida [{lo}, {hi}] Hz; se requiere 0 <= low < high <= Nyquist"
@@ -185,10 +218,17 @@ def harmonic_features(
     n_harmonics: int = 5,
 ) -> Dict[str, Any]:
     """Amplitudes/potencias armonicas en el bin mas cercano a k*f0."""
-    f0 = float(f0_hz)
+    if isinstance(f0_hz, (bool, np.bool_)) or not isinstance(
+        f0_hz, (int, float, np.integer, np.floating)
+    ):
+        raise ValueError("f0_hz debe ser > 0")
+    try:
+        f0 = float(f0_hz)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("f0_hz debe ser > 0") from exc
     if not np.isfinite(f0) or f0 <= 0.0:
         raise ValueError("f0_hz debe ser > 0")
-    if not isinstance(n_harmonics, (int, np.integer)) or int(n_harmonics) < 1:
+    if isinstance(n_harmonics, (bool, np.bool_)) or not isinstance(n_harmonics, (int, np.integer)) or int(n_harmonics) < 1:
         raise ValueError("n_harmonics debe ser un entero >= 1")
     nyquist = spectrum.sample_rate_hz / 2.0
     harmonics = []
@@ -233,11 +273,19 @@ def sideband_features(
     n_sidebands: int = 1,
 ) -> Dict[str, Any]:
     """Bandas laterales de amplitud en f_c +/- m*f_m (bin mas cercano)."""
-    fc = float(carrier_hz)
-    fm = float(modulation_hz)
+    for value in (carrier_hz, modulation_hz):
+        if isinstance(value, (bool, np.bool_)) or not isinstance(
+            value, (int, float, np.integer, np.floating)
+        ):
+            raise ValueError("carrier_hz y modulation_hz deben ser > 0")
+    try:
+        fc = float(carrier_hz)
+        fm = float(modulation_hz)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("carrier_hz y modulation_hz deben ser > 0") from exc
     if not (np.isfinite(fc) and np.isfinite(fm)) or fc <= 0.0 or fm <= 0.0:
         raise ValueError("carrier_hz y modulation_hz deben ser > 0")
-    if not isinstance(n_sidebands, (int, np.integer)) or int(n_sidebands) < 1:
+    if isinstance(n_sidebands, (bool, np.bool_)) or not isinstance(n_sidebands, (int, np.integer)) or int(n_sidebands) < 1:
         raise ValueError("n_sidebands debe ser un entero >= 1")
     nyquist = spectrum.sample_rate_hz / 2.0
     if fc > nyquist:

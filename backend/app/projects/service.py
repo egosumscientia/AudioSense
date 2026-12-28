@@ -94,8 +94,6 @@ def validate_capture_scope(scope: Any) -> Optional[dict]:
     devices = scope.get("devices")
     if not isinstance(devices, dict) or not devices:
         raise ProjectValidationError("asignacion dispositivo-activo invalida")
-    if len(set(devices.values())) != len(devices):
-        raise ProjectValidationError("asignacion dispositivo-activo no univoca")
     if not isinstance(scope.get("company"), str) or not COMPANY_RE.fullmatch(scope["company"]):
         raise ProjectValidationError("codigo de empresa invalido")
     for device, asset in devices.items():
@@ -103,6 +101,8 @@ def validate_capture_scope(scope: Any) -> Optional[dict]:
             raise ProjectValidationError("codigo de dispositivo invalido")
         if not isinstance(asset, str) or not COMPANY_RE.fullmatch(asset):
             raise ProjectValidationError("codigo de activo de captura invalido")
+    if len(set(devices.values())) != len(devices):
+        raise ProjectValidationError("asignacion dispositivo-activo no univoca")
     return {
         "company": scope["company"],
         "provenance": scope["provenance"],
@@ -124,18 +124,33 @@ def _text(value: Any, *, field: str, max_len: int, required: bool = False, defau
 
 
 def _finite(value: Any, *, field: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ProjectValidationError(f"{field} debe ser numerico")
     try:
         number = float(value)
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, OverflowError) as exc:
         raise ProjectValidationError(f"{field} debe ser numerico") from exc
     if not math.isfinite(number):
         raise ProjectValidationError(f"{field} debe ser finito")
     return number
 
 
+ASSET_FIELDS = {
+    "asset_id", "name", "family", "zone", "x", "y", "width", "height",
+    "description",
+}
+SENSOR_FIELDS = {
+    "sensor_id", "asset_id", "kind", "sample_rate_hz", "channels",
+    "bandwidth_hz", "calibration_status", "provenance",
+}
+
+
 def validate_asset(item: Any, *, project_id: str = "") -> Dict[str, Any]:
     if not isinstance(item, dict):
         raise ProjectValidationError("activo invalido")
+    extra = set(item) - ASSET_FIELDS
+    if extra:
+        raise ProjectValidationError(f"campos no permitidos en activo: {', '.join(sorted(map(str, extra)))}")
     asset_id = _text(item.get("asset_id"), field="asset_id", max_len=64, required=True)
     if not ID_RE.fullmatch(asset_id):
         raise ProjectValidationError("asset_id invalido")
@@ -168,6 +183,9 @@ def validate_asset(item: Any, *, project_id: str = "") -> Dict[str, Any]:
 def validate_sensor(item: Any, *, asset_ids: Iterable[str], project_id: str = "") -> Dict[str, Any]:
     if not isinstance(item, dict):
         raise ProjectValidationError("sensor invalido")
+    extra = set(item) - SENSOR_FIELDS
+    if extra:
+        raise ProjectValidationError(f"campos no permitidos en sensor: {', '.join(sorted(map(str, extra)))}")
     sensor_id = _text(item.get("sensor_id"), field="sensor_id", max_len=96, required=True)
     if not SENSOR_ID_RE.fullmatch(sensor_id):
         raise ProjectValidationError("sensor_id invalido")
@@ -179,6 +197,8 @@ def validate_sensor(item: Any, *, asset_ids: Iterable[str], project_id: str = ""
     bandwidth = _finite(item.get("bandwidth_hz", sample_rate / 2.0), field="bandwidth_hz")
     if sample_rate <= 0 or bandwidth <= 0:
         raise ProjectValidationError("frecuencias del sensor invalidas")
+    if bandwidth > sample_rate / 2.0:
+        raise ProjectValidationError("bandwidth_hz supera Nyquist (sample_rate_hz/2)")
     channels_value = item.get("channels", 1)
     if isinstance(channels_value, bool) or not isinstance(channels_value, int) or channels_value < 1 or channels_value > 1024:
         raise ProjectValidationError("channels invalido")
@@ -409,10 +429,18 @@ def create_project(engine, user: Optional[dict], payload: Dict[str, Any]) -> Dic
         raise ProjectValidationError("capture_scope solo se admite en entorno physical_acquisition")
     uid = int(user["user_id"])
     now = now_iso()
+    assets = payload.get("assets")
+    sensors = payload.get("sensors")
+    if assets is None:
+        assets = []
+    if sensors is None:
+        sensors = []
+    if not isinstance(assets, list):
+        raise ProjectValidationError("assets debe ser una lista")
+    if not isinstance(sensors, list):
+        raise ProjectValidationError("sensors debe ser una lista")
     with engine.begin() as conn:
         project_id = _new_project_id(conn)
-        assets = payload.get("assets") or []
-        sensors = payload.get("sensors") or []
         validated_assets = [validate_asset(item, project_id=project_id) for item in assets]
         asset_ids = [item["asset_id"] for item in validated_assets]
         if len(set(asset_ids)) != len(asset_ids):
@@ -660,8 +688,13 @@ def duplicate_project(engine, user: Optional[dict], project_id: str, payload: Op
     with engine.begin() as conn:
         source, _role = require_project_access(conn, user, project_id)
         project_id_new = _new_project_id(conn)
+        raw_name = (
+            payload["name"]
+            if "name" in payload and payload["name"] is not None
+            else f"{source['name']} (copia)"[:200]
+        )
         name = _text(
-            payload.get("name") or f"{source['name']} (copia)"[:200],
+            raw_name,
             field="name", max_len=200, required=True,
         )
         conn.execute(insert(projects_table).values(
@@ -770,7 +803,7 @@ def assign_legacy_project(
     require_global(user, "admin")
     if role not in PROJECT_ROLES:
         raise ProjectValidationError("rol de proyecto invalido")
-    if isinstance(target_user_id, bool) or not isinstance(target_user_id, int) or target_user_id < 1:
+    if isinstance(target_user_id, bool) or not isinstance(target_user_id, int) or not 1 <= target_user_id <= 2**31 - 1:
         raise ProjectValidationError("user_id invalido")
     admin_id = int(user["user_id"])
     now = now_iso()
@@ -851,7 +884,7 @@ def set_member(engine, user: Optional[dict], project_id: str, target_user_id: in
     require_global(user, "write")
     if role not in PROJECT_ROLES:
         raise ProjectValidationError("rol de proyecto invalido")
-    if isinstance(target_user_id, bool) or not isinstance(target_user_id, int) or target_user_id < 1:
+    if isinstance(target_user_id, bool) or not isinstance(target_user_id, int) or not 1 <= target_user_id <= 2**31 - 1:
         raise ProjectValidationError("user_id invalido")
     now = now_iso()
     with engine.begin() as conn:
@@ -885,6 +918,8 @@ def set_member(engine, user: Optional[dict], project_id: str, target_user_id: in
 
 def remove_member(engine, user: Optional[dict], project_id: str, target_user_id: int) -> Dict[str, Any]:
     require_global(user, "write")
+    if isinstance(target_user_id, bool) or not isinstance(target_user_id, int) or not 1 <= target_user_id <= 2**31 - 1:
+        raise ProjectValidationError("user_id invalido")
     with engine.begin() as conn:
         require_project_access(conn, user, project_id, admin=True)
         existing = conn.execute(

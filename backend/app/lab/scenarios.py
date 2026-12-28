@@ -25,13 +25,13 @@ class ScenarioSpec:
     def __post_init__(self):
         if not self.scenario_id or not self.description:
             raise ValueError("scenario_id y description son obligatorios")
-        if int(self.seed) < 0:
+        if isinstance(self.seed, bool) or not isinstance(self.seed, (int, np.integer)) or int(self.seed) < 0:
             raise ValueError("seed debe ser >= 0")
-        if not np.isfinite(self.sample_rate_hz) or self.sample_rate_hz <= 0:
+        if isinstance(self.sample_rate_hz, bool) or not isinstance(self.sample_rate_hz, (int, float)) or not np.isfinite(self.sample_rate_hz) or self.sample_rate_hz <= 0:
             raise ValueError("sample_rate_hz debe ser > 0")
-        if not np.isfinite(self.duration_s) or self.duration_s <= 0:
+        if isinstance(self.duration_s, bool) or not isinstance(self.duration_s, (int, float)) or not np.isfinite(self.duration_s) or self.duration_s <= 0:
             raise ValueError("duration_s debe ser > 0")
-        if int(self.channels) < 1:
+        if isinstance(self.channels, bool) or not isinstance(self.channels, (int, np.integer)) or int(self.channels) < 1:
             raise ValueError("channels debe ser >= 1")
         if float(self.sensor.sample_rate_hz) != float(self.sample_rate_hz):
             raise ValueError("sensor y escenario deben compartir sample_rate_hz")

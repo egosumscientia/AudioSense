@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import math
 import os
 import re
 import secrets
@@ -17,12 +18,14 @@ import stat
 import tempfile
 import uuid
 import zipfile
+import zlib
 from typing import Any, Dict, Iterable, Iterator, List, Optional, Tuple
 
+import numpy as np
 from sqlalchemy import delete, insert, select
 from sqlalchemy.exc import IntegrityError
 
-from app.industrial.domain import PROVENANCES
+from app.industrial.domain import INDICATOR_SPECS, PROVENANCES
 from app.industrial.repository import (
     assets_table,
     captures,
@@ -76,6 +79,19 @@ CAPTURE_KEYS = {
     "pcm_sha256", "pcm_size", "pending",
 }
 REQUIRED_FILES = ("project.json", "readings.jsonl", "reports.jsonl", "captures.jsonl")
+REPORT_REQUIRED_KEYS = {
+    "schema_version", "platform_version", "data_version", "report_type",
+    "title", "author", "scope", "provenance", "units", "metrics",
+    "comparisons", "alarms", "sample_sufficiency", "evidence", "signals",
+    "limitations", "scientific_sources", "model_version", "result_type",
+    "not_a_diagnosis", "claim", "report_id", "created_at",
+    "content_sha256", "reproducible_sha256", "reproducibility",
+}
+INT32_MAX = 2**31 - 1
+ZIP_READ_ERRORS = (
+    zipfile.BadZipFile, zlib.error, OSError, EOFError, RuntimeError,
+    NotImplementedError, ValueError,
+)
 
 
 class AusFormatError(ValueError):
@@ -132,6 +148,99 @@ def _check_finite(value: Any, *, label: str) -> None:
     elif isinstance(value, float):
         if value != value or value in (float("inf"), float("-inf")):
             raise AusFormatError(f"numero no finito en {label}")
+
+
+def _finite_number(value: Any, *, label: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise AusFormatError(f"numero invalido en {label}")
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise AusFormatError(f"numero invalido en {label}") from exc
+    if not math.isfinite(number):
+        raise AusFormatError(f"numero no finito en {label}")
+    return number
+
+
+def _validate_indicators(value: Any, *, label: str, nyquist_hz: float) -> None:
+    if not isinstance(value, dict) or not value:
+        raise AusFormatError(f"indicadores invalidos en {label}")
+    for key, raw in value.items():
+        if not isinstance(key, str) or key not in INDICATOR_SPECS:
+            raise AusFormatError(f"indicador no declarado en {label}: {key!r}")
+        number = _finite_number(raw, label=f"{label}.indicators.{key}")
+        if key in {"rms_amplitude", "peak_amplitude", "crest_factor",
+                   "dominant_hz", "centroid_hz", "envelope_cv"} and number < 0.0:
+            raise AusFormatError(f"indicador fuera de dominio en {label}: {key}")
+        if key in {"flatness", "zero_crossing_rate"} or key.startswith("band_rel_"):
+            if not 0.0 <= number <= 1.0:
+                raise AusFormatError(f"indicador fuera de dominio en {label}: {key}")
+        if key in {"dominant_hz", "centroid_hz"}:
+            if nyquist_hz <= 0.0 or number > nyquist_hz + 1e-9 * max(1.0, nyquist_hz):
+                raise AusFormatError(f"frecuencia espectral supera Nyquist en {label}: {key}")
+
+
+def _validate_capture_header(header: Any, *, label: str) -> Dict[str, Any]:
+    if not isinstance(header, dict):
+        raise AusFormatError(f"cabecera de captura invalida en {label}")
+    if header.get("capture") is not True:
+        raise AusFormatError(f"cabecera de captura invalida en {label}")
+    samples = header.get("samples")
+    if type(samples) is not int or samples <= 0:
+        raise AusFormatError(f"muestras de captura invalidas en {label}")
+    rate = _finite_number(header.get("sample_rate_hz"), label=f"{label}.sample_rate_hz")
+    if rate <= 0.0:
+        raise AusFormatError(f"frecuencia de muestreo invalida en {label}")
+    session_key = header.get("session_key")
+    if not isinstance(session_key, str) or not session_key or len(session_key) > 64:
+        raise AusFormatError(f"session_key invalido en {label}")
+    return {"samples": samples, "sample_rate_hz": rate, "session_key": session_key}
+
+
+def _validate_report_structure(payload: Dict[str, Any], *, rid: str) -> None:
+    missing = REPORT_REQUIRED_KEYS - set(payload)
+    if missing:
+        raise AusFormatError(
+            f"informe {rid} incompleto: faltan {', '.join(sorted(missing))}"
+        )
+    scope = payload.get("scope")
+    if not isinstance(scope, dict) or not isinstance(scope.get("asset_ids"), list) \
+            or not isinstance(scope.get("conditions"), list) \
+            or not isinstance(scope.get("metrics"), list) \
+            or not isinstance(scope.get("sensors"), list):
+        raise AusFormatError(f"alcance invalido en informe {rid}")
+    evidence = payload.get("evidence")
+    if not isinstance(evidence, dict) or not isinstance(evidence.get("reading_ids"), list) \
+            or not isinstance(evidence.get("signal_sha256_digest"), str):
+        raise AusFormatError(f"evidencia invalida en informe {rid}")
+    signals = payload.get("signals")
+    if not isinstance(signals, list):
+        raise AusFormatError(f"senales invalidas en informe {rid}")
+    for item in signals:
+        if not isinstance(item, dict):
+            raise AusFormatError(f"senal invalida en informe {rid}")
+        waveform = item.get("waveform")
+        spectrum = item.get("spectrum")
+        if not isinstance(waveform, dict) or not isinstance(spectrum, dict):
+            raise AusFormatError(f"senal incompleta en informe {rid}")
+        for block, field in ((waveform, "amplitude"), (spectrum, "amplitude")):
+            values = block.get(field)
+            if not isinstance(values, list):
+                raise AusFormatError(f"serie invalida en informe {rid}")
+            for number in values:
+                _finite_number(number, label=f"informe {rid}.signal.{field}")
+        peak = spectrum.get("peak_hz")
+        if peak is not None:
+            _finite_number(peak, label=f"informe {rid}.signal.peak_hz")
+    try:
+        from app.industrial.export import report_to_csv
+        from app.industrial.reports import report_text_lines
+        report_to_csv(payload)
+        report_text_lines(payload)
+    except AusFormatError:
+        raise
+    except Exception as exc:
+        raise AusFormatError(f"estructura de informe invalida en {rid}") from exc
 
 
 def _contains_sensitive(value: Any) -> Optional[str]:
@@ -442,8 +551,13 @@ def export_project_aus(engine, user: Optional[dict], project_id: str):
 def _read_zip_entry(zf: zipfile.ZipFile, info: zipfile.ZipInfo, *, limit: int) -> bytes:
     if info.file_size > limit:
         raise AusFormatError("entrada demasiado grande en el archivo .aus")
-    with zf.open(info) as stream:
-        data = stream.read(limit + 1)
+    try:
+        with zf.open(info) as stream:
+            data = stream.read(limit + 1)
+    except AusFormatError:
+        raise
+    except ZIP_READ_ERRORS as exc:
+        raise AusFormatError(f"entrada corrupta o ilegible en el archivo .aus: {info.filename}") from exc
     if len(data) != info.file_size or len(data) > limit:
         raise AusFormatError("tamano inconsistente en entrada del archivo .aus")
     return data
@@ -454,15 +568,20 @@ def _verify_entry(zf: zipfile.ZipFile, info: zipfile.ZipInfo, expected_sha: str,
         raise AusFormatError(f"tamano inconsistente en {info.filename}")
     digest = hashlib.sha256()
     total = 0
-    with zf.open(info) as stream:
-        while True:
-            chunk = stream.read(65536)
-            if not chunk:
-                break
-            total += len(chunk)
-            if total > expected_size or total > limit:
-                raise AusFormatError(f"tamano excedido en {info.filename}")
-            digest.update(chunk)
+    try:
+        with zf.open(info) as stream:
+            while True:
+                chunk = stream.read(65536)
+                if not chunk:
+                    break
+                total += len(chunk)
+                if total > expected_size or total > limit:
+                    raise AusFormatError(f"tamano excedido en {info.filename}")
+                digest.update(chunk)
+    except AusFormatError:
+        raise
+    except ZIP_READ_ERRORS as exc:
+        raise AusFormatError(f"entrada corrupta o ilegible en {info.filename}") from exc
     if total != expected_size:
         raise AusFormatError(f"entrada incompleta: {info.filename}")
     if digest.hexdigest() != expected_sha:
@@ -471,42 +590,51 @@ def _verify_entry(zf: zipfile.ZipFile, info: zipfile.ZipInfo, expected_sha: str,
 
 def _iter_jsonl(zf: zipfile.ZipFile, info: zipfile.ZipInfo, *, label: str) -> Iterator[Dict[str, Any]]:
     count = 0
-    with zf.open(info) as stream:
-        buffer = b""
-        while True:
-            chunk = stream.read(65536)
-            if not chunk:
-                break
-            buffer += chunk
-            if len(buffer) > MAX_LINE_BYTES and b"\n" not in buffer:
-                raise AusFormatError(f"linea demasiado grande en {label}")
-            while b"\n" in buffer:
-                line, buffer = buffer.split(b"\n", 1)
-                if not line.strip():
-                    continue
-                if len(line) > MAX_LINE_BYTES:
+    try:
+        with zf.open(info) as stream:
+            buffer = b""
+            while True:
+                chunk = stream.read(65536)
+                if not chunk:
+                    break
+                buffer += chunk
+                if len(buffer) > MAX_LINE_BYTES and b"\n" not in buffer:
+                    raise AusFormatError(f"linea demasiado grande en {label}")
+                while b"\n" in buffer:
+                    line, buffer = buffer.split(b"\n", 1)
+                    if not line.strip():
+                        continue
+                    if len(line) > MAX_LINE_BYTES:
+                        raise AusFormatError(f"linea demasiado grande en {label}")
+                    count += 1
+                    if count > _max_records():
+                        raise AusFormatError(f"demasiados registros en {label}")
+                    try:
+                        text = line.decode("utf-8")
+                    except UnicodeDecodeError as exc:
+                        raise AusFormatError(f"UTF-8 invalido en {label}") from exc
+                    item = _parse_json(text, label=label)
+                    if not isinstance(item, dict):
+                        raise AusFormatError(f"registro no objeto en {label}")
+                    yield item
+            if buffer.strip():
+                if len(buffer) > MAX_LINE_BYTES:
                     raise AusFormatError(f"linea demasiado grande en {label}")
                 count += 1
                 if count > _max_records():
                     raise AusFormatError(f"demasiados registros en {label}")
                 try:
-                    text = line.decode("utf-8")
+                    text = buffer.decode("utf-8")
                 except UnicodeDecodeError as exc:
                     raise AusFormatError(f"UTF-8 invalido en {label}") from exc
                 item = _parse_json(text, label=label)
                 if not isinstance(item, dict):
                     raise AusFormatError(f"registro no objeto en {label}")
                 yield item
-        if buffer.strip():
-            if len(buffer) > MAX_LINE_BYTES:
-                raise AusFormatError(f"linea demasiado grande en {label}")
-            count += 1
-            if count > _max_records():
-                raise AusFormatError(f"demasiados registros en {label}")
-            item = _parse_json(buffer.decode("utf-8"), label=label)
-            if not isinstance(item, dict):
-                raise AusFormatError(f"registro no objeto en {label}")
-            yield item
+    except AusFormatError:
+        raise
+    except ZIP_READ_ERRORS as exc:
+        raise AusFormatError(f"entrada corrupta o ilegible en {label}") from exc
 
 
 def _validate_archive(zf: zipfile.ZipFile) -> Dict[str, Any]:
@@ -548,9 +676,15 @@ def _validate_archive(zf: zipfile.ZipFile) -> Dict[str, Any]:
     extra_manifest = set(manifest) - MANIFEST_KEYS
     if extra_manifest:
         raise AusFormatError("manifiesto con campos no permitidos")
+    missing_manifest = MANIFEST_KEYS - set(manifest)
+    if missing_manifest:
+        raise AusFormatError(
+            "manifiesto incompleto: faltan " + ", ".join(sorted(missing_manifest))
+        )
     if manifest.get("format_id") != FORMAT_ID:
         raise AusFormatError("formato no reconocido (format_id incompatible)")
-    if manifest.get("format_version") != FORMAT_VERSION:
+    version = manifest.get("format_version")
+    if type(version) is not int or version != FORMAT_VERSION:
         raise AusFormatError(
             f"version de formato incompatible: {manifest.get('format_version')!r}"
         )
@@ -619,9 +753,6 @@ def _validate_contents(zf: zipfile.ZipFile, archive: Dict[str, Any]) -> Dict[str
     manifest = archive["manifest"]
     files = archive["files"]
     infos = archive["info_by_name"]
-    manifest = archive["manifest"]
-    files = archive["files"]
-    infos = archive["info_by_name"]
 
     project_doc = _parse_json(
         _read_zip_entry(zf, infos["project.json"], limit=4 * 1024 * 1024).decode("utf-8"),
@@ -632,7 +763,8 @@ def _validate_contents(zf: zipfile.ZipFile, archive: Dict[str, Any]) -> Dict[str
     extra = set(project_doc) - PROJECT_JSON_KEYS
     if extra:
         raise AusFormatError(f"project.json con campos no permitidos: {', '.join(sorted(extra))}")
-    if project_doc.get("format_version") != FORMAT_VERSION:
+    project_version = project_doc.get("format_version")
+    if type(project_version) is not int or project_version != FORMAT_VERSION:
         raise AusFormatError("project.json con version incompatible")
     missing = PROJECT_JSON_KEYS - set(project_doc)
     if missing:
@@ -647,24 +779,32 @@ def _validate_contents(zf: zipfile.ZipFile, archive: Dict[str, Any]) -> Dict[str
         "environment": project_doc["environment"],
         "capture_scope": project_doc["capture_scope"],
     }
-    metadata_clean = service.validate_project_metadata(meta_payload)
+    try:
+        metadata_clean = service.validate_project_metadata(meta_payload)
+        raw_assets = project_doc["assets"]
+        raw_sensors = project_doc["sensors"]
+        if not isinstance(raw_assets, list) or not isinstance(raw_sensors, list):
+            raise AusFormatError("assets y sensors deben ser listas")
+        validated_assets = [service.validate_asset(item) for item in raw_assets]
+        asset_ids = [item["asset_id"] for item in validated_assets]
+        if len(set(asset_ids)) != len(asset_ids):
+            raise AusFormatError("asset_id duplicado en project.json")
+        validated_sensors = [
+            service.validate_sensor(item, asset_ids=asset_ids) for item in raw_sensors
+        ]
+    except service.ProjectValidationError as exc:
+        raise AusFormatError(str(exc)) from exc
     if metadata_clean.get("capture_scope") is not None and metadata_clean["environment"] != "physical_acquisition":
         raise AusFormatError("capture_scope solo se admite en entorno physical_acquisition")
-    raw_assets = project_doc["assets"]
-    raw_sensors = project_doc["sensors"]
-    if not isinstance(raw_assets, list) or not isinstance(raw_sensors, list):
-        raise AusFormatError("assets y sensors deben ser listas")
-    validated_assets = [service.validate_asset(item) for item in raw_assets]
-    asset_ids = [item["asset_id"] for item in validated_assets]
-    if len(set(asset_ids)) != len(asset_ids):
-        raise AusFormatError("asset_id duplicado en project.json")
-    validated_sensors = [
-        service.validate_sensor(item, asset_ids=asset_ids) for item in raw_sensors
-    ]
     sensor_ids = [item["sensor_id"] for item in validated_sensors]
     if len(set(sensor_ids)) != len(sensor_ids):
         raise AusFormatError("sensor_id duplicado en project.json")
     sensor_owner = {item["sensor_id"]: item["asset_id"] for item in validated_sensors}
+    sensor_nyquist = {
+        item["sensor_id"]: float(item["sample_rate_hz"]) / 2.0
+        for item in validated_sensors
+    }
+    asset_id_set = set(asset_ids)
 
     # Validacion de lecturas
     readings_seen: Dict[str, Dict[str, Any]] = {}
@@ -676,21 +816,28 @@ def _validate_contents(zf: zipfile.ZipFile, archive: Dict[str, Any]) -> Dict[str
             raise AusFormatError("reading_id invalido")
         if rid in readings_seen:
             raise AusFormatError(f"reading_id duplicado: {rid}")
-        if rec["asset_id"] not in set(asset_ids):
+        asset_ref = rec["asset_id"]
+        sensor_ref = rec["sensor_id"]
+        if not isinstance(asset_ref, str) or asset_ref not in asset_id_set:
             raise AusFormatError(f"lectura {rid} referencia activo inexistente")
-        if rec["sensor_id"] not in sensor_owner:
+        if not isinstance(sensor_ref, str) or sensor_ref not in sensor_owner:
             raise AusFormatError(f"lectura {rid} referencia sensor inexistente")
-        if sensor_owner[rec["sensor_id"]] != rec["asset_id"]:
+        if sensor_owner[sensor_ref] != asset_ref:
             raise AusFormatError(f"lectura {rid} con sensor ajeno al activo")
         try:
             parse_timestamp(rec["recorded_at"])
-        except ValueError as exc:
+        except (TypeError, ValueError) as exc:
             raise AusFormatError(f"fecha invalida en lectura {rid}") from exc
-        if not isinstance(rec["condition"], str) or not rec["condition"]:
+        if (
+            not isinstance(rec["condition"], str)
+            or not rec["condition"]
+            or len(rec["condition"]) > 32
+        ):
             raise AusFormatError(f"condicion invalida en lectura {rid}")
         if rec["provenance"] not in PROVENANCES:
             raise AusFormatError(f"procedencia invalida en lectura {rid}")
-        if isinstance(rec["signal_seed"], bool) or not isinstance(rec["signal_seed"], int):
+        seed = rec["signal_seed"]
+        if type(seed) is not int or seed < 0 or seed > INT32_MAX:
             raise AusFormatError(f"semilla invalida en lectura {rid}")
         if not isinstance(rec["signal_sha256"], str) or not SHA_RE.fullmatch(rec["signal_sha256"]):
             raise AusFormatError(f"SHA-256 de senal invalido en lectura {rid}")
@@ -700,6 +847,10 @@ def _validate_contents(zf: zipfile.ZipFile, archive: Dict[str, Any]) -> Dict[str
             _check_finite(rec[field], label=f"lectura {rid}.{field}")
             if _contains_sensitive(rec[field]):
                 raise AusFormatError(f"campos sensibles no permitidos en lectura {rid}")
+        _validate_indicators(
+            rec["indicators"], label=f"lectura {rid}",
+            nyquist_hz=sensor_nyquist.get(sensor_ref, 0.0),
+        )
         if rec.get("signal_mode") not in SIGNAL_MODES:
             raise AusFormatError(f"signal_mode invalido en lectura {rid}")
         readings_seen[rid] = rec
@@ -714,18 +865,32 @@ def _validate_contents(zf: zipfile.ZipFile, archive: Dict[str, Any]) -> Dict[str
         if set(cap) != CAPTURE_KEYS:
             raise AusFormatError("captura con campos no permitidos o faltantes")
         rid = cap["reading_id"]
-        if rid not in readings_seen:
+        if not isinstance(rid, str) or rid not in readings_seen:
             raise AusFormatError(f"captura referencia lectura inexistente: {rid}")
         if rid in capture_ids:
             raise AusFormatError(f"captura duplicada para lectura {rid}")
         if not isinstance(cap["session_key"], str) or not cap["session_key"] or len(cap["session_key"]) > 64:
             raise AusFormatError(f"session_key invalido en captura {rid}")
-        if isinstance(cap["sequence"], bool) or not isinstance(cap["sequence"], int) or cap["sequence"] < 0:
+        seq = cap["sequence"]
+        if type(seq) is not int or seq < 0 or seq > INT32_MAX:
             raise AusFormatError(f"secuencia invalida en captura {rid}")
         if not isinstance(cap["header"], dict) or _contains_sensitive(cap["header"]):
             raise AusFormatError(f"cabecera de captura invalida en {rid}")
+        cap_header = _validate_capture_header(cap["header"], label=f"captura {rid}")
+        if cap_header["session_key"] != cap["session_key"]:
+            raise AusFormatError(f"session_key incoherente en captura {rid}")
+        reading_meta = readings_seen[rid]["metadata"]
+        if not isinstance(reading_meta, dict) or _contains_sensitive(reading_meta):
+            raise AusFormatError(f"metadatos de captura invalidos en {rid}")
+        meta_header = _validate_capture_header(reading_meta, label=f"lectura {rid}")
+        if (
+            meta_header["samples"] != cap_header["samples"]
+            or meta_header["sample_rate_hz"] != cap_header["sample_rate_hz"]
+            or meta_header["session_key"] != cap_header["session_key"]
+        ):
+            raise AusFormatError(f"metadatos de captura incoherentes en {rid}")
         expected_path = f"signals/{rid}.pcm"
-        if cap["pcm_path"] != expected_path or expected_path not in files:
+        if not isinstance(cap["pcm_path"], str) or cap["pcm_path"] != expected_path or expected_path not in files:
             raise AusFormatError(f"ruta de senal invalida en captura {rid}")
         if cap["pcm_path"] in referenced_signal_paths:
             raise AusFormatError(f"senal duplicada: {cap['pcm_path']}")
@@ -737,8 +902,19 @@ def _validate_contents(zf: zipfile.ZipFile, archive: Dict[str, Any]) -> Dict[str
             raise AusFormatError(f"senal de captura no coincide con la lectura {rid}")
         if cap["pcm_size"] > _max_signal_bytes():
             raise AusFormatError(f"senal de captura demasiado grande: {rid}")
+        if cap["pcm_size"] != meta_header["samples"] * 8:
+            raise AusFormatError(f"tamano PCM incompatible con muestras en captura {rid}")
         if not isinstance(cap["pending"], bool):
             raise AusFormatError(f"estado pending invalido en captura {rid}")
+        try:
+            pcm_raw = _read_zip_entry(zf, infos[expected_path], limit=_max_signal_bytes())
+            pcm_values = np.frombuffer(pcm_raw, dtype="<f8")
+        except AusFormatError:
+            raise
+        except (TypeError, ValueError) as exc:
+            raise AusFormatError(f"PCM invalido en captura {rid}") from exc
+        if pcm_values.size != meta_header["samples"] or not np.all(np.isfinite(pcm_values)):
+            raise AusFormatError(f"PCM no finito o inconsistente en captura {rid}")
         capture_ids.add(rid)
         capture_entries.append(cap)
     manifest_signal_paths = {
@@ -776,19 +952,23 @@ def _validate_contents(zf: zipfile.ZipFile, archive: Dict[str, Any]) -> Dict[str
             raise AusFormatError(f"informe {rid} no serializable") from exc
         if not isinstance(payload.get("created_at"), str):
             raise AusFormatError(f"created_at invalido en informe {rid}")
-        scope = payload.get("scope")
-        if isinstance(scope, dict):
-            for aid in scope.get("asset_ids") or []:
-                if aid not in set(asset_ids):
-                    raise AusFormatError(f"informe {rid} referencia activo inexistente")
-            for sid in scope.get("sensors") or []:
-                if sid not in sensor_owner:
-                    raise AusFormatError(f"informe {rid} referencia sensor inexistente")
-        evidence = payload.get("evidence")
-        if isinstance(evidence, dict):
-            for reading_id in evidence.get("reading_ids") or []:
-                if reading_id not in readings_seen:
-                    raise AusFormatError(f"informe {rid} referencia lectura inexistente")
+        _validate_report_structure(payload, rid=rid)
+        scope = payload["scope"]
+        for aid in scope["asset_ids"]:
+            if not isinstance(aid, str):
+                raise AusFormatError(f"informe {rid} referencia activo invalida")
+            if aid not in asset_id_set:
+                raise AusFormatError(f"informe {rid} referencia activo inexistente")
+        for sid in scope["sensors"]:
+            if not isinstance(sid, str):
+                raise AusFormatError(f"informe {rid} referencia sensor invalida")
+            if sid not in sensor_owner:
+                raise AusFormatError(f"informe {rid} referencia sensor inexistente")
+        for reading_id in payload["evidence"]["reading_ids"]:
+            if not isinstance(reading_id, str):
+                raise AusFormatError(f"informe {rid} referencia lectura invalida")
+            if reading_id not in readings_seen:
+                raise AusFormatError(f"informe {rid} referencia lectura inexistente")
         report_ids.add(rid)
         report_hashes.add(sha)
         reports_seen.append(payload)
@@ -798,6 +978,8 @@ def _validate_contents(zf: zipfile.ZipFile, archive: Dict[str, Any]) -> Dict[str
     if not isinstance(counts, dict) or set(counts) != {
         "assets", "sensors", "readings", "reports", "captures",
     }:
+        raise AusFormatError("conteos del manifiesto invalidos")
+    if any(type(value) is not int or value < 0 for value in counts.values()):
         raise AusFormatError("conteos del manifiesto invalidos")
     expected_counts = {
         "assets": len(validated_assets),
@@ -813,6 +995,8 @@ def _validate_contents(zf: zipfile.ZipFile, archive: Dict[str, Any]) -> Dict[str
         "capture_pcm", "synthetic_reconstructible",
         "excluded_external", "excluded_unavailable",
     }:
+        raise AusFormatError("resumen de senales del manifiesto invalido")
+    if any(type(value) is not int or value < 0 for value in signal_manifest.values()):
         raise AusFormatError("resumen de senales del manifiesto invalido")
     computed_signals = {
         "capture_pcm": 0,

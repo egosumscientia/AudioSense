@@ -424,6 +424,8 @@ class SecurityService:
             return True
 
     def change_password(self, user_id: int, new_password: str) -> None:
+        if isinstance(user_id, bool) or not isinstance(user_id, int) or not 1 <= user_id <= 2**31 - 1:
+            raise SecurityValidationError("usuario no encontrado")
         if len(str(new_password)) < MIN_PASSWORD_LENGTH:
             raise SecurityValidationError("password demasiado corto")
         with Session(self.engine) as session, session.begin():
@@ -448,6 +450,8 @@ class SecurityService:
         self, user_id: int, *, role_name: Optional[str] = None,
         is_active: Optional[bool] = None,
     ) -> Dict[str, Any]:
+        if isinstance(user_id, bool) or not isinstance(user_id, int) or not 1 <= user_id <= 2**31 - 1:
+            raise SecurityValidationError("usuario no encontrado")
         with Session(self.engine) as session, session.begin():
             user = session.execute(
                 select(auth_users).where(auth_users.c.id == int(user_id))

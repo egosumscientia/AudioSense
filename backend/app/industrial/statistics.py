@@ -24,7 +24,16 @@ MIN_SUFFICIENT_N = 3
 
 
 def _values(values: Iterable[float]) -> np.ndarray:
-    arr = np.asarray([float(v) for v in values], dtype=float)
+    converted = []
+    for v in values:
+        if isinstance(v, bool) or not isinstance(v, (int, float)):
+            raise ValueError("la muestra contiene valores no numericos")
+        try:
+            number = float(v)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError("la muestra contiene valores no numericos") from exc
+        converted.append(number)
+    arr = np.asarray(converted, dtype=float)
     if arr.size == 0:
         raise ValueError("la muestra no puede estar vacia")
     if not np.all(np.isfinite(arr)):
@@ -36,8 +45,15 @@ def confidence_interval(
     values: Iterable[float], *, confidence: float = CONFIDENCE
 ) -> Dict[str, Any]:
     """Media, desviacion muestral, error estandar e intervalo t."""
-    if not 0.0 < float(confidence) < 1.0:
+    if isinstance(confidence, bool) or not isinstance(confidence, (int, float)):
         raise ValueError("confidence debe estar en (0, 1)")
+    try:
+        conf = float(confidence)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("confidence debe estar en (0, 1)") from exc
+    if not math.isfinite(conf) or not 0.0 < conf < 1.0:
+        raise ValueError("confidence debe estar en (0, 1)")
+    confidence = conf
     arr = _values(values)
     n = int(arr.size)
     mean = float(np.mean(arr))
@@ -94,7 +110,15 @@ def cohen_d(first: Iterable[float], second: Iterable[float]) -> Optional[float]:
 def effect_label(value: Optional[float]) -> Optional[str]:
     if value is None:
         return None
-    magnitude = abs(float(value))
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    try:
+        numeric = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if not math.isfinite(numeric):
+        return None
+    magnitude = abs(numeric)
     if magnitude < 0.2:
         return "insignificante"
     if magnitude < 0.5:
@@ -108,6 +132,15 @@ def welch_test(
     first: Iterable[float], second: Iterable[float], *, confidence: float = CONFIDENCE
 ) -> Dict[str, Any]:
     """Diferencia de medias (primera - segunda) con correccion de Welch."""
+    if isinstance(confidence, bool) or not isinstance(confidence, (int, float)):
+        raise ValueError("confidence debe estar en (0, 1)")
+    try:
+        conf = float(confidence)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("confidence debe estar en (0, 1)") from exc
+    if not math.isfinite(conf) or not 0.0 < conf < 1.0:
+        raise ValueError("confidence debe estar en (0, 1)")
+    confidence = conf
     a = _values(first)
     b = _values(second)
     if a.size < 2 or b.size < 2:
@@ -161,9 +194,11 @@ def welch_test(
 
 
 def finite_or_none(value: Any) -> Optional[float]:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
     try:
         result = float(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return None
     return result if math.isfinite(result) else None
 

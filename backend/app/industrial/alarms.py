@@ -52,7 +52,7 @@ def evaluate_reading(
     )
     active_rules = tuple(rules)
     values = {
-        rule.feature: float(indicators[rule.feature])
+        rule.feature: indicators[rule.feature]
         for rule in active_rules
         if rule.feature in indicators
     }

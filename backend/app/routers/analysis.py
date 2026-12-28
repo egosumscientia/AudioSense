@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 from datetime import datetime, timedelta
@@ -21,10 +21,15 @@ def read_measurements(
     Devuelve los datos reales de la tabla measurements para el dashboard.
     Obtiene los ùltimos registros y los reordena cronol¢gicamente.
     """
+    if skip > 2**63 - 1:
+        raise HTTPException(status_code=400, detail="skip fuera de rango")
     params = {"skip": skip, "limit": limit}
     where_clause = ""
     if minutes and minutes > 0:
-        since = datetime.utcnow() - timedelta(minutes=minutes)
+        try:
+            since = datetime.utcnow() - timedelta(minutes=minutes)
+        except (OverflowError, ValueError) as exc:
+            raise HTTPException(status_code=400, detail="minutes fuera de rango") from exc
         params["since"] = since
         where_clause = "WHERE timestamp >= :since"
 
@@ -67,7 +72,12 @@ def read_measurements(
     values_seen: list[float] = []
     for idx, row in enumerate(rows):
         # ``value`` es amplitud lineal (escala completa = 1.0) en la BD.
-        val = float(row.get("value") or 0.0)
+        try:
+            val = float(row.get("value") or 0.0)
+        except (TypeError, ValueError, OverflowError):
+            val = 0.0
+        if not math.isfinite(val) or val < 0.0:
+            val = 0.0
         values_seen.append(max(val, 1e-12))
 
         # Nivel en dBFS: conversion explicita, no una etiqueta "dB" sobre
@@ -226,13 +236,20 @@ def recent_anomalies(
     """
     model_bundle = model_loader.get_model()
 
-    params = {"minutes": minutes, "limit": limit or per_page, "offset": max(page - 1, 0) * per_page}
-    where_clause = "WHERE LOWER(status) LIKE 'anom%' AND timestamp >= (NOW() - (:minutes || ' minutes')::interval)"
+    try:
+        since = datetime.utcnow() - timedelta(minutes=minutes)
+    except (OverflowError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail="minutes fuera de rango") from exc
+    offset = max(page - 1, 0) * per_page
+    if offset > 2**63 - 1:
+        raise HTTPException(status_code=400, detail="page fuera de rango")
+    params = {"since": since, "limit": limit or per_page, "offset": offset}
+    where_clause = "WHERE LOWER(status) LIKE 'anom%' AND timestamp >= :since"
     limit_clause = "LIMIT :limit OFFSET :offset"
 
     total = db.execute(
         text(f"SELECT COUNT(*) FROM measurements {where_clause}"),
-        {"minutes": minutes},
+        {"since": since},
     ).scalar() or 0
 
     raw_rows = (

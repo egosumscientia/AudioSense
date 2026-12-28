@@ -37,19 +37,20 @@ class SourceSpec:
     def __post_init__(self):
         if not self.source_id or not self.family or not self.condition:
             raise ValueError("source_id, family y condition son obligatorios")
-        if not np.isfinite(self.fundamental_hz) or self.fundamental_hz <= 0:
+        if isinstance(self.fundamental_hz, bool) or not isinstance(self.fundamental_hz, (int, float)) or not np.isfinite(self.fundamental_hz) or self.fundamental_hz <= 0:
             raise ValueError("fundamental_hz debe ser > 0")
-        if not np.isfinite(self.amplitude) or self.amplitude < 0:
+        if isinstance(self.amplitude, bool) or not isinstance(self.amplitude, (int, float)) or not np.isfinite(self.amplitude) or self.amplitude < 0:
             raise ValueError("amplitude debe ser >= 0")
         for order, amplitude in self.harmonics:
-            if int(order) < 2 or not np.isfinite(amplitude) or amplitude < 0:
+            if isinstance(order, bool) or not isinstance(order, (int, np.integer)) or int(order) < 2 or isinstance(amplitude, bool) or not isinstance(amplitude, (int, float)) or not np.isfinite(amplitude) or amplitude < 0:
                 raise ValueError("armónicos deben tener orden >= 2 y amplitud >= 0")
         for name in (
             "modulation_hz", "modulation_depth", "noise_rms", "impulse_rate_hz",
             "impulse_amplitude", "resonance_hz", "resonance_decay",
             "resonance_amplitude", "frequency_shift_hz", "phase_rad",
         ):
-            if not np.isfinite(getattr(self, name)) or getattr(self, name) < 0:
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not np.isfinite(value) or value < 0:
                 raise ValueError(f"{name} debe ser finito y >= 0")
 
 
@@ -61,9 +62,16 @@ def render_source(
     seed: int = 42,
     channels: int = 1,
 ) -> Tuple[np.ndarray, Dict[str, Any]]:
-    sr = float(sample_rate_hz)
-    seconds = float(seconds)
-    if sr <= 0 or seconds <= 0 or int(channels) < 1:
+    if isinstance(sample_rate_hz, bool) or not isinstance(sample_rate_hz, (int, float)) or isinstance(seconds, bool) or not isinstance(seconds, (int, float)):
+        raise ValueError("sample_rate_hz, seconds y channels inválidos")
+    if isinstance(channels, bool) or not isinstance(channels, (int, np.integer)):
+        raise ValueError("sample_rate_hz, seconds y channels inválidos")
+    try:
+        sr = float(sample_rate_hz)
+        seconds = float(seconds)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("sample_rate_hz, seconds y channels inválidos") from exc
+    if not np.isfinite(sr) or not np.isfinite(seconds) or sr <= 0 or seconds <= 0 or int(channels) < 1:
         raise ValueError("sample_rate_hz, seconds y channels inválidos")
     effective_f0 = spec.fundamental_hz + spec.frequency_shift_hz
     if effective_f0 <= 0 or effective_f0 >= sr / 2.0:

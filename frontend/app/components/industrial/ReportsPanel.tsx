@@ -223,7 +223,18 @@ export default function ReportsPanel({ canWrite }: Props) {
     try {
       const payload = await getJson(`/v3/platform/reports/${encodeURIComponent(reportId)}`);
       if (!displayTracker.current.isCurrent(token)) return;
-      if (!payload?.report_id || !payload?.scope) {
+      if (
+        !payload?.report_id ||
+        !payload?.scope ||
+        typeof payload.scope !== "object" ||
+        !Array.isArray(payload.scope.asset_ids) ||
+        !Array.isArray(payload.scope.conditions) ||
+        !Array.isArray(payload.scope.metrics) ||
+        !Array.isArray(payload.scope.sensors) ||
+        !Array.isArray(payload.metrics) ||
+        !Array.isArray(payload.signals) ||
+        !Array.isArray(payload.limitations)
+      ) {
         throw new Error("Respuesta de informe incompleta.");
       }
       if (payload.report_id !== reportId) {

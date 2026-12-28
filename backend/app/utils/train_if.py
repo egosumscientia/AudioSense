@@ -45,11 +45,30 @@ def train_model(records: List[Dict], window_size: int, threshold_pct: float) -> 
     )
 
 
+def _finite_float(value, name: str) -> float:
+    if isinstance(value, bool):
+        raise ValueError(f"{name} debe ser numerico")
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{name} debe ser numerico") from exc
+    if number != number or number in (float("inf"), float("-inf")):
+        raise ValueError(f"{name} debe ser finito")
+    return number
+
+
 def train_and_save(window_size: int = DEFAULT_WINDOW_SIZE, threshold_pct: float = None) -> Dict:
-    pct = float(threshold_pct) if threshold_pct is not None else float(os.getenv("MODEL_THRESHOLD_PCT", "5"))
+    pct = (
+        _finite_float(threshold_pct, "threshold_pct")
+        if threshold_pct is not None
+        else _finite_float(os.getenv("MODEL_THRESHOLD_PCT", "5"), "threshold_pct")
+    )
     if not (0.0 < pct < 100.0):
         raise ValueError(f"threshold_pct debe estar en (0, 100) (recibido {pct})")
-    requested_window = int(window_size or DEFAULT_WINDOW_SIZE)
+    raw_window = DEFAULT_WINDOW_SIZE if window_size is None else window_size
+    if isinstance(raw_window, bool) or not isinstance(raw_window, int):
+        raise ValueError(f"window_size debe ser entero >= 1 (recibido {raw_window!r})")
+    requested_window = int(raw_window)
     if requested_window < 1:
         raise ValueError(f"window_size debe ser >= 1 (recibido {requested_window})")
 

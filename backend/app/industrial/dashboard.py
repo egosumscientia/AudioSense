@@ -95,6 +95,12 @@ def build_dashboard(
 ) -> Dict[str, Any]:
     if asset_id and repo.get_asset(asset_id) is None:
         raise LookupError(f"activo no encontrado: {asset_id}")
+    if sensor_id:
+        sensor = repo.get_sensor(sensor_id)
+        if sensor is None:
+            raise LookupError(f"sensor no encontrado: {sensor_id}")
+        if asset_id and sensor["asset_id"] != asset_id:
+            raise ValueError(f"el sensor {sensor_id} no pertenece al activo {asset_id}")
     assets = repo.assets()
     if asset_id:
         assets = [a for a in assets if a["asset_id"] == asset_id]
@@ -204,16 +210,35 @@ def build_signal(
             raise LookupError("no hay lecturas para el activo y sensor")
         reading = rows[0]
 
-    metadata = reading.get("metadata") or {}
+    metadata = reading.get("metadata")
+    if not isinstance(metadata, dict):
+        raise ValueError("metadatos de lectura invalidos")
     data_class = _data_class(reading)
     signal_path = metadata.get("signal_path")
     if metadata.get("capture"):
+        samples = metadata.get("samples")
+        if isinstance(samples, bool) or not isinstance(samples, int) or samples <= 0:
+            raise ValueError("metadatos de captura invalidados: muestras")
+        raw_rate = metadata.get("sample_rate_hz")
+        if isinstance(raw_rate, bool) or not isinstance(raw_rate, (int, float)):
+            raise ValueError("metadatos de captura invalidos: sample_rate_hz")
+        try:
+            rate = float(raw_rate)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError("metadatos de captura invalidos: sample_rate_hz") from exc
+        if not math.isfinite(rate) or rate <= 0.0:
+            raise ValueError("metadatos de captura invalidos: sample_rate_hz")
         pcm = repo.capture_pcm(reading["reading_id"])
         signal_sha256 = hashlib.sha256(pcm).hexdigest()
-        if signal_sha256 != reading["signal_sha256"] or len(pcm) != metadata["samples"] * 8:
+        if signal_sha256 != reading["signal_sha256"] or len(pcm) != samples * 8:
             raise RuntimeError("captura inconsistente")
-        signal = np.frombuffer(pcm, dtype="<f8")
-        sample_rate = float(metadata["sample_rate_hz"])
+        try:
+            signal = np.frombuffer(pcm, dtype="<f8")
+        except (TypeError, ValueError) as exc:
+            raise RuntimeError("captura inconsistente") from exc
+        if not np.all(np.isfinite(signal)):
+            raise RuntimeError("captura contiene valores no finitos")
+        sample_rate = rate
         reconstructed = False
     elif signal_path:
         path = _resolve_signal_path(str(signal_path))
@@ -230,17 +255,37 @@ def build_signal(
         signal = np.asarray(data[:, 0], dtype=float)
         sample_rate = float(sample_rate)
         expected_rate = metadata.get("sample_rate_hz")
-        if expected_rate is not None and abs(float(expected_rate) - sample_rate) > 1e-9:
-            raise RuntimeError("frecuencia de muestreo real no coincide con el registro")
+        if expected_rate is not None:
+            if isinstance(expected_rate, bool) or not isinstance(expected_rate, (int, float)):
+                raise ValueError("frecuencia de muestreo registrada invalida")
+            try:
+                expected_value = float(expected_rate)
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise ValueError("frecuencia de muestreo registrada invalida") from exc
+            if not math.isfinite(expected_value) or expected_value <= 0.0:
+                raise ValueError("frecuencia de muestreo registrada invalida")
+            if abs(expected_value - sample_rate) > 1e-9:
+                raise RuntimeError("frecuencia de muestreo real no coincide con el registro")
         signal_sha256 = digest
         reconstructed = False
     else:
-        scenario = fixtures.build_scenario(
-            reading["asset_id"],
-            reading["sensor_id"],
-            reading["condition"],
-            int(reading["signal_seed"]),
-        )
+        scenario_id = metadata.get("scenario_id")
+        if reading.get("provenance") != "synthetic" or not isinstance(scenario_id, str) or not scenario_id.strip():
+            raise LookupError(
+                "senal no disponible o excluida para esta lectura"
+            )
+        seed = reading.get("signal_seed")
+        if isinstance(seed, bool) or not isinstance(seed, int):
+            raise ValueError("semilla de senal invalida")
+        try:
+            scenario = fixtures.build_scenario(
+                reading["asset_id"],
+                reading["sensor_id"],
+                reading["condition"],
+                int(seed),
+            )
+        except (StopIteration, KeyError, ValueError, TypeError) as exc:
+            raise LookupError("senal sintetica no reconstruible para esta lectura") from exc
         if scenario.sha256 != reading["signal_sha256"]:
             raise RuntimeError("la senal reconstruida no coincide con el SHA-256 registrado")
         signal = np.asarray(scenario.data, dtype=float)[:, 0]

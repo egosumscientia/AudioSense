@@ -43,7 +43,16 @@ class FilterResult:
 
 def _normalize_cutoff(kind: str, cutoff, sr: float) -> Tuple[float, ...]:
     nyquist = sr / 2.0
-    raw = np.asarray(cutoff, dtype=float).ravel()
+    try:
+        raw_input = np.asarray(cutoff)
+    except Exception as exc:
+        raise ValueError("cortes invalidos") from exc
+    if raw_input.dtype.kind == "b":
+        raise ValueError("los cortes no admiten valores booleanos")
+    try:
+        raw = np.asarray(cutoff, dtype=float).ravel()
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("los cortes deben ser numeros finitos") from exc
     if kind in ("lowpass", "highpass"):
         if raw.size != 1:
             raise ValueError(f"{kind} requiere un unico corte en Hz")
@@ -75,7 +84,7 @@ def design_sos(
     if key not in FILTER_KINDS:
         raise ValueError(f"tipo de filtro no soportado: {kind!r}")
     sr = dsp.validate_sample_rate(sample_rate_hz)
-    if not isinstance(order, (int, np.integer)) or not (
+    if isinstance(order, (bool, np.bool_)) or not isinstance(order, (int, np.integer)) or not (
         MIN_ORDER <= int(order) <= MAX_ORDER
     ):
         raise ValueError(f"order debe ser entero en [{MIN_ORDER}, {MAX_ORDER}]")
@@ -103,8 +112,10 @@ def apply_filter(
 ) -> FilterResult:
     """Aplica el filtro a una senal 1D y devuelve muestras + metadatos."""
     arr = dsp.as_signal(y)
+    if not isinstance(zero_phase, (bool, np.bool_)):
+        raise ValueError("zero_phase debe ser booleano")
     sos = design_sos(kind, sample_rate_hz, cutoff_hz, order=order)
-    sr = float(sample_rate_hz)
+    sr = dsp.validate_sample_rate(sample_rate_hz)
     edges = _normalize_cutoff(str(kind).strip().lower(), cutoff_hz, sr)
     padlen = _default_padlen(sos)
     effective_zero_phase = bool(zero_phase) and arr.size > padlen
@@ -132,7 +143,7 @@ def frequency_response(
 ) -> dict:
     """Respuesta en frecuencia de un SOS, con magnitud lineal, dB y fase."""
     sr = dsp.validate_sample_rate(sample_rate_hz)
-    if not isinstance(worN, (int, np.integer)) or int(worN) < 2:
+    if isinstance(worN, (bool, np.bool_)) or not isinstance(worN, (int, np.integer)) or int(worN) < 2:
         raise ValueError("worN debe ser un entero >= 2")
     freqs, response = signal.sosfreqz(sos, worN=int(worN), fs=sr)
     magnitude = np.abs(response)
@@ -153,7 +164,17 @@ def response_at(
 ) -> dict:
     """Ganancia compleja en frecuencias concretas (Hz)."""
     sr = dsp.validate_sample_rate(sample_rate_hz)
-    freqs = np.asarray(list(frequencies_hz), dtype=float).ravel()
+    try:
+        raw_freqs = list(frequencies_hz)
+        if any(isinstance(v, (bool, np.bool_)) for v in raw_freqs):
+            raise ValueError("se requieren frecuencias finitas")
+        freqs = np.asarray(raw_freqs, dtype=float).ravel()
+    except ValueError as exc:
+        if "frecuencias finitas" in str(exc):
+            raise
+        raise ValueError("se requieren frecuencias finitas") from exc
+    except Exception as exc:
+        raise ValueError("se requieren frecuencias finitas") from exc
     if freqs.size == 0 or not np.all(np.isfinite(freqs)):
         raise ValueError("se requieren frecuencias finitas")
     if np.any(freqs < 0.0) or np.any(freqs > sr / 2.0):

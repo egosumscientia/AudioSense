@@ -263,7 +263,14 @@ export default function HistoryPanel({ initialAsset }: Props) {
         });
         return;
       }
-      if (!payload.waveform || !payload.spectrum) {
+      if (
+        !payload.waveform ||
+        !payload.spectrum ||
+        !Array.isArray(payload.waveform.times_s) ||
+        !Array.isArray(payload.waveform.amplitude) ||
+        !Array.isArray(payload.spectrum.freqs_hz) ||
+        !Array.isArray(payload.spectrum.amplitude)
+      ) {
         setDetail({ reading, status: "error", error: "Respuesta de señal incompleta." });
         return;
       }

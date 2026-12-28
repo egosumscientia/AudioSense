@@ -57,7 +57,32 @@ export function parseLocalDateTime(value: string | null | undefined): DateParse 
   if (!LOCAL_DATETIME.test(text)) {
     return { ok: false, error: "Fecha y hora no válida (use AAAA-MM-DDTHH:MM)." };
   }
-  const date = new Date(text);
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?$/.exec(text);
+  if (!match) {
+    return { ok: false, error: "Fecha y hora no válida." };
+  }
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const hour = Number(match[4]);
+  const minute = Number(match[5]);
+  const second = match[6] === undefined ? 0 : Number(match[6]);
+  const millis = match[7] === undefined ? 0 : Number(match[7].padEnd(3, "0"));
+  const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  const daysInMonth = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  if (
+    year < 1 ||
+    month < 1 ||
+    month > 12 ||
+    day < 1 ||
+    day > daysInMonth[month - 1] ||
+    hour > 23 ||
+    minute > 59 ||
+    second > 59
+  ) {
+    return { ok: false, error: "Fecha y hora no válida." };
+  }
+  const date = new Date(year, month - 1, day, hour, minute, second, millis);
   if (Number.isNaN(date.getTime())) {
     return { ok: false, error: "Fecha y hora no válida." };
   }
@@ -131,34 +156,40 @@ export function validateHistoryFilters(
   per_page: number;
 }> {
   const errors: Record<string, string> = {};
-  const assets = catalog?.assets || [];
-  const sensors = catalog?.sensors || [];
-  const conditions = catalog?.conditions || [];
-  if (draft.asset_id && !assets.some((item: any) => item.asset_id === draft.asset_id)) {
+  const source = (draft || {}) as HistoryDraft;
+  const assets = Array.isArray(catalog?.assets) ? catalog!.assets : [];
+  const sensors = Array.isArray(catalog?.sensors) ? catalog!.sensors : [];
+  const conditions = Array.isArray(catalog?.conditions) ? catalog!.conditions : [];
+  if (source.asset_id && !assets.some((item: any) => item && item.asset_id === source.asset_id)) {
     errors.asset_id = "El activo seleccionado no existe en el catálogo.";
   }
-  const sensor = draft.sensor_id
-    ? sensors.find((item: any) => item.sensor_id === draft.sensor_id)
+  const sensor = source.sensor_id
+    ? sensors.find((item: any) => item && item.sensor_id === source.sensor_id)
     : null;
-  if (draft.sensor_id && !sensor) {
+  if (source.sensor_id && !sensor) {
     errors.sensor_id = "El sensor seleccionado no existe en el catálogo.";
-  } else if (sensor && draft.asset_id && sensor.asset_id !== draft.asset_id) {
+  } else if (sensor && source.asset_id && sensor.asset_id !== source.asset_id) {
     errors.sensor_id = "El sensor no pertenece al activo seleccionado.";
   }
   if (
-    draft.condition &&
-    !conditions.some((item: any) => item.condition === draft.condition)
+    source.condition &&
+    !conditions.some((item: any) => item && item.condition === source.condition)
   ) {
     errors.condition = "La condición seleccionada no existe en el catálogo.";
   }
-  if (draft.provenance && !PROVENANCES.includes(draft.provenance)) {
+  if (source.provenance && !PROVENANCES.includes(source.provenance)) {
     errors.provenance = "Procedencia no válida.";
   }
-  const range = validateDateRange(draft.from, draft.to);
+  const range = validateDateRange(source.from, source.to);
   if (range.errors.from) errors.from = range.errors.from;
   if (range.errors.to) errors.to = range.errors.to;
   if (range.errors.range) errors.range = range.errors.range;
-  const perPage = Number(draft.per_page);
+  const rawPerPage: any = source.per_page;
+  const perPage =
+    typeof rawPerPage === "boolean" || rawPerPage === null || rawPerPage === undefined ||
+    (typeof rawPerPage === "string" && rawPerPage.trim() === "")
+      ? NaN
+      : Number(rawPerPage);
   if (!Number.isInteger(perPage) || perPage < 1 || perPage > 200) {
     errors.per_page = "Filas por página fuera de rango (1-200).";
   }
@@ -168,10 +199,10 @@ export function validateHistoryFilters(
     errors,
     normalized: ok
       ? {
-          asset_id: draft.asset_id || undefined,
-          sensor_id: draft.sensor_id || undefined,
-          condition: draft.condition || undefined,
-          provenance: draft.provenance || undefined,
+          asset_id: source.asset_id || undefined,
+          sensor_id: source.sensor_id || undefined,
+          condition: source.condition || undefined,
+          provenance: source.provenance || undefined,
           from: range.fromIso,
           to: range.toIso,
           per_page: perPage,
@@ -210,7 +241,8 @@ export type ReadingSeries = {
 // Nunca une puntos heterogéneos en una misma serie.
 export function groupReadingSeries(items: any[], metric: string): ReadingSeries[] {
   const groups = new Map<string, ReadingSeries>();
-  for (const item of items || []) {
+  for (const item of Array.isArray(items) ? items : []) {
+    if (!item || typeof item !== "object") continue;
     const key = [item.asset_id, item.sensor_id, item.condition, item.provenance].join("|");
     if (!groups.has(key)) {
       groups.set(key, {
@@ -224,11 +256,10 @@ export function groupReadingSeries(items: any[], metric: string): ReadingSeries[
       });
     }
     const raw = item?.indicators?.[metric];
-    if (raw === null || raw === undefined || raw === "") continue;
-    const value = Number(raw);
-    const ts = Date.parse(item.recorded_at);
-    if (!Number.isFinite(value) || !Number.isFinite(ts)) continue;
-    groups.get(key)!.points.push({ ts, value });
+    if (typeof raw !== "number" || !Number.isFinite(raw)) continue;
+    const ts = typeof item.recorded_at === "string" ? Date.parse(item.recorded_at) : NaN;
+    if (!Number.isFinite(ts)) continue;
+    groups.get(key)!.points.push({ ts, value: raw });
   }
   const series = Array.from(groups.values());
   for (const group of series) {
@@ -238,9 +269,12 @@ export function groupReadingSeries(items: any[], metric: string): ReadingSeries[
 }
 
 export function numericDomain(timestamps: number[]): [number, number] {
-  if (timestamps.length === 0) return [0, 1];
-  const min = Math.min(...timestamps);
-  const max = Math.max(...timestamps);
+  const valid = (Array.isArray(timestamps) ? timestamps : []).filter(
+    (value) => typeof value === "number" && Number.isFinite(value)
+  );
+  if (valid.length === 0) return [0, 1];
+  const min = Math.min(...valid);
+  const max = Math.max(...valid);
   if (min === max) {
     const pad = Math.abs(min) > 0 ? Math.abs(min) * 0.01 : 1;
     return [min - pad, max + pad];
@@ -256,9 +290,16 @@ export function spectrumPoints(
   const count = Math.min(freqs.length, amplitudes.length);
   const points: { freq: number; amplitude: number }[] = [];
   for (let index = 0; index < count; index += 1) {
-    const freq = Number(freqs[index]);
-    const amplitude = Number(amplitudes[index]);
-    if (!Number.isFinite(freq) || !Number.isFinite(amplitude)) continue;
+    const freq = freqs[index];
+    const amplitude = amplitudes[index];
+    if (
+      typeof freq !== "number" ||
+      typeof amplitude !== "number" ||
+      !Number.isFinite(freq) ||
+      !Number.isFinite(amplitude)
+    ) {
+      continue;
+    }
     points.push({ freq, amplitude });
   }
   return points;
@@ -268,9 +309,16 @@ export function gridsCompatible(first: number[], second: number[]): boolean {
   if (!Array.isArray(first) || !Array.isArray(second)) return false;
   if (first.length === 0 || first.length !== second.length) return false;
   for (let index = 0; index < first.length; index += 1) {
-    const a = Number(first[index]);
-    const b = Number(second[index]);
-    if (!Number.isFinite(a) || !Number.isFinite(b)) return false;
+    const a = first[index];
+    const b = second[index];
+    if (
+      typeof a !== "number" ||
+      typeof b !== "number" ||
+      !Number.isFinite(a) ||
+      !Number.isFinite(b)
+    ) {
+      return false;
+    }
     const tolerance = 1e-6 * Math.max(1, Math.abs(a), Math.abs(b));
     if (Math.abs(a - b) > tolerance) return false;
   }
@@ -304,43 +352,44 @@ export function validateComparisonForm(
   to?: string;
 }> {
   const errors: Record<string, string> = {};
-  const assets = catalog?.assets || [];
-  const sensors = catalog?.sensors || [];
-  const conditions = catalog?.conditions || [];
-  if (!draft.baselineAsset || !assets.some((a: any) => a.asset_id === draft.baselineAsset)) {
+  const source = (draft || {}) as ComparisonDraft;
+  const assets = Array.isArray(catalog?.assets) ? catalog!.assets : [];
+  const sensors = Array.isArray(catalog?.sensors) ? catalog!.sensors : [];
+  const conditions = Array.isArray(catalog?.conditions) ? catalog!.conditions : [];
+  if (!source.baselineAsset || !assets.some((a: any) => a && a.asset_id === source.baselineAsset)) {
     errors.baselineAsset = "Seleccione un activo base del catálogo.";
   }
-  if (!draft.targetAsset || !assets.some((a: any) => a.asset_id === draft.targetAsset)) {
+  if (!source.targetAsset || !assets.some((a: any) => a && a.asset_id === source.targetAsset)) {
     errors.targetAsset = "Seleccione un activo objetivo del catálogo.";
   }
-  const baseSensor = sensors.find((s: any) => s.sensor_id === draft.baselineSensor);
-  if (!draft.baselineSensor || !baseSensor) {
+  const baseSensor = sensors.find((s: any) => s && s.sensor_id === source.baselineSensor);
+  if (!source.baselineSensor || !baseSensor) {
     errors.baselineSensor = "Seleccione un sensor base del catálogo.";
-  } else if (draft.baselineAsset && baseSensor.asset_id !== draft.baselineAsset) {
+  } else if (source.baselineAsset && baseSensor.asset_id !== source.baselineAsset) {
     errors.baselineSensor = "El sensor base no pertenece al activo base.";
   }
-  const targetSensor = sensors.find((s: any) => s.sensor_id === draft.targetSensor);
-  if (!draft.targetSensor || !targetSensor) {
+  const targetSensor = sensors.find((s: any) => s && s.sensor_id === source.targetSensor);
+  if (!source.targetSensor || !targetSensor) {
     errors.targetSensor = "Seleccione un sensor objetivo del catálogo.";
-  } else if (draft.targetAsset && targetSensor.asset_id !== draft.targetAsset) {
+  } else if (source.targetAsset && targetSensor.asset_id !== source.targetAsset) {
     errors.targetSensor = "El sensor objetivo no pertenece al activo objetivo.";
   }
   if (
-    !draft.baselineCondition ||
-    !conditions.some((c: any) => c.condition === draft.baselineCondition)
+    !source.baselineCondition ||
+    !conditions.some((c: any) => c && c.condition === source.baselineCondition)
   ) {
     errors.baselineCondition = "Seleccione una condición base del catálogo.";
   }
   if (
-    !draft.targetCondition ||
-    !conditions.some((c: any) => c.condition === draft.targetCondition)
+    !source.targetCondition ||
+    !conditions.some((c: any) => c && c.condition === source.targetCondition)
   ) {
     errors.targetCondition = "Seleccione una condición objetivo del catálogo.";
   }
-  if (!METRICS.some((m) => m.id === draft.metric)) {
+  if (!METRICS.some((m) => m.id === source.metric)) {
     errors.metric = "Indicador no declarado.";
   }
-  const range = validateDateRange(draft.from, draft.to);
+  const range = validateDateRange(source.from, source.to);
   if (range.errors.from) errors.from = range.errors.from;
   if (range.errors.to) errors.to = range.errors.to;
   if (range.errors.range) errors.range = range.errors.range;
@@ -350,13 +399,13 @@ export function validateComparisonForm(
     errors,
     normalized: ok
       ? {
-          baselineAsset: draft.baselineAsset,
-          targetAsset: draft.targetAsset,
-          baselineSensor: draft.baselineSensor,
-          targetSensor: draft.targetSensor,
-          baselineCondition: draft.baselineCondition,
-          targetCondition: draft.targetCondition,
-          metric: draft.metric,
+          baselineAsset: source.baselineAsset,
+          targetAsset: source.targetAsset,
+          baselineSensor: source.baselineSensor,
+          targetSensor: source.targetSensor,
+          baselineCondition: source.baselineCondition,
+          targetCondition: source.targetCondition,
+          metric: source.metric,
           from: range.fromIso,
           to: range.toIso,
         }
@@ -387,37 +436,45 @@ export function validateReportForm(
   to_ts: string | undefined;
 }> {
   const errors: Record<string, string> = {};
-  const title = String(draft.title || "").trim();
-  const author = String(draft.author || "").trim();
+  const source = (draft || {}) as ReportDraft;
+  const title = typeof source.title === "string" ? source.title.trim() : "";
+  const author = typeof source.author === "string" ? source.author.trim() : "";
   if (!title) errors.title = "El título es obligatorio.";
   if (!author) errors.author = "El autor es obligatorio.";
-  const assets = catalog?.assets || [];
-  const conditions = catalog?.conditions || [];
-  const assetIds = Array.from(new Set(draft.assetIds || []));
+  const assets = Array.isArray(catalog?.assets) ? catalog!.assets : [];
+  const conditions = Array.isArray(catalog?.conditions) ? catalog!.conditions : [];
+  const rawAssetIds = Array.isArray(source.assetIds) ? source.assetIds : [];
+  const assetIds = Array.from(new Set(rawAssetIds.filter((id) => typeof id === "string")));
   const validAssetIds = assetIds.filter((id) =>
-    assets.some((a: any) => a.asset_id === id)
+    assets.some((a: any) => a && a.asset_id === id)
   );
   if (assetIds.length === 0) {
     errors.assetIds = "Seleccione al menos un activo.";
   } else if (validAssetIds.length !== assetIds.length) {
     errors.assetIds = "Hay activos seleccionados que no existen en el catálogo.";
   }
-  const selectedConditions = Array.from(new Set(draft.conditions || []));
+  const rawConditions = Array.isArray(source.conditions) ? source.conditions : [];
+  const selectedConditions = Array.from(
+    new Set(rawConditions.filter((id) => typeof id === "string"))
+  );
   const validConditions = selectedConditions.filter((id) =>
-    conditions.some((c: any) => c.condition === id)
+    conditions.some((c: any) => c && c.condition === id)
   );
   if (selectedConditions.length === 0) {
     errors.conditions = "Seleccione al menos una condición del catálogo.";
   } else if (validConditions.length !== selectedConditions.length) {
     errors.conditions = "Hay condiciones seleccionadas que no existen en el catálogo.";
   }
-  const selectedMetrics = Array.from(new Set(draft.metrics || []));
+  const rawMetrics = Array.isArray(source.metrics) ? source.metrics : [];
+  const selectedMetrics = Array.from(
+    new Set(rawMetrics.filter((id) => typeof id === "string"))
+  );
   if (selectedMetrics.length === 0) {
     errors.metrics = "Seleccione al menos un indicador.";
   } else if (selectedMetrics.some((id) => !METRICS.some((m) => m.id === id))) {
     errors.metrics = "Hay indicadores no declarados.";
   }
-  const range = validateDateRange(draft.from, draft.to);
+  const range = validateDateRange(source.from, source.to);
   if (range.errors.from) errors.from = range.errors.from;
   if (range.errors.to) errors.to = range.errors.to;
   if (range.errors.range) errors.range = range.errors.range;

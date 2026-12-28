@@ -28,9 +28,14 @@ class CaptureSession:
 
     def __init__(self, repo, root, device, started_at, every=0):
         scope = repo.capture_scope
-        if not scope or device not in scope["devices"]:
+        if not scope or not isinstance(scope.get("devices"), dict) or device not in scope["devices"]:
             raise ValueError("dispositivo sin asignacion")
-        if started_at.utcoffset() is None or type(every) is not int or not 0 <= every <= 1000:
+        if (
+            not isinstance(started_at, datetime)
+            or started_at.utcoffset() is None
+            or type(every) is not int
+            or not 0 <= every <= 1000
+        ):
             raise ValueError("se requiere origen UTC y periodo de 0 a 1000 bloques")
         self.repo = repo
         self.device = device
@@ -84,6 +89,8 @@ class CaptureSession:
             self._publish(signal, h)
 
     def accept(self, signal):
+        if not hasattr(signal, "device_id"):
+            raise ValueError("captura ajena o formato incompatible")
         if (signal.device_id != self.device or signal.stream_id != "audio"
                 or signal.channel_ids != ("ch0",) or signal.units != (UNIT,)
                 or signal.provenance != self.origin or signal.calibration_status != self.calibration

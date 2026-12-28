@@ -194,8 +194,10 @@ def parse_timestamp(value: Optional[str]) -> Optional[str]:
     text = str(value).strip()
     try:
         parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
-    except ValueError as exc:
+    except (TypeError, ValueError) as exc:
         raise ValueError(f"timestamp ISO-8601 no valido: {value!r}") from exc
+    if parsed.tzinfo is not None:
+        parsed = parsed.astimezone(timezone.utc)
     return parsed.isoformat()
 
 
@@ -491,9 +493,12 @@ class PlatformRepository:
 
     def capture_pcm(self, reading_id):
         with self.engine.connect() as conn:
-            return conn.execute(select(captures.c.pcm).where(
+            pcm = conn.execute(select(captures.c.pcm).where(
                 captures.c.project_id == self.project_id,
-                captures.c.reading_id == reading_id)).scalar_one()
+                captures.c.reading_id == reading_id)).scalar_one_or_none()
+        if pcm is None:
+            raise LookupError(f"captura no encontrada: {reading_id}")
+        return pcm
 
     # --------------------------------------------------------------- captura
     def latest_capture_header(self, session_key: str) -> Optional[Dict[str, Any]]:
@@ -842,16 +847,31 @@ class PlatformRepository:
         per_page: int = 25,
         order: str = "asc",
     ) -> Dict[str, Any]:
-        if int(page) < 1:
+        if isinstance(page, bool) or isinstance(per_page, bool):
+            raise ValueError("page y per_page deben ser enteros")
+        try:
+            page_int, per_page_int = int(page), int(per_page)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError("page y per_page deben ser enteros") from exc
+        if page_int < 1:
             raise ValueError("page debe ser >= 1")
-        if not 1 <= int(per_page) <= 200:
+        if not 1 <= per_page_int <= 200:
             raise ValueError("per_page debe estar en [1, 200]")
         if order not in ORDERINGS:
             raise ValueError("order debe ser 'asc' o 'desc'")
-        if asset_id and self.get_asset(asset_id) is None:
-            raise LookupError(f"activo no encontrado: {asset_id}")
-        if sensor_id and self.get_sensor(sensor_id) is None:
-            raise LookupError(f"sensor no encontrado: {sensor_id}")
+        if condition is not None and not isinstance(condition, str):
+            raise ValueError("condition debe ser texto")
+        if asset_id:
+            if self.get_asset(asset_id) is None:
+                raise LookupError(f"activo no encontrado: {asset_id}")
+        if sensor_id:
+            sensor = self.get_sensor(sensor_id)
+            if sensor is None:
+                raise LookupError(f"sensor no encontrado: {sensor_id}")
+            if asset_id and sensor["asset_id"] != asset_id:
+                raise ValueError(
+                    f"el sensor {sensor_id} no pertenece al activo {asset_id}"
+                )
         start = parse_timestamp(from_ts)
         end = parse_timestamp(to_ts)
         if start and end and start > end:
@@ -876,31 +896,34 @@ class PlatformRepository:
         statement = select(readings_table).where(where)
         with self.engine.connect() as conn:
             total = int(conn.execute(count_statement).scalar() or 0)
-            order_column = (
-                readings_table.c.recorded_at.asc()
-                if order == "asc"
-                else readings_table.c.recorded_at.desc()
-            )
-            statement = (
-                statement.order_by(
-                    order_column,
-                    readings_table.c.asset_id,
-                    readings_table.c.sensor_id,
+            pages = math.ceil(total / per_page_int) if total else 0
+            if total and page_int <= pages:
+                order_column = (
+                    readings_table.c.recorded_at.asc()
+                    if order == "asc"
+                    else readings_table.c.recorded_at.desc()
                 )
-                .offset((int(page) - 1) * int(per_page))
-                .limit(int(per_page))
-            )
-            rows = conn.execute(statement).fetchall()
+                statement = (
+                    statement.order_by(
+                        order_column,
+                        readings_table.c.asset_id,
+                        readings_table.c.sensor_id,
+                    )
+                    .offset((page_int - 1) * per_page_int)
+                    .limit(per_page_int)
+                )
+                rows = conn.execute(statement).fetchall()
+            else:
+                rows = []
         items = [self._reading(row) for row in rows]
-        pages = math.ceil(total / int(per_page)) if total else 0
         return {
             "items": items,
-            "page": int(page),
-            "per_page": int(per_page),
+            "page": page_int,
+            "per_page": per_page_int,
             "total": total,
             "pages": pages,
-            "has_next": int(page) < pages,
-            "has_prev": int(page) > 1,
+            "has_next": page_int < pages,
+            "has_prev": page_int > 1,
             "order": order,
             "filters": {
                 "asset_id": asset_id,
@@ -974,9 +997,18 @@ class PlatformRepository:
         bounds: Tuple[float, float],
         expected_revision: Optional[int] = None,
     ) -> Dict[str, Any]:
+        coords = []
         for value in (x, y):
-            if not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
                 raise ValueError("coordenadas deben ser numeros finitos")
+            try:
+                number = float(value)
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise ValueError("coordenadas deben ser numeros finitos") from exc
+            if not math.isfinite(number):
+                raise ValueError("coordenadas deben ser numeros finitos")
+            coords.append(number)
+        x, y = coords
         if expected_revision is not None:
             if isinstance(expected_revision, bool) or not isinstance(expected_revision, int) or expected_revision < 1:
                 raise ValueError("revision invalida")
@@ -1021,7 +1053,7 @@ class PlatformRepository:
                 )
                 .values(x=float(x), y=float(y))
             )
-            conn.execute(
+            updated_project = conn.execute(
                 update(projects_table)
                 .where(
                     projects_table.c.project_id == self.project_id,
@@ -1029,6 +1061,10 @@ class PlatformRepository:
                 )
                 .values(revision=current_revision + 1, updated_at=_now_iso())
             )
+            if updated_project.rowcount != 1:
+                raise ProjectRevisionConflict(
+                    f"conflicto de revision del plano: actual {current_revision}"
+                )
             updated = conn.execute(
                 select(assets_table).where(
                     assets_table.c.project_id == self.project_id,

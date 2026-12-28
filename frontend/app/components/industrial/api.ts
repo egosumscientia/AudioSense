@@ -182,6 +182,18 @@ export function errorKind(error: unknown): ApiErrorKind | "unknown" {
   return error instanceof ApiError ? error.kind : "unknown";
 }
 
+async function parseJsonResponse(response: Response): Promise<any> {
+  try {
+    return await response.json();
+  } catch (_) {
+    throw new ApiError(
+      "unavailable",
+      "El servidor devolvió una respuesta no válida.",
+      response.status
+    );
+  }
+}
+
 const inFlightGets = new Map<string, Promise<any>>();
 
 export function getJson(path: string, params?: Record<string, any>): Promise<any> {
@@ -189,7 +201,7 @@ export function getJson(path: string, params?: Record<string, any>): Promise<any
   const existing = inFlightGets.get(key);
   if (existing) return existing;
   const promise = rawFetch("GET", path, { params })
-    .then((response) => response.json())
+    .then((response) => parseJsonResponse(response))
     .finally(() => {
       inFlightGets.delete(key);
     });
@@ -198,22 +210,22 @@ export function getJson(path: string, params?: Record<string, any>): Promise<any
 }
 
 export function postJson(path: string, body: Json): Promise<any> {
-  return rawFetch("POST", path, { body }).then((response) => response.json());
+  return rawFetch("POST", path, { body }).then((response) => parseJsonResponse(response));
 }
 
 export function patchJson(path: string, body: Json): Promise<any> {
-  return rawFetch("PATCH", path, { body }).then((response) => response.json());
+  return rawFetch("PATCH", path, { body }).then((response) => parseJsonResponse(response));
 }
 
 export function postForm(path: string, form: FormData): Promise<any> {
   return rawFetch("POST", path, {
     form,
     timeoutMs: LONG_REQUEST_TIMEOUT_MS,
-  }).then((response) => response.json());
+  }).then((response) => parseJsonResponse(response));
 }
 
 export function deleteJson(path: string): Promise<any> {
-  return rawFetch("DELETE", path).then((response) => response.json());
+  return rawFetch("DELETE", path).then((response) => parseJsonResponse(response));
 }
 
 export async function downloadFile(
@@ -235,7 +247,8 @@ export async function downloadFile(
 }
 
 export function formatNumber(value: any, digits = 2): string {
-  if (value === null || value === undefined || value === "") return "—";
+  if (value === null || value === undefined || value === "" || typeof value === "boolean") return "—";
+  if (typeof value === "number" && !Number.isFinite(value)) return "—";
   const number = Number(value);
   if (!Number.isFinite(number)) return "—";
   return number.toLocaleString("es-ES", {
@@ -245,7 +258,8 @@ export function formatNumber(value: any, digits = 2): string {
 }
 
 export function formatDate(value?: string | number | null): string {
-  if (value === null || value === undefined || value === "") return "—";
+  if (value === null || value === undefined || value === "" || typeof value === "boolean") return "—";
+  if (typeof value === "number" && !Number.isFinite(value)) return "—";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return String(value);
   return date.toLocaleString("es-ES", { dateStyle: "short", timeStyle: "medium" });

@@ -7,6 +7,7 @@ explicitamente y no se emite conclusion.
 
 from __future__ import annotations
 
+import math
 from typing import Any, Dict, List, Optional
 
 import numpy as np
@@ -44,7 +45,28 @@ def collect_values(
             per_page=200,
             order="asc",
         )
-        values.extend(float(item["indicators"][metric]) for item in result["items"])
+        for item in result["items"]:
+            indicators = item.get("indicators")
+            if not isinstance(indicators, dict) or metric not in indicators:
+                raise ValueError(
+                    f"lectura {item.get('reading_id')} sin indicador {metric}"
+                )
+            raw = indicators[metric]
+            if isinstance(raw, bool) or not isinstance(raw, (int, float)):
+                raise ValueError(
+                    f"lectura {item.get('reading_id')} con indicador no numerico {metric}"
+                )
+            try:
+                number = float(raw)
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise ValueError(
+                    f"lectura {item.get('reading_id')} con indicador invalido {metric}"
+                ) from exc
+            if not math.isfinite(number):
+                raise ValueError(
+                    f"lectura {item.get('reading_id')} con indicador no finito {metric}"
+                )
+            values.append(number)
         if not result["has_next"]:
             break
         page += 1
@@ -75,7 +97,29 @@ def compare_metric(
     target_values = collect_values(repo, target, metric)
     baseline_stats = statistics.confidence_interval(baseline_values)
     target_stats = statistics.confidence_interval(target_values)
-    test = statistics.welch_test(baseline_values, target_values)
+    try:
+        test = statistics.welch_test(baseline_values, target_values)
+    except ValueError as exc:
+        test = {
+            "difference": baseline_stats["mean"] - target_stats["mean"],
+            "se": None,
+            "df": None,
+            "t": None,
+            "p_value": None,
+            "reliable": False,
+            "numeric_warning": str(exc),
+            "confidence": statistics.CONFIDENCE,
+            "ci_low": None,
+            "ci_high": None,
+            "cohen_d": None,
+            "effect_label": None,
+            "n_first": len(baseline_values),
+            "n_second": len(target_values),
+            "mean_first": baseline_stats["mean"],
+            "mean_second": target_stats["mean"],
+            "result_type": "heuristic_estimate",
+            "is_diagnosis": False,
+        }
     sufficient = bool(
         baseline_stats["sufficient"] and target_stats["sufficient"]
     )
@@ -155,10 +199,28 @@ def compare_signals(
     target_signal = build_signal(
         repo, asset_id=target_asset, reading_id=target_reading["reading_id"]
     )
-    baseline_bands = {
-        band: float(baseline_reading["indicators"][band]) for band in BANDS
-    }
-    target_bands = {band: float(target_reading["indicators"][band]) for band in BANDS}
+    def _bands_for(reading: Dict[str, Any]) -> Dict[str, float]:
+        indicators = reading.get("indicators")
+        if not isinstance(indicators, dict):
+            raise ValueError("lectura sin indicadores para comparar bandas")
+        result: Dict[str, float] = {}
+        for band in BANDS:
+            if band not in indicators:
+                raise ValueError(f"lectura sin indicador de banda: {band}")
+            raw = indicators[band]
+            if isinstance(raw, bool) or not isinstance(raw, (int, float)):
+                raise ValueError(f"indicador de banda no numerico: {band}")
+            try:
+                number = float(raw)
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise ValueError(f"indicador de banda invalido: {band}") from exc
+            if not math.isfinite(number):
+                raise ValueError(f"indicador de banda no finito: {band}")
+            result[band] = number
+        return result
+
+    baseline_bands = _bands_for(baseline_reading)
+    target_bands = _bands_for(target_reading)
     band_comparison = [
         {
             "band": band,

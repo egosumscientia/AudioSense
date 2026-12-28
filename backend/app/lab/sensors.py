@@ -33,30 +33,37 @@ class SensorSpec:
     calibration_status: str = "uncalibrated_simulation"
 
     def __post_init__(self):
-        if not self.sensor_id:
+        if not isinstance(self.sensor_id, str) or not self.sensor_id:
             raise ValueError("sensor_id requerido")
         if self.kind not in KINDS:
             raise ValueError(f"kind no soportado: {self.kind!r}")
-        if not np.isfinite(self.sample_rate_hz) or self.sample_rate_hz <= 0:
+        if isinstance(self.sample_rate_hz, bool) or not isinstance(self.sample_rate_hz, (int, float)) or not np.isfinite(self.sample_rate_hz) or self.sample_rate_hz <= 0:
             raise ValueError("sample_rate_hz debe ser > 0")
-        if int(self.channels) < 1:
+        if isinstance(self.channels, bool) or not isinstance(self.channels, (int, np.integer)) or int(self.channels) < 1:
             raise ValueError("channels debe ser >= 1")
-        if not np.isfinite(self.gain) or self.gain <= 0:
-            raise ValueError("gain debe ser > 0")
-        if not np.isfinite(self.bandwidth_hz) or self.bandwidth_hz <= 0:
-            raise ValueError("bandwidth_hz debe ser > 0")
+        for name, minimum, strict in (("gain", 0.0, True), ("bandwidth_hz", 0.0, True), ("noise_rms", 0.0, False), ("full_scale", 0.0, True)):
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not np.isfinite(value):
+                raise ValueError(f"{name} invalido")
+            if (strict and value <= minimum) or (not strict and value < minimum):
+                raise ValueError(f"{name} invalido")
         if self.bandwidth_hz > self.sample_rate_hz / 2.0:
             raise ValueError("bandwidth_hz no puede superar Nyquist")
-        if not np.isfinite(self.noise_rms) or self.noise_rms < 0:
-            raise ValueError("noise_rms debe ser >= 0")
-        if not (1 <= int(self.bit_depth) <= 32):
+        if isinstance(self.bit_depth, bool) or not isinstance(self.bit_depth, (int, np.integer)) or not (1 <= int(self.bit_depth) <= 32):
             raise ValueError("bit_depth debe estar en [1, 32]")
-        if not np.isfinite(self.full_scale) or self.full_scale <= 0:
-            raise ValueError("full_scale debe ser > 0")
 
 
 def as_channels(data) -> np.ndarray:
-    arr = np.asarray(data, dtype=float)
+    try:
+        raw = np.asarray(data)
+    except Exception as exc:
+        raise ValueError("senal invalida") from exc
+    if raw.dtype.kind == "b" or raw.dtype.kind not in "iuf":
+        raise ValueError("la senal debe ser numerica no booleana")
+    try:
+        arr = np.asarray(data, dtype=float)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("senal invalida") from exc
     if arr.ndim == 1:
         arr = arr[:, None]
     if arr.ndim != 2 or arr.shape[0] == 0 or arr.shape[1] == 0:

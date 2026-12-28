@@ -32,12 +32,23 @@ def train_model(
     fallbacks declarados en ``note`` y expone ``training_quality`` para que
     el consumidor no los confunda con entrenamiento nominal limpio.
     """
-    if window_size < 1:
-        raise ValueError(f"window_size debe ser >= 1 (recibido {window_size})")
-    if not (0.0 < float(threshold_pct) < 100.0):
+    if isinstance(window_size, bool) or not isinstance(window_size, int) or window_size < 1:
+        raise ValueError(f"window_size debe ser >= 1 (recibido {window_size!r})")
+    if isinstance(threshold_pct, bool) or not isinstance(threshold_pct, (int, float)):
+        raise ValueError(
+            f"threshold_pct debe estar en (0, 100) (recibido {threshold_pct!r})"
+        )
+    try:
+        threshold_value = float(threshold_pct)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(
+            f"threshold_pct debe estar en (0, 100) (recibido {threshold_pct!r})"
+        ) from exc
+    if not (np.isfinite(threshold_value) and 0.0 < threshold_value < 100.0):
         raise ValueError(
             f"threshold_pct debe estar en (0, 100) (recibido {threshold_pct})"
         )
+    threshold_pct = threshold_value
 
     feature_rows = build_feature_matrix(
         records, window_size=window_size, include_anom_rate=True

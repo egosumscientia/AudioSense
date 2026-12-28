@@ -78,7 +78,14 @@ def demodulate_amplitude(
     sr = dsp.validate_sample_rate(sample_rate_hz)
     arr = dsp.as_signal(y)
     if carrier_hz is not None:
-        carrier = float(carrier_hz)
+        if isinstance(carrier_hz, (bool, np.bool_)) or not isinstance(
+            carrier_hz, (int, float, np.integer, np.floating)
+        ):
+            raise ValueError("carrier_hz debe estar en (0, Nyquist]")
+        try:
+            carrier = float(carrier_hz)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError("carrier_hz debe estar en (0, Nyquist]") from exc
         if not np.isfinite(carrier) or carrier <= 0.0 or carrier > sr / 2.0:
             raise ValueError("carrier_hz debe estar en (0, Nyquist]")
     zero_phase = True

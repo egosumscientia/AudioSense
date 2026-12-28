@@ -53,7 +53,10 @@ export default function AdminPanel({ currentUser }: Props) {
     setUsersError(null);
     try {
       const payload = await getJson("/auth/users");
-      setUsers(payload?.users || []);
+      if (!payload || !Array.isArray(payload.users)) {
+        throw new Error("Respuesta de usuarios incompleta.");
+      }
+      setUsers(payload.users);
       setUsersStatus("ready");
     } catch (err) {
       setUsersError(errorMessage(err, "No se pudieron consultar los usuarios."));
@@ -66,7 +69,10 @@ export default function AdminPanel({ currentUser }: Props) {
     setAuditError(null);
     try {
       const payload = await getJson("/auth/audit", { limit: 100 });
-      setAudit(payload?.events || []);
+      if (!payload || !Array.isArray(payload.events)) {
+        throw new Error("Respuesta de auditoría incompleta.");
+      }
+      setAudit(payload.events);
       setAuditStatus("ready");
     } catch (err) {
       setAuditError(errorMessage(err, "No se pudo consultar la auditoría."));

@@ -24,13 +24,24 @@ class AlarmRule:
             raise ValueError("rule_id, feature y unit son obligatorios")
         if self.comparator not in COMPARATORS:
             raise ValueError(f"comparator no soportado: {self.comparator!r}")
-        if not np.isfinite(self.threshold):
+        if isinstance(self.threshold, (bool, np.bool_)) or not isinstance(
+            self.threshold, (int, float, np.integer, np.floating)
+        ):
+            raise ValueError("threshold debe ser numerico finito")
+        if not np.isfinite(float(self.threshold)):
             raise ValueError("threshold debe ser finito")
 
 
 def evaluate_alarm(value: float, rule: AlarmRule) -> Dict[str, Any]:
     """Evalúa un umbral determinista; no infiere una causa ni un fallo."""
-    value = float(value)
+    if isinstance(value, (bool, np.bool_)) or not isinstance(
+        value, (int, float, np.integer, np.floating)
+    ):
+        raise ValueError("value debe ser numerico finito")
+    try:
+        value = float(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("value debe ser numerico finito") from exc
     if not np.isfinite(value):
         raise ValueError("value debe ser finito")
     if rule.comparator == "above":

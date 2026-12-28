@@ -42,19 +42,32 @@ class SignalSegment:
     def __post_init__(self):
         if not self.stream_id or not self.channel_ids:
             raise ValueError("stream_id y channel_ids obligatorios")
-        data = np.ascontiguousarray(np.asarray(self.payload, dtype=float))
+        try:
+            raw = np.asarray(self.payload)
+        except Exception as exc:
+            raise ValueError("payload invalido") from exc
+        if raw.dtype.kind == "b" or raw.dtype.kind not in "iuf":
+            raise ValueError("payload debe ser numerico no booleano")
+        try:
+            data = np.ascontiguousarray(np.asarray(self.payload, dtype=float))
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError("payload invalido") from exc
         if data.ndim == 1:
             data = data.reshape(-1, 1)
         if data.ndim != 2 or data.shape[0] < 1 or data.shape[1] != len(self.channel_ids):
             raise ValueError("payload no coincide con channel_ids")
         if not np.all(np.isfinite(data)):
             raise ValueError("payload contiene valores no finitos")
-        if not np.isfinite(self.sample_rate_hz) or self.sample_rate_hz <= 0:
+        if isinstance(self.sample_rate_hz, bool) or not isinstance(self.sample_rate_hz, (int, float)) or not np.isfinite(self.sample_rate_hz) or self.sample_rate_hz <= 0:
             raise ValueError("sample_rate_hz invalida")
-        if int(self.start_time_ns) < 0:
+        if isinstance(self.start_time_ns, bool) or not isinstance(self.start_time_ns, (int, np.integer)) or int(self.start_time_ns) < 0:
             raise ValueError("start_time_ns debe ser >= 0")
         if len(self.units) != len(self.channel_ids):
             raise ValueError("units no coincide con canales")
+        if len(set(self.channel_ids)) != len(self.channel_ids):
+            raise ValueError("channel_ids duplicados")
+        if self.provenance not in ("real", "synthetic", "unknown"):
+            raise ValueError("provenance invalida")
         object.__setattr__(self, "payload", data)
         object.__setattr__(self, "channel_ids", tuple(self.channel_ids))
         object.__setattr__(self, "units", tuple(self.units))
